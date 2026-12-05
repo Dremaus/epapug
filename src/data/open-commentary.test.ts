@@ -45,6 +45,11 @@ describe('otwarte komentarze (Apache-2.0)', () => {
         expect(known.has(key), `${slug} art. ${key}`).toBe(true);
       }
       expect(Object.keys(file.articles).length).toBe(stats.withCommentary);
+      expect(stats.missingKeys.length).toBe(stats.missing);
+      for (const key of stats.missingKeys) {
+        expect(file.articles[key], `${slug} art. ${key}`).toBeUndefined();
+        expect(known.has(key), `${slug} art. ${key}`).toBe(true);
+      }
     }
   });
 

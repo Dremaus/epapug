@@ -16,6 +16,7 @@
       "totalArticles": 243,
       "withCommentary": 243,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 0
     },
     "kc": {
@@ -24,6 +25,7 @@
       "totalArticles": 1080,
       "withCommentary": 1080,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 216
     },
     "kpc": {
@@ -32,6 +34,7 @@
       "totalArticles": 1169,
       "withCommentary": 1169,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 846
     },
     "kk": {
@@ -40,6 +43,11 @@
       "totalArticles": 461,
       "withCommentary": 458,
       "missing": 3,
+      "missingKeys": [
+        "178c",
+        "178d",
+        "255b"
+      ],
       "skippedHeadings": 0
     },
     "kpk": {
@@ -48,6 +56,7 @@
       "totalArticles": 953,
       "withCommentary": 953,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 10
     },
     "kkw": {
@@ -56,6 +65,9 @@
       "totalArticles": 433,
       "withCommentary": 432,
       "missing": 1,
+      "missingKeys": [
+        "153b"
+      ],
       "skippedHeadings": 10
     },
     "kp": {
@@ -64,6 +76,7 @@
       "totalArticles": 276,
       "withCommentary": 276,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 239
     },
     "kpa": {
@@ -72,6 +85,7 @@
       "totalArticles": 300,
       "withCommentary": 300,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 7
     },
     "ksh": {
@@ -80,6 +94,7 @@
       "totalArticles": 619,
       "withCommentary": 619,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 323
     },
     "kro": {
@@ -88,6 +103,7 @@
       "totalArticles": 184,
       "withCommentary": 184,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 63
     },
     "ordynacja-podatkowa": {
@@ -96,6 +112,7 @@
       "totalArticles": 721,
       "withCommentary": 721,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 66
     },
     "kw": {
@@ -104,6 +121,11 @@
       "totalArticles": 205,
       "withCommentary": 202,
       "missing": 3,
+      "missingKeys": [
+        "52aa",
+        "86c",
+        "89a"
+      ],
       "skippedHeadings": 3
     },
     "kpk-wykroczenia": {
@@ -112,6 +134,7 @@
       "totalArticles": 133,
       "withCommentary": 133,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 0
     },
     "prawo-o-ruchu-drogowym": {
@@ -120,6 +143,7 @@
       "totalArticles": 310,
       "withCommentary": 310,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 8
     },
     "prawa-konsumenta": {
@@ -128,6 +152,7 @@
       "totalArticles": 73,
       "withCommentary": 73,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 2
     },
     "uodo": {
@@ -136,6 +161,7 @@
       "totalArticles": 112,
       "withCommentary": 112,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 20
     },
     "prawo-przedsiebiorcow": {
@@ -144,6 +170,7 @@
       "totalArticles": 81,
       "withCommentary": 81,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 0
     },
     "dostep-do-informacji-publicznej": {
@@ -152,6 +179,7 @@
       "totalArticles": 32,
       "withCommentary": 32,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 0
     },
     "ppsa": {
@@ -160,6 +188,7 @@
       "totalArticles": 343,
       "withCommentary": 343,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 1
     },
     "system-ubezpieczen-spolecznych": {
@@ -168,6 +197,10 @@
       "totalArticles": 215,
       "withCommentary": 213,
       "missing": 2,
+      "missingKeys": [
+        "38b",
+        "68ac"
+      ],
       "skippedHeadings": 2
     },
     "kks": {
@@ -176,6 +209,7 @@
       "totalArticles": 263,
       "withCommentary": 263,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 2
     },
     "kodeks-morski": {
@@ -184,6 +218,7 @@
       "totalArticles": 386,
       "withCommentary": 386,
       "missing": 0,
+      "missingKeys": [],
       "skippedHeadings": 0
     },
     "kodeks-wyborczy": {
@@ -192,6 +227,20 @@
       "totalArticles": 595,
       "withCommentary": 583,
       "missing": 12,
+      "missingKeys": [
+        "103d",
+        "103e",
+        "103f",
+        "103g",
+        "103h",
+        "103i",
+        "103j",
+        "103k",
+        "103m",
+        "103n",
+        "103o",
+        "103p"
+      ],
       "skippedHeadings": 1
     },
     "prawo-lotnicze": {
@@ -200,6 +249,16 @@
       "totalArticles": 498,
       "withCommentary": 490,
       "missing": 8,
+      "missingKeys": [
+        "66c",
+        "66d",
+        "66e",
+        "66f",
+        "66g",
+        "66h",
+        "66i",
+        "209uo"
+      ],
       "skippedHeadings": 13
     }
   },

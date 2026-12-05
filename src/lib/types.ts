@@ -315,6 +315,8 @@ export interface OpenCommentaryActStats {
   totalArticles: number;
   withCommentary: number;
   missing: number;
+  /** Klucze artykułów bez komentarza otwartego, np. „178c”. */
+  missingKeys: string[];
   skippedHeadings: number;
 }
 

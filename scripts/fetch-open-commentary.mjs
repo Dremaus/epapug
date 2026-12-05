@@ -178,12 +178,16 @@ function main() {
       articles
     };
     writeFileSync(path.join(OUT, `${slug}.json`), JSON.stringify(payload), 'utf8');
+    const missingKeys = act.articles
+      .map((article) => `${article.numberBase}${article.numberSuffix}`)
+      .filter((key) => !articles[key]);
     index.acts[slug] = {
       shortTitle: act.shortTitle,
       repo: `https://github.com/LexaurinTheDog/${repo}`,
       totalArticles: act.articleCount,
       withCommentary: count,
       missing: act.articleCount - count,
+      missingKeys,
       skippedHeadings: skipped.length
     };
     total += act.articleCount;

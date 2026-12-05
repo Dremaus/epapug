@@ -48,6 +48,9 @@ export default function CommentariesPage() {
   const rows = Object.entries(open.acts).sort(
     (a, b) => b[1].withCommentary - a[1].withCommentary || a[1].shortTitle.localeCompare(b[1].shortTitle, 'pl')
   );
+  const missing = rows.flatMap(([slug, row]) =>
+    (row.missingKeys ?? []).map((key) => ({ slug, shortTitle: row.shortTitle, key }))
+  );
 
   return (
     <>
@@ -147,6 +150,23 @@ export default function CommentariesPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="card" aria-labelledby="commentary-missing-title">
+        <h2 id="commentary-missing-title">Artykuły bez komentarza otwartego ({missing.length})</h2>
+        <p className="small muted">
+          Te artykuły nie mają też konkretnego wskazania eksperckiego. Link prowadzi do tekstu; panel przy artykule
+          pokaże jawną lukę. To lista do uzupełnienia w kolejnych partiach źródeł.
+        </p>
+        <ul className="missing-list">
+          {missing.map((item) => (
+            <li key={`${item.slug}:${item.key}`}>
+              <Link to={`/akty/${item.slug}#art-${item.key}`}>
+                {item.shortTitle}, art. {item.key}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
