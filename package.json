@@ -27,7 +27,11 @@
     "e2e": "playwright test",
     "verify": "npm run corpus:verify && npm run audit:gaps && npm run commentaries && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
     "isap:diff": "node scripts/isap-diff.mjs",
-    "graph": "node scripts/build-graph.mjs"
+    "graph": "node scripts/build-graph.mjs",
+    "typecheck:services": "tsc -p tsconfig.services.json --noEmit",
+    "test:services": "vitest run -c vitest.services.config.ts",
+    "audit:skills:zk": "node scripts/skill-audit-zk.mjs",
+    "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk"
   },
   "dependencies": {
     "docx": "^9.5.1",
