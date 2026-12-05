@@ -11,8 +11,10 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - **20 aktów** pobranych z API Sejmu (Konstytucja, kodeksy i wybrane ustawy),
 - **ok. 8 000 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
-- 41 przewodników proceduralnych (w tym 14 karnych),
-- 137 wzorów pism z podstawą prawną (w tym 43 karne),
+- 45 przewodników proceduralnych (15 karnych, 10 administracyjnych, 6 cywilnych, 4 rodzinne, 4 z prawa pracy i ZUS),
+- 137 wzorów pism z podstawą prawną (43 karne, 30 administracyjnych, 21 z prawa pracy, 10 cywilnych, 6 rodzinnych),
+- katalog pism `/katalog-pism` z filtrami (kategoria, ryzyko, odbiorca, fraza) i licznikiem „wzory / 200” dla każdego aktu,
+- 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
 - kalkulator terminów,
 - zaszyfrowany lokalny notes spraw,
 - rejestr źródeł z notatkami analitycznymi,
@@ -43,6 +45,8 @@ npm run build      # produkcyjny build
 - **Terminy**: `src/lib/deadlines.ts` — KPA/KC, święta, przesunięcia.
 - **Szyfrowanie**: `src/lib/crypto.ts` — AES-256-GCM + PBKDF2-SHA256.
 - **Wzory**: `src/data/templates.ts` — deterministyczne, bez LLM w klauzulach.
+- **Partie treści sesji 3**: `src/data/templates/criminal-s3.ts`, `src/data/templates/family-civil.ts`, `src/data/guides/session3.ts`. Wspólna struktura pisma: `buildTemplate` w `src/data/template-helpers.ts`.
+- **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (6 kolekcji).
 
 ## Zasady prawne
 

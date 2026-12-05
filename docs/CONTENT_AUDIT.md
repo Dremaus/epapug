@@ -83,12 +83,32 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Element | Po rozbudowie |
 | --- | ---: |
 | Wzory pism | **137** |
-| Procedury | **41** |
+| Procedury | **45** |
 | Wzory karne | **43** |
-| Procedury karne | **14** (w tym poprawiona procedura mandatowa) |
+| Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
 | Kategorie wzorów | 10 |
 | Wyszukiwanie treści | przepisy + procedury + wzory |
 | Testy | 71/71 |
-| E2E | 17/17, axe 0 |
+| E2E | 31/31, axe 0 na 13 stronach |
 
 To wciąż **nie** 200 na akt. 137 wzorów to ok. 3,4% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+
+## 7. Sesja 3 — partie treści (2026-12-05)
+
+| Partia | Przed | Po | Uwagi |
+| --- | ---: | ---: | --- |
+| Karne: wzory | 12 | 43 | 31 nowych: dowody, środki zapobiegawcze, pokrzywdzony, zakończenie bez rozprawy, apelacja i zażalenie, wykonanie kary, wykroczenia |
+| Karne: procedury | 8 | 15 | 7 nowych |
+| Rodzinne: wzory | 0 | 6 | alimenty (pozew, zmiana, zabezpieczenie), rozwód, kontakty, istotne sprawy dziecka; wszystkie `high` |
+| Cywilne: wzory | 0 | 10 | wezwanie, pozew, sprzeciw i zarzuty od nakazu, zabezpieczenie, spadek, dział spadku, zachowek |
+| Rodzinne i cywilne: procedury | 3 | 10 | 7 nowych |
+| Administracja, praca, ZUS: procedury | 7 | 14 | wznowienie, nieważność, skarga do WSA, bezczynność, wypowiedzenie, wynagrodzenie, odwołanie od decyzji ZUS |
+
+**Zasady zastosowane w partii:**
+- Każda podstawa prawna to artykuł z `public/corpus/acts/*.json`, sprawdzany testem `corpus-consistency`. Dopasowanie obsługuje wieloliterowe sufiksy (np. KKW 43la).
+- Terminy są cytowane z treści artykułu (np. art. 445 § 1 KPK, art. 422 § 1 KPK, art. 254 § 1 KPK). Gdzie treść nie daje pewności, wpisano „sprawdź aktualny przepis”. Test `session3` wymusza jedną z tych form.
+- Opłat nie podano.
+- Instytucje nie są mieszane: odmowa przyjęcia mandatu (art. 99 KPKW) ≠ sprzeciw od wyroku nakazowego (art. 506 KPK w zw. z art. 94 KPKW).
+- Każde wymagane pole ma podpowiedź i występuje w treści pisma (test). Wzory `high` mają watermark.
+
+**Czego świadomie nie dodano:** mediacji (art. 183¹ KPC) i separacji (art. 61¹ KRO), bo artykuły z indeksem górnym są scalone z artykułem bazowym w korpusie i nie da się ich zacytować osobno. Nie dodano też kopii ani wariantów, które dopychałyby liczbę do 200 na akt.

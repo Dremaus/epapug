@@ -27,3 +27,12 @@ Data: 2026-12-05. Zakres: `src/`, `public/`, `index.html`.
 ## Ocena
 
 Interfejs jest redakcyjny i spokojny, nie wygląda jak generyczny dashboard ani jak „tasteful default”. Nie ma kart w kartach, ikon w kolorowych kwadratach, gradientów ani maskotki w sprawach karnych. Watermark i banner są jedynymi celowo „ostrymi” elementami.
+
+## Sesja 3 (2026-12-05) — katalog pism, kolekcje, „Co dalej”
+
+- `detect.js src public --platform web --json`: **0 findings**, 51 plików.
+- `npm run audit:unslop`: **0 findings**.
+- **Prawdziwość liczb:** kafelki katalogu (137 wzorów, 59 wysokiego ryzyka, 47 z ostatniej partii, 10 kategorii) i tabela „n/200” są liczone przez `catalogCounts` z danych. Nie ma liczb wpisanych na sztywno. Nie ma też paska postępu do 4000, bo Council #3 uznał go za zachętę do dopychania liczby.
+- **Stan pusty:** „brak wzorów w tej kategorii — to luka, nie atrapa” z linkiem do pokrycia, zamiast „Oops”.
+- **Poprawka z przeglądu:** pole wyszukiwania nie pokazywało fokusu (`outline: none`). Dodano `.searchbar:focus-within`.
+- **Ekrany:** 360, 768 i 1440 px w przeglądarce wbudowanej. Przy 360 px brak przewijania w poziomie, a nawigacja zawija się w trzy wiersze. To dużo miejsca na telefonie, ale nie blokuje zadania. Zapisane jako kandydat do poprawki (menu „Więcej” wymaga zgody właściciela, bo zmienia nawigację).

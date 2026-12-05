@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
 import HomePage from './pages/HomePage';
-import SearchPage from './pages/SearchPage';
-import ActsPage from './pages/ActsPage';
-import ActPage from './pages/ActPage';
-import GuidesPage from './pages/GuidesPage';
-import GuidePage from './pages/GuidePage';
-import DeadlinesPage from './pages/DeadlinesPage';
-import CasesPage from './pages/CasesPage';
-import TemplatesPage from './pages/TemplatesPage';
-import TemplateDetailPage from './pages/TemplateDetailPage';
-import CollectionPage from './pages/CollectionPage';
-import CoveragePage from './pages/CoveragePage';
-import SourcesPage from './pages/SourcesPage';
-import AboutPage from './pages/AboutPage';
-import PrivacyPage from './pages/PrivacyPage';
-import TermsPage from './pages/TermsPage';
+const SearchPage = lazy(() => import('./pages/SearchPage'));
+const ActsPage = lazy(() => import('./pages/ActsPage'));
+const ActPage = lazy(() => import('./pages/ActPage'));
+const GuidesPage = lazy(() => import('./pages/GuidesPage'));
+const GuidePage = lazy(() => import('./pages/GuidePage'));
+const DeadlinesPage = lazy(() => import('./pages/DeadlinesPage'));
+const CasesPage = lazy(() => import('./pages/CasesPage'));
+const TemplatesPage = lazy(() => import('./pages/TemplatesPage'));
+const TemplateDetailPage = lazy(() => import('./pages/TemplateDetailPage'));
+const CollectionPage = lazy(() => import('./pages/CollectionPage'));
+const CoveragePage = lazy(() => import('./pages/CoveragePage'));
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const SourcesPage = lazy(() => import('./pages/SourcesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
 import NotFoundPage from './pages/NotFoundPage';
 import { DISCLAIMER_TEXT, DISCLAIMER_VERSION } from './lib/disclaimer';
 
@@ -44,9 +45,10 @@ function Layout({ children }: { children: React.ReactNode }) {
             <NavLink to="/szukaj">Szukaj</NavLink>
             <NavLink to="/akty">Akty</NavLink>
             <NavLink to="/procedury">Procedury</NavLink>
+            <NavLink to="/katalog-pism">Katalog pism</NavLink>
             <NavLink to="/sprawy-karne">Sprawy karne</NavLink>
+            <NavLink to="/kolekcje/rodzina">Rodzina i spadek</NavLink>
             <NavLink to="/terminy">Terminy</NavLink>
-            <NavLink to="/wzory">Wzory</NavLink>
             <NavLink to="/zrodla">Źródła</NavLink>
             <NavLink to="/sprawy">Moje sprawy</NavLink>
           </nav>
@@ -134,6 +136,7 @@ export default function App() {
         <>
           <ScrollToTop />
           <Layout>
+            <Suspense fallback={<p role="status" className="small muted">Wczytywanie…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/szukaj" element={<SearchPage />} />
@@ -146,6 +149,7 @@ export default function App() {
               <Route path="/pokrycie" element={<CoveragePage />} />
               <Route path="/terminy" element={<DeadlinesPage />} />
               <Route path="/wzory" element={<TemplatesPage />} />
+              <Route path="/katalog-pism" element={<CatalogPage />} />
               <Route path="/wzory/:id" element={<TemplateDetailPage />} />
               <Route path="/zrodla" element={<SourcesPage />} />
               <Route path="/sprawy" element={<CasesPage />} />
@@ -154,6 +158,7 @@ export default function App() {
               <Route path="/regulamin" element={<TermsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </Suspense>
           </Layout>
         </>
       ) : null}

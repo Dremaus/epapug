@@ -76,6 +76,16 @@ Granice: przeglądarka ↔ API Sejmu (tylko odczyt), przeglądarka ↔ localStor
 - **Mitygacja:** `validFrom`, `changeDate`, data synchronizacji, link do ISAP.
 - **Residual:** brak automatycznego monitoringu i alertów; brak wersji historycznych.
 
+### T11. Parametry URL katalogu i powiązań (sesja 3, 2026-12-05)
+- **Wektor:** spreparowany link `/katalog-pism?kategoria=<script>…&q=…&ryzyko=x` albo `/kolekcje/<dowolny-id>` rozesłany jako „oficjalny katalog”.
+- **Mitygacja:** wartości z URL są tylko porównywane z danymi (`filterCatalog`) albo wyświetlane jako tekst przez React (escapowanie). Brak `dangerouslySetInnerHTML`, `eval` i `new Function` w `src` (grep 2026-12-05). Nieznana wartość `ryzyko`/`odbiorca` daje pusty wynik, nie błąd. Nieznana kolekcja wyświetla stronę 404. Nazwa kategorii spoza listy trafia do komunikatu „to luka, nie atrapa”, ale nie trafia do żadnego pisma ani pliku DOCX.
+- **Residual:** link może wyglądać wiarygodnie, a fraza z URL pojawia się w polu wyszukiwania. Nie ma whitelisty wartości `ryzyko`/`odbiorca` (wpływ: tylko pusty wynik). `npm audit` 2026-12-05: 0 podatności.
+
+### T12. Dane wpisywane do nowych wzorów (47 wzorów karnych, rodzinnych i cywilnych)
+- **Wektor:** użytkownik wpisuje dane dziecka, majątku, stanu zdrowia (alimenty, przerwa w karze) i zostawia wydruk albo DOCX na wspólnym komputerze.
+- **Mitygacja:** pola są przetwarzane lokalnie, bez wysyłki. Watermark i ostrzeżenie wysokiego ryzyka są drukowane. Sprawy w „Moje sprawy” są szyfrowane hasłem (patrz T3). Aplikacja niczego nie składa automatycznie.
+- **Residual:** pliki pobrane na dysk są poza kontrolą aplikacji. Treści szczególnej kategorii (zdrowie, dzieci) wymagają oceny RODO u operatora przed produkcją.
+
 ## 4. Założenia i poza zakresem
 
 - Brak kont, haseł serwerowych, płatności i e-maili.

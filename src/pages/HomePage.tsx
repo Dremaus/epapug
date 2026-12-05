@@ -8,6 +8,20 @@ import { COLLECTIONS } from '../data/collections';
 import { GUIDES } from '../data/guides';
 import { TEMPLATES } from '../data/templates';
 import RiskBadge from '../components/RiskBadge';
+import { collectionPath } from '../data/collections';
+import { catalogCounts, RECENT_BATCH } from '../data/catalog';
+
+/** Popularne sprawy: stałe wskazania na istniejące wzory (test e2e sprawdza, że linki działają). */
+const POPULAR: { label: string; templateId: string; hint: string }[] = [
+  { label: 'Zawiadomienie o przestępstwie', templateId: 'zawiadomienie-o-przestepstwie', hint: 'KPK art. 304' },
+  { label: 'Dostęp do akt sprawy karnej', templateId: 'wniosek-o-dostep-do-akt-karnych', hint: 'KPK art. 156' },
+  { label: 'Wniosek dowodowy', templateId: 'karne-wniosek-dowodowy', hint: 'KPK art. 169' },
+  { label: 'Reklamacja towaru', templateId: 'kons-reklamacja-7a', hint: 'prawa konsumenta' },
+  { label: 'Odwołanie od wypowiedzenia', templateId: 'praca-odwolanie-wypowiedzenie', hint: 'KP art. 264' },
+  { label: 'Pozew o alimenty', templateId: 'rod-pozew-alimenty', hint: 'KRO art. 133' },
+  { label: 'Sprzeciw od nakazu zapłaty', templateId: 'cyw-sprzeciw-nakaz-zaplaty', hint: 'KPC art. 505' },
+  { label: 'Odwołanie od decyzji', templateId: 'odwolanie-decyzja', hint: 'KPA art. 127' }
+];
 
 export default function HomePage() {
   const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
@@ -20,6 +34,8 @@ export default function HomePage() {
   }, []);
 
   const articles = corpus?.acts.reduce((sum, a) => sum + a.articleCount, 0) ?? 0;
+  const counts = catalogCounts(TEMPLATES);
+  const recent = TEMPLATES.filter((t) => t.addedIn === RECENT_BATCH);
 
   return (
     <>
@@ -102,8 +118,8 @@ export default function HomePage() {
               Organ, termin, opłata, forma pisma i tryb odwoławczy. Wskazujemy podstawę i ryzyka.
             </p>
           </Link>
-          <Link to="/wzory" className="card card-link">
-            <p className="eyebrow">04 · Wzory</p>
+          <Link to="/katalog-pism" className="card card-link">
+            <p className="eyebrow">04 · Katalog pism</p>
             <h3>Pisma z podstawą</h3>
             <p className="small">
               Deterministyczne wzory z polami, załącznikami i checklistą. Tylko eksport — bez automatycznego składania.
@@ -122,13 +138,13 @@ export default function HomePage() {
           <Link to="/procedury">Wszystkie procedury →</Link>
         </div>
         <div className="grid grid-3" style={{ marginTop: '1rem' }}>
-          {COLLECTIONS.slice(0, 3).map((collection) => {
+          {COLLECTIONS.map((collection) => {
             const guideCount = GUIDES.filter((g) => collection.guideDomains.includes(g.domain)).length;
             const templateCount = TEMPLATES.filter((t) => collection.templateCategories.includes(t.category)).length;
             return (
               <Link
                 key={collection.id}
-                to={collection.id === 'sprawy-karne' ? '/sprawy-karne' : `/kolekcje/${collection.id}`}
+                to={collectionPath(collection.id)}
                 className="card card-link"
               >
                 <div className="tag-row">
@@ -143,6 +159,65 @@ export default function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="popularne-title" style={{ marginTop: '2.8rem' }}>
+        <div className="rule" />
+        <div className="result-group-heading">
+          <div>
+            <p className="eyebrow">Na skróty</p>
+            <h2 id="popularne-title">Popularne sprawy</h2>
+          </div>
+          <Link to="/katalog-pism">Katalog pism →</Link>
+        </div>
+        <ul className="grid grid-4" style={{ listStyle: 'none', padding: 0, marginTop: '1rem' }}>
+          {POPULAR.filter((p) => TEMPLATES.some((t) => t.id === p.templateId)).map((p) => (
+            <li key={p.templateId}>
+              <Link to={`/wzory/${p.templateId}`} className="card card-link" style={{ height: '100%' }}>
+                <h3 style={{ fontSize: '1.05rem', margin: 0 }}>{p.label}</h3>
+                <p className="small muted" style={{ margin: '0.3rem 0 0' }}>
+                  {p.hint}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="nowe-title" style={{ marginTop: '2.8rem' }}>
+        <div className="grid grid-2">
+          <div>
+            <p className="eyebrow">Ostatnia partia</p>
+            <h2 id="nowe-title">Ostatnio dodane wzory</h2>
+            <p className="small muted">
+              {recent.length} wzorów z partii {RECENT_BATCH}. Pokazujemy 8; resztę znajdziesz w katalogu.
+            </p>
+            <ul>
+              {recent.slice(0, 8).map((t) => (
+                <li key={t.id}>
+                  <Link to={`/wzory/${t.id}`}>{t.title}</Link> <span className="small muted">— {t.category}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="card">
+            <p className="eyebrow">Pokrycie treści</p>
+            <h2>Realne liczby, bez atrap</h2>
+            <ul>
+              {Object.entries(counts.byCategory)
+                .sort((a, b) => b[1] - a[1])
+                .map(([cat, n]) => (
+                  <li key={cat}>
+                    <Link to={`/katalog-pism?kategoria=${encodeURIComponent(cat)}`}>{cat}</Link>: {n}
+                  </li>
+                ))}
+            </ul>
+            <p className="small">
+              Cel programu to 200 wzorów na akt (4 000 dla 20 aktów). Jesteśmy na {counts.total}. Budujemy partiami z
+              weryfikacją podstawy prawnej. <Link to="/pokrycie">Zobacz pokrycie</Link>.
+            </p>
+          </div>
         </div>
       </section>
 

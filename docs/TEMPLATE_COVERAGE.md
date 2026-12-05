@@ -5,7 +5,7 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 ## Podsumowanie
 
 - Wzory pism: **137**
-- Procedury: **41**
+- Procedury: **45**
 - Kategorie wzorów: **10**
 - Dziedziny procedur: **9**
 
@@ -28,11 +28,11 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 | Dziedzina | Liczba |
 | --- | ---: |
-| karne | 14 |
-| administracyjne | 9 |
-| cywilne | 5 |
+| karne | 15 |
+| administracyjne | 10 |
+| cywilne | 6 |
 | praca | 4 |
-| rodzinne | 3 |
+| rodzinne | 4 |
 | konsumenckie | 2 |
 | gospodarcze | 2 |
 | podatkowe | 1 |

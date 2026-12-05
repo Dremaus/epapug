@@ -267,6 +267,7 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
   padding: 0.62rem 0.7rem;
 }
 .searchbar input:focus { outline: none; }
+.searchbar:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .searchbar input::placeholder { color: #8a8478; font-family: var(--sans); font-size: 0.95rem; }
 .searchbar .btn { flex: 0 0 auto; }
 .search-hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; }
@@ -552,4 +553,23 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .card { box-shadow: none; border-color: #999; }
   a { color: #000; text-decoration: none; }
   .article { break-inside: avoid; }
+}
+
+/* Katalog pism (sesja 3) */
+.catalog-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.catalog-item { margin: 0; }
+.catalog-title { font-size: 1.2rem; margin: 0.6rem 0 0; }
+.catalog-title a { color: var(--ink); text-decoration: none; }
+.catalog-title a:hover, .catalog-title a:focus-visible { color: var(--accent-dark); text-decoration: underline; }
+.catalog-meta { margin: 0; display: grid; gap: 0.25rem; font-size: 0.86rem; }
+.catalog-meta div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.4rem; }
+.catalog-meta dt { color: var(--muted); font-weight: 600; }
+.catalog-meta dd { margin: 0; color: var(--ink-soft); }
+.next-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.next-steps li { counter-increment: step; position: relative; padding-left: 2rem; margin-bottom: 0.5rem; }
+.next-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 0.8rem; display: grid; place-items: center; }
+.result-group-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .catalog-list { grid-template-columns: 1fr; }
+  .catalog-meta div { grid-template-columns: 1fr; gap: 0; }
 }

@@ -76,3 +76,25 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - **Premise check:** Skeptic zakwestionował wolumen jako cel — przyjęte: liczymy realne wzory, nie postęp do 4000.
 - **Zmiana stanowiska Architekta:** tak — (1) brak wzorów na mediację (183¹ KPC) i separację (61¹ KRO), bo nie da się ich zacytować jako odrębnych artykułów; (2) w UI liczba „X/200” bez paska postępu, z wyjaśnieniem kosztu; (3) w treści pism zarzuty jako pole użytkownika, nie gotowe podstawy; (4) partia 3 to procedury, nie nowe wzory.
 - **Rekomendacja:** GO. Kolejność: testy niezmienników → katalog/nawigacja → partia karna → partia rodzinno-cywilna → procedury admin/praca/ZUS → bramki.
+
+## Council #4 — ship/no-go po sesji 3 (koniec)
+
+**Pytanie:** Czy wypuścić ePapug po partii sesji 3, a jeśli tak, to jako co: prywatne demo, publiczna beta czy produkcja?
+
+**Kontekst przekazany głosom:** 137 wzorów (było 90), 45 procedur (było 24), 31 nowych wzorów karnych, 6 rodzinnych, 10 cywilnych. Bramki zielone: 71 testów jednostkowych, E2E z axe 0 violations, `npm audit` 0, audyt cytatów 98/100. Brak operatora, brak przeglądu prawnika, placeholder w polityce prywatności. Głosy Skeptic, Pragmatist i Critic to świeże subagenty (model sonnet), bez transkryptu i bez dostępu do plików.
+
+**Architect (stanowisko przed odczytem głosów):** demo TAK, produkcja NIE. Bramki techniczne są zielone, ale nowe wzory terminowe nie przeszły przeglądu prawnika i nie ma administratora danych.
+
+**Skeptic:** Pytanie „demo/beta/produkcja” ukrywa prawdziwą bramkę, czyli odpowiedzialność. Testy mierzą istnienie artykułu, nie trafność środka, sądu ani terminu. Proponuje tani przegląd: prawnik zatwierdza około 10 reprezentatywnych wzorów i wzorce ostrzeżeń, a reszta dostaje widoczną etykietę „nieprzejrzane”.
+
+**Pragmatist:** Publiczna beta od razu po dwóch tanich poprawkach: nazwany operator i uzupełniona polityka prywatności. Czekanie ma koszt dla osób, które potrzebują pisma o alimenty albo sprzeciwu od nakazu. Przegląd prawnika to droga do produkcji, nie bramka dla bety. Dodać link „zgłoś błąd” i datę weryfikacji przy każdym wzorze.
+
+**Critic:** Prywatne demo do czasu operatora i polityki prywatności. Produkcja dopiero po przeglądzie wzorów karnych i rodzinnych. Pomylenie apelacji z zażaleniem albo przegapienie terminu 7 lub 14 dni to utrata prawa nie do odwrócenia, a korpus nie ma monitoringu nowelizacji. Wskazuje, że brak backendu jest najmocniejszym zabezpieczeniem, a najsłabszym ogniwem jest proces przeglądu treści, nie inżynieria.
+
+### Werdykt
+- **Konsensus (4/4):** NO-GO dla produkcji. Wszyscy wskazują, że zielone testy dowodzą istnienia cytatu, a nie poprawności pisma. Bez operatora i polityki prywatności także publiczna beta jest niedopuszczalna.
+- **Najsilniejsze zdanie odrębne (Pragmatist):** publiczna beta zaraz po uzupełnieniu operatora i polityki prywatności, bez czekania na prawnika. **Odrzucone na tę sesję:** operatora może wskazać tylko właściciel projektu, a nie agent. Do tego Skeptic i Critic zgodnie utrzymują dissent z Council #3, czyli wstrzymanie wzorów terminowych wysokiego ryzyka do przeglądu. Dissent pozostaje jako ścieżka: operator + polityka → beta; przegląd ok. 10 wzorów → produkcja.
+- **Premise check:** Skeptic przeformułował pytanie z „jaki etap” na „kto odpowiada”. Przyjęte.
+- **Zmiana stanowiska Architekta:** częściowa. Do listy warunków produkcyjnych dochodzą: (1) etykieta „przejrzany / nieprzejrzany przez prawnika” przy każdym wzorze, (2) data stanu korpusu przy wzorze i miesięczny diff z ISAP, (3) kanał „zgłoś błąd”. Te zmiany nie są wdrożone w tej sesji. Wpisuję je do `docs/REPORT.md` jako luki, bo wymagają decyzji właściciela (operator, adres zgłoszeń).
+- **Uwaga do audytu 98/100:** dwa braki (KKW art. 43zc, KP art. 305) to artykuły o tekście krótszym niż 30 znaków po normalizacji, czyli artykuły uchylone. Skrypt nie sprawdza ich automatycznie. To nie są cytaty wzorów.
+- **Rekomendacja:** **SHIP jako lokalne/prywatne demo: TAK. Publiczna beta: NIE, dopóki właściciel nie wskaże operatora i nie uzupełni polityki. Produkcja: NIE**, dopóki prawnik nie przejrzy wzorów karnych i rodzinnych wysokiego ryzyka.

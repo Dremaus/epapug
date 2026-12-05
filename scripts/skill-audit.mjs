@@ -13,65 +13,81 @@ const ENTRIES = [
     skill: 'council',
     uses: 2,
     evidence: ['docs/COUNCIL.md'],
-    pattern: 'Skeptic[\\s\\S]*Pragmatist[\\s\\S]*Critic',
-    artifact: 'docs/COUNCIL.md — council #1 i #2',
-    description: 'Dwie rady: zakres na początku i ship/no-go na końcu, z jawnym dissentem.'
+    pattern: 'Council #3[\\s\\S]*Skeptic[\\s\\S]*Council #4[\\s\\S]*Skeptic[\\s\\S]*Pragmatist[\\s\\S]*Critic[\\s\\S]*zdanie odrębne',
+    artifact: 'docs/COUNCIL.md — Council #3 (start sesji 3) i #4 (ship/no-go)',
+    description: 'Dwie rady w sesji 3: zakres na starcie, ship/no-go na końcu; głosy jako świeże subagenty; jawne zdanie odrębne.'
+  },
+  {
+    skill: 'tdd-workflow',
+    uses: 1,
+    evidence: ['src/data/session3.test.ts'],
+    pattern: 'describe\\(',
+    artifact: 'src/data/session3.test.ts — 25 testów niezmienników przed treścią',
+    description: 'Testy niezmienników (podstawa w korpusie, wskazówki pól, watermark, liczniki, filtry, relacje) przed partiami treści.'
   },
   {
     skill: 'unslop-anything',
     uses: 1,
     evidence: ['docs/UNSLOP.md', 'scripts/unslop-detector.mjs'],
-    pattern: '0 findings',
-    artifact: 'docs/UNSLOP.md + detektor własny i skilla',
-    description: 'Pełny SKILL.md i tells.md; detektor na src/public; 0 findings; poprawki uppercase i kropki.'
+    pattern: 'Sesja 3[\\s\\S]*0 findings',
+    artifact: 'docs/UNSLOP.md (sekcja sesji 3) + detect.js skilla',
+    description: 'SKILL.md i reference/tells.md; detect.js --platform web: 0; audit:unslop: 0; poprawka fokusu wyszukiwarki.'
   },
   {
     skill: 'accessibility',
     uses: 1,
-    evidence: ['e2e/smoke.spec.ts', 'src/styles.css'],
-    pattern: 'AxeBuilder|wcag22aa',
-    artifact: 'e2e/smoke.spec.ts — 6 testów axe, 0 violations',
-    description: 'Semantyczne role, focus trap, aria-live, kontrast, target size; weryfikacja axe.'
+    evidence: ['e2e/catalog.spec.ts', 'src/styles.css'],
+    pattern: 'AxeBuilder|searchbar:focus-within',
+    artifact: 'e2e/catalog.spec.ts — 6 nowych stron axe (razem 13), 0 violations; fokus wyszukiwarki',
+    description: 'WCAG 2.2 AA: axe, target size 24px na 360 px, widoczny fokus (2.4.7), aria-live w katalogu.'
   },
   {
     skill: 'security-review',
     uses: 1,
     evidence: ['docs/THREAT_MODEL.md'],
-    pattern: 'XSS[\\s\\S]*CSP|CSP[\\s\\S]*XSS',
-    artifact: 'docs/THREAT_MODEL.md + npm audit 0',
-    description: 'Model zagrożeń, XSS, CSP, sekrety, supply chain, PII w logach.'
+    pattern: 'T11\\.[\\s\\S]*T12\\.',
+    artifact: 'docs/THREAT_MODEL.md — T11 parametry URL, T12 dane wrażliwe; npm audit 0',
+    description: 'Parametry URL katalogu, sinki XSS (grep 0), dane dzieci i zdrowia we wzorach, npm audit.'
   },
   {
     skill: 'verification-loop',
     uses: 1,
     evidence: ['docs/VERIFICATION.md'],
-    pattern: 'Build: PASS',
+    pattern: 'sesja 3[\\s\\S]*Build: PASS',
     artifact: 'docs/VERIFICATION.md',
-    description: 'Build, typy, testy, E2E, axe, audit, unslop, korpus — raport PASS/N/A.'
+    description: 'Build, typy, testy 71/71, E2E 31/31, axe 13 stron, security grep, diff, unslop, cytaty.'
+  },
+  {
+    skill: 'built-in-browser',
+    uses: 1,
+    evidence: ['docs/VERIFICATION.md'],
+    pattern: '360[\\s\\S]*768[\\s\\S]*1440|1440[\\s\\S]*768[\\s\\S]*360',
+    artifact: 'docs/VERIFICATION.md — sekcja Browser',
+    description: 'Przeglądarka wbudowana: katalog, start, kolekcja, wzór; 360/768/1440; konsola 0 błędów.'
   },
   {
     skill: 'documentation',
     uses: 1,
-    evidence: ['README.md', 'docs/CORPUS.md'],
-    pattern: '# ePapug',
-    artifact: 'README.md + docs/CORPUS.md + docs/COVERAGE.md',
-    description: 'Quick start, architektura, zasady, linki do dokumentów; dokumenty generowane z danych.'
+    evidence: ['README.md', 'docs/REPORT.md'],
+    pattern: '45 przewodników|Sesja 3 \\(2026-12-05\\) — przed i po',
+    artifact: 'README.md + docs/REPORT.md + docs/CONTENT_AUDIT.md (liczby przed/po)',
+    description: 'Aktualne liczby z generatora; architektura partii treści; luki sesji 3.'
   },
   {
     skill: 'agent-self-evaluation',
     uses: 1,
     evidence: ['docs/SELF_EVALUATION.md'],
-    pattern: 'Accuracy',
-    artifact: 'docs/SELF_EVALUATION.md',
-    description: '5 osi z dowodami i lukami; overall 3.8; poprawki wskazane.'
+    pattern: 'Sesja 3[\\s\\S]*Accuracy',
+    artifact: 'docs/SELF_EVALUATION.md — sesja 3, overall 4.0',
+    description: '5 osi z dowodami i lukami; trzy poprawki według wpływu.'
   },
   {
     skill: 'growth-log',
     uses: 1,
     evidence: ['docs/GROWTH_LOG.md'],
-    pattern: 'Root cause',
-    artifact: 'docs/GROWTH_LOG.md',
-    description: 'Trzy wpisy: metryka, infrastruktura, odmowa. Root cause, rule, signal.'
+    pattern: 'Sesja 3[\\s\\S]*Root cause',
+    artifact: 'docs/GROWTH_LOG.md — wpisy 4–6',
+    description: 'Klucz dopasowania z danych, wspólny katalog roboczy, istnienie cytatu ≠ trafność.'
   }
 ];
 

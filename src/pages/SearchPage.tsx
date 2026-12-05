@@ -7,6 +7,7 @@ import { formatDate, loadCorpusIndex, loadSearchIndex } from '../lib/corpus';
 import { highRiskCategories, searchChunks } from '../lib/search';
 import { searchGuides, searchTemplates, type ContentHit } from '../lib/contentSearch';
 import { GUIDES } from '../data/guides';
+import { CATEGORY_DOMAIN, lawyerQuestionsFor } from '../data/relations';
 import { TEMPLATES } from '../data/templates';
 import type { CorpusIndex, Guide, LetterTemplate, SearchHit, SearchIndex } from '../lib/types';
 
@@ -217,9 +218,9 @@ function AnswerFrame({
         <ul>
           <li>Czy ten przepis ma zastosowanie do mojego stanu faktycznego?</li>
           <li>Jaka jest aktualna wersja przepisu na datę mojego zdarzenia?</li>
-          <li>Jaki organ lub sąd jest właściwy i jaki termin obowiązuje?</li>
-          <li>Czy termin jest zawity i jakie są skutki jego upływu?</li>
-          <li>Jakie dokumenty i załączniki są potrzebne?</li>
+          {lawyerQuestionsFor(topGuide?.domain ?? (topTemplate ? CATEGORY_DOMAIN[topTemplate.category] : '') ?? '').map((q) => (
+            <li key={q}>{q}</li>
+          ))}
         </ul>
       </section>
     </div>
@@ -379,7 +380,7 @@ export default function SearchPage() {
               {hits.length > 0 && (typeFilter === 'all' || typeFilter === 'acts') ? (
                 <section aria-labelledby="results-title" style={{ marginTop: '2rem' }}>
                   <div className="rule" />
-                  <h2 id="results-title">Przepisy</h2>
+                  <h2 id="results-title">Przepisy ({hits.length})</h2>
                   <div>
                     {hits.map((hit) => {
                       const act = actMap.get(hit.chunk.act);
@@ -418,7 +419,7 @@ export default function SearchPage() {
               {guideHits.length > 0 && (typeFilter === 'all' || typeFilter === 'guides') ? (
                 <section aria-labelledby="guides-results" style={{ marginTop: '2rem' }}>
                   <div className="rule" />
-                  <h2 id="guides-results">Procedury</h2>
+                  <h2 id="guides-results">Procedury ({guideHits.length})</h2>
                   <div className="grid grid-2">
                     {guideHits.slice(0, 8).map((hit) => (
                       <Link key={hit.item.id} to={`/procedury/${hit.item.id}`} className="card card-link">
@@ -442,7 +443,10 @@ export default function SearchPage() {
               {templateHits.length > 0 && (typeFilter === 'all' || typeFilter === 'templates') ? (
                 <section aria-labelledby="templates-results" style={{ marginTop: '2rem' }}>
                   <div className="rule" />
-                  <h2 id="templates-results">Wzory pism</h2>
+                  <div className="result-group-heading">
+                    <h2 id="templates-results">Wzory pism ({templateHits.length})</h2>
+                    <Link to={`/katalog-pism?q=${encodeURIComponent(query)}`}>Szukaj w katalogu pism →</Link>
+                  </div>
                   <div className="grid grid-2">
                     {templateHits.slice(0, 8).map((hit) => (
                       <Link key={hit.item.id} to={`/wzory/${hit.item.id}`} className="card card-link">

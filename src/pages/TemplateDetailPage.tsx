@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel } from 'docx';
 import { TEMPLATES } from '../data/templates';
-import { GUIDES } from '../data/guides';
+import { relatedGuidesForTemplate, CATEGORY_DOMAIN } from '../data/relations';
+import { COLLECTIONS, collectionPath } from '../data/collections';
+import NextSteps from '../components/NextSteps';
 import CitationBlock from '../components/CitationBlock';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
@@ -291,20 +293,8 @@ export default function TemplateDetailPage() {
               Zanim wypełnisz pismo, sprawdź procedurę, właściwy organ i termin. To skraca drogę do źródła.
             </p>
             {(() => {
-              const domainMap: Record<string, string> = {
-                Administracja: 'administracyjne',
-                Karne: 'karne',
-                Praca: 'praca',
-                Konsument: 'konsumenckie',
-                Cywilne: 'cywilne',
-                Rodzinne: 'rodzinne',
-                Podatki: 'podatkowe',
-                RODO: 'rodo',
-                Gospodarcze: 'gospodarcze'
-              };
-              const domain = domainMap[tpl.category];
-              const related = domain ? GUIDES.filter((g) => g.domain === domain).slice(0, 4) : [];
-              if (related.length === 0) return <p className="small muted">Brak powiązanych procedur w bibliotece.</p>;
+              const related = relatedGuidesForTemplate(tpl);
+              if (related.length === 0) return <p className="small muted">Brak powiązanej procedury — to luka, nie atrapa.</p>;
               return (
                 <ul>
                   {related.map((g) => (
@@ -316,11 +306,14 @@ export default function TemplateDetailPage() {
                 </ul>
               );
             })()}
-            {tpl.category === 'Karne' ? (
-              <Link className="btn btn-secondary" to="/sprawy-karne">
-                Otwórz kolekcję „Sprawy karne”
-              </Link>
-            ) : null}
+            {(() => {
+              const col = COLLECTIONS.find((c) => c.templateCategories.includes(tpl.category));
+              return col ? (
+                <Link className="btn btn-secondary" to={collectionPath(col.id)}>
+                  Otwórz kolekcję „{col.title}”
+                </Link>
+              ) : null;
+            })()}
           </div>
 
           <div className="card">
@@ -367,6 +360,10 @@ export default function TemplateDetailPage() {
             ))}
           </div>
         </section>
+      </div>
+
+      <div className="no-print">
+        <NextSteps domain={CATEGORY_DOMAIN[template.category]} />
       </div>
 
       <div className="print-only" style={{ marginTop: '2rem' }}>

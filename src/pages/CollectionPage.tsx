@@ -7,6 +7,8 @@ import { formatDate, loadCorpusIndex } from '../lib/corpus';
 import type { CorpusIndex } from '../lib/types';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
+import NextSteps from '../components/NextSteps';
+import { COLLECTIONS, collectionPath } from '../data/collections';
 
 export default function CollectionPage({ collectionId }: { collectionId?: string }) {
   const params = useParams();
@@ -88,7 +90,7 @@ export default function CollectionPage({ collectionId }: { collectionId?: string
         {guides.length === 0 ? (
           <div className="empty-state">
             <h2>Brak procedur w tej kolekcji</h2>
-            <p>To luka, nie ukrywamy jej. Skorzystaj z wyszukiwania albo skontaktuj się z prawnikiem.</p>
+            <p>{collection.emptyMessage}</p>
           </div>
         ) : (
           <div className="grid grid-2">
@@ -115,10 +117,17 @@ export default function CollectionPage({ collectionId }: { collectionId?: string
         <div className="rule" />
         <p className="eyebrow">Pisma i wnioski</p>
         <h2 id="collection-templates">Wzory</h2>
+        <p className="small">
+          {collection.templateCategories.map((cat) => (
+            <Link key={cat} to={`/katalog-pism?kategoria=${encodeURIComponent(cat)}`} style={{ marginRight: '0.8rem' }}>
+              {cat} w katalogu pism →
+            </Link>
+          ))}
+        </p>
         {templates.length === 0 ? (
           <div className="empty-state">
             <h2>Brak wzorów w tej kolekcji</h2>
-            <p>Ta kolekcja nie ma jeszcze zweryfikowanych wzorów. Nie publikujemy atrap.</p>
+            <p>{collection.emptyMessage}</p>
           </div>
         ) : (
           <div className="grid grid-2">
@@ -165,18 +174,25 @@ export default function CollectionPage({ collectionId }: { collectionId?: string
         </div>
       </section>
 
-      <section className="card" style={{ marginTop: '1.5rem' }}>
-        <h2>Pytania do prawnika</h2>
-        <ul>
-          <li>Czy moja sprawa jest sprawą karną, wykroczeniową czy cywilną?</li>
-          <li>Jaki organ prowadzi postępowanie i na jakim etapie jest sprawa?</li>
-          <li>Czy jestem pokrzywdzonym, podejrzanym, oskarżonym czy świadkiem?</li>
-          <li>Jaki termin mnie obowiązuje i czy jest zawity?</li>
-          <li>Czy potrzebuję obrońcy lub pełnomocnika?</li>
+      <NextSteps steps={collection.nextSteps} questions={collection.lawyerQuestions} />
+
+      <section aria-labelledby="other-collections" style={{ marginTop: '2rem' }}>
+        <div className="rule" />
+        <h2 id="other-collections">Inne kolekcje</h2>
+        <ul className="tag-row" style={{ listStyle: 'none', padding: 0 }}>
+          {COLLECTIONS.filter((c) => c.id !== collection.id).map((c) => (
+            <li key={c.id}>
+              <Link className="btn btn-secondary" to={collectionPath(c.id)}>
+                {c.title}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link className="btn btn-secondary" to="/katalog-pism">
+              Katalog pism
+            </Link>
+          </li>
         </ul>
-        <p className="small muted" style={{ marginBottom: 0 }}>
-          W zagrożeniu życia lub bezpieczeństwa dzwoń pod <a href="tel:112">112</a>. To nie jest porada prawna.
-        </p>
       </section>
     </>
   );

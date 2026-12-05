@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T14:20:09.849Z",
+  "generatedAt": "2026-12-05T14:35:21.196Z",
   "templateCount": 137,
-  "guideCount": 41,
+  "guideCount": 45,
   "categories": {
     "Administracja": 30,
     "Konsument": 6,
@@ -15,12 +15,12 @@
     "Cywilne": 10
   },
   "domains": {
-    "administracyjne": 9,
+    "administracyjne": 10,
     "konsumenckie": 2,
     "praca": 4,
-    "cywilne": 5,
-    "rodzinne": 3,
-    "karne": 14,
+    "cywilne": 6,
+    "rodzinne": 4,
+    "karne": 15,
     "podatkowe": 1,
     "gospodarcze": 2,
     "rodo": 1

@@ -90,8 +90,8 @@ test.describe('ePapug — przepływy krytyczne', () => {
   test('wyszukiwanie „sprawa karna” pokazuje procedury i wzory', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/szukaj?q=sprawa%20karna');
-    await expect(page.getByRole('heading', { name: 'Procedury', exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Wzory pism', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Procedury \(\d+\)$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Wzory pism \(\d+\)$/ })).toBeVisible();
   });
 
   test('wzór karny ma watermark i blokadę eksportu bez zgody', async ({ page }) => {

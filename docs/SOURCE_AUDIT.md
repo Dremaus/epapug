@@ -11,13 +11,13 @@ Z 42 źródeł wybrano co dziesiąte (5 pozycji). Dla każdego ponownie otwarto 
 - Sprawdzono: **5**.
 - Linki żywe (HTTP < 400): **5/5**.
 - Linki żywe wśród źródeł przyjętych: **4/4**.
-- Cytaty potwierdzone automatycznie: **1/5**.
+- Cytaty potwierdzone automatycznie: **2/5**.
 - Źródła w rejestrze oznaczone `rejected`: **2** (w próbie: 1).
 
 | ID | HTTP | Klient | Status | Cytat | Uwaga |
 | --- | ---: | --- | --- | --- | --- |
-| uodo-poradnik-naruszenia-2025 | 200 | curl | przyjęte | — | brak treści (curl); status sprawdzony |
-| uzp-ekomentarz-art-16 | 200 | curl | przyjęte | — | brak treści (curl); status sprawdzony |
+| uodo-poradnik-naruszenia-2025 | 200 | fetch | przyjęte | tak | cytat znaleziony |
+| uzp-ekomentarz-art-16 | 200 | fetch | przyjęte | nie | cytat nieznaleziony — wymaga ręcznej weryfikacji |
 | nsa-iii-osk-2184-22 | 200 | fetch | przyjęte | tak | cytat znaleziony |
 | kolasa-2024-ai-rodo | 200 | fetch | przyjęte | — | PDF — cytatu nie sprawdzono automatycznie |
 | pip-stosunek-pracy-html | 200 | fetch | odrzucone | — | cytat zbyt krótki do automatycznego testu |

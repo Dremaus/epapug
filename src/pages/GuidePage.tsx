@@ -1,24 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { GUIDES } from '../data/guides';
-import { TEMPLATES } from '../data/templates';
 import CitationBlock from '../components/CitationBlock';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
+import NextSteps from '../components/NextSteps';
+import { explicitTemplateIds, relatedTemplatesForGuide } from '../data/relations';
+import { COLLECTIONS, collectionPath } from '../data/collections';
 
-const TEMPLATE_MAP: Record<string, string> = {
-  'odwolanie-decyzja-administracyjna': 'odwolanie-decyzja',
-  'zazalenie-postanowienie': 'zazalenie-postanowienie',
-  'przywrocenie-terminu': 'przywrocenie-terminu',
-  'ponaglenie-bezczynnosc': 'ponaglenie',
-  'informacja-publiczna': 'wniosek-informacja-publiczna',
-  'zaswiadczenie-kpa': 'wniosek-zaswiadczenie',
-  'reklamacja-konsumencka': 'reklamacja-konsumencka',
-  'odstapienie-umowa-odleglosc': 'odstapienie-umowy',
-  'rozwiazanie-umowy-o-prace': 'wypowiedzenie-praca',
-  'wypowiedzenie-najmu': 'wypowiedzenie-najmu',
-  'rodo-wniosek-dostep': 'wniosek-rodo',
-  'wniosek-interpretacja-podatkowa': 'wniosek-interpretacja'
-};
 
 export default function GuidePage() {
   const { id } = useParams();
@@ -35,20 +23,9 @@ export default function GuidePage() {
     );
   }
 
-  const templateId = TEMPLATE_MAP[guide.id];
-  const template = TEMPLATES.find((t) => t.id === templateId);
-  const domainMap: Record<string, string[]> = {
-    administracyjne: ['Administracja'],
-    karne: ['Karne'],
-    praca: ['Praca'],
-    konsumenckie: ['Konsument'],
-    cywilne: ['Cywilne'],
-    rodzinne: ['Rodzinne'],
-    podatkowe: ['Podatki'],
-    rodo: ['RODO'],
-    gospodarcze: ['Gospodarcze']
-  };
-  const relatedTemplates = TEMPLATES.filter((t) => (domainMap[guide.domain] ?? []).includes(t.category)).slice(0, 5);
+  const relatedTemplates = relatedTemplatesForGuide(guide);
+  const explicit = new Set(explicitTemplateIds(guide));
+  const collection = COLLECTIONS.find((c) => c.guideDomains.includes(guide.domain));
 
   return (
     <>
@@ -154,38 +131,27 @@ export default function GuidePage() {
         </div>
         <div className="card">
           <h2>Powiązane wzory</h2>
-          {template ? (
-            <>
-              <p>
-                <strong>{template.title}</strong>
-              </p>
-              <Link className="btn btn-secondary" to={`/wzory/${template.id}`}>
-                Otwórz wzór
-              </Link>
-            </>
-          ) : null}
           {relatedTemplates.length > 0 ? (
-            <ul style={{ marginTop: template ? '1rem' : 0 }}>
-              {relatedTemplates
-                .filter((t) => t.id !== template?.id)
-                .map((t) => (
-                  <li key={t.id}>
-                    <Link to={`/wzory/${t.id}`}>{t.title}</Link>
-                    <span className="small muted"> — {t.category}</span>
-                  </li>
-                ))}
+            <ul>
+              {relatedTemplates.map((t) => (
+                <li key={t.id}>
+                  <Link to={`/wzory/${t.id}`}>{t.title}</Link>
+                  <span className="small muted"> — {explicit.has(t.id) ? 'wzór do tej procedury' : `ta sama dziedzina (${t.category})`}</span>
+                </li>
+              ))}
             </ul>
-          ) : null}
-          {!template && relatedTemplates.length === 0 ? (
-            <p className="small muted">Dla tej procedury nie ma jeszcze wzoru w bibliotece.</p>
-          ) : null}
-          {guide.domain === 'karne' ? (
-            <Link className="btn btn-secondary" to="/sprawy-karne">
-              Kolekcja „Sprawy karne”
+          ) : (
+            <p className="small muted">Brak wzoru do tej procedury — to luka, nie atrapa.</p>
+          )}
+          {collection ? (
+            <Link className="btn btn-secondary" to={collectionPath(collection.id)}>
+              Kolekcja „{collection.title}”
             </Link>
           ) : null}
         </div>
       </div>
+
+      <NextSteps domain={guide.domain} />
 
       <p className="small muted" style={{ marginTop: '1.4rem' }}>
         To nie jest porada prawna. ePapug nie ocenia szans i nie przewiduje wyniku sprawy. W zagrożeniu życia dzwoń pod{' '}
