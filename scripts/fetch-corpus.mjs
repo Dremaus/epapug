@@ -39,7 +39,11 @@ const ACTS = [
   { eli: 'DU/2018/646', slug: 'prawo-przedsiebiorcow', short: 'Prawo przedsiębiorców', domain: 'gospodarcze' },
   { eli: 'DU/2001/1198', slug: 'dostep-do-informacji-publicznej', short: 'Ustawa o dostępie do informacji publicznej', domain: 'administracyjne' },
   { eli: 'DU/2002/1270', slug: 'ppsa', short: 'Prawo o postępowaniu przed sądami administracyjnymi', domain: 'administracyjne' },
-  { eli: 'DU/1998/887', slug: 'system-ubezpieczen-spolecznych', short: 'Ustawa o systemie ubezpieczeń społecznych', domain: 'praca' }
+  { eli: 'DU/1998/887', slug: 'system-ubezpieczen-spolecznych', short: 'Ustawa o systemie ubezpieczeń społecznych', domain: 'praca' },
+  { eli: 'DU/1999/930', slug: 'kks', short: 'Kodeks karny skarbowy', domain: 'karne' },
+  { eli: 'DU/2001/1545', slug: 'kodeks-morski', short: 'Kodeks morski', domain: 'gospodarcze' },
+  { eli: 'DU/2011/112', slug: 'kodeks-wyborczy', short: 'Kodeks wyborczy', domain: 'ustrojowe' },
+  { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' }
 ];
 
 function decodeEntities(s) {
@@ -313,7 +317,7 @@ async function ingest(act) {
     textKind: source.kind,
     coverage: 'structured',
     note: act.note || null,
-    amendments: changes.slice(0, 400),
+    amendments: changes,
     articleCount: articles.length,
     articles
   };

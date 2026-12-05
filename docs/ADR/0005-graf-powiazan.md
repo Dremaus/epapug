@@ -5,7 +5,7 @@
 **Deciders**: właściciel (zlecenie sesji 5), agent, Council #7
 
 ## Context
-ePapug odwołuje się do 20 aktów, 42 źródeł, 151 wzorów i 54 procedur. Potrzebny jest graf powiązań. Zakaz: żaden LLM nie ustala prawa ani relacji. Tekst aktów pochodzi z PDF i ma dzielenia wyrazów, nagłówki stron i przypisy.
+ePapug odwołuje się do 24 aktów, 42 źródeł, 151 wzorów i 54 procedur. Potrzebny jest graf powiązań. Zakaz: żaden LLM nie ustala prawa ani relacji. Tekst aktów pochodzi z PDF i ma dzielenia wyrazów, nagłówki stron i przypisy.
 
 ## Decision
 `scripts/lib/graph-core.mjs` (czysta funkcja) wydobywa krawędzie regexem z korpusu i z danych strukturalnych; `npm run graph` zapisuje `docs/GRAPH.json`, `docs/GRAPH.md` i `public/graph/related.json`. Skill graphify dostaje gotową ekstrakcję i robi tylko klastry oraz wizualizację (`scripts/graphify-export.py` → `docs/graphify/`). Jego semantyczna ekstrakcja LLM jest wyłączona.

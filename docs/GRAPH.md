@@ -1,45 +1,45 @@
 # Graf powiązań ePapug
 
-> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-05. Hash grafu: `sha256:f4fabf913fe5d5601daf063ffc0360c21d55c3ee71eeb1557c78ac837f074ac1`.
+> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-05. Hash grafu: `sha256:57d797a558d151096d6b38f4ae432357ad7e741c31bb26a3e5f68b619a8fc62e`.
 >
 > **Informacja, nie porada prawna.** Graf jest niepełny i nieprzejrzany przez prawnika. Brak krawędzi nie oznacza braku związku. Typ relacji pochodzi z frazy w tym samym zdaniu; zakresu tej frazy parser nie analizuje. Decyzje: [ADR-0005](ADR/0005-graf-powiazan.md). Dane: [GRAPH.json](GRAPH.json). Diagram: [graph/hierarchy.html](graph/hierarchy.html). Analiza graphify: [graphify/GRAPH_REPORT.md](graphify/GRAPH_REPORT.md).
 
 ## Liczby
 
-Razem: 1422 węzłów, 3985 krawędzi.
+Razem: 2104 węzłów, 5551 krawędzi.
 
 | Węzły | Liczba |
 | --- | --- |
-| akt_zmieniajacy | 860 |
-| akt_zewnetrzny | 295 |
+| akt_zmieniajacy | 1499 |
+| akt_zewnetrzny | 334 |
 | wzor | 151 |
 | procedura | 54 |
 | zrodlo | 42 |
-| akt | 20 |
+| akt | 24 |
 
 | Typ krawędzi | Liczba |
 | --- | --- |
-| odeslanie | 1674 |
-| nowelizacja | 1256 |
+| nowelizacja | 2443 |
+| odeslanie | 1986 |
 | podstawa_wzoru | 444 |
 | podstawa_procedury | 257 |
-| odpowiednie | 112 |
+| odpowiednie | 146 |
+| posilkowe | 97 |
 | zrodlo_dotyczy | 92 |
-| posilkowe | 81 |
-| wylaczenie | 43 |
-| nadrzednosc | 19 |
+| wylaczenie | 56 |
+| nadrzednosc | 23 |
 | w_zwiazku | 4 |
 | zrodla_prawa | 2 |
 | pierwszenstwo_umowy_przed_ustawa | 1 |
 
 | Pochodzenie | Liczba |
 | --- | --- |
-| przepis | 1914 |
-| metadane | 1256 |
+| metadane | 2443 |
+| przepis | 2289 |
 | wzor | 444 |
 | procedura | 257 |
 | rejestr_zrodel | 92 |
-| konstytucja | 22 |
+| konstytucja | 26 |
 
 ## Hierarchia (cytaty z Konstytucji)
 
@@ -76,6 +76,7 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Ordynacja podatkowa | Ustawa z dnia 11 marca 2004 r. opodatkuod towarów i usług | 45 |
 | Ordynacja podatkowa | Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym odosób prawnych | 43 |
 | Ordynacja podatkowa | Ustawa z dnia 26 lipca 1991 r. o podatkudochodowymodosóbfizycznych | 36 |
+| Kodeks karny skarbowy | Kodeks postępowania karnego | 35 |
 | Kodeks spółek handlowych | Ustawa z dnia 29 lipca 2005 r. o obrocie instrumentami finansowymi | 26 |
 | Prawo o ruchu drogowym | Ustawa z dnia 5 stycznia 2011 r. o kierującychpojazdami | 24 |
 | Prawo o ruchu drogowym | Ustawa z dnia 14 kwietnia 2023 r. o systemach homologacji pojazdów | 22 |
@@ -85,15 +86,14 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Kodeks karny wykonawczy | Kodeks postępowania karnego | 19 |
 | Kodeks postępowania w sprawach o wykroczenia | Kodeks wykroczeń | 17 |
 | Kodeks postępowania karnego | Kodeks karny skarbowy | 16 |
+| Kodeks wyborczy | Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne | 15 |
 | Prawo o postępowaniu przed sądami administracyjnymi | Kodeks postępowania administracyjnego | 15 |
 | Ustawa o ochronie danych osobowych | Kodeks postępowania administracyjnego | 15 |
+| Kodeks karny skarbowy | Kodeks karny | 14 |
 | Kodeks postępowania administracyjnego | RODO — rozporządzenie 2016/679 (EUR-Lex) | 14 |
 | Ordynacja podatkowa | Ustawa z dnia 16 października 2019 r. o rozstrzyganiusporówdotyczącychpodwójnego opodatkowania | 14 |
 | Kodeks postępowania cywilnego | Ustawa z dnia 9 czerwca 2011 r. o wspieraniu rodzinyi systemiepieczyzastępczej | 13 |
-| Ordynacja podatkowa | Ustawa z dnia 9 marca 2017 r. o wymianieinformacjipodatkowychz innymipaństwami | 11 |
-| Prawo o ruchu drogowym | Ustawa z dnia 21 marca 1985 r. o drogachpublicznych | 11 |
-| Prawo o ruchu drogowym | Ustawa z dnia 22 maja 2003 r. o ubezpieczeniachobowiązkowych | 11 |
-| Ustawa o systemie ubezpieczeń społecznych | Kodeks cywilny | 11 |
+| Kodeks wyborczy | Konstytucja RP | 12 |
 
 ## Stosowanie posiłkowe między aktami (lex generalis w zakresie zdania)
 
@@ -103,6 +103,9 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Kodeks karny wykonawczy art. 195 c | Kodeks postępowania cywilnego | Do zarządu przymusowego stosuje się odpowiednio przepisy Kodeksu postępowania cywilnego o zarządzie przymusowym w zakresie nieuregulowanym przepisami ustawy – Kodeks postępowania karnego. |
 | Kodeks karny wykonawczy art. 195 c | Kodeks postępowania karnego | Do zarządu przymusowego stosuje się odpowiednio przepisy Kodeksu postępowania cywilnego o zarządzie przymusowym w zakresie nieuregulowanym przepisami ustawy – Kodeks postępowania karnego. |
 | Kodeks karny wykonawczy art. 1 | Kodeks postępowania karnego | W postępowaniu wykonawczym w kwestiach nieuregulowanych w niniejszym kodeksie stosuje się odpowiednio przepisy Kodeksu postępowania karnego. |
+| Kodeks wyborczy art. 141 | Ustawa z dnia 27 czerwca 1997 r. o partiach politycznych | Do finansowania komitetów wyborczych partii politycznych w sprawach nieuregulowanych w kodeksie stosuje się przepisy ustawy z dnia 27 czerwca 1997 r. o partiach politycznych. |
+| Kodeks wyborczy art. 420 | Prawo o postępowaniu przed sądami administracyjnymi | W zakresie nieuregulowanym w kodeksie do postępowania przed Naczelnym Sądem Administracyjnym stosuje się odpowiednio przepisy ustawy z dnia 30 sierpnia 2002 r. – Prawo o postępowaniu przed sądami administracyjnymi (Dz. U. z 2026 r. poz. 143 i 846) dotyczące spraw ze skarg, o których mowa w art. 3 § 2 pkt 1 tej ustawy, z wyłączeniem |
+| Kodeks wyborczy art. 53 e | Ustawa z dnia 23 listopada 2012 r. Prawo pocztowe | Do przesyłki pakietu wyborczego w zakresie nieuregulowanym stosuje się przepisy ustawy z dnia 23 listopada 2012 r. – Prawo pocztowe dotyczące przesyłki poleconej. |
 | Kodeks postępowania karnego art. 558 | Kodeks postępowania cywilnego | W sprawach o odszkodowanie za niesłuszne skazanie, tymczasowe aresztowanie lub zatrzymanie przepisy Kodeksu postępowania cywilnego stosuje się tylko w kwestiach nieuregulowanych w niniejszym kodeksie. |
 | Kodeks pracy art. 300 | Kodeks cywilny | W sprawach nieunormowanych przepisami prawa pracy do stosunku pracy stosuje się odpowiednio przepisy Kodeksu cywilnego, jeżeli nie są one sprzeczne z zasadami prawa pracy. |
 | Kodeks pracy art. 90 | Kodeks postępowania cywilnego | W sprawach nieunormowanych w art. 87 i 88 stosuje się odpowiednio przepisy Kodeksu postępowania cywil- nego i przepisy o egzekucji administracyjnej świadczeń pieniężnych. |
@@ -118,6 +121,10 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Ordynacja podatkowa art. 20 zt | Ustawa z dnia 16 października 2019 r. o rozstrzyganiusporówdotyczącychpodwójnego opodatkowania | ocenę,żecenatransferowatransakcjikontrolowanejjestustalonanawarunkach,któreustaliłybymiędzy sobąpodmioty niepowiązane, przy czym w zakresie nieuregulowanym w niniejszym dziale stosuje się odpowiednio przepisy art. 83–86, art. 90, art. 92, art. 103, art. 104, art. 106 i art. 107 ustawy z dnia 16 października 2019 r. o rozstrzyganiu sporów dotyczących podwójnego opodatkowania oraz zawieraniu uprzednich porozumień cenowych; |
 | Ordynacja podatkowa art. 86 m | Kodeks postępowania administracyjnego | W zakresie nieuregulowanym w niniejszym rozdziale do nakładania kary pieniężnej stosuje się przepisy działu IVA Kodeksu postępowania administracyjnego. |
 | Prawo o postępowaniu przed sądami administracyjnymi art. 300 | Kodeks postępowania cywilnego | sprawach nieuregulowanych w ustawie do postępowania w zakresie obrotu zagranicznego stosuje się od- powiednio przepisy o ustroju sądów powszechnych oraz przepisy Kodeksu postępowania cywilnego dotyczące między- narodowego postępowania cywilnego. |
+| Prawo lotnicze art. 103 d | Kodeks pracy | W sprawachdotyczącychczasupracyczłonkówzałógstatków powietrznych,nieuregulowanychwprzepisach art. 102a–103ca, stosuje się przepisy Kodeksu pracy. |
+| Prawo lotnicze art. 184 | Prawo przedsiębiorców | W sprawach lotniczej działalności gospodarczej nieuregulowanych w ustawie stosuje się przepisy ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców. |
+| Prawo lotnicze art. 205 a | Ustawa z dnia 23 września 2016 r. o pozasądowym rozwiązywaniu sporów konsumenckich | W zakresie nieuregulowanym w ustawie stosuje się przepisy ustawy z dnia 23 września 2016 r. o pozasądowym rozwiązywaniu sporów konsumenckich, z tym że spór może być prowadzony pomiędzy przedsiębiorcami. |
+| Prawo lotnicze art. 26 m | Ordynacja podatkowa | W zakresie nieuregulowanym w ustawie do opłat lotniczych i wpłaty lotniczej, stosuje się odpowiednio przepisy ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, z późn. zm.24) ). |
 | Prawo o ruchu drogowym art. 65 i | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych w art. 65–65h stosuje się przepisy Kodeksu postępowania administracyjnego. |
 | Prawo przedsiębiorców art. 59 | Kodeks postępowania administracyjnego | Do postępowań, o których mowa w ust. 6, 7 i 9, w zakresie nieuregulowanym stosuje się przepisy Kodeksu postępo- wania administracyjnego. |
 | Ustawa o ochronie danych osobowych art. 100 | Kodeks postępowania cywilnego | przepisów o ochronie danych osobowych, o których mowa w art. 79 i art. 82 rozporządzenia 2016/679, w zakresie nieuregulowanym niniejszą ustawą stosuje się przepisy ustawy z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego. |
@@ -141,6 +148,12 @@ Krawędź akt → ten sam akt z flagą `cel_niewskazany`. Zwykle chodzi o przepi
 | Kodeks cywilny art. 750 | Do umów o świadczenie usług, które nie są uregulowane innymi przepisami, stosuje się odpowiednio prze- pisy o zleceniu. |
 | Kodeks cywilny art. 981 | W sprawach nieuregulowanych w niniejszym rozdziale oraz w przepisach szczególnych do zapisu windy- kacyjnego stosuje się odpowiednio przepisy o zapisie zwykłym. |
 | Kodeks karny wykonawczy art. 121 | W stosunku do skazanych pracujących, w zakresie nieuregulowanym w niniejszym kodeksie, stosuje się przepisy prawa pracy. |
+| Kodeks morski art. 172 | Do umowy przewozu pasażera przepisy Kodeksu morskiego stosuje się w zakresie nieuregulowanym w rozpo- rządzeniu Parlamentu Europejskiego i Rady (UE) nr 1177/2010 z dnia 24 listopada 2010 r. o prawach  |
+| Kodeks wyborczy art. 258 | W sprawach nieuregulowanych w niniejszym dziale stosuje się odpowiednio przepisy działu III kodeksu. |
+| Kodeks wyborczy art. 338 | W sprawach nieuregulowanych w niniejszym dziale stosuje się odpowiednio przepisy działu III kodeksu. |
+| Kodeks wyborczy art. 450 | Do wyborów do rad powiatów w zakresie nieuregulowanym stosuje się odpowiednio przepisy rozdziału 10 dotyczące wyborów do rad w gminach liczących powyżej 20 000 mieszkańców, chyba że przepisy niniejsze |
+| Kodeks wyborczy art. 459 | Do wyborów do sejmików województw w zakresie nieuregulowanym stosuje się odpowiednio przepisy rozdziału 10 dotyczące wyborów do rad w gminach liczących powyżej 20 000 mieszkańców, chyba że przepisy ni |
+| Kodeks wyborczy art. 470 | Do wyborów wójta w zakresie nieuregulowanym stosuje się odpowiednio przepisy art. 390 § 8 i art. 390a oraz przepisy rozdziałów 6, 7 i 10 działu VII, chyba że przepisy niniejszego działu stanowią inacz |
 | Kodeks postępowania administracyjnego art. 122 f | W zakresie nieuregulowanym w § 1–4 do zaświadczenia o milczącym załatwieniu sprawy stosuje się przepisy działu VII. |
 | Kodeks postępowania administracyjnego art. 122 | W sprawach nieuregulowanych w niniejszym rozdziale do ugody i postanowienia w sprawie jej zatwierdzenia lub odmowy zatwierdzenia stosuje się odpowiednio przepisy dotyczące decyzji. |
 | Kodeks postępowania administracyjnego art. 140 | W sprawach nieuregulowanych w art. 136–139 w postępowaniu przed organami odwoławczymi mają odpo- wiednie zastosowanie przepisy o postępowaniu przed organami pierwszej instancji. |
@@ -188,46 +201,49 @@ Krawędź akt → ten sam akt z flagą `cel_niewskazany`. Zwykle chodzi o przepi
 | Ordynacja podatkowa art. 53 | Przepis § 1 stosuje się również do nieuregulowanych w terminie zaliczek na podatek w części przekraczającej wysokość podatku należnego za okres rozliczeniowy. |
 | Ordynacja podatkowa art. 86 o | W zakresie nieuregulowanym w art. 86b–86ia stosuje się odpowiednio przepisy art. 120, art. 125, art. 126, art. 129, art. 130, art. 135, art. 140, art. 165 § 3b, art. 165a, art. 168, art. 170, art. 171 |
 | Prawo o postępowaniu przed sądami administracyjnymi art. 285 k | W przypadkach nieuregulowanych przepisami niniejszego działu do postępowania wywołanego wniesie- niem skargi o stwierdzenie niezgodności z prawem prawomocnego orzeczenia stosuje się odpowiednio przepi |
+| Prawo lotnicze art. 190 | Przepisy niniejszego działu stosuje się do przewozów lotniczych krajowych oraz, w zakresie nieuregulowa- nym odmiennie przez umowy międzynarodowe, do przewozów lotniczych międzynarodowych, wykonywanyc |
+| Prawo lotnicze art. 196 | Do zezwoleń,o których mowa w ust. 2, w zakresie nieuregulowanymniniejsząustawą stosuje się odpowiednioprze- pisy ustawy, o której mowa w art. 184. |
+| Prawo lotnicze art. 205 | Do umowy przewozu lotniczego, w tym czarteru lotniczego oraz do innych stosunków cywilnoprawnych związanych z przewozem lotniczym, nieuregulowanych przepisami niniejszej ustawy i umowami międzynarodow |
 | Prawo przedsiębiorców art. 45 | W zakresie nieuregulowanym w niniejszym rozdziale stosuje się odrębne przepisy. |
 
 Pozostałe relacje lex specialis / lex generalis: **nieustalona — wymaga prawnika**.
 
 ## Akty spoza korpusu
 
-279 węzłów zewnętrznych cytowanych w przepisach; 30 najczęstszych. Tytuły są wycięte z tekstu i bywają skrócone, więc jeden akt może mieć dwa węzły.
+318 węzłów zewnętrznych cytowanych w przepisach; 30 najczęstszych. Tytuły są wycięte z tekstu i bywają skrócone, więc jeden akt może mieć dwa węzły.
 
 | Akt (poza korpusem) | Krawędzie |
 | --- | --- |
-| RODO — rozporządzenie 2016/679 (EUR-Lex) | 108 |
-| Ustawa z dnia 11 marca 2004 r. opodatkuod towarów i usług | 54 |
-| Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym odosób prawnych | 44 |
-| Ustawa z dnia 23 listopada 2012 r. Prawo pocztowe | 41 |
-| Ustawa z dnia 26 lipca 1991 r. o podatkudochodowymodosóbfizycznych | 40 |
+| RODO — rozporządzenie 2016/679 (EUR-Lex) | 117 |
+| Ustawa z dnia 11 marca 2004 r. opodatkuod towarów i usług | 58 |
+| Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym odosób prawnych | 52 |
+| Ustawa z dnia 26 lipca 1991 r. o podatkudochodowymodosóbfizycznych | 51 |
+| Ustawa z dnia 23 listopada 2012 r. Prawo pocztowe | 49 |
+| Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne | 48 |
+| Ustawa z dnia 29 lipca 2005 r. o obrocie instrumentami finansowymi | 34 |
 | Ustawa z dnia 18 listopada 2020 r. o doręczeniachelektronicznych | 34 |
-| Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne | 33 |
-| Ustawa z dnia 29 lipca 2005 r. o obrocie instrumentami finansowymi | 33 |
 | Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych | 30 |
 | Ustawa z dnia 5 stycznia 2011 r. o kierującychpojazdami | 26 |
 | Ustawa z dnia 14 kwietnia 2023 r. o systemach homologacji pojazdów | 22 |
-| Kodeks karny skarbowy | 19 |
-| Ustawa z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym w administracji | 16 |
+| Ustawa z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym w administracji | 21 |
 | Ustawa z dnia 13 kwietnia 2007 r. o PaństwowejInspekcjiPracy | 16 |
+| Ustawa z dnia 16 listopada 2016 r. oKrajowej Administracji Skarbowej | 16 |
 | Ustawa z dnia 9 czerwca 2011 r. o wspieraniu rodzinyi systemiepieczyzastępczej | 15 |
+| Ustawa z dnia 9 marca 2017 r. o wymianieinformacjipodatkowychz innymipaństwami | 15 |
 | Ustawa z dnia 16 października 2019 r. o rozstrzyganiusporówdotyczącychpodwójnego opodatkowania | 15 |
 | Ustawa z dnia 21 marca 1985 r. o drogachpublicznych | 14 |
 | Ustawa z dnia 6 kwietnia 1990 r. o Policji | 14 |
-| Ustawa z dnia 16 listopada 2016 r. oKrajowej Administracji Skarbowej | 14 |
-| Ustawa z dnia 29 sierpnia 1997 r. Prawo bankowe | 13 |
-| Ustawa z dnia 16 lutego 2007 r. o ochronie konkurencji i konsumentów | 13 |
+| Ustawa z dnia 29 sierpnia 1997 r. Prawo bankowe | 14 |
+| Ustawa z dnia 16 lutego 2007 r. o ochronie konkurencji i konsumentów | 14 |
+| Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym | 14 |
 | Ustawa z dnia 19 sierpnia 2011 r. o usługach płatniczych | 13 |
 | Ustawa z dnia 6 września 2001 r. o transporcie drogowym | 12 |
+| Ustawa z dnia 24 sierpnia 2001 r. o Żandarmerii Wojskowej i wojskowych organach porządkowych | 11 |
 | Ustawa z dnia 22 maja 2003 r. o ubezpieczeniachobowiązkowych | 11 |
-| Ustawa z dnia 9 marca 2017 r. o wymianieinformacjipodatkowychz innymipaństwami | 11 |
-| Ustawa z dnia 24 sierpnia 2001 r. o Żandarmerii Wojskowej i wojskowych organach porządkowych | 10 |
-| Ustawa z dnia 1 marca 2018 r. o przeciwdziałaniu praniu pieniędzy | 10 |
-| Ustawa z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych | 9 |
-| Ustawa z dnia 29 lipca 2005 r. o przeciwdziałaniu przemocy domowej | 9 |
-| Ustawa z dnia 19 grudnia 2008 r. o emeryturachpomostowych | 9 |
+| Ustawa z dnia 12 lipca 2024 r. Prawo komunikacji elektronicznej | 11 |
+| Ustawa z dnia 29 września 1994 r. o rachunkowości | 10 |
+| Ustawa z dnia 27 czerwca 1997 r. o partiach politycznych | 10 |
+| Ustawa z dnia 24 maja 2002 r. o Agencji Bezpieczeństwa Wewnętrznego | 10 |
 
 ## Luki
 
@@ -240,9 +256,9 @@ Pozostałe relacje lex specialis / lex generalis: **nieustalona — wymaga prawn
 - **Ordynacja podatkowa**, art. 307–323: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Prawo o ruchu drogowym**, art. 87–99: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Prawo o ruchu drogowym**, art. 101–113: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
-- Pominięte wzmianki o aktach w przypisach o zmianach: 159.
+- Pominięte wzmianki o aktach w przypisach o zmianach: 182.
 - Nierozstrzygnięte odesłania (wskazany artykuł nie istnieje w korpusie): 13.
-- Listy z 400 pozycjami są obcięte (flaga `lista_obcieta`). Akty bez krawędzi nowelizacji w metadanych: Konstytucja RP, Kodeks pracy, Ordynacja podatkowa, Prawo o ruchu drogowym.
+- Listy z 400 pozycjami są obcięte (flaga `lista_obcieta`). Akty bez krawędzi nowelizacji w metadanych: brak.
 - Parser nie rozwiązuje „tej ustawy”, skrótów zdefiniowanych w akcie, odesłań opisowych („odrębne przepisy”) ani odesłań wewnątrz aktu poza klauzulami posiłkowymi.
 - Indeks górny sklejony z numerem (art. 23¹ zapisany jako „231”) może wskazać istniejący artykuł o tym numerze. Przed użyciem krawędzi sprawdź cytat w tekście źródłowym.
 

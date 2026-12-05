@@ -75,7 +75,7 @@ Skill `verification-loop`. Polecenia uruchomione w tej sesji przed commitem.
 Skill `verification-loop`.
 
 - **Build: PASS**. `npm run build`; `tsc --noEmit` 0 błędów. Lint: N/A. Coverage: niezmierzone (brak zależności).
-- **Tests: PASS**. Vitest 16 plików, 133/133.
+- **Tests: PASS**. Vitest 16 plików, 135/135.
 - **E2E z `--workers=1`: PASS**, 52/52 w dwóch przebiegach.
 - **E2E domyślnie (równolegle): NIESTABILNE.** Bieżące drzewo: 9, 9, 11 i 2 porażki. Pierwsza partia testów wisi na `page.goto` około 50 s lub na „Wczytywanie…”. Czysty `HEAD` (kopia przez `git archive`): 48/48 dwa razy, później 5 porażek dwa razy w tym samym wzorcu. W przebiegach naprzemiennych kopia bieżąca wypadła gorzej niż `HEAD` (3–4 testy przeszły przed limitem czasu wobec 43). **Przyczyny nie ustalono; udziału zmian tej sesji nie wykluczono.**
 - **Security: PASS**. `npm audit` 0; T15 w modelu zagrożeń.
@@ -86,7 +86,7 @@ Skill `verification-loop`.
 
 Przeglądarka wbudowana: wynik kontroli powyżej (skille `built-in-browser` i `browser-qa`); werdykt browser-qa: SHIP WITH FIXES, bez porównania wizualnego z bazą (INCONCLUSIVE).
 
-**Przebieg końcowy (sesja 5, po naprawie parsera KRO):** Vitest 133/133, build, unslop 0, `audit:skills` 48/48, citations 98/100, sources, docs, coverage i graph — zielone.
+**Przebieg końcowy (sesja 5, po naprawie parsera KRO i pełnym grafie):** Vitest **135/135**, build, unslop 0, `audit:skills` 48/48, citations 98/100, sources, docs, coverage i graph — zielone. Graf: **2104 węzły, 5551 krawędzi**, 13 nierozstrzygniętych.
 
 - `npx playwright test` (domyślnie, 6 workerów): **52/52 w 31,5 s**.
 - `npx playwright test --workers=1`: **52/52 w 1,5 min**.

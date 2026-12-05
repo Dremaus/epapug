@@ -26,8 +26,12 @@ Wygenerowano: 2026-12-05. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
 | Ustawa o dostępie do informacji publicznej | Dz.U. 2001 nr 112 poz. 1198 | 2022-03-11 | 32 | structured | [DU/2001/1198](https://api.sejm.gov.pl/eli/acts/DU/2001/1198) |
 | Prawo o postępowaniu przed sądami administracyjnymi | Dz.U. 2002 nr 153 poz. 1270 | 2026-01-15 | 343 | structured | [DU/2002/1270](https://api.sejm.gov.pl/eli/acts/DU/2002/1270) |
 | Ustawa o systemie ubezpieczeń społecznych | Dz.U. 1998 nr 137 poz. 887 | 2026-10-04 | 215 | structured | [DU/1998/887](https://api.sejm.gov.pl/eli/acts/DU/1998/887) |
+| Kodeks karny skarbowy | Dz.U. 1999 nr 83 poz. 930 | 2025-04-04 | 263 | structured | [DU/1999/930](https://api.sejm.gov.pl/eli/acts/DU/1999/930) |
+| Kodeks morski | Dz.U. 2001 nr 138 poz. 1545 | 2023-05-23 | 386 | structured | [DU/2001/1545](https://api.sejm.gov.pl/eli/acts/DU/2001/1545) |
+| Kodeks wyborczy | Dz.U. 2011 nr 21 poz. 112 | 2026-08-25 | 595 | structured | [DU/2011/112](https://api.sejm.gov.pl/eli/acts/DU/2011/112) |
+| Prawo lotnicze | Dz.U. 2002 nr 130 poz. 1112 | 2026-09-16 | 498 | structured | [DU/2002/1112](https://api.sejm.gov.pl/eli/acts/DU/2002/1112) |
 
-**Razem:** 20 aktów, 7943 artykułów.
+**Razem:** 24 aktów, 9685 artykułów.
 
 ## Jak powstaje tekst
 

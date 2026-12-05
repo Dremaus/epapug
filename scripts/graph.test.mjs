@@ -112,8 +112,12 @@ describe('graf: parser na przykładach', () => {
     expect(e).toMatchObject({ type: 'odeslanie', flags: ['wiele_fraz'] });
   });
 
-  it('akt spoza korpusu staje się węzłem zewnętrznym', () => {
-    expect(run('kk', 'Przepisy Kodeksu karnego skarbowego stosuje się.').edges[0].to).toBe('ext:kks');
+  it('Kodeks karny skarbowy jest teraz aktem korpusu, a nie węzłem zewnętrznym', () => {
+    expect(run('kk', 'Przepisy Kodeksu karnego skarbowego stosuje się.').edges[0].to).toBe('act:kks');
+  });
+
+  it('akt spoza korpusu nadal staje się węzłem zewnętrznym', () => {
+    expect(run('kk', 'Przepisy Kodeksu handlowego stosuje się.').edges[0].to).toBe('ext:kodeks-handlowy');
   });
 });
 

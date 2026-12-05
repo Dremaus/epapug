@@ -7,12 +7,12 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Obszar | Stan | Liczba |
 | --- | --- | ---: |
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 20 |
-| Artykuły w korpusie | wyszukiwanie + cytowanie | 7 943 |
+| Artykuły w korpusie | wyszukiwanie + cytowanie | 9 685 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
 | Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 151 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 133/133 |
+| Testy jednostkowe/integralności | Vitest | 135/135 |
 | Testy E2E | Playwright/Chromium | 52/52 |
 | Axe WCAG 2.2 AA | 19 widoków | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
@@ -26,10 +26,10 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 - **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
 - **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
 - **50 wzorów (w tym 20 oficjalnych)** — jest 151 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
-- **200 wniosków na każdy akt** — 20 × 200 = 4 000; jest 151 wzorów łącznie (stan n/200 w sekcji 7). To świadoma luka, nie deklaracja.
+- **200 wniosków na każdy akt** — 24 × 200 = 4 800; jest 151 wzorów łącznie. To świadoma luka, nie deklaracja.
 - **80 procedur** — jest 54.
 - **50 skilli** — zastosowano 48; 2 nie zaliczono, bo nie zostały użyte.
-- **Pełny rejestr wszystkich aktów „Kodeks”** — tylko 20 aktów; brak m.in. Kodeksu morskiego, lotniczego, wojskowego.
+- **Pełny rejestr wszystkich aktów „Kodeks”** — 24 akty; dodano Kodeks karny skarbowy, Kodeks morski i Kodeks wyborczy oraz Prawo lotnicze. Brak m.in. Kodeksu postępowania wojskowego i Kodeksu handlowego (akty uchylone).
 - **Wersje historyczne i przepisy przejściowe na dowolną datę** — tylko tekst jednolity + metadane nowelizacji.
 - **Orzecznictwo i interpretacje w korpusie** — tylko linki w rejestrze źródeł.
 - **RODO w korpusie** — cytowane z EUR-Lex, nie z tekstem w korpusie.
@@ -45,7 +45,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Kryterium | Status |
 | --- | --- |
 | Disclaimer blokuje start, zgoda zapisana, brak relacji klient–prawnik | **SPEŁNIONE** (E2E + test) |
-| Rejestr wszystkich „Kodeks” + kluczowe ustawy; coverage matrix | **CZĘŚCIOWO** — 20 aktów, macierz w `docs/COVERAGE.md` |
+| Rejestr wszystkich „Kodeks” + kluczowe ustawy; coverage matrix | **CZĘŚCIOWO** — 24 akty, macierz w `docs/COVERAGE.md` |
 | 1000 źródeł z notatkami | **NIESPEŁNIONE** — 42 |
 | Każde twierdzenie ma cytat i datę | **CZĘŚCIOWO** — wyniki, procedury, wzory; teksty interfejsu nie |
 | 100 pytań + 30 edge cases | **SPEŁNIONE** — `docs/GOLDEN_DATASET.json`; nie wszystkie jako automaty |
@@ -195,7 +195,7 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 
 ## 9. Sesja 5 (2026-12-05) — graf powiązań
 
-**Dostarczono:** `npm run graph`; 1422 węzły i 3985 krawędzi, każda z cytatem i datą stanu korpusu; [GRAPH.md](GRAPH.md), [GRAPH.json](GRAPH.json), [diagram hierarchii](graph/hierarchy.html), [analiza graphify](graphify/GRAPH_REPORT.md); panel „Powiązane akty” na stronie aktu; 22 testy Vitest grafu i panelu, 4 testy E2E. `public/corpus` i `public/sources.json` bez zmian.
+**Dostarczono:** `npm run graph -- --force`; **2104 węzły i 5551 krawędzi** (pełne listy nowelizacji, bez limitu 400), każda z cytatem i datą stanu korpusu; [GRAPH.md](GRAPH.md), [GRAPH.json](GRAPH.json), [diagram hierarchii](graph/hierarchy.html), [analiza graphify](graphify/GRAPH_REPORT.md); panel „Powiązane akty” na stronie aktu; 22 testy Vitest grafu i panelu, 4 testy E2E. `public/corpus` i `public/sources.json` bez zmian.
 
 **Luki:**
 

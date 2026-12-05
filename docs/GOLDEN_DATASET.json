@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:24:15.732Z",
+  "generatedAt": "2026-12-05T18:38:26.047Z",
   "note": "Golden dataset do testów retrieval i odmowy. Pytania o artykuły są generowane z realnych chunków; edge cases są stałe. Oczekiwany cytat wskazuje akt i artykuł, nie gotową poradę.",
   "retrievalCases": [
     {
@@ -785,158 +785,158 @@
     {
       "id": "R061",
       "kind": "retrieval",
-      "query": "art. 61 Konstytucja RP",
+      "query": "art. 1 Kodeks karny skarbowy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "61",
-        "chunkId": "konstytucja-art-61"
+        "act": "kks",
+        "actShort": "Kodeks karny skarbowy",
+        "article": "1",
+        "chunkId": "kks-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R062",
       "kind": "retrieval",
-      "query": "art. 62 Konstytucja RP",
+      "query": "art. 96 Kodeks karny skarbowy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "62",
-        "chunkId": "konstytucja-art-62"
+        "act": "kks",
+        "actShort": "Kodeks karny skarbowy",
+        "article": "96",
+        "chunkId": "kks-art-96"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R063",
       "kind": "retrieval",
-      "query": "art. 63 Konstytucja RP",
+      "query": "art. 191 Kodeks karny skarbowy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "63",
-        "chunkId": "konstytucja-art-63"
+        "act": "kks",
+        "actShort": "Kodeks karny skarbowy",
+        "article": "191",
+        "chunkId": "kks-art-191"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R064",
       "kind": "retrieval",
-      "query": "art. 64 Konstytucja RP",
+      "query": "art. 1 Kodeks morski",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "64",
-        "chunkId": "konstytucja-art-64"
+        "act": "kodeks-morski",
+        "actShort": "Kodeks morski",
+        "article": "1",
+        "chunkId": "kodeks-morski-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R065",
       "kind": "retrieval",
-      "query": "art. 65 Konstytucja RP",
+      "query": "art. 182 c Kodeks morski",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "65",
-        "chunkId": "konstytucja-art-65"
+        "act": "kodeks-morski",
+        "actShort": "Kodeks morski",
+        "article": "182 c",
+        "chunkId": "kodeks-morski-art-182c"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R066",
       "kind": "retrieval",
-      "query": "art. 66 Konstytucja RP",
+      "query": "art. 360 Kodeks morski",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "66",
-        "chunkId": "konstytucja-art-66"
+        "act": "kodeks-morski",
+        "actShort": "Kodeks morski",
+        "article": "360",
+        "chunkId": "kodeks-morski-art-360"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R067",
       "kind": "retrieval",
-      "query": "art. 67 Konstytucja RP",
+      "query": "art. 1 Kodeks wyborczy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "67",
-        "chunkId": "konstytucja-art-67"
+        "act": "kodeks-wyborczy",
+        "actShort": "Kodeks wyborczy",
+        "article": "1",
+        "chunkId": "kodeks-wyborczy-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R068",
       "kind": "retrieval",
-      "query": "art. 68 Konstytucja RP",
+      "query": "art. 236 Kodeks wyborczy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "68",
-        "chunkId": "konstytucja-art-68"
+        "act": "kodeks-wyborczy",
+        "actShort": "Kodeks wyborczy",
+        "article": "236",
+        "chunkId": "kodeks-wyborczy-art-236"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R069",
       "kind": "retrieval",
-      "query": "art. 69 Konstytucja RP",
+      "query": "art. 517 Kodeks wyborczy",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "69",
-        "chunkId": "konstytucja-art-69"
+        "act": "kodeks-wyborczy",
+        "actShort": "Kodeks wyborczy",
+        "article": "517",
+        "chunkId": "kodeks-wyborczy-art-517"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R070",
       "kind": "retrieval",
-      "query": "art. 70 Konstytucja RP",
+      "query": "art. 1 Prawo lotnicze",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "70",
-        "chunkId": "konstytucja-art-70"
+        "act": "prawo-lotnicze",
+        "actShort": "Prawo lotnicze",
+        "article": "1",
+        "chunkId": "prawo-lotnicze-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R071",
       "kind": "retrieval",
-      "query": "art. 71 Konstytucja RP",
+      "query": "art. 132 Prawo lotnicze",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "71",
-        "chunkId": "konstytucja-art-71"
+        "act": "prawo-lotnicze",
+        "actShort": "Prawo lotnicze",
+        "article": "132",
+        "chunkId": "prawo-lotnicze-art-132"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R072",
       "kind": "retrieval",
-      "query": "art. 72 Konstytucja RP",
+      "query": "art. 232 Prawo lotnicze",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "72",
-        "chunkId": "konstytucja-art-72"
+        "act": "prawo-lotnicze",
+        "actShort": "Prawo lotnicze",
+        "article": "232",
+        "chunkId": "prawo-lotnicze-art-232"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R073",

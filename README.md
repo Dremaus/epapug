@@ -8,8 +8,8 @@ Informacyjna i edukacyjna aplikacja przeglądarkowa o polskim prawie dla obywate
 
 Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani kompletnego pokrycia prawa. Deklarowanie takich liczb w jednej sesji byłoby źródłem pozornym. Dostarczamy:
 
-- **20 aktów** pobranych z API Sejmu (Konstytucja, kodeksy i wybrane ustawy),
-- **ok. 8 000 artykułów** z tekstów jednolitych,
+- **24 akty** pobrane z API Sejmu (Konstytucja, kodeksy i wybrane ustawy; w tym KKS, Kodeks morski, Kodeks wyborczy i Prawo lotnicze),
+- **9 685 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
 - 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
 - 151 wzorów pism z podstawą prawną (43 karne, 24 administracyjne, 20 z prawa pracy, 19 cywilnych, 12 rodzinnych, 12 gospodarczych, 12 podatkowych, 4 konsumenckie, 4 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców,

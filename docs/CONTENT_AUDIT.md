@@ -91,7 +91,7 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Testy | 133/133 |
 | E2E | 52/52, axe 0 |
 
-To wciąż **nie** 200 na akt. 151 wzorów to ok. 3,8% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 151 wzorów to ok. 3,1% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
 ## 7. Sesja 3 — partie treści (2026-12-05)
 
