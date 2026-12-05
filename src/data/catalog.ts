@@ -1,11 +1,11 @@
-import type { LetterTemplate, RiskLevel } from '../lib/types';
+import type { LetterTemplate, ReviewStatus, RiskLevel } from '../lib/types';
 import { normalize } from '../lib/search';
 
 /** Cel programu właściciela: 200 wzorów na akt. Pokazywany jako liczba, nie jako pasek postępu. */
 export const PROGRAM_TARGET_PER_ACT = 200;
 
 /** Identyfikator partii dodanej w tej sesji (pole `addedIn` wzoru). */
-export const RECENT_BATCH = '2026-12-05-s3';
+export const RECENT_BATCH = '2026-12-05-s4';
 
 export type Audience = 'obywatel' | 'przedsiębiorca' | 'oba';
 
@@ -30,6 +30,7 @@ export interface CatalogFilter {
   category?: string;
   risk?: RiskLevel | 'all';
   audience?: Audience | 'all';
+  review?: ReviewStatus | 'all';
   q?: string;
 }
 
@@ -43,6 +44,7 @@ export function filterCatalog(templates: LetterTemplate[], f: CatalogFilter): Le
       const a = templateAudience(t);
       if (a !== 'oba' && a !== f.audience) return false;
     }
+    if (f.review && f.review !== 'all' && reviewStatus(t) !== f.review) return false;
     if (terms.length) {
       const hay = normalize(`${t.title} ${t.description} ${t.category} ${t.authority} ${t.legalBasis.map((c) => `${c.actShort} art ${c.article}`).join(' ')}`);
       if (!terms.every((term) => hay.includes(term))) return false;
@@ -73,3 +75,31 @@ export function catalogCounts(templates: LetterTemplate[]): CatalogCounts {
 
 /** Kategorie, które kolekcje deklarują, a które nie mają wzorów — pokazywane jako jawna luka. */
 export const KNOWN_CATEGORIES = ['Karne', 'Rodzinne', 'Cywilne', 'Administracja', 'Praca', 'Konsument', 'Najem', 'Gospodarcze', 'Podatki', 'RODO'];
+
+
+/** Status przeglądu prawnika. „Przejrzany” bez recenzenta i daty to błąd danych, nie wzór przejrzany. */
+export function reviewStatus(t: LetterTemplate): ReviewStatus {
+  if (!t.review || t.review.status === 'nieprzejrzany') return 'nieprzejrzany';
+  if (!t.review.reviewer?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(t.review.reviewedAt ?? '')) {
+    throw new Error(`Wzór ${t.id}: status „przejrzany” wymaga recenzenta i daty przeglądu`);
+  }
+  return 'przejrzany';
+}
+
+const RISK_RANK: Record<RiskLevel, number> = { high: 0, elevated: 1, standard: 2 };
+
+export interface CatalogGroup {
+  category: string;
+  items: LetterTemplate[];
+}
+
+/** Grupuje wzory po kategorii (kolejność KNOWN_CATEGORIES, potem pozostałe alfabetycznie); w grupie: ryzyko malejąco, tytuł rosnąco. */
+export function groupCatalog(templates: LetterTemplate[]): CatalogGroup[] {
+  const map = new Map<string, LetterTemplate[]>();
+  for (const t of templates) map.set(t.category, [...(map.get(t.category) ?? []), t]);
+  const order = [...KNOWN_CATEGORIES.filter((c) => map.has(c)), ...[...map.keys()].filter((c) => !KNOWN_CATEGORIES.includes(c)).sort()];
+  return order.map((category) => ({
+    category,
+    items: [...map.get(category)!].sort((a, b) => RISK_RANK[a.risk] - RISK_RANK[b.risk] || a.title.localeCompare(b.title, 'pl'))
+  }));
+}

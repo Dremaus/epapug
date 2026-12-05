@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { TEMPLATES } from './templates';
 import { GUIDES } from './guides';
 import { COLLECTIONS } from './collections';
-import { catalogCounts, filterCatalog, templateAudience, RECENT_BATCH, PROGRAM_TARGET_PER_ACT } from './catalog';
+import { catalogCounts, filterCatalog, templateAudience, PROGRAM_TARGET_PER_ACT } from './catalog';
 import { lawyerQuestionsFor, nextStepsFor, relatedGuidesForTemplate, relatedTemplatesForGuide } from './relations';
 import { watermarkText } from '../lib/watermark';
 import { searchGuides, searchTemplates } from '../lib/contentSearch';
 import { expandTokens } from '../lib/search';
 
-const NEW = TEMPLATES.filter((t) => t.addedIn === RECENT_BATCH);
+const NEW = TEMPLATES.filter((t) => t.addedIn === '2026-12-05-s3');
 
 describe('sesja 3 — jakość pól i bezpieczniki', () => {
   it('każde wymagane pole ma niepustą podpowiedź', () => {

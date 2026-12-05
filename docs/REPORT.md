@@ -8,13 +8,13 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | --- | --- | ---: |
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 20 |
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 7 907 |
-| Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 45 |
-| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; w tym 43 karne | 137 |
+| Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
+| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 151 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 71/71 |
-| Testy E2E | Playwright/Chromium | 31/31 |
-| Axe WCAG 2.2 AA | 13 stron | 0 violations |
+| Testy jednostkowe/integralności | Vitest | 98/98 |
+| Testy E2E | Playwright/Chromium | 40/40 |
+| Axe WCAG 2.2 AA | 18 stron | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte (sesja 3) | patrz `docs/SKILL_AUDIT.json` |
@@ -25,9 +25,9 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 
 - **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
 - **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
-- **50 wzorów (w tym 20 oficjalnych)** — jest 137 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
-- **200 wniosków na każdy akt** — 20 × 200 = 4 000; jest 137 wzorów łącznie. To świadoma luka, nie deklaracja.
-- **80 procedur** — jest 45.
+- **50 wzorów (w tym 20 oficjalnych)** — jest 151 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
+- **200 wniosków na każdy akt** — 20 × 200 = 4 000; jest 151 wzorów łącznie (stan n/200 w sekcji 7). To świadoma luka, nie deklaracja.
+- **80 procedur** — jest 54.
 - **50 skilli** — zastosowano 8; 42 nie zaliczono, bo nie zostały użyte.
 - **Pełny rejestr wszystkich aktów „Kodeks”** — tylko 20 aktów; brak m.in. Kodeksu morskiego, lotniczego, wojskowego.
 - **Wersje historyczne i przepisy przejściowe na dowolną datę** — tylko tekst jednolity + metadane nowelizacji.
@@ -53,13 +53,13 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Brak LLM w ustalaniu przepisów | **SPEŁNIONE** |
 | Wersjonowanie aktów i przepisy przejściowe | **CZĘŚCIOWO** — `validFrom`, nowelizacje; brak historii |
 | Wysokie ryzyko: banner, 112, prawnik | **SPEŁNIONE** |
-| E2E Chromium | **SPEŁNIONE** — 31/31 |
-| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 13 stronach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
+| E2E Chromium | **SPEŁNIONE** — 40/40 |
+| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 18 stronach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
-| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 137 redakcyjnych, 0 oficjalnych |
-| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 137 łącznie |
-| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 137 wzorów; DOCX nie otwierany w Wordzie |
+| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 151 redakcyjnych, 0 oficjalnych |
+| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 151 łącznie |
+| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 151 wzorów; DOCX nie otwierany w Wordzie |
 | 50 skilli | **NIESPEŁNIONE** — 8 |
 | Unslop 0 | **SPEŁNIONE** |
 | Council 2x | **SPEŁNIONE** |
@@ -82,7 +82,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 2. Niezależnego audytu prawnego próby artykułów, wzorów i procedur.
 3. Dodania wersji historycznych lub jednoznacznego ograniczenia „tylko tekst jednolity”.
 4. Rozbudowy ścieżki „problem → przepis” dla 10 najczęstszych spraw.
-5. Podziału `search.json` i pomiaru cold startu.
+5. Podziału `search.json` i pomiaru cold startu (bundle JS podzielony w sesji 4; `search.json` 7,9 MB nadal w całości).
 
 ## 6. Sesja 3 (2026-12-05) — przed i po
 
@@ -110,7 +110,75 @@ Wzory na akt (katalog, stan 2026-12-05, cel programu 200): KPK 32/200, KPA 26/20
 - Opłaty sądowe zawsze „sprawdź aktualny przepis”, bo ustawy o kosztach sądowych nie ma w korpusie.
 - Główny chunk 769 kB nadal przekracza ostrzeżenie Vite (500 kB).
 
-## 7. Jak uruchomić
+## 7. Sesja 4 (2026-12-05) — przed i po
+
+Liczby „po” z generatora (`npm run coverage` → `docs/TEMPLATE_COVERAGE.md`, `npm test`, `npx playwright test`, `npm run build`).
+
+| Miara | Przed (a5e3819) | Po |
+| --- | ---: | ---: |
+| Wzory pism | 137 | 151 (−11 scalonych duplikatów, +25 partii 4) |
+| Procedury | 45 | 54 (+9) |
+| Przekierowania starych id | 0 | 11 |
+| Wzory z etykietą przeglądu i datą stanu korpusu | 0 | 151 (przejrzane: 0) |
+| Testy Vitest | 71 | 98 |
+| Testy E2E | 31 | 40 |
+| Strony z axe (0 naruszeń) | 13 | 18 |
+| Główny chunk JS | 769 kB | 38,5 kB (dane i vendor w osobnych chunkach: data-templates 425 kB, data-guides 94 kB, vendor-react 262 kB, vendor-docx 171 kB — ten ostatni tylko na stronie wzoru) |
+
+**Wzory na akt (n/200), przed → po.** Ta sama miara co w katalogu: wzór liczony raz na każdy cytowany akt.
+
+| Akt | Przed | Po |
+| --- | ---: | ---: |
+| KPK | 32/200 | 32/200 |
+| KPC | 14/200 | 22/200 |
+| KPA | 26/200 | 21/200 |
+| KC | 8/200 | 17/200 |
+| KP | 17/200 | 16/200 |
+| Ordynacja podatkowa | 8/200 | 12/200 |
+| KRO | 5/200 | 11/200 |
+| KKW | 6/200 | 6/200 |
+| KSH | 3/200 | 6/200 |
+| Prawo przedsiębiorców | 4/200 | 6/200 |
+| KPKW | 5/200 | 5/200 |
+| PPSA | 5/200 | 5/200 |
+| Ustawa o systemie ubezpieczeń społecznych | 5/200 | 5/200 |
+| Ustawa o prawach konsumenta | 6/200 | 4/200 |
+| KK | 3/200 | 3/200 |
+| Dostęp do informacji publicznej | 3/200 | 2/200 |
+| KW | 1/200 | 1/200 |
+| UODO | 1/200 | 1/200 |
+| Konstytucja, Prawo o ruchu drogowym | 0/200 | 0/200 |
+
+Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia duplikatów, nie z usunięcia czynności: każdy stary adres przekierowuje do następcy. RODO (EUR-Lex, poza korpusem): 4 wzory, w tym 3 bez aktu z korpusu.
+
+**Co zrobiono:**
+1. Scalono 11 par duplikatów (ta sama czynność, ten sam adresat). Następca nigdy nie ma niższego ryzyka — `praca-wypowiedzenie-pracownika` podniesiono do `high`, bo taki był stary wzór. Test unikalności czynności zgłasza pary o zawierających się tytułach; jedyny wyjątek (pozew o zapłatę ↔ zachowek) ma uzasadnienie w teście.
+2. Partia 4: 25 wzorów (9 KC, 6 KRO, 5 KSH/Prawo przedsiębiorców, 5 Ordynacja) i 9 procedur. 10 terminów jest testowanych przez porównanie z treścią artykułu w korpusie, nie z samym istnieniem artykułu.
+3. Etykieta „przejrzany / nieprzejrzany przez prawnika” i filtr w katalogu. „Przejrzany” bez recenzenta i daty to błąd danych (wyjątek), nie status.
+4. Data stanu korpusu przy każdym wzorze (adres tekstu jednolitego, stan prawny, data pobrania) — w UI i w DOCX. Skrypt `npm run isap:diff` (tylko raport).
+5. Katalog pogrupowany po kategorii (zwinięte grupy, filtr rozwija).
+6. Podział bundla: `manualChunks` (dane wzorów, procedur i biblioteki w osobnych plikach). Strona główna zostaje w głównym pliku — wersja z leniwą stroną główną (13,5 kB) zawieszała pierwsze ładowanie w E2E na zimnym starcie; diagnoza w `docs/GROWTH_LOG.md` (wpis 10).
+7. Po Council #6: `ChunkErrorBoundary` — przy nieudanym pobraniu chunka komunikat i „Spróbuj ponownie” zamiast pustej strony.
+
+**Uwaga:** głosy Council #6 dostały liczbę 13 kB i informację o 3 niepowodzeniach E2E; po radzie poprawiono przyczynę niepowodzeń (wynik: 38,5 kB, 3 zimne przebiegi 40/40). Werdykt się nie zmienia.
+
+**Werdykt Council #6:** lokalne demo TAK, publiczna beta NIE, produkcja NIE. Warunki bety: operator, polityka prywatności, naprawa parsera KRO (art. 5–40), sprawdzenie nowelizacji KSH i Ordynacji dla artykułów cytowanych w partii 4. Warunek produkcji: przegląd prawnika (zdanie odrębne Skeptica: zacząć od 10–15 najczęstszych wzorów i zamrozić przyrost treści w sesji 5).
+
+**Propozycja nawigacji na 360 px (NIE wdrożona — wymaga zgody właściciela).** Dziś 9 linków zawija się w 3 wiersze i zajmuje ok. 1/3 wysokości ekranu telefonu (sprawdzone w przeglądarce przy 360×780). Rekomendacja: poniżej 600 px pokazać 4 linki najczęstszych zadań (Szukaj, Katalog pism, Procedury, Terminy) i przycisk „Więcej” (`<details>` lub przycisk z `aria-expanded`) z pozostałymi pięcioma; od 600 px bez zmian. Alternatywa: jeden wiersz z poziomym przewijaniem — tańsza, ale ukrywa linki bez sygnału. Odrzucone: menu „hamburger” zakrywające treść. Kolejność i nazwy linków bez zmian.
+
+**Luki sesji 4:**
+- Żaden wzór nie przeszedł przeglądu prawnika (0/151). Etykieta to uczciwa informacja, nie mitygacja.
+- Czynny żal pominięty: Kodeksu karnego skarbowego nie ma w korpusie.
+- W korpusie brakuje art. 5–40 KRO (m.in. wspólność ustawowa) — błąd parsera do naprawy w `fetch-corpus.mjs`; wzory majątkowe cytują tylko art. 43, 46, 47, 52.
+- Raport ISAP (`docs/ISAP_DIFF.md`): 0 nowszych tekstów jednolitych, ale 17 aktów ma nowelizacje datowane po dacie stanu tekstu w korpusie, m.in. KSH (5) i Ordynacja podatkowa (10) — oba używane w partii 4. Przed produkcją trzeba sprawdzić, czy cytowane artykuły się nie zmieniły.
+- Korpus przechowuje najwyżej 400 powiązań na akt; dla 7 aktów lista jest obcięta, więc raport nie wyznacza „nowych” nowelizacji, tylko te po dacie stanu.
+- Rękojmia z KC tylko dla kupującego niebędącego konsumentem; zakup od osoby prywatnej opisany jako „sprawdź z prawnikiem”.
+- Właściwość sądu przy rozdzielności majątkowej i uchyleniu uchwały — „sprawdź w KPC”, bo nie da się jej jednoznacznie wyprowadzić z cytowanych artykułów.
+- Pokrycie kodu testami nie zmierzone (brak `@vitest/coverage-v8`; nie dodano zależności bez zgody).
+- Mechanizm zawieszania leniwego chunka na pierwszym ekranie (Chromium + `vite preview` na Windows) nie jest w pełni wyjaśniony: serwer odpowiada w ~10 ms na `curl`, a hipoteza service workera została obalona eksperymentem. Obejście: strona główna w głównym pliku; inne trasy pozostają leniwe, a `ChunkErrorBoundary` pokazuje komunikat, jeśli chunk się nie wczyta.
+- Nawigacja 360 px — propozycja wyżej, czeka na decyzję.
+
+## 8. Jak uruchomić
 
 ```bash
 npm install

@@ -20,7 +20,7 @@ const POPULAR: { label: string; templateId: string; hint: string }[] = [
   { label: 'Odwołanie od wypowiedzenia', templateId: 'praca-odwolanie-wypowiedzenie', hint: 'KP art. 264' },
   { label: 'Pozew o alimenty', templateId: 'rod-pozew-alimenty', hint: 'KRO art. 133' },
   { label: 'Sprzeciw od nakazu zapłaty', templateId: 'cyw-sprzeciw-nakaz-zaplaty', hint: 'KPC art. 505' },
-  { label: 'Odwołanie od decyzji', templateId: 'odwolanie-decyzja', hint: 'KPA art. 127' }
+  { label: 'Odwołanie od decyzji', templateId: 'adm-odwolanie-od-decyzji', hint: 'KPA art. 127' }
 ];
 
 export default function HomePage() {

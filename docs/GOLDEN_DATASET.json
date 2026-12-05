@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:35:20.141Z",
+  "generatedAt": "2026-12-05T15:26:45.088Z",
   "note": "Golden dataset do testów retrieval i odmowy. Pytania o artykuły są generowane z realnych chunków; edge cases są stałe. Oczekiwany cytat wskazuje akt i artykuł, nie gotową poradę.",
   "retrievalCases": [
     {

@@ -22,7 +22,8 @@
     "audit:unslop": "node scripts/unslop-detector.mjs",
     "audit:sources": "node scripts/source-audit.mjs",
     "e2e": "playwright test",
-    "verify": "npm run corpus:verify && npm test && npm run build && npm run audit:unslop && npm run audit:skills"
+    "verify": "npm run corpus:verify && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
+    "isap:diff": "node scripts/isap-diff.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",

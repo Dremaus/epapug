@@ -4,24 +4,25 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
-- Wzory pism: **137**
-- Procedury: **45**
+- Wzory pism: **151**
+- Procedury: **54**
 - Kategorie wzorów: **10**
 - Dziedziny procedur: **9**
+- Wzory przejrzane przez prawnika: **0 z 151**
 
 ## Wzory według kategorii
 
 | Kategoria | Liczba |
 | --- | ---: |
 | Karne | 43 |
-| Administracja | 30 |
-| Praca | 21 |
-| Cywilne | 10 |
-| Podatki | 8 |
-| Gospodarcze | 7 |
-| Konsument | 6 |
-| Rodzinne | 6 |
-| RODO | 5 |
+| Administracja | 24 |
+| Praca | 20 |
+| Cywilne | 19 |
+| Rodzinne | 12 |
+| Gospodarcze | 12 |
+| Podatki | 12 |
+| Konsument | 4 |
+| RODO | 4 |
 | Najem | 1 |
 
 ## Procedury według dziedziny
@@ -30,42 +31,44 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 | --- | ---: |
 | karne | 15 |
 | administracyjne | 10 |
-| cywilne | 6 |
+| cywilne | 9 |
+| rodzinne | 7 |
 | praca | 4 |
-| rodzinne | 4 |
+| gospodarcze | 4 |
 | konsumenckie | 2 |
-| gospodarcze | 2 |
-| podatkowe | 1 |
+| podatkowe | 2 |
 | rodo | 1 |
 
-## Cytowania aktów w wzorach
+## Wzory na akt (n/200)
 
-Jedna pozycja może cytować kilka aktów, więc suma jest większa od liczby wzorów.
+Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cytować kilka aktów, więc suma jest większa od liczby wzorów. Wzory oparte wyłącznie na źródłach spoza korpusu (RODO z EUR-Lex): **3**.
 
-| Akt | Slug | Cytowania |
-| --- | --- | ---: |
-| Kodeks postępowania administracyjnego | `kpa` | 70 |
-| Kodeks pracy | `kp` | 45 |
-| Ustawa o prawach konsumenta | `prawa-konsumenta` | 19 |
-| Kodeks postępowania karnego | `kpk` | 19 |
-| Ordynacja podatkowa | `ordynacja-podatkowa` | 18 |
-| Prawo o postępowaniu przed sądami administracyjnymi | `ppsa` | 17 |
-| Ustawa o systemie ubezpieczeń społecznych | `system-ubezpieczen-spolecznych` | 16 |
-| Kodeks spółek handlowych | `ksh` | 12 |
-| Ustawa o dostępie do informacji publicznej | `dostep-do-informacji-publicznej` | 9 |
-| Prawo przedsiębiorców | `prawo-przedsiebiorcow` | 9 |
-| Kodeks cywilny | `kc` | 4 |
-| Kodeks postępowania w sprawach o wykroczenia | `kpk-wykroczenia` | 4 |
-| Ustawa o ochronie danych osobowych | `uodo` | 1 |
-| Kodeks karny | `kk` | 1 |
-| Kodeks karny wykonawczy | `kkw` | 1 |
-| Kodeks wykroczeń | `kw` | 1 |
-| Kodeks rodzinny i opiekuńczy | `kro` | 1 |
-| Kodeks postępowania cywilnego | `kpc` | 1 |
+| Akt | Slug | Wzory | Cel 200 |
+| --- | --- | ---: | ---: |
+| Kodeks postępowania karnego | `kpk` | 32 | 32/200 |
+| Kodeks postępowania cywilnego | `kpc` | 22 | 22/200 |
+| Kodeks postępowania administracyjnego | `kpa` | 21 | 21/200 |
+| Kodeks cywilny | `kc` | 17 | 17/200 |
+| Kodeks pracy | `kp` | 16 | 16/200 |
+| Ordynacja podatkowa | `ordynacja-podatkowa` | 12 | 12/200 |
+| Kodeks rodzinny i opiekuńczy | `kro` | 11 | 11/200 |
+| Kodeks karny wykonawczy | `kkw` | 6 | 6/200 |
+| Kodeks spółek handlowych | `ksh` | 6 | 6/200 |
+| Prawo przedsiębiorców | `prawo-przedsiebiorcow` | 6 | 6/200 |
+| Kodeks postępowania w sprawach o wykroczenia | `kpk-wykroczenia` | 5 | 5/200 |
+| Prawo o postępowaniu przed sądami administracyjnymi | `ppsa` | 5 | 5/200 |
+| Ustawa o systemie ubezpieczeń społecznych | `system-ubezpieczen-spolecznych` | 5 | 5/200 |
+| Ustawa o prawach konsumenta | `prawa-konsumenta` | 4 | 4/200 |
+| Kodeks karny | `kk` | 3 | 3/200 |
+| Ustawa o dostępie do informacji publicznej | `dostep-do-informacji-publicznej` | 2 | 2/200 |
+| Kodeks wykroczeń | `kw` | 1 | 1/200 |
+| Ustawa o ochronie danych osobowych | `uodo` | 1 | 1/200 |
+| Konstytucja RP | `konstytucja` | 0 | 0/200 |
+| Prawo o ruchu drogowym | `prawo-o-ruchu-drogowym` | 0 | 0/200 |
 
 ## Wymóg 200 na akt — stan jawny
 
-Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **137**. Nie deklarujemy osiągnięcia celu.
+Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **151**. Nie deklarujemy osiągnięcia celu.
 
 Powody:
 - każdy wzór wymaga podstawy prawnej z istniejącego artykułu, organu, terminu, załączników i checklisty;

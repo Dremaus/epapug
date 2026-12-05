@@ -112,3 +112,28 @@ To wciąż **nie** 200 na akt. 137 wzorów to ok. 3,4% celu 4 000 dokumentów. D
 - Każde wymagane pole ma podpowiedź i występuje w treści pisma (test). Wzory `high` mają watermark.
 
 **Czego świadomie nie dodano:** mediacji (art. 183¹ KPC) i separacji (art. 61¹ KRO), bo artykuły z indeksem górnym są scalone z artykułem bazowym w korpusie i nie da się ich zacytować osobno. Nie dodano też kopii ani wariantów, które dopychałyby liczbę do 200 na akt.
+
+## 8. Sesja 4 — partia 4 i porządkowanie (2026-12-05)
+
+Liczby z `npm run coverage` (`docs/TEMPLATE_COVERAGE.md`).
+
+| Obszar | Przed | Po | Uwagi |
+| --- | ---: | ---: | --- |
+| Wzory łącznie | 137 | 151 | −11 duplikatów (przekierowania), +25 nowych |
+| Cywilne: wzory | 10 | 19 | odszkodowanie z art. 415 KC (wezwanie, pozew), zarzut przedawnienia, termin dodatkowy i odstąpienie (art. 491–494), rękojmia między przedsiębiorcami, dzieło, zlecenie, zwrot nienależnego |
+| Rodzinne: wzory | 6 | 12 | ustalenie i zaprzeczenie ojcostwa, zmiana władzy rodzicielskiej, rozdzielność majątkowa, podział majątku, zezwolenie na czynność majątkiem dziecka; wszystkie `high` |
+| Gospodarcze: wzory | 7 | 12 | prawo kontroli wspólnika (art. 212 KSH), zwołanie NZW (art. 236), uchylenie uchwały (art. 249–251), zawieszenie działalności, sprzeciw wobec kontroli (art. 59 PP) |
+| Podatki: wzory | 8 | 12 | przywrócenie terminu (art. 162), odroczenie terminu (art. 48), zażalenie (art. 236), akta (art. 178), ponaglenie (art. 141); wcześniejszy duplikat interpretacji scalony |
+| Procedury | 45 | 54 | 3 cywilne, 3 rodzinne, 2 gospodarcze, 1 podatkowa |
+
+**Zasady zastosowane w partii 4:**
+- Terminy przepisane z treści artykułu; 10 z nich test porównuje z tekstem w korpusie (np. „w ciągu roku od dnia, w którym dowiedział się, że dziecko od niego nie pochodzi” — art. 63 KRO; „w terminie 3 dni roboczych od dnia wszczęcia kontroli” — art. 59 ust. 4 PP).
+- Bez opłat i kwot w złotych (test).
+- Bez czynnego żalu (KKS poza korpusem). Rękojmia z KC tylko dla kupującego niebędącego konsumentem, z odesłaniem konsumenta do wzoru z ustawy o prawach konsumenta.
+- Bez cytowania artykułów z indeksem górnym jako osobnych rekordów (np. 442¹ KC, 70¹ KRO, 640¹ KPC opisane jako „sprawdź aktualny przepis”).
+
+**Scalone duplikaty (stare id → następca):** `odwolanie-decyzja` → `adm-odwolanie-od-decyzji`, `ponaglenie` → `adm-ponaglenie`, `przywrocenie-terminu` → `adm-przywrocenie-terminu`, `wniosek-informacja-publiczna` → `adm-wniosek-o-informacje-publiczna`, `wniosek-zaswiadczenie` → `adm-wniosek-o-zaswiadczenie`, `zazalenie-postanowienie` → `adm-zazalenie-na-postanowienie`, `odstapienie-umowy` → `kons-odstapienie-27`, `reklamacja-konsumencka` → `kons-reklamacja-7a`, `wniosek-interpretacja` → `pod-interpretacja-14b`, `wypowiedzenie-praca` → `praca-wypowiedzenie-pracownika`, `wniosek-rodo` → `rodo-dostep-15`.
+
+**Znalezione luki korpusu:** brak art. 5–40 KRO; listy nowelizacji obcięte do 400 pozycji (7 aktów); 17 aktów z nowelizacjami po dacie stanu tekstu (`docs/ISAP_DIFF.md`).
+
+To nadal **nie** 200 na akt: najwyższy wynik to KPK 32/200.

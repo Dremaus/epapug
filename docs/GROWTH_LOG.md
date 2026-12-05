@@ -44,6 +44,8 @@
 
 **Transfer:** Dotyczy każdego identyfikatora z zewnętrznego źródła: sygnatur, numerów paragrafów, kodów pocztowych. Najpierw przegląd danych, potem regex.
 
+**Kolejny przykład (sesja 4):** generator `content-coverage.mjs` liczył cytowania aktów regexem `actSlug: '…'` po kodzie źródłowym. Wzory budowane helperami (`kc('415')`) nie zawierają tego napisu, więc KC miał „3” zamiast 17. Ta sama przyczyna: miara oparta na założonym kształcie źródła, nie na danych. Poprawka: generator ładuje moduły przez Vite SSR i liczy z tablicy `TEMPLATES`.
+
 ## Wpis 5 — wspólny katalog roboczy z innym agentem: cudza praca to nie twoja praca
 
 **Root cause:** W trakcie sesji inny agent zrobił commit `2d764ef` („wip: integrate session 3 templates…”), który objął część moich plików i dodał nieużywany `session3-helpers.ts`. Odkryłem to dopiero przy `git log`, bo zakładałem, że drzewo zmienia się tylko z moich edycji. Skutek: liczby w dokumentach (41 procedur) rozjechały się z danymi (45), a część pracy była już zacommitowana pod cudzym opisem.
@@ -63,3 +65,46 @@
 **Signal:** Przykład w dokumentacji brzmi wiarygodnie, ale nie da się go znaleźć `grep`-em w plikach z danymi.
 
 **Transfer:** Każdy system, który waliduje referencje (linki, cytaty, identyfikatory). Istnienie referencji ≠ poprawność twierdzenia, które na niej opierasz.
+
+
+# Sesja 4 (2026-12-05)
+
+## Wpis 7 — skrypt zamiany tekstu, który nie sprawdza trafienia, gubi zmiany po cichu
+
+**Root cause:** Edycje robiłem skryptami `s.replace(stary, nowy)`. Część plików ma końce linii CRLF, więc wzorzec z `\n` nie pasował i `replace` nic nie zmieniał, bez błędu. Zmiana typu `LetterTemplate.review` w `types.ts` przepadła, a Vitest był zielony, bo esbuild nie sprawdza typów. Błąd wyszedł dopiero w `tsc --noEmit`.
+
+**Rule:** Każda zamiana w skrypcie ma asercję trafienia (`if (!s.includes(a)) throw`), a plik normalizuję do LF przed dopasowaniem i przywracam oryginalne końce linii przy zapisie. Po edycji danych lub typów uruchamiam `tsc --noEmit`, nie tylko testy.
+
+**Signal:** Testy zielone, ale funkcja „nie działa” albo `git diff --stat` nie pokazuje pliku, który miał się zmienić. `file` raportuje „with CRLF line terminators”.
+
+**Transfer:** Każda automatyczna modyfikacja plików (sed, codemody, migracje). Cicha operacja bez efektu jest gorsza niż błąd.
+
+## Wpis 8 — zwykły obiekt jako mapa dla kluczy z zewnątrz trafia w prototyp
+
+**Root cause:** Przekierowania starych id zapisałem jako literał obiektu i czytałem `TEMPLATE_REDIRECTS[id]`, gdzie `id` pochodzi z adresu URL. Dla `/wzory/constructor` wynik to funkcja `Object`, więc aplikacja „przekierowywała” w nonsens. Test na zwykłych id tego nie złapie.
+
+**Rule:** Dla kluczy z URL, formularza lub pliku używam `Object.hasOwn` albo `Map`. Test zawsze obejmuje `constructor`, `__proto__` i `toString`.
+
+**Signal:** Lookup typu `obj[userInput]` w kodzie routingu, konfiguracji albo słowników tłumaczeń.
+
+**Transfer:** Każdy słownik indeksowany danymi z zewnątrz (JS/TS, także JSON z API).
+
+## Wpis 9 — różnica względem obciętej kopii daje fałszywe „nowe” elementy
+
+**Root cause:** Raport ISAP pokazał 145 „nowych” nowelizacji KPC. Korpus zapisuje najwyżej 400 powiązań aktu (`changes.slice(0, 400)`), więc różnica zbiorów „ISAP minus korpus” zawierała wszystko, co obcięto. Liczba była dramatyczna i fałszywa.
+
+**Rule:** Przed porównaniem z zapisaną kopią sprawdzam, czy kopia jest kompletna (limit, paginacja, filtr). Gdy nie jest, nie liczę różnicy zbiorów; używam kryterium niezależnego od kopii (tu: data nowelizacji późniejsza niż data stanu tekstu) i jawnie oznaczam „n/d (lista obcięta)”.
+
+**Signal:** Wynik diffu rzędu setek przy jednym akcie albo liczba „nowych” bliska rozmiarowi limitu.
+
+**Transfer:** Synchronizacja z API z paginacją, porównania snapshotów, raporty „co się zmieniło” na danych z limitem.
+
+## Wpis 10 — „flaka na zimnym starcie” to objaw do zdiagnozowania, nie do ponowienia
+
+**Root cause:** Po przeniesieniu strony głównej do leniwego chunka pierwsze testy E2E w świeżo uruchomionej przeglądarce co drugi raz wisiały na „Wczytywanie…”. Kusiło, by uznać to za flakę albo podnieść timeout. Trace pokazał żądania chunków bez odpowiedzi, a `curl` do tego samego serwera — 10 ms. Eksperymenty kontrolne obaliły hipotezę service workera; zniknęło dopiero po usunięciu dynamicznego importu z pierwszego ekranu.
+
+**Rule:** Niepowodzenie powtarzalne w określonych warunkach (zimny start, pierwszy test) traktuję jako regresję mojej zmiany, dopóki trace i eksperyment kontrolny nie pokażą inaczej. Każdą hipotezę sprawdzam co najmniej 2–3 przebiegami w tych samych warunkach, a zmiany z obalonych hipotez cofam.
+
+**Signal:** Test przechodzi osobno i „za drugim razem”, a pada tylko w pierwszym przebiegu po buildzie lub w pierwszym teście workera.
+
+**Transfer:** Optymalizacje ładowania (lazy, code splitting, cache), które zmieniają kolejność żądań na pierwszym ekranie.

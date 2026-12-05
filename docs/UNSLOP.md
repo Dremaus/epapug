@@ -36,3 +36,16 @@ Interfejs jest redakcyjny i spokojny, nie wygląda jak generyczny dashboard ani 
 - **Stan pusty:** „brak wzorów w tej kategorii — to luka, nie atrapa” z linkiem do pokrycia, zamiast „Oops”.
 - **Poprawka z przeglądu:** pole wyszukiwania nie pokazywało fokusu (`outline: none`). Dodano `.searchbar:focus-within`.
 - **Ekrany:** 360, 768 i 1440 px w przeglądarce wbudowanej. Przy 360 px brak przewijania w poziomie, a nawigacja zawija się w trzy wiersze. To dużo miejsca na telefonie, ale nie blokuje zadania. Zapisane jako kandydat do poprawki (menu „Więcej” wymaga zgody właściciela, bo zmienia nawigację).
+
+## Sesja 4 (2026-12-05) — review: katalog grupowany i „Pochodzenie wzoru”
+
+Skill `unslop-anything` (komenda `review`), zakres: `/katalog-pism` i strona wzoru (`/wzory/rod-zaprzeczenie-ojcostwa`). Zadania: znaleźć właściwy wzór; ocenić, czy wzorowi można ufać.
+
+- **Detektor:** `detect.js src --platform web --json` — 55 plików, 0 findings. `npm run audit:unslop` — 0 (po przeredagowaniu jednej checklisty z „masz prawo” na cytat z art. 250 KSH).
+- **Przeglądarka (dev, 360/768/1440 px):** brak poziomego przewijania; konsola bez błędów. Bez trybu ciemnego (aplikacja go nie ma) i bez 200% zoom — **nie sprawdzono**.
+- **Pierwsza wizyta:** grupy zwinięte skracają katalog na 360 px z ~150 kart do 10 nagłówków z licznikami; filtr otwiera grupy automatycznie.
+- **Powracający użytkownik w pośpiechu:** jedno kliknięcie więcej do listy (rozwinięcie grupy) — koszt przyjęty, bo filtr i wyszukiwarka nadal działają jednym ruchem. `summary` ma 46 px wysokości i widoczny fokus z klawiatury.
+- **Czytnik ekranu:** grupy to `section` z nagłówkiem `h2`, wzory `h3`; licznik wyników w `role="status"`; stan wczytywania daty korpusu w `role="status"`, błąd wczytania pokazany tekstem, nie pustką.
+- **Prawdziwość liczb:** „Przegląd prawnika: 0 z 151” — liczone z danych (`reviewStatus`), nie deklarowane. Etykieta „nieprzejrzany” jest stonowana (przerywana ramka, tekst), żeby nie konkurowała z banerem wysokiego ryzyka (uwaga Critica z Council #5 o ślepocie na ostrzeżenia).
+- **Otwarte (nie zmieniane bez zgody):** nawigacja główna zawija się na 360 px w 3 wiersze i zajmuje ok. 1/3 wysokości ekranu — propozycja w `docs/REPORT.md` (sekcja 7), struktura nawigacji bez zmian.
+- **Wynik:** zadania 2/2 wykonalne; 0 tells; 1 problem ergonomiczny (nawigacja 360 px) czeka na decyzję właściciela.

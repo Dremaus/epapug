@@ -166,6 +166,18 @@ export interface LetterTemplate {
   addedIn?: string;
   /** Odbiorca; gdy brak — wyliczany z kategorii w src/data/catalog.ts. */
   audience?: 'obywatel' | 'przedsiębiorca' | 'oba';
+  /** Przegląd prawnika. Brak pola = „nieprzejrzany”. Status „przejrzany” wymaga recenzenta i daty. */
+  review?: TemplateReview;
+}
+
+export type ReviewStatus = 'przejrzany' | 'nieprzejrzany';
+
+export interface TemplateReview {
+  status: ReviewStatus;
+  /** Imię, nazwisko i tytuł zawodowy recenzenta (np. „r.pr. …”). */
+  reviewer?: string;
+  /** Data przeglądu w formacie RRRR-MM-DD. */
+  reviewedAt?: string;
 }
 
 export interface SourceRecord {

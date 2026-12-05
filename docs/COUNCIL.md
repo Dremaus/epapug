@@ -98,3 +98,49 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - **Zmiana stanowiska Architekta:** częściowa. Do listy warunków produkcyjnych dochodzą: (1) etykieta „przejrzany / nieprzejrzany przez prawnika” przy każdym wzorze, (2) data stanu korpusu przy wzorze i miesięczny diff z ISAP, (3) kanał „zgłoś błąd”. Te zmiany nie są wdrożone w tej sesji. Wpisuję je do `docs/REPORT.md` jako luki, bo wymagają decyzji właściciela (operator, adres zgłoszeń).
 - **Uwaga do audytu 98/100:** dwa braki (KKW art. 43zc, KP art. 305) to artykuły o tekście krótszym niż 30 znaków po normalizacji, czyli artykuły uchylone. Skrypt nie sprawdza ich automatycznie. To nie są cytaty wzorów.
 - **Rekomendacja:** **SHIP jako lokalne/prywatne demo: TAK. Publiczna beta: NIE, dopóki właściciel nie wskaże operatora i nie uzupełni polityki. Produkcja: NIE**, dopóki prawnik nie przejrzy wzorów karnych i rodzinnych wysokiego ryzyka.
+
+---
+
+# Sesja 4 (2026-12-05) — partia 4 i porządkowanie
+
+## Council #5 — zakres partii 4 (start)
+
+**Pytanie:** Jaki zakres ma mieć partia 4 (scalenie 11 duplikatów, 20–30 wzorów KC/KRO/KSH/prawo przedsiębiorców/Ordynacja, 6–10 procedur, etykieta przeglądu, data korpusu, diff ISAP, katalog, podział bundla) i w jakiej kolejności?
+
+**Kontekst przekazany głosom:** liczby wzorów na akt (KC 8, KRO 5, KSH 3, Ordynacja 8), brak KKS i ustawy o kosztach sądowych w korpusie, artykuły z indeksem górnym scalone z bazowym, rękojmia konsumencka w ustawie o prawach konsumenta od 2023, brak przeglądu prawnika, NO-GO produkcji z Council #4. Głosy Skeptic/Pragmatist/Critic: świeże subagenty (model sonnet), bez transkryptu i bez dostępu do plików.
+
+**Architect (przed odczytem głosów):** GO dla całego planu. Kolejność: scalenie → metadane wzoru (przegląd, data korpusu) → partia ok. 24 wzorów → procedury → katalog → podział bundla. Czynny żal wypada, bo art. 16 KKS nie ma w korpusie. Ryzyko: wzory KRO (ojcostwo, władza rodzicielska) to sprawy wysokiego ryzyka.
+
+**Skeptic:** Partia mała i obronna: scalenie, etykieta, data korpusu z diffem, podział chunka. Nowe wzory z prawa materialnego wstrzymać do przeglądu prawnika, a plan wzorów zamienić w listę zamówień dla prawnika. Rękojmia z KC wprowadzi konsumenta w błąd. Uwaga: przekierowania mogą psuć zakładki i stan w localStorage; scalać tylko pary, które naprawdę są tą samą czynnością.
+
+**Pragmatist:** Najpierw scalenie, etykieta z datą, grupowanie katalogu, chunk; potem 8–12 wzorów z aktów w korpusie. Diff ISAP przesunąć na partię 5. Czynny żal i rękojmię KC dla konsumenta wyciąć.
+
+**Critic:** Rdzeń partii to rzeczy, które zmniejszają ryzyko; nowe wzory są dodatkiem. Wzór „poprawny formalnie, a merytorycznie błędny” to najgorszy błąd. Etykieta „nieprzejrzany” przy każdym wzorze grozi ślepotą na ostrzeżenia; lepiej jedno ostrzeżenie na poziomie aplikacji i wyróżnianie wyjątków. Test unikalności czynności nie może scalać mechanicznie wzorów różniących się adresatem.
+
+### Werdykt
+- **Konsensus (4/4):** bez czynnego żalu (KKS poza korpusem); rękojmia z KC wyłącznie dla kupującego niebędącego konsumentem, z odesłaniem konsumenta do wzoru z ustawy o prawach konsumenta; scalenie i etykieta przed nową treścią.
+- **Najsilniejsze zdanie odrębne (Skeptic):** wstrzymać wszystkie nowe wzory z prawa materialnego do przeglądu prawnika. **Odrzucone częściowo:** właściciel wprost zlecił 20–30 wzorów. Przyjmujemy dolną-środkową część zakresu (25 zamiast 28 rozważanych), odrzucając najsłabsze pozycje (kara umowna, zarządzenia z art. 109 KRO przy zagrożeniu dobra dziecka, wniosek dowodowy w sprawie podatkowej). Wszystkie nowe wzory dostają status „nieprzejrzany”, a wzory rodzinne o pochodzeniu dziecka, władzy rodzicielskiej i majątku — `high`.
+- **Premise check:** Skeptic zakwestionował liczbę wzorów jako miarę postępu — przyjęte; raport podaje n/200 bez paska postępu.
+- **Zmiana stanowiska Architekta:** tak — (1) diff ISAP robimy, ale wyłącznie jako raport offline (zgodnie z poleceniem właściciela), bez wpływu na UI; (2) etykieta „nieprzejrzany” jest stonowana (nie czerwona), a status „przejrzany” będzie wyróżniony — odpowiedź na uwagę Critica o ślepocie na ostrzeżenia; (3) scalamy wyłącznie pary o tej samej czynności i tym samym adresacie; stare id zostają jako przekierowania (test, że każde stare id prowadzi do istniejącego wzoru); (4) znaleziona luka korpusu: KRO art. 5–40 (m.in. wspólność ustawowa, art. 31–46 częściowo) nie ma w korpusie — wzory majątkowe cytują tylko art. 43, 46, 47, 52.
+- **Rekomendacja:** GO. Kolejność: scalenie → testy niezmienników partii 4 → wzory i procedury → etykieta i data korpusu → skrypt diffu → katalog → chunki → bramki.
+
+## Council #6 — ship/no-go po sesji 4 (koniec)
+
+**Pytanie:** Czy wypuścić ePapug po sesji 4, a jeśli tak, to jako co: lokalne demo, publiczna beta czy produkcja?
+
+**Kontekst przekazany głosom:** 151 wzorów (−11 duplikatów, +25), 54 procedury, etykieta „nieprzejrzany” 0/151 przejrzanych, data stanu korpusu przy wzorze; raport ISAP: 0 nowszych tekstów jednolitych, 17/20 aktów z nowelizacjami po dacie stanu (KSH 5, Ordynacja 10); brak art. 5–40 KRO; Vitest 96/96, E2E 40/40 (pierwszy przebieg 3 niepowodzenia na zimnym starcie), axe 0 na 18 stronach, npm audit 0, główny chunk 13 kB; brak operatora, polityki prywatności i przeglądu prawnika. Głosy: świeże subagenty (model sonnet), bez transkryptu i plików.
+
+**Architect (przed odczytem głosów):** demo TAK, beta i produkcja NIE. Nowy warunek: sprawdzić, czy nowelizacje KSH i Ordynacji datowane po dacie stanu zmieniły artykuły cytowane w partii 4.
+
+**Skeptic:** Tylko lokalne demo, bez hostowanego adresu. Zielone bramki mierzą kod, nie aktualność treści. Alternatywa: zamrozić zakres w sesji 5 (bez nowych wzorów), wygenerować raport zmian dla 17 aktów, naprawić parser KRO, wycofać wzory cytujące zmienione artykuły i oddać prawnikowi 10–15 najczęstszych wzorów zamiast 151.
+
+**Pragmatist:** Demo teraz, ewentualnie zamknięty podgląd bez zbierania danych. Operator i polityka prywatności to najtańsze odblokowanie bety; przegląd prawnika dopiero dla produkcji. Niespodzianka: leniwe chunki mogą nie dojechać na słabym łączu — potrzebny stan błędu i ponowienie, a nie dłuższe timeouty w testach.
+
+**Critic:** Tylko demo (ewentualnie zamknięty podgląd dla znanych osób). Najgroźniejsze są zielone bramki dające fałszywe poczucie gotowości. Przed betą: naprawić parser KRO, odświeżyć akty z nowelizacjami, zmierzyć pokrycie. Etykieta „nieprzejrzany” jest drobna i łatwa do zignorowania.
+
+### Werdykt
+- **Konsensus (4/4):** SHIP jako lokalne demo — TAK. Publiczna beta — NIE (brak operatora i polityki prywatności). Produkcja — NIE (0/151 przejrzanych, nowelizacje po dacie stanu w aktach partii 4).
+- **Najsilniejsze zdanie odrębne (Skeptic):** zamrozić zakres treści w sesji 5 i zamiast nowych wzorów zrobić przegląd aktualności oraz przegląd prawnika 10–15 wzorów. **Przyjęte jako rekomendacja dla właściciela**, nie decyzja agenta — zakres sesji 5 ustala właściciel.
+- **Premise check:** Skeptic zakwestionował trójpodział demo/beta/produkcja — prawdziwa bramka to aktualność i odpowiedzialność za treść. Przyjęte.
+- **Zmiana stanowiska Architekta:** tak — (1) wdrożono od razu uwagę Pragmatista: `ChunkErrorBoundary` z komunikatem i „Spróbuj ponownie” zamiast białego ekranu przy nieudanym pobraniu chunka (test jednostkowy); (2) do warunków bety dopisano naprawę parsera KRO i sprawdzenie nowelizacji KSH/Ordynacji dla cytowanych artykułów; (3) zastrzeżenie Critica, że wzory rodzinne „cicho cytują brakujące artykuły”, sprawdzono: test spójności korpusu wymusza istnienie każdego cytowanego artykułu, a wzory partii 4 nie cytują art. 5–40 KRO — luka dotyczy kompletności wiedzy, nie fałszywych cytatów.
+- **Rekomendacja:** **SHIP: lokalne demo TAK. Publiczna beta NIE. Produkcja NIE.**

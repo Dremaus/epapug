@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
+import ChunkErrorBoundary from './components/ChunkErrorBoundary';
+// Strona główna ładowana od razu: leniwy chunk na pierwszym ekranie zawieszał się w E2E na zimnym starcie
+// (trace: żądania chunków bez odpowiedzi >10 s). Dane wzorów i procedur nadal są w osobnych chunkach (vite.config.ts).
 import HomePage from './pages/HomePage';
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const ActsPage = lazy(() => import('./pages/ActsPage'));
@@ -136,6 +139,7 @@ export default function App() {
         <>
           <ScrollToTop />
           <Layout>
+            <ChunkErrorBoundary>
             <Suspense fallback={<p role="status" className="small muted">Wczytywanie…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -159,6 +163,7 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
             </Suspense>
+            </ChunkErrorBoundary>
           </Layout>
         </>
       ) : null}

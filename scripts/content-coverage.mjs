@@ -4,41 +4,38 @@
  * kategorie wzorów, dziedziny procedur i cytowania aktów. Nie twierdzi, że
  * cel 200/akt został osiągnięty — pokazuje rzeczywiste liczby.
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createServer } from 'vite';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const DATA = path.join(ROOT, 'src', 'data');
 
-function readAll(base, dir) {
-  const files = [path.join(DATA, base)];
-  const sub = path.join(DATA, dir);
-  if (existsSync(sub)) {
-    for (const f of readdirSync(sub)) {
-      if (f.endsWith('.ts') && !f.endsWith('helpers.ts')) files.push(path.join(sub, f));
-    }
-  }
-  return files.filter((f) => existsSync(f)).map((f) => ({ file: path.relative(ROOT, f), text: readFileSync(f, 'utf8') }));
-}
-
-const templateFiles = readAll('templates.ts', 'templates');
-const guideFiles = readAll('guides.ts', 'guides');
-const templateText = templateFiles.map((f) => f.text).join('\n');
-const guideText = guideFiles.map((f) => f.text).join('\n');
+// Sesja 4: liczby z prawdziwych danych (moduły TS ładowane przez Vite SSR), nie z regexów po źródle.
+// Regexy nie widziały wzorów budowanych helperami (np. kc(...) w buildTemplate) i zaniżały liczby.
+const server = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+const { TEMPLATES } = await server.ssrLoadModule('/src/data/templates.ts');
+const { GUIDES } = await server.ssrLoadModule('/src/data/guides.ts');
+const { reviewStatus } = await server.ssrLoadModule('/src/data/catalog.ts');
+await server.close();
 
 const categories = {};
-for (const m of templateText.matchAll(/^\s+category: '([^']+)'/gm)) categories[m[1]] = (categories[m[1]] ?? 0) + 1;
+for (const t of TEMPLATES) categories[t.category] = (categories[t.category] ?? 0) + 1;
 const domains = {};
-for (const m of guideText.matchAll(/^\s+domain: '([^']+)'/gm)) domains[m[1]] = (domains[m[1]] ?? 0) + 1;
+for (const g of GUIDES) domains[g.domain] = (domains[g.domain] ?? 0) + 1;
 
-const templateCount = Object.values(categories).reduce((a, b) => a + b, 0);
-const guideCount = Object.values(domains).reduce((a, b) => a + b, 0);
+const templateCount = TEMPLATES.length;
+const guideCount = GUIDES.length;
+const reviewedCount = TEMPLATES.filter((t) => reviewStatus(t) === 'przejrzany').length;
 
-const actCitations = {};
-for (const m of templateText.matchAll(/actSlug: '([^']+)'/g)) {
-  if (!m[1]) continue;
-  actCitations[m[1]] = (actCitations[m[1]] ?? 0) + 1;
+/** Wzory na akt: ile wzorów cytuje dany akt (każdy wzór liczony raz na akt) — ta sama miara co „n/200” w katalogu. */
+const templatesPerAct = {};
+let externalOnly = 0;
+for (const t of TEMPLATES) {
+  const slugs = new Set(t.legalBasis.map((c) => c.actSlug).filter(Boolean));
+  if (!slugs.size) externalOnly += 1;
+  for (const slug of slugs) templatesPerAct[slug] = (templatesPerAct[slug] ?? 0) + 1;
 }
+const actCitations = templatesPerAct;
 
 const actLabels = {
   kc: 'Kodeks cywilny',
@@ -63,9 +60,10 @@ const actLabels = {
   konstytucja: 'Konstytucja RP'
 };
 
-const actRows = Object.entries(actCitations)
-  .sort((a, b) => b[1] - a[1])
-  .map(([slug, count]) => `| ${actLabels[slug] ?? slug} | \`${slug}\` | ${count} |`)
+const actRows = [...new Set([...Object.keys(actLabels), ...Object.keys(actCitations)])]
+  .map((slug) => [slug, actCitations[slug] ?? 0])
+  .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))
+  .map(([slug, count]) => `| ${actLabels[slug] ?? slug} | \`${slug}\` | ${count} | ${count}/200 |`)
   .join('\n');
 
 const categoryRows = Object.entries(categories)
@@ -88,6 +86,7 @@ Wygenerowano: ${new Date().toISOString().slice(0, 10)}. Liczby pochodzą z plik�
 - Procedury: **${guideCount}**
 - Kategorie wzorów: **${Object.keys(categories).length}**
 - Dziedziny procedur: **${Object.keys(domains).length}**
+- Wzory przejrzane przez prawnika: **${reviewedCount} z ${templateCount}**
 
 ## Wzory według kategorii
 
@@ -101,12 +100,12 @@ ${categoryRows || '| — | 0 |'}
 | --- | ---: |
 ${domainRows || '| — | 0 |'}
 
-## Cytowania aktów w wzorach
+## Wzory na akt (n/200)
 
-Jedna pozycja może cytować kilka aktów, więc suma jest większa od liczby wzorów.
+Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cytować kilka aktów, więc suma jest większa od liczby wzorów. Wzory oparte wyłącznie na źródłach spoza korpusu (RODO z EUR-Lex): **${externalOnly}**.
 
-| Akt | Slug | Cytowania |
-| --- | --- | ---: |
+| Akt | Slug | Wzory | Cel 200 |
+| --- | --- | ---: | ---: |
 ${actRows || '| — | — | 0 |'}
 
 ## Wymóg 200 na akt — stan jawny
@@ -133,7 +132,7 @@ Priorytet: KPK, KPA, KP, KC/KRO, KSH/Ordynacja. Do czasu przeglądu wzory są oz
 writeFileSync(path.join(ROOT, 'docs', 'TEMPLATE_COVERAGE.md'), md, 'utf8');
 writeFileSync(
   path.join(ROOT, 'docs', 'CONTENT_COVERAGE.json'),
-  JSON.stringify({ generatedAt: new Date().toISOString(), templateCount, guideCount, categories, domains, actCitations }, null, 2),
+  JSON.stringify({ generatedAt: new Date().toISOString(), templateCount, guideCount, reviewedCount, categories, domains, templatesPerAct: actCitations, externalOnly }, null, 2),
   'utf8'
 );
 console.log(`Pokrycie: ${templateCount} wzorów, ${guideCount} procedur, ${Object.keys(categories).length} kategorii.`);

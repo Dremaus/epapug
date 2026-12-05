@@ -34,3 +34,34 @@ Data: 2026-12-05 (sesja 3: katalog pism, partie karna, rodzinno-cywilna i proced
 ## Werdykt
 
 **READY do lokalnego demo.** **NOT READY do publicznej bety ani produkcji** bez operatora, polityki prywatności i przeglądu prawnika (Council #4).
+
+---
+
+# Weryfikacja — sesja 4 (2026-12-05)
+
+Skill `verification-loop`. Polecenia uruchomione w tej sesji przed commitem.
+
+- **Build: PASS**. `npm run build` w 1,3 s. Główny chunk `index` 38,50 kB (13,60 kB gzip), wcześniej 769 kB. Osobne chunki: `data-templates` 424,97 kB, `data-guides` 94,19 kB, `vendor-react` 261,77 kB, `vendor-docx` 171,20 kB. `index.html` preloaduje `index`, `vendor-react` i oba chunki danych; `vendor-docx` tylko na stronie wzoru. Limit ostrzeżenia Vite obniżony do 500 kB — brak ostrzeżeń.
+- **Types: PASS**. `tsc --noEmit`: 0 błędów.
+- **Lint: N/A** (brak ESLinta).
+- **Tests: PASS**. Vitest 12 plików, 98/98 (w tym `ChunkErrorBoundary.test.tsx` — 2 testy po Council #6). Nowe: `src/data/session4.test.ts` (22 testy: przekierowania, ryzyko następcy, unikalność czynności, partia 4, terminy z treści artykułów, brak kwot, status przeglądu, stan korpusu, grupowanie) i `src/data/links.test.ts` (3 testy martwych linków). RED potwierdzony przed implementacją (13 testów czerwonych; potem 1 czerwony dla kluczy prototypu w przekierowaniach).
+- **Coverage: NIE ZMIERZONO** — brak `@vitest/coverage-v8`; nie dodano zależności bez zgody.
+- **E2E: PASS**. Playwright/Chromium 40/40 w trzech kolejnych cyklach „świeży build → testy” oraz w przebiegu końcowym. Wcześniej, z leniwą stroną główną, ok. połowa zimnych przebiegów kończyła się 1–2 niepowodzeniami (trace: żądania chunków bez odpowiedzi >10 s). Eksperymenty: zablokowany SW 2/2 zielone, usunięcie `clients.claim()` 1/3 zielone (hipoteza SW obalona, zmiana cofnięta), strona główna w głównym pliku 3/3 zielone — przyjęte.
+- **A11y: PASS (axe)**. 0 violations na 18 stronach (+5: katalog grupowany, filtr przeglądu, wzór rodzinny, wzór gospodarczy, procedura podatkowa). Ręcznie: `summary` 46 px wysokości, Enter rozwija grupę, widoczny fokus z klawiatury; kontrast etykiety „nieprzejrzany” ok. 9,9:1; `select` w formularzu wzoru dostał `aria-describedby`.
+- **Browser: PASS**. Wbudowana przeglądarka (osobny profil testowy, zastrzeżenie zaakceptowane tylko tam), `localhost:5173`: `/katalog-pism` 360×780 (0 px przewijania w poziomie, 151 wzorów, 10 grup), `/wzory/rod-zaprzeczenie-ojcostwa` 360 (sekcja „Pochodzenie wzoru”: KRO Dz.U. 2026 poz. 236, stan prawny z 2026-02-19), `/katalog-pism?kategoria=Podatki` 768×1024, `/procedury/rod-majatek-malzonkow` 1440×900. Konsola: 0 błędów i ostrzeżeń.
+- **Security: PASS**. `npm audit`: 0. Grep `dangerouslySetInnerHTML|innerHTML|eval(` w `src`: 0. Grep sekretów: 0. Naprawiono przekierowanie dla kluczy prototypu (`/wzory/constructor`) — T13 w `docs/THREAT_MODEL.md`; biała lista parametru `przeglad` — T14.
+- **Unslop: PASS**. `npm run audit:unslop`: 0 (po jednej poprawce). `detect.js src --platform web`: 0 w 55 plikach.
+- **Citation audit: 98/100** (bez zmian; dwa uchylone artykuły).
+- **Source audit: PASS** (linki 5/5).
+- **Docs: PASS**. `npm run docs`, `npm run coverage` (generator pokrycia przepisany na ładowanie danych przez Vite SSR — wcześniejsze regexy zaniżały liczby wzorów na akt), `npm run isap:diff` (20/20 aktów sprawdzonych).
+- **Treść wzorów: PASS** (testy): brak „undefined”, każde wymagane pole ma podpowiedź i występuje w treści, wzory `high` mają watermark, brak martwych linków.
+
+## Czego nie zweryfikowano (sesja 4)
+
+- Prawnej trafności 25 nowych wzorów i 9 procedur poza 10 terminami porównanymi z treścią artykułów.
+- Czy nowelizacje KSH i Ordynacji datowane po dacie stanu tekstu zmieniły cytowane artykuły.
+- WebKit, Firefox, czytnik ekranu, 200% zoom, LCP/INP, DOCX w Wordzie.
+
+## Werdykt (sesja 4)
+
+**READY do lokalnego demo.** **NOT READY do produkcji** bez operatora, polityki prywatności i przeglądu prawnika (Council #6).

@@ -88,6 +88,97 @@ const ENTRIES = [
     pattern: 'Sesja 3[\\s\\S]*Root cause',
     artifact: 'docs/GROWTH_LOG.md — wpisy 4–6',
     description: 'Klucz dopasowania z danych, wspólny katalog roboczy, istnienie cytatu ≠ trafność.'
+  },
+  // ——— Sesja 4 (2026-12-05) ———
+  {
+    skill: 'council',
+    session: 4,
+    uses: 2,
+    evidence: ['docs/COUNCIL.md'],
+    pattern: /Council #5[\s\S]*Skeptic[\s\S]*Pragmatist[\s\S]*Critic[\s\S]*zdanie odrębne[\s\S]*Council #6[\s\S]*Skeptic[\s\S]*Pragmatist[\s\S]*Critic[\s\S]*zdanie odrębne/,
+    artifact: 'docs/COUNCIL.md — Council #5 (zakres partii 4) i #6 (ship/no-go)',
+    description: 'Głosy jako świeże subagenty; zdania odrębne Skeptica jawne; #6 dało ChunkErrorBoundary.'
+  },
+  {
+    skill: 'tdd-workflow',
+    session: 4,
+    uses: 2,
+    evidence: ['src/data/session4.test.ts', 'src/components/ChunkErrorBoundary.test.tsx'],
+    pattern: /terminy cytowane z treści artykułu|białego ekranu/,
+    artifact: 'src/data/session4.test.ts (22 testy, RED 13 → GREEN) + ChunkErrorBoundary.test.tsx (RED → GREEN)',
+    description: 'Niezmienniki partii 4 przed treścią; test kluczy prototypu (RED) przed poprawką przekierowań.'
+  },
+  {
+    skill: 'unslop-anything',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/UNSLOP.md'],
+    pattern: /Sesja 4[\s\S]*0 findings/,
+    artifact: 'docs/UNSLOP.md — review sesji 4',
+    description: 'detect.js 0 w 55 plikach; audit:unslop 0 po poprawce; nawigacja 360 px jako otwarty problem.'
+  },
+  {
+    skill: 'accessibility',
+    session: 4,
+    uses: 1,
+    evidence: ['e2e/session4.spec.ts', 'src/styles.css'],
+    pattern: /AxeBuilder|catalog-group summary/,
+    artifact: 'e2e/session4.spec.ts — 5 nowych stron axe (razem 18), summary 46 px, fokus',
+    description: 'WCAG 2.2 AA: details/summary z klawiatury, cel ≥24 px, kontrast etykiety, aria-describedby dla select.'
+  },
+  {
+    skill: 'security-review',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/THREAT_MODEL.md', 'src/data/template-redirects.ts'],
+    pattern: /T13\.[\s\S]*T14\.|Object\.hasOwn/,
+    artifact: 'docs/THREAT_MODEL.md — T13 (klucze prototypu), T14 (parametr przeglad, isap-diff)',
+    description: 'Naprawa przekierowania /wzory/constructor; biała lista parametru; npm audit 0.'
+  },
+  {
+    skill: 'verification-loop',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/VERIFICATION.md'],
+    pattern: /sesja 4[\s\S]*Build: PASS/,
+    artifact: 'docs/VERIFICATION.md — sesja 4',
+    description: 'Build, typy, 98/98, E2E 40/40, axe 18, security grep, coverage nie zmierzone (jawnie).'
+  },
+  {
+    skill: 'built-in-browser',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/VERIFICATION.md'],
+    pattern: /sesja 4[\s\S]*360×780[\s\S]*768×1024[\s\S]*1440×900/,
+    artifact: 'docs/VERIFICATION.md — Browser (sesja 4)',
+    description: 'Katalog, wzór, procedura przy 360/768/1440; konsola bez błędów; test klawiatury summary.'
+  },
+  {
+    skill: 'documentation',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/REPORT.md', 'README.md'],
+    pattern: /Sesja 4 \(2026-12-05\) — przed i po|54 przewodniki/,
+    artifact: 'README, REPORT §7, CONTENT_AUDIT §8, VERIFICATION — liczby z generatora',
+    description: 'n/200 przed/po z naprawionego generatora pokrycia; luki i propozycja nawigacji.'
+  },
+  {
+    skill: 'agent-self-evaluation',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/SELF_EVALUATION.md'],
+    pattern: /sesja 4[\s\S]*Ogółem: 3,8/,
+    artifact: 'docs/SELF_EVALUATION.md — sesja 4, ogółem 3,8',
+    description: '5 osi z dowodami; trzy poprawki według wpływu.'
+  },
+  {
+    skill: 'growth-log',
+    session: 4,
+    uses: 1,
+    evidence: ['docs/GROWTH_LOG.md'],
+    pattern: /Sesja 4[\s\S]*Wpis 7[\s\S]*Wpis 8[\s\S]*Wpis 9/,
+    artifact: 'docs/GROWTH_LOG.md — wpisy 7–10 + przykład dopisany do wpisu 4',
+    description: 'Ciche zamiany (CRLF), obiekt jako mapa (prototyp), diff względem obciętej kopii.'
   }
 ];
 
@@ -103,7 +194,7 @@ for (const entry of ENTRIES) {
   const existsOk = checks.every((c) => c.exists);
   const patternOk = checks.some((c) => c.patternFound);
   const status = existsOk && patternOk ? 'applied' : 'failed';
-  results.push({ ...entry, checks, status });
+  results.push({ ...entry, pattern: String(entry.pattern), checks, status });
 }
 
 const applied = results.filter((r) => r.status === 'applied');
@@ -113,17 +204,18 @@ const payload = {
   note: 'Zaliczono wyłącznie skille przeczytane i zastosowane. Nie deklarujemy 50 użytych skilli; to byłoby fałszywe. Pełna lista dostępnych skilli jest w środowisku, nie w tym audycie.',
   summary: {
     requested: 50,
-    uniqueApplied: applied.length,
+    uniqueApplied: new Set(applied.map((r) => r.skill)).size,
+    entries: applied.length,
     totalUses: applied.reduce((s, r) => s + r.uses, 0),
     failed: failed.length,
-    gap: Math.max(0, 50 - applied.length)
+    gap: Math.max(0, 50 - new Set(applied.map((r) => r.skill)).size)
   },
   skills: results
 };
 
 writeFileSync(path.join(ROOT, 'docs', 'SKILL_AUDIT.json'), JSON.stringify(payload, null, 2), 'utf8');
-console.log(`SKILL_AUDIT: ${applied.length}/${ENTRIES.length} applied, ${failed.length} failed, gap do 50: ${payload.summary.gap}`);
+console.log(`SKILL_AUDIT: ${applied.length}/${ENTRIES.length} wpisów applied (${payload.summary.uniqueApplied} unikalnych skilli), ${failed.length} failed, gap do 50: ${payload.summary.gap}`);
 if (failed.length) {
-  for (const f of failed) console.error(`  x ${f.skill}: ${f.checks.filter((c) => !c.ok).map((c) => `${c.file} (${c.error})`).join(', ')}`);
+  for (const f of failed) console.error(`  x ${f.skill}: ${f.checks.filter((c) => !c.patternFound).map((c) => `${c.file} (${c.error})`).join(', ')}`);
   process.exit(1);
 }

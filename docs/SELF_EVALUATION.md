@@ -49,3 +49,26 @@ Ocena względem zlecenia sesji: katalog z filtrami, nawigacja, strona główna, 
 ## Self-check
 
 Czy użytkownik zgodzi się z oceną? Raczej tak. Liczby są sprawdzalne w UI i w testach. Najbardziej sporna jest ocena Completeness 4: użytkownik chciał „200 na akt”, a ten cel osiągnięto w około 3%. Ocena 4 dotyczy zakresu sesji, nie celu programu. Cel programu jest raportowany osobno jako luka.
+
+---
+
+# Samoocena — sesja 4 (2026-12-05)
+
+Skill `agent-self-evaluation`. Ocena wyniku wobec zadań 1–6 właściciela.
+
+| Oś | Ocena | Dowód |
+| --- | ---: | --- |
+| Trafność | 4 | 10 terminów partii 4 testowo porównanych z treścią artykułów w korpusie; 0 kwot; KKS pominięty. Wada: przy rozdzielności majątkowej i uchyleniu uchwały właściwości sądu nie dało się ustalić z cytowanych artykułów — napisano „sprawdź w KPC”. Pierwszy wynik generatora pokrycia (KC 3/200) był błędny; wykryty i poprawiony przed raportem. |
+| Kompletność | 4 | Zadania 1–6 wykonane: 11 scaleń z przekierowaniami i testem unikalności, 25 wzorów + 9 procedur, etykieta i filtr przeglądu, data korpusu + `isap:diff`, katalog grupowany + propozycja nawigacji, chunk 769 → 38,5 kB (wersja 13,5 kB wycofana po diagnozie zawieszeń E2E). Braki: pokrycie kodu niezmierzone (brak zależności), czynny żal pominięty z powodu braku KKS. |
+| Jasność | 4 | Liczby przed/po w `docs/REPORT.md` §7 pochodzą z generatora; luki wymienione z przyczyną. Raport ISAP ma sekcję „Jak czytać”. Wada: dokumentacja rozrasta się w wielu plikach (REPORT, VERIFICATION, CONTENT_AUDIT powtarzają część liczb). |
+| Wykonalność | 4 | Właściciel ma gotowe polecenia (`npm run isap:diff`, `npm run coverage`), konkretne warunki bety (Council #6) i propozycję nawigacji do decyzji. Brakuje gotowej listy 10–15 wzorów do przeglądu prawnika — zostawione właścicielowi. |
+| Zwięzłość | 3 | Część edycji robiłem skryptami zamiany, z których kilka nie trafiło (CRLF) i wymagało ponowienia; pierwsza wersja katalogu zostawiła martwy blok JSX, usunięty przed testami. Dokumenty sesji są długie. |
+
+**Ogółem: 3,8.**
+
+**Najważniejsze poprawki (wg wpływu):**
+1. Sprawdzić nowelizacje KSH i Ordynacji datowane po dacie stanu dla artykułów cytowanych w partii 4 — to jedyna znana droga do błędnego cytatu w nowych wzorach.
+2. Naprawić parser `fetch-corpus.mjs` dla KRO art. 5–40 i usunąć limit 400 powiązań (po decyzji o odświeżeniu korpusu).
+3. Dodać `@vitest/coverage-v8` (za zgodą) i zmierzyć pokrycie.
+
+**Czy właściciel zgodziłby się z oceną?** Prawdopodobnie obniżyłby „Kompletność”, bo partia ma 25 wzorów zamiast górnej granicy 30 — to świadomy wybór Council #5, opisany w `docs/COUNCIL.md`.

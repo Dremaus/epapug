@@ -11,9 +11,11 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - **20 aktów** pobranych z API Sejmu (Konstytucja, kodeksy i wybrane ustawy),
 - **ok. 8 000 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
-- 45 przewodników proceduralnych (15 karnych, 10 administracyjnych, 6 cywilnych, 4 rodzinne, 4 z prawa pracy i ZUS),
-- 137 wzorów pism z podstawą prawną (43 karne, 30 administracyjnych, 21 z prawa pracy, 10 cywilnych, 6 rodzinnych),
-- katalog pism `/katalog-pism` z filtrami (kategoria, ryzyko, odbiorca, fraza) i licznikiem „wzory / 200” dla każdego aktu,
+- 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
+- 151 wzorów pism z podstawą prawną (43 karne, 24 administracyjne, 20 z prawa pracy, 19 cywilnych, 12 rodzinnych, 12 gospodarczych, 12 podatkowych, 4 konsumenckie, 4 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców,
+- przy każdym wzorze: status przeglądu prawnika (dziś 0 ze 151 przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
+- katalog pism `/katalog-pism` pogrupowany po kategorii, z filtrami (kategoria, ryzyko, odbiorca, przegląd prawnika, fraza) i licznikiem „wzory / 200” dla każdego aktu,
+- raport różnic korpus ↔ ISAP (`npm run isap:diff` → `docs/ISAP_DIFF.md`; tylko raport, korpus się nie zmienia),
 - 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
 - kalkulator terminów,
 - zaszyfrowany lokalny notes spraw,
@@ -32,6 +34,8 @@ npm run corpus     # pobiera teksty jednolite z api.sejm.gov.pl/eli
 npm run dev        # http://localhost:5173
 npm test           # testy jednostkowe + integralność korpusu
 npm run build      # produkcyjny build
+npm run isap:diff  # raport: czy ISAP ma nowsze teksty lub nowelizacje (bez zmiany korpusu)
+npm run coverage   # docs/TEMPLATE_COVERAGE.md — liczby z danych, w tym n/200 na akt
 ```
 
 `npm run corpus` wymaga dostępu do internetu. Jeśli `pdftotext` nie jest dostępny, instalacja korpusu zakończy się błędem — aplikacja nie publikuje niezweryfikowanych tekstów.
@@ -45,7 +49,9 @@ npm run build      # produkcyjny build
 - **Terminy**: `src/lib/deadlines.ts` — KPA/KC, święta, przesunięcia.
 - **Szyfrowanie**: `src/lib/crypto.ts` — AES-256-GCM + PBKDF2-SHA256.
 - **Wzory**: `src/data/templates.ts` — deterministyczne, bez LLM w klauzulach.
-- **Partie treści sesji 3**: `src/data/templates/criminal-s3.ts`, `src/data/templates/family-civil.ts`, `src/data/guides/session3.ts`. Wspólna struktura pisma: `buildTemplate` w `src/data/template-helpers.ts`.
+- **Partie treści**: sesja 3 — `src/data/templates/criminal-s3.ts`, `src/data/templates/family-civil.ts`, `src/data/guides/session3.ts`; sesja 4 — `src/data/templates/batch4.ts`, `src/data/guides/session4.ts`. Wspólna struktura pisma: `buildTemplate` w `src/data/template-helpers.ts`.
+- **Przekierowania i pochodzenie**: `src/data/template-redirects.ts` (stare id → następca), `src/data/corpus-state.ts` (data stanu korpusu przy wzorze), status przeglądu w `reviewStatus` (`src/data/catalog.ts`).
+- **Bundle**: `vite.config.ts` wydziela `data-templates`, `data-guides`, `vendor-react` i `vendor-docx`; główny plik ma ok. 39 kB (wcześniej 769 kB).
 - **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (6 kolekcji).
 
 ## Zasady prawne
@@ -69,6 +75,7 @@ npm run build      # produkcyjny build
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/) — decyzje architektoniczne
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
+- [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)
 
 ## Licencja i operator
 

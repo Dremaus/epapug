@@ -1,7 +1,12 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel } from 'docx';
 import { TEMPLATES } from '../data/templates';
+import { redirectTarget } from '../data/template-redirects';
+import { corpusStateFor, formatCorpusState, type CorpusState } from '../data/corpus-state';
+import { reviewStatus } from '../data/catalog';
+import { loadCorpusIndex } from '../lib/corpus';
+import TemplateProvenance from '../components/TemplateProvenance';
 import { relatedGuidesForTemplate, CATEGORY_DOMAIN } from '../data/relations';
 import { COLLECTIONS, collectionPath } from '../data/collections';
 import NextSteps from '../components/NextSteps';
@@ -26,6 +31,27 @@ export default function TemplateDetailPage() {
     return template.fields.filter((f) => f.required && !values[f.id]?.trim()).map((f) => f.label);
   }, [template, values]);
 
+  const [corpus, setCorpus] = useState<CorpusState | null>(null);
+  const [corpusError, setCorpusError] = useState('');
+
+  useEffect(() => {
+    if (!template) return;
+    let alive = true;
+    loadCorpusIndex()
+      .then((index) => {
+        if (alive) setCorpus(corpusStateFor(template, index.acts));
+      })
+      .catch((e: Error) => {
+        if (alive) setCorpusError(e.message);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [template]);
+
+  const redirectTo = redirectTarget(id);
+  if (redirectTo) return <Navigate replace to={`/wzory/${redirectTo}`} />;
+
   if (!template) {
     return (
       <div className="empty-state">
@@ -39,6 +65,7 @@ export default function TemplateDetailPage() {
   }
 
   const tpl = template;
+  const review = reviewStatus(tpl);
   const preview = tpl.body(values);
   const canExport = understood && missing.length === 0 && tpl.status === 'current';
 
@@ -83,7 +110,7 @@ export default function TemplateDetailPage() {
               new Paragraph({
                 children: [
                   new TextRun({
-                    text: `Wzór: ${tpl.id}, wersja ${tpl.version}, przegląd: ${tpl.lastReviewed}. Podstawa: ${tpl.legalBasis.map((c) => `${c.actShort} art. ${c.article}`).join(', ')}.`,
+                    text: `Wzór: ${tpl.id}, wersja ${tpl.version}, redakcja: ${tpl.lastReviewed}, przegląd prawnika: ${review}. Podstawa: ${tpl.legalBasis.map((c) => `${c.actShort} art. ${c.article}`).join(', ')}. Stan korpusu: ${corpus ? formatCorpusState(corpus) : 'nie wczytano — sprawdź w ISAP'}.`,
                     size: 18,
                     color: '555555'
                   })
@@ -157,6 +184,15 @@ export default function TemplateDetailPage() {
       <h1 style={{ marginTop: '0.6rem' }}>{template.title}</h1>
       <p className="lede">{template.description}</p>
 
+      <TemplateProvenance
+        review={review}
+        reviewer={template.review?.reviewer}
+        reviewedAt={template.review?.reviewedAt}
+        editedAt={template.lastReviewed}
+        corpus={corpus}
+        corpusError={corpusError}
+      />
+
       {template.risk === 'high' ? (
         <HighRiskBanner categories={['pismo wysokiego ryzyka — wymaga weryfikacji prawnika']} />
       ) : null}
@@ -201,7 +237,12 @@ export default function TemplateDetailPage() {
                     aria-describedby={`h-${field.id}`}
                   />
                 ) : field.type === 'select' ? (
-                  <select id={`f-${field.id}`} value={values[field.id] ?? ''} onChange={(e) => setField(field.id, e.target.value)}>
+                  <select
+                    id={`f-${field.id}`}
+                    value={values[field.id] ?? ''}
+                    onChange={(e) => setField(field.id, e.target.value)}
+                    aria-describedby={`h-${field.id}`}
+                  >
                     <option value="">— wybierz —</option>
                     {(field.options ?? []).map((o) => (
                       <option key={o} value={o}>

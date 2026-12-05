@@ -2,9 +2,19 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { TEMPLATES } from '../data/templates';
 import { COLLECTIONS, collectionPath } from '../data/collections';
-import { catalogCounts, filterCatalog, KNOWN_CATEGORIES, PROGRAM_TARGET_PER_ACT, RECENT_BATCH, templateAudience, type Audience } from '../data/catalog';
+import {
+  catalogCounts,
+  filterCatalog,
+  groupCatalog,
+  KNOWN_CATEGORIES,
+  PROGRAM_TARGET_PER_ACT,
+  RECENT_BATCH,
+  reviewStatus,
+  templateAudience,
+  type Audience
+} from '../data/catalog';
 import RiskBadge from '../components/RiskBadge';
-import type { RiskLevel } from '../lib/types';
+import type { LetterTemplate, ReviewStatus, RiskLevel } from '../lib/types';
 
 const RISK_LABEL: Record<RiskLevel, string> = { high: 'wysokie', elevated: 'wymaga weryfikacji', standard: 'standardowe' };
 const AUDIENCE_LABEL: Record<Audience, string> = { obywatel: 'obywatel', 'przedsiębiorca': 'przedsiębiorca', oba: 'obywatel i przedsiębiorca' };
@@ -14,6 +24,9 @@ export default function CatalogPage() {
   const category = params.get('kategoria') ?? 'all';
   const risk = (params.get('ryzyko') ?? 'all') as RiskLevel | 'all';
   const audience = (params.get('odbiorca') ?? 'all') as Audience | 'all';
+  const reviewParam = params.get('przeglad');
+  // biała lista: nieznana wartość parametru = brak filtra
+  const review: ReviewStatus | 'all' = reviewParam === 'przejrzany' || reviewParam === 'nieprzejrzany' ? reviewParam : 'all';
   const q = params.get('q') ?? '';
 
   function update(key: string, value: string) {
@@ -25,10 +38,12 @@ export default function CatalogPage() {
 
   const counts = useMemo(() => catalogCounts(TEMPLATES), []);
   const actName = useMemo(() => new Map(TEMPLATES.flatMap((t) => t.legalBasis.map((c) => [c.actSlug, c.actShort] as const))), []);
-  const results = useMemo(() => filterCatalog(TEMPLATES, { category, risk, audience, q }), [category, risk, audience, q]);
+  const results = useMemo(() => filterCatalog(TEMPLATES, { category, risk, audience, review, q }), [category, risk, audience, review, q]);
+  const groups = useMemo(() => groupCatalog(results), [results]);
+  const reviewed = useMemo(() => TEMPLATES.filter((t) => reviewStatus(t) === 'przejrzany').length, []);
   const categories = useMemo(() => [...new Set([...KNOWN_CATEGORIES, ...Object.keys(counts.byCategory)])].sort(), [counts]);
   const collectionFor = (cat: string) => COLLECTIONS.find((c) => c.templateCategories.includes(cat));
-  const filtered = category !== 'all' || risk !== 'all' || audience !== 'all' || q.trim() !== '';
+  const filtered = category !== 'all' || risk !== 'all' || audience !== 'all' || review !== 'all' || q.trim() !== '';
 
   return (
     <>
@@ -40,6 +55,10 @@ export default function CatalogPage() {
       <p className="lede">
         {counts.total} wzorów pism z podstawą prawną w korpusie. Filtruj według dziedziny, poziomu ryzyka i odbiorcy. Liczby
         pochodzą z danych aplikacji, nie z deklaracji.
+      </p>
+      <p className="small">
+        <strong>Przegląd prawnika: {reviewed} z {counts.total} wzorów.</strong> Pozostałe są wzorami redakcyjnymi bez zatwierdzenia przez
+        adwokata lub radcę prawnego. Przy każdym wzorze podajemy też datę stanu korpusu, z którego pochodzą przepisy.
       </p>
 
       <div className="stat-row" aria-label="Liczniki katalogu">
@@ -96,6 +115,14 @@ export default function CatalogPage() {
               <option value="przedsiębiorca">Przedsiębiorca</option>
             </select>
           </div>
+          <div className="field">
+            <label htmlFor="cat-review">Przegląd prawnika</label>
+            <select id="cat-review" value={review} onChange={(e) => update('przeglad', e.target.value)}>
+              <option value="all">Każdy status</option>
+              <option value="przejrzany">Przejrzane ({reviewed})</option>
+              <option value="nieprzejrzany">Nieprzejrzane ({counts.total - reviewed})</option>
+            </select>
+          </div>
           <div className="field field-wide">
             <label htmlFor="cat-q">Szukaj w katalogu</label>
             <input id="cat-q" type="search" value={q} onChange={(e) => update('q', e.target.value)} placeholder="np. zażalenie, alimenty, KPK 254" />
@@ -124,47 +151,32 @@ export default function CatalogPage() {
           )}
         </div>
       ) : (
-        <ul className="catalog-list" aria-label="Wzory pism">
-          {results.map((t) => {
-            const col = collectionFor(t.category);
-            return (
-              <li key={t.id} className="card catalog-item">
-                <div className="tag-row">
-                  <span className="tag tag-accent">{t.category}</span>
-                  <RiskBadge risk={t.risk} />
-                  <span className="tag">wersja {t.version}</span>
-                  <span className="tag">{AUDIENCE_LABEL[templateAudience(t)]}</span>
-                  {t.addedIn === RECENT_BATCH ? <span className="tag">nowy</span> : null}
-                </div>
-                <h2 className="catalog-title">
-                  <Link to={`/wzory/${t.id}`}>{t.title}</Link>
-                </h2>
-                <p className="small" style={{ color: 'var(--ink-soft)', margin: '0.2rem 0 0.5rem' }}>
-                  {t.description}
+        groups.map((g) => {
+          const headingId = `grupa-${g.category.toLowerCase()}`;
+          const col = collectionFor(g.category);
+          return (
+            <section key={g.category} className="catalog-group" aria-labelledby={headingId}>
+              <h2 id={headingId}>
+                {g.category} <span className="small muted">({g.items.length})</span>
+              </h2>
+              {col ? (
+                <p className="small" style={{ margin: 0 }}>
+                  Kolekcja: <Link to={collectionPath(col.id)}>{col.title}</Link>
                 </p>
-                <dl className="catalog-meta">
-                  <div>
-                    <dt>Organ</dt>
-                    <dd>{t.authority}</dd>
-                  </div>
-                  <div>
-                    <dt>Termin</dt>
-                    <dd>{t.deadline}</dd>
-                  </div>
-                  <div>
-                    <dt>Podstawa</dt>
-                    <dd>{t.legalBasis.map((c) => `${c.actShort} art. ${c.article}`).join(', ')}</dd>
-                  </div>
-                </dl>
-                {col ? (
-                  <p className="small" style={{ margin: '0.4rem 0 0' }}>
-                    Kolekcja: <Link to={collectionPath(col.id)}>{col.title}</Link>
-                  </p>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
+              ) : null}
+              <details open={filtered || groups.length === 1}>
+                <summary>
+                  Wzory: {g.category.toLowerCase()} ({g.items.length})
+                </summary>
+                <ul className="catalog-list" aria-label={`Wzory pism — ${g.category}`}>
+                  {g.items.map((t) => (
+                    <CatalogItem key={t.id} t={t} />
+                  ))}
+                </ul>
+              </details>
+            </section>
+          );
+        })
       )}
 
       <section aria-labelledby="catalog-coverage" className="card" style={{ marginTop: '2rem' }}>
@@ -202,5 +214,42 @@ export default function CatalogPage() {
         </p>
       </section>
     </>
+  );
+}
+
+function CatalogItem({ t }: { t: LetterTemplate }) {
+  const review = reviewStatus(t);
+  return (
+    <li className="card catalog-item">
+      <div className="tag-row">
+        <span className="tag tag-accent">{t.category}</span>
+        <RiskBadge risk={t.risk} />
+        <span className={review === 'przejrzany' ? 'tag tag-accent' : 'tag review-tag'}>
+          {review === 'przejrzany' ? 'przejrzany przez prawnika' : 'nieprzejrzany przez prawnika'}
+        </span>
+        <span className="tag">{AUDIENCE_LABEL[templateAudience(t)]}</span>
+        {t.addedIn === RECENT_BATCH ? <span className="tag">nowy</span> : null}
+      </div>
+      <h3 className="catalog-title">
+        <Link to={`/wzory/${t.id}`}>{t.title}</Link>
+      </h3>
+      <p className="small" style={{ color: 'var(--ink-soft)', margin: '0.2rem 0 0.5rem' }}>
+        {t.description}
+      </p>
+      <dl className="catalog-meta">
+        <div>
+          <dt>Organ</dt>
+          <dd>{t.authority}</dd>
+        </div>
+        <div>
+          <dt>Termin</dt>
+          <dd>{t.deadline}</dd>
+        </div>
+        <div>
+          <dt>Podstawa</dt>
+          <dd>{t.legalBasis.map((c) => `${c.actShort} art. ${c.article}`).join(', ')}</dd>
+        </div>
+      </dl>
+    </li>
   );
 }

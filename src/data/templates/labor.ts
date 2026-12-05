@@ -25,7 +25,7 @@ export const LABOR_TEMPLATES: LetterTemplate[] = [
     ],
     authority: 'Pracodawca',
     deadline: 'Okres wypowiedzenia wynika z art. 36 § 1 Kodeksu pracy i zależy od okresu zatrudnienia u danego pracodawcy. Oświadczenie powinno być złożone na piśmie (art. 30 § 3 Kodeksu pracy).',
-    risk: 'elevated',
+    risk: 'high',
     attachments: [
       'Kopia umowy o pracę',
       'Potwierdzenie doręczenia oświadczenia pracodawcy',

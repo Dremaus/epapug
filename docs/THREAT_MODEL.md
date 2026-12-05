@@ -86,6 +86,14 @@ Granice: przeglądarka ↔ API Sejmu (tylko odczyt), przeglądarka ↔ localStor
 - **Mitygacja:** pola są przetwarzane lokalnie, bez wysyłki. Watermark i ostrzeżenie wysokiego ryzyka są drukowane. Sprawy w „Moje sprawy” są szyfrowane hasłem (patrz T3). Aplikacja niczego nie składa automatycznie.
 - **Residual:** pliki pobrane na dysk są poza kontrolą aplikacji. Treści szczególnej kategorii (zdrowie, dzieci) wymagają oceny RODO u operatora przed produkcją.
 
+### T13. Przekierowania starych identyfikatorów wzorów (sesja 4)
+
+Zagrożenie: `/wzory/constructor` lub `/wzory/__proto__` trafiały w klucze prototypu obiektu `TEMPLATE_REDIRECTS` i dawały przekierowanie na nieistniejący adres. Mitygacja: `redirectTarget()` sprawdza wyłącznie własne klucze (`Object.hasOwn`); test w `src/data/session4.test.ts`. Cele przekierowań są stałymi w kodzie — brak open redirect.
+
+### T14. Parametr `przeglad` w katalogu i raport ISAP (sesja 4)
+
+Parametr URL `przeglad` przechodzi przez białą listę (`przejrzany`, `nieprzejrzany`); inna wartość = brak filtra. Status „przejrzany” bez recenzenta i daty rzuca błąd zamiast udawać przegląd. Skrypt `scripts/isap-diff.mjs` wykonuje tylko żądania GET do `api.sejm.gov.pl` z ogólnym User-Agent, zapisuje wyłącznie `docs/ISAP_DIFF.*` i nigdy nie modyfikuje `public/corpus`.
+
 ## 4. Założenia i poza zakresem
 
 - Brak kont, haseł serwerowych, płatności i e-maili.

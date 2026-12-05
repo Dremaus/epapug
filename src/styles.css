@@ -573,3 +573,17 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .catalog-list { grid-template-columns: 1fr; }
   .catalog-meta div { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Sesja 4: pochodzenie wzoru i katalog grupowany */
+.provenance { margin: 1rem 0; }
+.provenance h2 { font-size: 1.05rem; margin: 0 0 0.6rem; font-family: var(--sans); }
+.provenance .catalog-meta div { grid-template-columns: 9.5rem 1fr; }
+.provenance-list { margin: 0; padding-left: 1.1rem; }
+.review-tag { border-style: dashed; color: var(--ink-soft); }
+.catalog-group { margin-top: 1.4rem; }
+.catalog-group > h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+.catalog-group summary { cursor: pointer; font-weight: 600; padding: 0.55rem 0; min-height: 44px; display: flex; align-items: center; }
+.catalog-group summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .provenance .catalog-meta div { grid-template-columns: 1fr; gap: 0; }
+}

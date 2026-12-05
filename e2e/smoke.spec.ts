@@ -56,6 +56,7 @@ test.describe('ePapug — przepływy krytyczne', () => {
   test('wzór high-risk wymaga zgody i nie ma auto-send', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/wzory/wypowiedzenie-praca');
+    await expect(page).toHaveURL(/\/wzory\/praca-wypowiedzenie-pracownika$/);
     await expect(page.getByRole('heading', { level: 1, name: /Wypowiedzenie umowy o pracę/i })).toBeVisible();
     await expect(page.getByText(/WZÓR — WYMAGA WERYFIKACJI PRAWNIKA/).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Eksport DOCX' })).toBeDisabled();
@@ -65,7 +66,8 @@ test.describe('ePapug — przepływy krytyczne', () => {
     await page.locator('#f-pracodawca').fill('Testowa Sp. z o.o., ul. Firmowa 2, 00-002 Warszawa');
     await page.locator('#f-stanowisko').fill('Specjalista');
     await page.locator('#f-dataZawarcia').fill('2024-01-01');
-    await page.locator('#f-okres').fill('1 miesiąc');
+    await page.locator('#f-rodzajUmowy').selectOption('na czas nieokreślony');
+    await page.locator('#f-okresWypowiedzenia').fill('1 miesiąc');
     await page.locator('#f-miejscowosc').fill('Warszawa');
     await page.locator('#f-data').fill('2026-12-05');
     await page.locator('#f-podpis').fill('Jan Testowy');
@@ -118,7 +120,7 @@ test.describe('dostępność WCAG 2.2 AA', () => {
     ['wyszukiwanie', '/szukaj?q=reklamacja'],
     ['akt', '/akty/kpa'],
     ['procedura', '/procedury/odwolanie-decyzja-administracyjna'],
-    ['wzór', '/wzory/reklamacja-konsumencka'],
+    ['wzór', '/wzory/kons-reklamacja-7a'],
     ['sprawy karne', '/sprawy-karne'],
     ['terminy', '/terminy']
   ] as const) {

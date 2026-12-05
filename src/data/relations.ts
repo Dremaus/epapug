@@ -24,18 +24,18 @@ export const CATEGORY_DOMAIN: Record<string, string> = Object.fromEntries(
  * Utrzymywane tu, a nie w danych, żeby nie przepisywać zweryfikowanych plików procedur.
  */
 const LEGACY_LINKS: Record<string, string[]> = {
-  'odwolanie-decyzja-administracyjna': ['odwolanie-decyzja', 'adm-odwolanie-od-decyzji'],
-  'zazalenie-postanowienie': ['zazalenie-postanowienie', 'adm-zazalenie-na-postanowienie'],
-  'przywrocenie-terminu': ['przywrocenie-terminu', 'adm-przywrocenie-terminu'],
-  'ponaglenie-bezczynnosc': ['ponaglenie', 'adm-ponaglenie'],
-  'informacja-publiczna': ['wniosek-informacja-publiczna', 'adm-wniosek-o-informacje-publiczna', 'adm-odwolanie-odmowa-informacji'],
-  'zaswiadczenie-kpa': ['wniosek-zaswiadczenie', 'adm-wniosek-o-zaswiadczenie'],
-  'reklamacja-konsumencka': ['reklamacja-konsumencka', 'kons-reklamacja-7a', 'kons-naprawa-wymiana'],
-  'odstapienie-umowa-odleglosc': ['odstapienie-umowy', 'kons-odstapienie-27'],
-  'rozwiazanie-umowy-o-prace': ['wypowiedzenie-praca', 'praca-odwolanie-wypowiedzenie'],
+  'odwolanie-decyzja-administracyjna': ['adm-odwolanie-od-decyzji'],
+  'zazalenie-postanowienie': ['adm-zazalenie-na-postanowienie'],
+  'przywrocenie-terminu': ['adm-przywrocenie-terminu'],
+  'ponaglenie-bezczynnosc': ['adm-ponaglenie'],
+  'informacja-publiczna': ['adm-wniosek-o-informacje-publiczna', 'adm-odwolanie-odmowa-informacji'],
+  'zaswiadczenie-kpa': ['adm-wniosek-o-zaswiadczenie'],
+  'reklamacja-konsumencka': ['kons-reklamacja-7a', 'kons-naprawa-wymiana'],
+  'odstapienie-umowa-odleglosc': ['kons-odstapienie-27'],
+  'rozwiazanie-umowy-o-prace': ['praca-wypowiedzenie-pracownika', 'praca-odwolanie-wypowiedzenie'],
   'wypowiedzenie-najmu': ['wypowiedzenie-najmu'],
-  'rodo-wniosek-dostep': ['wniosek-rodo', 'rodo-dostep-15', 'rodo-skarga-77'],
-  'wniosek-interpretacja-podatkowa': ['wniosek-interpretacja', 'pod-interpretacja-14b'],
+  'rodo-wniosek-dostep': ['rodo-dostep-15', 'rodo-skarga-77'],
+  'wniosek-interpretacja-podatkowa': ['pod-interpretacja-14b'],
   'rejestracja-dzialalnosci': ['biz-ceidg-wniosek'],
   'powolanie-spolki-z-ograniczona-odpowiedzialnoscia': ['biz-spolka-zoo-rejestracja'],
   'zawiadomienie-o-przestepstwie': ['zawiadomienie-o-przestepstwie'],
@@ -105,6 +105,18 @@ const LAWYER_QUESTIONS: Record<string, string[]> = {
     'Jakich roszczeń mogę dochodzić: przywrócenie, odszkodowanie, wynagrodzenie?',
     'Jakie dokumenty i świadków mam na potwierdzenie faktów?',
     'Czy warto równolegle zgłosić sprawę do PIP?'
+  ],
+  gospodarcze: [
+    'Czy umowa spółki zmienia zasady wynikające z KSH w mojej sprawie?',
+    'Jaki termin biegnie i od jakiego zdarzenia (doręczenie, wiadomość o uchwale, wszczęcie kontroli)?',
+    'Który sąd jest właściwy: sąd rejestrowy czy sąd gospodarczy?',
+    'Jakie skutki podatkowe i w ZUS ma ta czynność?'
+  ],
+  podatkowe: [
+    'Czy postanowienie lub decyzja podlega zaskarżeniu i w jakim terminie?',
+    'Czy w mojej sprawie toczy się postępowanie podatkowe lub kontrola, która ogranicza korektę?',
+    'Czy grozi mi odpowiedzialność karna skarbowa i czy rozważyć czynny żal (poza korpusem ePapug)?',
+    'Czy warto ustanowić pełnomocnika — doradcę podatkowego lub adwokata?'
   ],
   default: [
     'Czy ten wzór pasuje do mojego stanu faktycznego?',
