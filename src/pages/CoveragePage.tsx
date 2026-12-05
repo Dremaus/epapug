@@ -130,12 +130,13 @@ export default function CoveragePage() {
         </p>
         <div className="table-wrap">
           <table className="meta-table">
+            <caption className="sr-only">Wzory cytujące akt i pokrycie celu 200 na akt</caption>
             <thead>
               <tr>
-                <th>Akt</th>
-                <th>Wzory</th>
-                <th>Cel</th>
-                <th>Pokrycie</th>
+                <th scope="col">Akt</th>
+                <th scope="col">Wzory</th>
+                <th scope="col">Cel</th>
+                <th scope="col">Pokrycie</th>
               </tr>
             </thead>
             <tbody>
@@ -143,7 +144,7 @@ export default function CoveragePage() {
                 const percent = Math.min(100, (count / PROGRAM_TARGET_PER_ACT) * 100);
                 return (
                   <tr key={slug}>
-                    <th>
+                    <th scope="row">
                       {ACT_LABELS[slug] ?? slug} <span className="mono small">({slug})</span>
                     </th>
                     <td>{count}</td>

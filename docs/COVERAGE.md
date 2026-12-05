@@ -26,7 +26,7 @@ Wszystkie 24 aktów w korpusie ma poziom `structured`. Nie oznacza to kompletno�
 - **Wersje historyczne** — brak; tylko tekst jednolity i metadane nowelizacji.
 - **Prawo miejscowe** — brak.
 - **Wszystkie rozporządzenia wykonawcze** — brak; tylko metadane w rekordach.
-- **Wzory urzędowe** — 0 oficjalnych formularzy; 151 wzorów redakcyjnych. Nie kopiujemy formularzy urzędowych.
+- **Wzory urzędowe** — 0 oficjalnych formularzy; wzory redakcyjne (liczba w `docs/TEMPLATE_COVERAGE.md`). Nie kopiujemy formularzy urzędowych.
 - **Orzecznictwo i doktryna** — rejestr źródłowy, bez pełnych tekstów.
 
 ## Kompletność — jawnie

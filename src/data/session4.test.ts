@@ -61,7 +61,21 @@ describe('sesja 4 — scalenie duplikatów', () => {
     'cyw-pozew-o-zaplate ~ cyw5-kc-pozew-czynsz-najmu':
       'pozew o zapłatę czynszu najmu to roszczenie z konkretnej umowy najmu, nie ogólny pozew o zapłatę',
     'karne-wniosek-przesluchanie-swiadka ~ karne5-kpk-swiadek-na-odleglosc':
-      'przesłuchanie świadka na odległość to odrębny tryb z art. 177 § 1a KPK, nie ogólny wniosek o przesłuchanie'
+      'przesłuchanie świadka na odległość to odrębny tryb z art. 177 § 1a KPK, nie ogólny wniosek o przesłuchanie',
+    'karne-wniosek-przesluchanie-swiadka ~ karne6-kpk-przesluchanie-z-bieglym-psychologiem':
+      'przesłuchanie z udziałem biegłego psychologa to odrębny tryb z art. 192–193 KPK',
+    'cyw-pozew-o-zaplate ~ cyw6-kc-pozew-odsetki':
+      'pozew o odsetki za opóźnienie to odrębne roszczenie z art. 481–482 KC, nie ogólny pozew o zapłatę',
+    'adm-wniosek-o-zaswiadczenie ~ pub6-kw-zaswiadczenie-glosowanie':
+      'zaświadczenie o prawie do głosowania to dokument wyborczy z art. 32 Kodeksu wyborczego, nie zaświadczenie z KPA',
+    'adm-wznowienie-postepowania ~ adm6-kpa-wniosek-wznowienie-tk':
+      'wznowienie na skutek orzeczenia TK to odrębna przesłanka z art. 145a KPA',
+    'adm-wniosek-o-zawieszenie-postepowania ~ adm6-kpa-wniosek-zawieszenie-zagadnienie-wstepne':
+      'zawieszenie z powodu zagadnienia wstępnego to odrębna przesłanka z art. 97 § 1 pkt 4 KPA',
+    'adm-wniosek-o-umorzenie-postepowania ~ adm6-kpa-wniosek-umorzenie-odwolawcze':
+      'umorzenie postępowania odwoławczego po cofnięciu odwołania to odrębny tryb z art. 137–138 KPA',
+    'karne5-kk-nadzwyczajne-zlagodzenie-kary ~ karne6-kw-nadzwyczajne-zlagodzenie':
+      'nadzwyczajne złagodzenie kary w Kodeksie wykroczeń (art. 39 KW) to inny akt niż KK art. 60'
   };
 
   it('unikalność czynności: w kategorii żaden tytuł nie zawiera innego tytułu', () => {
@@ -84,8 +98,8 @@ describe('sesja 4 — scalenie duplikatów', () => {
 });
 
 describe('sesja 4 — partia 4 wzorów', () => {
-  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 5', () => {
-    expect(RECENT_BATCH).toBe('2026-12-05-s5');
+  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 6', () => {
+    expect(RECENT_BATCH).toBe('2026-12-05-s6');
     expect(NEW.length).toBeGreaterThanOrEqual(20);
     expect(NEW.length).toBeLessThanOrEqual(30);
   });

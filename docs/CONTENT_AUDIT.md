@@ -82,7 +82,7 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 
 | Element | Po rozbudowie |
 | --- | ---: |
-| Wzory pism | **275** |
+| Wzory pism | **395** |
 | Procedury | **54** |
 | Wzory karne | **43** |
 | Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
@@ -93,10 +93,10 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Komentarze: tylko zakres publikacji | **163** |
 | Komentarze: brak źródła eksperckiego | **9 491** |
 | Komentarze: brak jakiegokolwiek (open + ekspert) | **29** (open) |
-| Testy | 157/157 |
+| Testy | 163/163 |
 | E2E | 57/57, axe 0 |
 
-To wciąż **nie** 200 na akt. 275 wzorów to ok. 5,7% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 395 wzorów to ok. 8,2% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
 ## 7. Sesja 3 — partie treści (2026-12-05)
 
@@ -175,4 +175,27 @@ Dodano **124 wzory** w 11 plikach `src/data/templates/batch5-*.ts`. Stan: **275 
 
 **Bramki:** Vitest **157/157**, E2E **57/57**, build PASS, axe 0, unslop 0. Graf po dodaniu `podstawa_wzoru` ma **2 228 węzłów i 5 883 krawędzi**. `data-templates` rozdzielono na `data-templates` (422,73 kB) i `data-templates-batch5` (324,84 kB), żeby nie przekraczać progu 500 kB.
 
-**Luka:** 0 z 275 wzorów ma przegląd prawnika. To nadal demo, nie produkt gotowy do publikacji.
+**Luka:** 0 z 395 wzorów ma przegląd prawnika. To nadal demo, nie produkt gotowy do publikacji.
+
+## 11. Sesja 8 — partia 6 wzorów (2026-12-05)
+
+Dodano **120 wzorów** w 10 plikach `batch6-*.ts`. Stan: **395 wzorów** (8,2% celu 4 800 dla 24 aktów; 9,9% celu 4 000 dla 20 aktów).
+
+| Kategoria | Wzory |
+| --- | ---: |
+| Karne | 88 |
+| Cywilne | 71 |
+| Administracja | 64 |
+| Praca | 44 |
+| Podatki | 43 |
+| Gospodarcze | 38 |
+| Rodzinne | 36 |
+| RODO | 6 |
+| Konsument | 4 |
+| Najem | 1 |
+
+**Zasady:** każda cytacja sprawdzona względem korpusu; 0 duplikatów ID i tytułów; 6–12 pól; min. 4 checklisty; min. 1 załącznik; brak kwot; terminy z artykułu albo „sprawdź”; wzory rodzinne wysokiego ryzyka.
+
+**Bramki:** Vitest **163/163**, E2E **57/57**, build PASS, axe 0, unslop 0. Graf: **2 348 węzłów, 6 260 krawędzi**. Chunki: `data-templates` 422,92 kB, `data-templates-batch5` 324,84 kB, `data-templates-batch6` 342,06 kB — każdy poniżej 500 kB.
+
+**Luka:** 0/395 po przeglądzie prawnym. Kolejka: `docs/REVIEW_QUEUE.md` (138 wysokiego ryzyka).
