@@ -13,7 +13,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
 | Testy jednostkowe/integralności | Vitest | 98/98 |
-| Testy E2E | Playwright/Chromium | 46/46 |
+| Testy E2E | Playwright/Chromium | 48/48 |
 | Axe WCAG 2.2 AA | 19 widoków | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
@@ -53,7 +53,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Brak LLM w ustalaniu przepisów | **SPEŁNIONE** |
 | Wersjonowanie aktów i przepisy przejściowe | **CZĘŚCIOWO** — `validFrom`, nowelizacje; brak historii |
 | Wysokie ryzyko: banner, 112, prawnik | **SPEŁNIONE** |
-| E2E Chromium | **SPEŁNIONE** — 46/46 |
+| E2E Chromium | **SPEŁNIONE** — 48/48 |
 | A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 19 widokach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
@@ -121,7 +121,7 @@ Liczby „po” z generatora (`npm run coverage` → `docs/TEMPLATE_COVERAGE.md`
 | Przekierowania starych id | 0 | 11 |
 | Wzory z etykietą przeglądu i datą stanu korpusu | 0 | 151 (przejrzane: 0) |
 | Testy Vitest | 71 | 98 |
-| Testy E2E | 31 | 46 |
+| Testy E2E | 31 | 48 |
 | Strony z axe (0 naruszeń) | 13 | 19 |
 | Główny chunk JS | 769 kB | 38,5 kB (dane i vendor w osobnych chunkach: data-templates 425 kB, data-guides 94 kB, vendor-react 262 kB, vendor-docx 171 kB — ten ostatni tylko na stronie wzoru) |
 
@@ -177,7 +177,7 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 - Właściwość sądu przy rozdzielności majątkowej i uchyleniu uchwały — „sprawdź w KPC”, bo nie da się jej jednoznacznie wyprowadzić z cytowanych artykułów.
 - Pokrycie kodu testami nie zmierzone (brak `@vitest/coverage-v8`; nie dodano zależności bez zgody).
 - Mechanizm zawieszania leniwego chunka na pierwszym ekranie (Chromium + `vite preview` na Windows) nie jest w pełni wyjaśniony: serwer odpowiada w ~10 ms na `curl`, a hipoteza service workera została obalona eksperymentem. Obejście: strona główna w głównym pliku; inne trasy pozostają leniwe, a `ChunkErrorBoundary` pokazuje komunikat, jeśli chunk się nie wczyta.
-- Strona `/akty` przy 360 px wychodzi poza ekran o ok. 41 px (karty aktów z tabelą metadanych). To wcześniejszy problem, znaleziony przy weryfikacji nawigacji; nie poprawiony w tej sesji.
+- ~~Przewijanie w poziomie na telefonach~~ — poprawione po zgodzie właściciela: `/akty` (+41 px, niełamliwy adres ELI w tabeli), `/akty/kpa` (+504 px, sklejone ciągi tekstu z PDF), `/szukaj` (+64 px, `flex-wrap` w filtrach kolumnowych), a przy 320 px pasek nawigacji (+18 px). Test `e2e/mobile-overflow.spec.ts` sprawdza 15 stron przy 320 i 360 px.
 
 ## 8. Jak uruchomić
 

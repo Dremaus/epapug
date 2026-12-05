@@ -58,6 +58,8 @@ Skill `verification-loop`. Polecenia uruchomione w tej sesji przed commitem.
 
 - **Nawigacja „Więcej” (po zgodzie właściciela): PASS**. `e2e/nav-mobile.spec.ts`: RED 5/6 przed implementacją (test desktopu zielony od początku jako strażnik), potem 6/6; całość E2E 46/46. Przeglądarka: 360 px — nav 44 px, panel menu w granicach ekranu (156–348 px); 599 px — menu widoczne zamiast 5 linków; 600 i 768 px — 9 linków jak wcześniej; konsola w nowej karcie bez błędów. Znalezisko poboczne: `/akty` przy 360 px przewija się w poziomie o ok. 41 px przez karty aktów (problem sprzed tej zmiany).
 
+- **Przewijanie w poziomie (po zgodzie właściciela): PASS**. Nowy `e2e/mobile-overflow.spec.ts` (15 stron × 320 i 360 px). RED: przy 360 px `/akty` +41, `/akty/kpa` +504, `/szukaj` +64; przy 320 px wszystkie strony +18 (pasek nawigacji). Przyczyny i poprawki CSS: `overflow-wrap` w tabeli metadanych i `.mono`; `overflow-wrap: break-word` dla treści strony (sklejone słowa z PDF); `minmax(0, 1fr)` w siatkach; `flex-wrap: nowrap` w kolumnowych filtrach; mniejsza czcionka i odstęp nawigacji poniżej 360 px. GREEN: 2/2, całość E2E 48/48; przeglądarka 320 px — 0 px przewijania, nav 44 px, konsola czysta.
+
 ## Czego nie zweryfikowano (sesja 4)
 
 - Prawnej trafności 25 nowych wzorów i 9 procedur poza 10 terminami porównanymi z treścią artykułów.

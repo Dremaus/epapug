@@ -150,6 +150,8 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
   max-width: 1180px;
   margin: 0 auto;
   padding: 2.2rem 1.25rem 4rem;
+  /* tekst z PDF bywa sklejony w bardzo długie ciągi bez spacji — łam je, zamiast poszerzać stronę */
+  overflow-wrap: break-word;
 }
 .page-narrow { max-width: 860px; }
 .page-reading { max-width: 760px; }
@@ -181,7 +183,7 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 .lede { font-family: var(--serif); font-size: clamp(1.12rem, 1.7vw, 1.32rem); line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
 .muted { color: var(--muted); }
 .small { font-size: 0.83rem; }
-.mono { font-family: var(--mono); font-size: 0.84rem; }
+.mono { font-family: var(--mono); font-size: 0.84rem; overflow-wrap: anywhere; }
 
 .btn {
   display: inline-flex;
@@ -289,7 +291,7 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 .meta-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 .meta-table th, .meta-table td { text-align: left; vertical-align: top; padding: 0.42rem 0.5rem; border-bottom: 1px solid var(--line); }
 .meta-table th { width: 34%; color: var(--muted); font-weight: 600; }
-.meta-table td { color: var(--ink-soft); }
+.meta-table td { color: var(--ink-soft); overflow-wrap: anywhere; }
 .meta-table tr:last-child th, .meta-table tr:last-child td { border-bottom: 0; }
 
 .result {
@@ -364,6 +366,8 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 .field { display: flex; flex-direction: column; gap: 0.22rem; min-width: 150px; }
 .field label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: none; color: var(--muted); }
 .field input, .field select, .field textarea {
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--sans);
   font-size: 0.9rem;
   color: var(--ink);
@@ -525,7 +529,7 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .header-inner { flex-wrap: wrap; gap: 0.6rem; }
   .main-nav { margin-left: 0; width: 100%; gap: 0.9rem; overflow-x: auto; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .act-layout { grid-template-columns: 1fr; }
+  .act-layout { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 1rem; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
@@ -533,12 +537,13 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .page { padding: 1.4rem 1rem 3rem; }
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .searchbar { flex-direction: column; }
   .searchbar .btn { width: 100%; }
   .footer-inner { grid-template-columns: 1fr; }
-  .filters { flex-direction: column; align-items: stretch; }
-  .field { min-width: 0; }
+  /* nowrap: w wieloliniowym flexie kolumnowym linia przyjmuje szerokość najszerszego pola (np. select z długą nazwą aktu) */
+  .filters { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .field, .field-wide { min-width: 0; }
   .stat-row { gap: 1rem; }
   .stat { min-width: 45%; }
   .article-text { font-size: 1rem; }
@@ -623,7 +628,7 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 }
 .nav-more-panel a { padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 599px) {
-  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.65rem; }
+  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.5rem; }
   .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.875rem; }
   .main-nav > a.nav-secondary { display: none; }
   .nav-more { display: block; margin-left: auto; }
@@ -638,4 +643,9 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+/* Bardzo wąskie telefony (< 360 px): ten sam zestaw linków, mniejsza czcionka i odstęp, żeby pasek mieścił się w jednym wierszu. */
+@media (max-width: 359px) {
+  .main-nav { gap: 0.4rem; }
+  .main-nav > a, .nav-more summary { font-size: 0.78rem; }
 }
