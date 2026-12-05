@@ -33,6 +33,20 @@ export function loadSources() {
   return loadJson<import('./types').SourcesFile>('/sources.json');
 }
 
+export function loadCommentaries() {
+  return loadJson<import('./types').CommentariesFile>('/commentaries.json');
+}
+
+export function loadOpenCommentary(slug: string) {
+  return loadJson<import('./types').OpenCommentaryActFile>(
+    `/open-commentary/${encodeURIComponent(slug)}.json`
+  );
+}
+
+export function loadOpenCommentaryIndex() {
+  return loadJson<import('./types').OpenCommentaryIndex>('/open-commentary/index.json');
+}
+
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return 'brak daty w źródle';
   const d = new Date(iso.length <= 10 ? `${iso}T12:00:00` : iso);

@@ -6,8 +6,8 @@ Data: 2026-12-05. Ocena względem dostarczonego zakresu, nie pełnej specyfikacj
 
 | Oś | Ocena | Dowód | Luka |
 | --- | ---: | --- | --- |
-| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 135/135 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
-| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, 54 procedury, 151 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 151/4800 wzorów przy celu 200/akt, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
+| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 150/150 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych; komentarze mapowane wyłącznie z rejestru źródeł i otwartego repozytorium Apache-2.0 | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
+| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, panel komentarzy (9 656/9 685 otwartych), 54 procedury, 151 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 151/4800 wzorów przy celu 200/akt, 31/9685 konkretnych komentarzy eksperckich, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
 | **Clarity** | 4 | Spójny język, disclaimer blokujący, sekcje odpowiedzi, jawne źródła i daty | Długie strony aktu, brak onboardingu „problem → przepis”, brak słownika potocznego |
 | **Actionability** | 4 | Procedury z organem/terminem, wzory z polami i eksportem, kalkulator, checklisty | Wyszukiwanie wymaga języka ustawy; brak reprezentacji i auto-send (celowo) |
 | **Conciseness** | 4 | Zwięzły UI, brak marketingu, 0 unslop | `search.json` 7,5 MB; dokumentacja długa, ale potrzebna |
@@ -68,7 +68,7 @@ Skill `agent-self-evaluation`. Ocena wyniku wobec zadań 1–6 właściciela.
 
 **Najważniejsze poprawki (wg wpływu):**
 1. Sprawdzić nowelizacje KSH i Ordynacji datowane po dacie stanu dla artykułów cytowanych w partii 4 — to jedyna znana droga do błędnego cytatu w nowych wzorach.
-2. ~~Naprawić parser `fetch-corpus.mjs` dla KRO art. 5–40~~ — naprawione; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Pozostało usunąć limit 400 powiązań (po decyzji o odświeżeniu korpusu).
+2. ~~Naprawić parser `fetch-corpus.mjs` dla KRO art. 5–40~~ — naprawione; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Limit 400 powiązań usunięty w sesji 6.
 3. Dodać `@vitest/coverage-v8` (za zgodą) i zmierzyć pokrycie.
 
 **Czy właściciel zgodziłby się z oceną?** Prawdopodobnie obniżyłby „Kompletność”, bo partia ma 25 wzorów zamiast górnej granicy 30 — to świadomy wybór Council #5, opisany w `docs/COUNCIL.md`.
@@ -121,4 +121,27 @@ Równoważna samokontrola, nie pełny pomiar `skill-comply` (ten uruchamia osobn
 | agent-self-evaluation | koniec | ocena 3,6 | `docs/SELF_EVALUATION.md` |
 | growth-log | koniec | wpisy 11–12 | `docs/GROWTH_LOG.md` |
 | skill-comply | koniec | ta tabela (samokontrola zamiast pełnego przebiegu) | `docs/SELF_EVALUATION.md` |
+
+# Samoocena — sesja 6: komentarze do artykułów (2026-12-05)
+
+Zlecenie: każdy artykuł z każdego kodeksu ma mieć komentarz z publikacji eksperckich; użyć firecrawl, unslop, council i 20 skilli z repozytorium.
+
+| Oś | Ocena | Dowód | Luka |
+| --- | ---: | --- | --- |
+| **Accuracy** | 4 | Zero komentarzy generowanych na żywo. Każdy wpis ma źródło, link i ograniczenia; test sprawdza brak mapowań nieistniejących artykułów i brak kolizji 22¹ vs 221. | Komentarz otwarty to źródło wtórne (adwokat + AI, bez recenzji); cytaty eksperckie pochodzą z opisów źródeł. |
+| **Completeness** | 4 | Panel renderuje się przy każdym artykule; 9 656/9 685 ma komentarz otwarty, 31 konkretne wskazanie eksperckie, 163 tylko zakres, 29 bez komentarza otwartego. | Brak 29 komentarzy otwartych i pełnego pokrycia eksperckiego; to wymaga uzupełnień źródeł i licencji. |
+| **Clarity** | 4 | UI rozdziela komentarz otwarty, ekspercki, urzędowy, orzecznictwo i zakres. Strona `/komentarze` pokazuje liczby per akt i atrybucję. | Strona pokrycia jest długa; tabela 24 aktów wymaga przewijania na mobile. |
+| **Actionability** | 4 | `npm run commentaries` i `npm run open-commentary` odtwarzają dane; nowe źródło dodaje się w rejestrze; testy blokują halucynacje. | Brak adaptera do LEX/Legalis/Beck i brak procesu zakupu licencji. |
+| **Conciseness** | 3 | Brak kopiowania płatnych publikacji; komunikat o luce jest krótki. | Dane open-commentary to 15,2 MB; strona aktu pobiera 0,6–2,2 MB JSON. |
+
+**Ogółem: 3,8.** Największa luka to jakość, nie dostępność: 99,7% artykułów ma komentarz otwarty, ale to źródło wtórne bez recenzji. Pełne pokrycie eksperckie nadal wymaga licencji i przeglądu prawnika.
+
+## Czego nie udało się użyć
+
+- **firecrawl** — brak zmiennej `FIRECRAWL_API_KEY` i brak skonfigurowanego MCP. Nie scrapowałem płatnych publikacji. Zamiast tego wykorzystałem otwarte repozytorium Open Commentary (Apache-2.0), wskazane przez właściciela; rejestr ekspercki pozostał bez zmian.
+- **Pełne 20 skilli** — użyto council, architecture-decision-records, deep-research, research-ops, docs-governance, knowledge-ops, change-impact, eval-harness, content-engine, article-writing, brand-voice, frontend-design-direction, make-interfaces-feel-better, test-collaboration, data-scraper-agent, accessibility, verification-loop, agent-self-evaluation i growth-log. Część dała reguły, nie kod.
+
+## Co zmienił council
+
+Council potwierdził: nie generować komentarzy, bo to łamie zasadę „brak źródła = brak odpowiedzi”. Rekomendacja: warstwa wskazań + jawna luka + licencja jako osobny projekt. Po radzie właściciel wskazał Open Commentary (Apache-2.0), co pozwoliło pokryć 9 656/9 685 artykułów bez naruszania licencji. Decyzja w `docs/ADR/0006-komentarze.md`.
 

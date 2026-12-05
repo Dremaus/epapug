@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { formatDate, formatDateTime, loadAct } from '../lib/corpus';
-import type { ActRecord } from '../lib/types';
+import { formatDate, formatDateTime, loadAct, loadCommentaries, loadOpenCommentary } from '../lib/corpus';
+import type { ActRecord, CommentariesFile, OpenCommentaryActFile } from '../lib/types';
 import { RelatedActs } from '../components/RelatedActs';
+import { ArticleCommentary } from '../components/ArticleCommentary';
 import { appendAudit } from '../lib/disclaimer';
 
 function downloadJson(act: ActRecord) {
@@ -20,6 +21,10 @@ export default function ActPage() {
   const { slug } = useParams();
   const location = useLocation();
   const [act, setAct] = useState<ActRecord | null>(null);
+  const [commentaries, setCommentaries] = useState<CommentariesFile | null>(null);
+  const [commentaryState, setCommentaryState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [openCommentary, setOpenCommentary] = useState<OpenCommentaryActFile | null>(null);
+  const [openCommentaryState, setOpenCommentaryState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(150);
@@ -34,6 +39,45 @@ export default function ActPage() {
     loadAct(slug)
       .then(setAct)
       .catch((e: Error) => setError(e.message));
+  }, [slug]);
+
+  useEffect(() => {
+    let active = true;
+    loadCommentaries()
+      .then((data) => {
+        if (!active) return;
+        setCommentaries(data);
+        setCommentaryState('ready');
+      })
+      .catch(() => {
+        if (!active) return;
+        setCommentaries(null);
+        setCommentaryState('error');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!slug) return;
+    let active = true;
+    setOpenCommentary(null);
+    setOpenCommentaryState('loading');
+    loadOpenCommentary(slug)
+      .then((data) => {
+        if (!active) return;
+        setOpenCommentary(data);
+        setOpenCommentaryState('ready');
+      })
+      .catch(() => {
+        if (!active) return;
+        setOpenCommentary(null);
+        setOpenCommentaryState('error');
+      });
+    return () => {
+      active = false;
+    };
   }, [slug]);
 
   useEffect(() => {
@@ -97,6 +141,11 @@ export default function ActPage() {
 
   if (!act) return <p className="loading">Wczytywanie aktu…</p>;
 
+  const commentaryStats = commentaries?.actStats[act.slug];
+  const commentaryRows = commentaries?.byAct[act.slug];
+  const openRows = openCommentary?.articles;
+  const openCount = openRows ? Object.keys(openRows).length : 0;
+
   return (
     <>
       <nav aria-label="Ścieżka" className="small muted" style={{ marginBottom: '0.6rem' }}>
@@ -152,6 +201,28 @@ export default function ActPage() {
       </div>
 
       <RelatedActs slug={act.slug} key={act.slug} />
+
+      {commentaryStats ? (
+        <div className="banner">
+          <h2>Komentarze do artykułów</h2>
+          <p>
+            Konkretne wskazanie źródła eksperckiego lub urzędowego mamy dla{' '}
+            <strong>{commentaryStats.withSpecific}</strong> z {commentaryStats.totalArticles} artykułów tego aktu.
+            {commentaryStats.pointerOnly > 0 ? (
+              <> Kolejne {commentaryStats.pointerOnly} mają wyłącznie wskazanie zakresu publikacji.</>
+            ) : null}
+          </p>
+          {openCommentaryState === 'ready' ? (
+            <p>
+              Otwarty komentarz (Apache-2.0) jest dla <strong>{openCount}</strong> z {act.articleCount} artykułów.
+              To źródło wtórne: opracowanie adwokata z użyciem AI, bez recenzji naukowej.
+            </p>
+          ) : null}
+          <p className="small">
+            <Link to="/komentarze">Metodyka i pełne pokrycie</Link>
+          </p>
+        </div>
+      ) : null}
 
       <div className="act-layout">
         <aside className="toc no-print" aria-label="Spis treści aktu">
@@ -244,6 +315,16 @@ export default function ActPage() {
                       </a>
                     </div>
                     <p className="article-text">{a.text}</p>
+                    <ArticleCommentary
+                      entry={commentaryRows?.[`${a.numberBase}${a.numberSuffix}`]}
+                      openEntry={openRows?.[`${a.numberBase}${a.numberSuffix}`]}
+                      openSource={openCommentary?.source}
+                      actShort={act.shortTitle}
+                      articleNumber={a.number}
+                      sourceUrl={act.sourceUrl}
+                      registryState={commentaryState}
+                      openState={openCommentaryState}
+                    />
                   </article>
                 ))}
               </div>

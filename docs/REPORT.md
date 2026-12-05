@@ -6,20 +6,22 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 
 | Obszar | Stan | Liczba |
 | --- | --- | ---: |
-| Akty z API Sejmu | teksty jednolite, struktura artykułów | 20 |
+| Akty z API Sejmu | teksty jednolite, struktura artykułów | 24 |
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 9 685 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
 | Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 151 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
+| Komentarze otwarte | Apache-2.0, adwokat + AI, bez recenzji | 9 656 / 9 685 |
+| Komentarze eksperckie | konkretne wskazanie / tylko zakres / brak źródła | 31 / 163 / 9 491 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 135/135 |
-| Testy E2E | Playwright/Chromium | 52/52 |
-| Axe WCAG 2.2 AA | 19 widoków | 0 violations |
+| Testy jednostkowe/integralności | Vitest | 150/150 |
+| Testy E2E | Playwright/Chromium, domyślnie i `--workers=1` | 57/57 |
+| Axe WCAG 2.2 AA | strony objęte E2E, w tym `/komentarze` i akt | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte | 48/48 w `docs/SKILL_AUDIT.json` |
 
-**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 151 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
+**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, panel „Komentarz i źródła” z jawnym pokryciem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 151 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
 
 ## 2. Czego NIE dostarczono (jawnie)
 
@@ -32,6 +34,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 - **Pełny rejestr wszystkich aktów „Kodeks”** — 24 akty; dodano Kodeks karny skarbowy, Kodeks morski i Kodeks wyborczy oraz Prawo lotnicze. Brak m.in. Kodeksu postępowania wojskowego i Kodeksu handlowego (akty uchylone).
 - **Wersje historyczne i przepisy przejściowe na dowolną datę** — tylko tekst jednolity + metadane nowelizacji.
 - **Orzecznictwo i interpretacje w korpusie** — tylko linki w rejestrze źródeł.
+- **Komentarz ekspercki do każdego artykułu** — 31 z 9 685 artykułów ma konkretne wskazanie źródła, 163 tylko zakres publikacji, 9 491 nie ma źródła. Otwarty komentarz Apache-2.0 pokrywa 9 656 artykułów, ale nie jest recenzowaną literaturą. Pełne pokrycie eksperckie wymaga licencji (LEX, Legalis, C.H. Beck) i przeglądu prawnika. Nie generujemy komentarzy modelem.
 - **RODO w korpusie** — cytowane z EUR-Lex, nie z tekstem w korpusie.
 - **Prawo UE i miejscowe** — brak.
 - **E2E WebKit/Firefox** — tylko Chromium.
@@ -53,8 +56,8 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Brak LLM w ustalaniu przepisów | **SPEŁNIONE** |
 | Wersjonowanie aktów i przepisy przejściowe | **CZĘŚCIOWO** — `validFrom`, nowelizacje; brak historii |
 | Wysokie ryzyko: banner, 112, prawnik | **SPEŁNIONE** |
-| E2E Chromium | **SPEŁNIONE** — 48/48 |
-| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 19 widokach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
+| E2E Chromium | **SPEŁNIONE** — 57/57 domyślnie i z `--workers=1` |
+| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na stronach objętych E2E, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
 | 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 151 redakcyjnych, 0 oficjalnych |
@@ -205,3 +208,22 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 - kwalifikacja par materialne ↔ procesowe i większość relacji lex specialis: nieustalona — wymaga prawnika;
 - KRO art. 5–40 naprawione (184 artykuły). Pozostałe dziury w numeracji sprawdzone względem PDF w [CORPUS_GAPS.md](CORPUS_GAPS.md): żaden brakujący numer nie występuje w źródłowym PDF, więc to prawdopodobnie uchylenia, nie błąd parsera. Nadal wymaga to potwierdzenia w ISAP.
 - E2E domyślnie: 52/52 w 31,5 s; `--workers=1`: 52/52. Uprzednia niestabilność nie wystąpiła po naprawie korpusu. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
+
+## 10. Sesja 6 (2026-12-05) — komentarze do artykułów
+
+**Dostarczono:** panel „Komentarz i źródła” przy każdym artykule, stronę `/komentarze` z pokryciem per akt, dwa generatory (`npm run commentaries`, `npm run open-commentary`) i testy integralności.
+
+**Warstwa otwarta:** **9 656 z 9 685 artykułów** ma komentarz z projektu Open Commentary (Apache-2.0). To opracowanie adwokata z użyciem AI, bez recenzji naukowej; źródło wtórne. 29 artykułów nie ma komentarza otwartego. Szczegóły i atrybucja: [OPEN_COMMENTARY.md](OPEN_COMMENTARY.md), `public/open-commentary/NOTICE.md`, `public/licenses/Apache-2.0.txt`.
+
+**Warstwa ekspercka:** **31 artykułów z konkretnym wskazaniem źródła** (12 eksperckich, 8 urzędowych, 11 orzecznictwa), **163 tylko z zakresem publikacji**, **9 491 bez źródła**; 216 mapowań źródło–artykuł. Szczegóły: [COMMENTARIES.md](COMMENTARIES.md), decyzja: [ADR 0006](ADR/0006-komentarze.md).
+
+**Zasada:** nie kopiujemy płatnych publikacji i nie generujemy komentarzy na żywo. Zakres publikacji nie jest liczony jako komentarz do artykułu. Brak wpisu jest widoczny jako luka. Warstwy są rozdzielone w UI i statystykach.
+
+**Luki:**
+
+- 29 artykułów nie ma komentarza otwartego; 9 491 nie ma konkretnego wskazania eksperckiego — pełne pokrycie eksperckie wymaga licencji (LEX, Legalis, C.H. Beck) i przeglądu prawnika;
+- komentarz otwarty jest źródłem wtórnym i może nie uwzględniać najnowszych nowelizacji i orzecznictwa;
+- cytaty eksperckie pochodzą z opisów źródeł, nie z pełnych tez; nie zastępują lektury publikacji;
+- firecrawl nie był dostępny (brak klucza i MCP), więc nie pobrano nowych źródeł płatnych.
+
+**Bramki:** Vitest 150/150; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).

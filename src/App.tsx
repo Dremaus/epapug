@@ -16,6 +16,7 @@ const TemplatesPage = lazy(() => import('./pages/TemplatesPage'));
 const TemplateDetailPage = lazy(() => import('./pages/TemplateDetailPage'));
 const CollectionPage = lazy(() => import('./pages/CollectionPage'));
 const CoveragePage = lazy(() => import('./pages/CoveragePage'));
+const CommentariesPage = lazy(() => import('./pages/CommentariesPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -198,6 +199,7 @@ export default function App() {
               <Route path="/sprawy-karne" element={<CollectionPage collectionId="sprawy-karne" />} />
               <Route path="/kolekcje/:id" element={<CollectionPage />} />
               <Route path="/pokrycie" element={<CoveragePage />} />
+              <Route path="/komentarze" element={<CommentariesPage />} />
               <Route path="/terminy" element={<DeadlinesPage />} />
               <Route path="/wzory" element={<TemplatesPage />} />
               <Route path="/katalog-pism" element={<CatalogPage />} />

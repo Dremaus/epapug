@@ -523,6 +523,80 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--paper-sunken); }
 
+.commentary {
+  margin: 0.7rem 0 0;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--sans);
+}
+.commentary summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.commentary summary::marker { color: var(--muted); }
+.commentary-status {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--line);
+  background: var(--paper-sunken);
+  color: var(--muted);
+  padding: 0.08rem 0.4rem;
+}
+.commentary-empty .commentary-status { border-color: #ddc98d; background: var(--warn-soft); color: var(--warn); }
+.commentary-intro { margin: 0.4rem 0 0.6rem; }
+.commentary-list { list-style: none; padding: 0; margin: 0.4rem 0 0.2rem; display: grid; gap: 0.7rem; }
+.commentary-source {
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding: 0.7rem 0.8rem;
+  overflow-wrap: anywhere;
+}
+.commentary-source-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; }
+.commentary-source-head a { font-weight: 600; }
+.commentary-badge {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  padding: 0.05rem 0.35rem;
+}
+.commentary-badge-muted { border-style: dashed; }
+.commentary-meta { margin: 0.2rem 0 0.1rem; }
+.commentary-scope {
+  margin: 0.3rem 0;
+  color: #4e3a09;
+  background: var(--warn-soft);
+  border-left: 2px solid #b58a22;
+  padding: 0.35rem 0.45rem;
+}
+.commentary-quote { margin: 0.45rem 0; padding: 0.1rem 0 0.1rem 0.7rem; font-size: 0.95rem; border-left: 2px solid var(--accent); }
+.commentary-source p, .commentary-gap p { margin: 0.3rem 0; }
+.commentary-gap { padding-bottom: 0.4rem; }
+.commentary-open {
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.commentary-open h4 { margin: 0; font-family: var(--sans); font-size: 0.92rem; }
+.commentary-open-text { font-family: var(--serif); font-size: 0.98rem; line-height: 1.65; max-width: 78ch; }
+.commentary-open-text p { margin: 0.55rem 0; }
+
+.table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.table-wrap th, .table-wrap td { text-align: left; padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-wrap thead th { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+.table-wrap tbody th { font-weight: 600; }
+.table-wrap tbody tr:last-child th, .table-wrap tbody tr:last-child td { border-bottom: 0; }
+
 .print-only { display: none; }
 
 @media (max-width: 900px) {

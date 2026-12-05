@@ -39,13 +39,13 @@ Strona wzoru nie prowadziła do procedury, a strona procedury miała ręczną ma
 Nie było strony ani dokumentu, który pokazuje, ile wzorów i procedur istnieje dla każdej dziedziny i jakiego aktu dotyczą. „Ubogość” była niewidoczna do momentu clicked.
 
 ### Z7. Wymóg „200 wniosków na każdy akt” jest niewykonalny bez fałszowania
-20 aktów × 200 = **4 000 dokumentów**. Każdy wymaga:
+24 akty × 200 = **4 800 dokumentów**. Każdy wymaga:
 - podstawy prawnej z istniejącego artykułu,
 - właściwego organu, terminu, opłaty i trybu,
 - pól, załączników, checklisty i wersji,
 - przeglądu prawnego.
 
-Przy 30 minutach na dokument to ok. **2 000 godzin**. W jednej sesji, nawet z subagentami, oznaczałoby to generowanie setek podobnych lub fikcyjnych pism. To łamie zasadę „brak źródła = brak odpowiedzi” i jest gorsze niż luka.
+Przy 30 minutach na dokument to ok. **2 400 godzin**. W jednej sesji, nawet z subagentami, oznaczałoby to generowanie setek podobnych lub fikcyjnych pism. To łamie zasadę „brak źródła = brak odpowiedzi” i jest gorsze niż luka.
 
 ## 3. Naprawa — co zmieniono
 
@@ -88,8 +88,13 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
 | Kategorie wzorów | 10 |
 | Wyszukiwanie treści | przepisy + procedury + wzory |
-| Testy | 133/133 |
-| E2E | 52/52, axe 0 |
+| Komentarze otwarte (Apache-2.0) | **9 656 / 9 685** |
+| Komentarze: konkretne wskazanie eksperckie | **31** |
+| Komentarze: tylko zakres publikacji | **163** |
+| Komentarze: brak źródła eksperckiego | **9 491** |
+| Komentarze: brak jakiegokolwiek (open + ekspert) | **29** (open) |
+| Testy | 150/150 |
+| E2E | 57/57, axe 0 |
 
 To wciąż **nie** 200 na akt. 151 wzorów to ok. 3,1% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
@@ -134,6 +139,17 @@ Liczby z `npm run coverage` (`docs/TEMPLATE_COVERAGE.md`).
 
 **Scalone duplikaty (stare id → następca):** `odwolanie-decyzja` → `adm-odwolanie-od-decyzji`, `ponaglenie` → `adm-ponaglenie`, `przywrocenie-terminu` → `adm-przywrocenie-terminu`, `wniosek-informacja-publiczna` → `adm-wniosek-o-informacje-publiczna`, `wniosek-zaswiadczenie` → `adm-wniosek-o-zaswiadczenie`, `zazalenie-postanowienie` → `adm-zazalenie-na-postanowienie`, `odstapienie-umowy` → `kons-odstapienie-27`, `reklamacja-konsumencka` → `kons-reklamacja-7a`, `wniosek-interpretacja` → `pod-interpretacja-14b`, `wypowiedzenie-praca` → `praca-wypowiedzenie-pracownika`, `wniosek-rodo` → `rodo-dostep-15`.
 
-**Luki korpusu:** KRO art. 5–40 zostało naprawione (parser odrzuca odesłanie do odległego artykułu, jeśli brakujące numery występują później); KRO ma 184 artykuły. Pozostają: listy nowelizacji obcięte do 400 pozycji (7 aktów) i 17 aktów z nowelizacjami po dacie stanu tekstu (`docs/ISAP_DIFF.md`).
+**Luki korpusu:** KRO art. 5–40 zostało naprawione (parser odrzuca odesłanie do odległego artykułu, jeśli brakujące numery występują później); KRO ma 184 artykuły. Listy nowelizacji nie są już obcinane do 400 pozycji — pełny graf obejmuje 2 443 relacje nowelizacji. Pozostaje 17 aktów z nowelizacjami po dacie stanu tekstu (`docs/ISAP_DIFF.md`).
 
 To nadal **nie** 200 na akt: najwyższy wynik to KPK 32/200.
+
+## 9. Sesje 5–6 — pełny graf i komentarze (2026-12-05)
+
+**Korpus i graf:** dodano KKS, Kodeks morski, Kodeks wyborczy i Prawo lotnicze. Korpus ma **24 akty i 9 685 artykułów**. Pełny graf (bez limitu 400 nowelizacji na akt) ma **2 104 węzły i 5 551 krawędzi**, w tym 2 443 nowelizacje; 13 odesłań pozostaje nierozstrzygniętych.
+
+**Komentarze:** każdy artykuł ma panel „Komentarz i źródła”. Działają dwie rozdzielone warstwy:
+
+- **otwarta:** 9 656 z 9 685 artykułów ma komentarz Apache-2.0 z Open Commentary (adwokat + AI, bez recenzji); 29 artykułów bez komentarza otwartego,
+- **ekspercka:** 31 artykułów z konkretnym wskazaniem źródła (12 eksperckich, 8 urzędowych, 11 orzecznictwa), 163 wyłącznie ze wskazaniem zakresu, 9 491 bez źródła.
+
+Nie wygenerowano ani jednego komentarza na żywo. Otwarty komentarz jest źródłem wtórnym; pełne pokrycie eksperckie wymaga licencji na publikacje i przeglądu prawnika. Szczegóły: `docs/COMMENTARIES.md` i `docs/OPEN_COMMENTARY.md`.

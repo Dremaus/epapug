@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .tmp/
+.cache/
 test-results/
 playwright-report/
 .env

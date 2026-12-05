@@ -31,7 +31,9 @@ function walk(p) {
   const st = statSync(p);
   if (st.isDirectory()) {
     for (const name of readdirSync(p)) {
-      if (name === 'corpus' || name === 'node_modules') continue;
+      // corpus, open-commentary i licenses to treść trzecia (Dz.U. / Apache-2.0),
+      // nie copy interfejsu. Nie przepisujemy jej pod własny detektor stylu.
+      if (name === 'corpus' || name === 'open-commentary' || name === 'licenses' || name === 'node_modules') continue;
       out.push(...walk(path.join(p, name)));
     }
   } else if (/\.(tsx?|jsx?|css|html|json|webmanifest|svg)$/.test(p)) {

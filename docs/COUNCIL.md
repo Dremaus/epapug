@@ -188,3 +188,27 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - **Zmiana po radzie:** panel dostał dopisek „Funkcja eksperymentalna”.
 - **Warunki przed betą:** niezależna losowa próbka warstwowana względem PDF z progiem ustalonym z góry (ostrzej dla „nie stosuje się”), kontrola indeksów górnych, przyczyna niestabilności E2E, operator, polityka prywatności, prawnik.
 - **Rekomendacja:** **SHIP lokalnie. NO-GO dla bety i produkcji.**
+
+## Council #9 — komentarz do każdego artykułu
+
+**Pytanie:** Czy dla 9 685 artykułów wygenerować komentarz modelem (A), pokazać panel „zweryfikowane źródło albo jawna luka” i przygotować licencję (B), czy zrobić coś innego (C)?
+
+**Kontekst przekazany głosom:** 24 akty, 9 685 artykułów, 42 źródła, 31 wpisów konkretnych, 163 tylko zakres, 9 491 bez źródła, zakaz halucynacji, brak przeglądu prawnego, brak firecrawl. Głosy: świeże subagenty, bez transkryptu i plików.
+
+**Architect (przed odczytem głosów):** B. Panel przy każdym artykule, rozdzielony wpis konkretny od zakresu, jawne 9 491 luk i osobny projekt licencyjny. Generowanie komentarzy modelem łamie zasadę „brak źródła = brak odpowiedzi” i przypisuje tezy wydawcom, których tekstu nie mamy.
+
+**Skeptic:** B, ale bez wyjątku: żaden tekst modelu nie może być oznaczony, stylizowany ani indeksowany jako „komentarz”. Luki to argument licencyjny, nie wstyd. 163 wpisy zakresowe są groźniejsze niż 9 491 pustych, jeśli UI pokaże je przy artykule jako źródło.
+
+**Pragmatist:** B jako produkt, nie kompromis. A to fabryka fałszywych cytatów. Pełny tekst ustaw jest publiczny; można pokryć 100% artykułów tekstem i statusem weryfikacji, ale nie komentarzem. Wpisy zakresowe można mechanicznie rozwinąć w linki do artykułów bez LLM.
+
+**Critic:** B. Luki to biznesowy przypadek zakupu licencji, a nie porażka. Ryzyko: właściciel uzna panel za „pusty” i później po cichu zamówi A. Trzeba zapisać odrzucenie A i kolejność zakupów według zakresu, nie tylko ruchu.
+
+### Werdykt
+- **Konsensus (3/3):** B. Żadnego generowanego komentarza; panel źródeł + jawna luka; licencja jako osobny projekt.
+- **Najsilniejsze zdanie odrębne (Skeptic):** wpisy zakresowe nie mogą wyglądać jak teza do artykułu — dlatego mają osobny status „zakres” i nie są liczone jako komentarz.
+- **Premise check:** „komentarz do każdego artykułu” jest nieosiągalny bez licencji; osiągalne jest „każdy artykuł ma status źródła”. To zapisano w ADR 0006.
+- **Rekomendacja:** **SHIP panelu i jawnej luki. NO-GO dla generowania komentarzy. GO dla przygotowania briefu licencyjnego opartego na 9 491 lukach.**
+
+### Postscript po radzie
+
+Po radzie właściciel wskazał **Open Commentary** (`open-commentary.com`, Apache-2.0, 106 aktów, artykuł po artykule). To nie zmienia odrzucenia A: nadal nie generujemy komentarzy. Rozszerza B o legalną warstwę treści: **9 656/9 685 artykułów** ma komentarz otwarty, 29 ma lukę. Warstwa jest oznaczona jako źródło wtórne (adwokat + AI, bez recenzji), a rejestr ekspercki (31 konkretnych wskazań) pozostaje osobny. Decyzja: `docs/ADR/0006-komentarze.md`.

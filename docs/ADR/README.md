@@ -5,3 +5,4 @@
 - [0003](0003-local-encrypted-cases.md) — Lokalny sejf spraw zamiast konta
 - [0004](0004-editorial-templates.md) — Wzory redakcyjne, eksport bez składania
 - [0005](0005-graf-powiazan.md) — parser deterministyczny, graphify tylko do analizy
+- [0006](0006-komentarze.md) — komentarze jako wskazania źródeł, bez generowania tekstu

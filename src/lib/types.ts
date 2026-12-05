@@ -222,3 +222,112 @@ export interface SourcesFile {
   note: string;
   sources: SourceRecord[];
 }
+
+export type CommentaryTier = 'expert' | 'official' | 'case_law' | 'pointer';
+export type CommentaryScope = 'single' | 'list' | 'range';
+export type CommentaryStatus = 'expert' | 'official' | 'case_law' | 'pointer';
+
+export interface CommentarySource {
+  id: string;
+  type: SourceRecord['type'];
+  tier: CommentaryTier;
+  scope: CommentaryScope;
+  /** Oryginalny zapis z rejestru, np. „art. 128–135 KRO”. */
+  matched: string;
+  title: string;
+  author: string;
+  institution: string;
+  year: string;
+  url: string;
+  doiIsbn: string | null;
+  legalStatus: SourceRecord['legalStatus'];
+  quote: string;
+  analysis: string;
+  limitations: string;
+}
+
+export interface ArticleCommentaryEntry {
+  number: string;
+  status: CommentaryStatus;
+  /** Czy któreś źródło wskazuje konkretny artykuł, a nie tylko zakres. */
+  specific: boolean;
+  sources: CommentarySource[];
+}
+
+export interface CommentaryActStats {
+  shortTitle: string;
+  totalArticles: number;
+  withAny: number;
+  withSpecific: number;
+  withExpert: number;
+  withOfficial: number;
+  withCaseLaw: number;
+  pointerOnly: number;
+}
+
+export interface CommentaryStats {
+  totalArticles: number;
+  articlesWithAnySource: number;
+  articlesWithSpecificSource: number;
+  articlesWithExpertCommentary: number;
+  articlesWithOfficialExplanation: number;
+  articlesWithCaseLaw: number;
+  articlesWithPointerOnly: number;
+  sourceMappings: number;
+  acts: number;
+  actsWithAnySource: number;
+}
+
+export interface CommentariesFile {
+  generatedAt: string;
+  policy: string;
+  stats: CommentaryStats;
+  actStats: Record<string, CommentaryActStats>;
+  byAct: Record<string, Record<string, ArticleCommentaryEntry>>;
+}
+
+export interface OpenCommentaryEntry {
+  heading: string;
+  chapter: string;
+  text: string;
+  url: string;
+}
+
+export interface OpenCommentarySource {
+  name: string;
+  author: string;
+  license: string;
+  url: string;
+  repo: string;
+  note: string;
+}
+
+export interface OpenCommentaryActFile {
+  slug: string;
+  actShort: string;
+  source: OpenCommentarySource;
+  articles: Record<string, OpenCommentaryEntry>;
+}
+
+export interface OpenCommentaryActStats {
+  shortTitle: string;
+  repo: string;
+  totalArticles: number;
+  withCommentary: number;
+  missing: number;
+  skippedHeadings: number;
+}
+
+export interface OpenCommentaryIndex {
+  generatedAt: string;
+  source: Omit<OpenCommentarySource, 'repo'>;
+  licenseUrl: string;
+  changes: string;
+  acts: Record<string, OpenCommentaryActStats>;
+  totals: {
+    acts: number;
+    articles: number;
+    withCommentary: number;
+    coverage: number;
+  };
+}

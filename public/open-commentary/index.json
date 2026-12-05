@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-05",
+  "source": {
+    "name": "Open Commentary",
+    "author": "Vojtěch Říha",
+    "license": "Apache-2.0",
+    "url": "https://open-commentary.com/pl",
+    "note": "Komentarz otwarty: opracowanie adwokata z użyciem narzędzi AI, na podstawie urzędowego tekstu jednolitego, bez recenzji naukowej. Źródło wtórne, nie zastępuje lektury przepisu ani porady prawnika."
+  },
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Usunięto dosłowne brzmienie przepisu; zachowano komentarz, znormalizowano formatowanie.",
+  "acts": {
+    "konstytucja": {
+      "shortTitle": "Konstytucja RP",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KONST-483-1997",
+      "totalArticles": 243,
+      "withCommentary": 243,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "kc": {
+      "shortTitle": "Kodeks cywilny",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KC-93-1964",
+      "totalArticles": 1080,
+      "withCommentary": 1080,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "kpc": {
+      "shortTitle": "Kodeks postępowania cywilnego",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KPC-296-1964",
+      "totalArticles": 1169,
+      "withCommentary": 1169,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "kk": {
+      "shortTitle": "Kodeks karny",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KK-553-1997",
+      "totalArticles": 461,
+      "withCommentary": 458,
+      "missing": 3,
+      "skippedHeadings": 0
+    },
+    "kpk": {
+      "shortTitle": "Kodeks postępowania karnego",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KPK-555-1997",
+      "totalArticles": 953,
+      "withCommentary": 953,
+      "missing": 0,
+      "skippedHeadings": 9
+    },
+    "kkw": {
+      "shortTitle": "Kodeks karny wykonawczy",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KKW-557-1997",
+      "totalArticles": 433,
+      "withCommentary": 432,
+      "missing": 1,
+      "skippedHeadings": 10
+    },
+    "kp": {
+      "shortTitle": "Kodeks pracy",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KP-141-1974",
+      "totalArticles": 276,
+      "withCommentary": 276,
+      "missing": 0,
+      "skippedHeadings": 4
+    },
+    "kpa": {
+      "shortTitle": "Kodeks postępowania administracyjnego",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KPA-168-1960",
+      "totalArticles": 300,
+      "withCommentary": 300,
+      "missing": 0,
+      "skippedHeadings": 2
+    },
+    "ksh": {
+      "shortTitle": "Kodeks spółek handlowych",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KSH-1037-2000",
+      "totalArticles": 619,
+      "withCommentary": 619,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "kro": {
+      "shortTitle": "Kodeks rodzinny i opiekuńczy",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KRO-59-1964",
+      "totalArticles": 184,
+      "withCommentary": 184,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "ordynacja-podatkowa": {
+      "shortTitle": "Ordynacja podatkowa",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-OP-926-1997",
+      "totalArticles": 721,
+      "withCommentary": 721,
+      "missing": 0,
+      "skippedHeadings": 62
+    },
+    "kw": {
+      "shortTitle": "Kodeks wykroczeń",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KW-114-1971",
+      "totalArticles": 205,
+      "withCommentary": 202,
+      "missing": 3,
+      "skippedHeadings": 0
+    },
+    "kpk-wykroczenia": {
+      "shortTitle": "Kodeks postępowania w sprawach o wykroczenia",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KPW-116-1971",
+      "totalArticles": 133,
+      "withCommentary": 133,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "prawo-o-ruchu-drogowym": {
+      "shortTitle": "Prawo o ruchu drogowym",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-PRD-602-1997",
+      "totalArticles": 310,
+      "withCommentary": 310,
+      "missing": 0,
+      "skippedHeadings": 6
+    },
+    "prawa-konsumenta": {
+      "shortTitle": "Ustawa o prawach konsumenta",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-PK-827-2014",
+      "totalArticles": 73,
+      "withCommentary": 73,
+      "missing": 0,
+      "skippedHeadings": 1
+    },
+    "uodo": {
+      "shortTitle": "Ustawa o ochronie danych osobowych",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-ODO-1000-2018",
+      "totalArticles": 112,
+      "withCommentary": 112,
+      "missing": 0,
+      "skippedHeadings": 19
+    },
+    "prawo-przedsiebiorcow": {
+      "shortTitle": "Prawo przedsiębiorców",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-PP-646-2018",
+      "totalArticles": 81,
+      "withCommentary": 81,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "dostep-do-informacji-publicznej": {
+      "shortTitle": "Ustawa o dostępie do informacji publicznej",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-DIP-1198-2001",
+      "totalArticles": 32,
+      "withCommentary": 32,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "ppsa": {
+      "shortTitle": "Prawo o postępowaniu przed sądami administracyjnymi",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-PPSA-1270-2002",
+      "totalArticles": 343,
+      "withCommentary": 343,
+      "missing": 0,
+      "skippedHeadings": 1
+    },
+    "system-ubezpieczen-spolecznych": {
+      "shortTitle": "Ustawa o systemie ubezpieczeń społecznych",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-SUS-887-1998",
+      "totalArticles": 215,
+      "withCommentary": 213,
+      "missing": 2,
+      "skippedHeadings": 0
+    },
+    "kks": {
+      "shortTitle": "Kodeks karny skarbowy",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KKS-930-1999",
+      "totalArticles": 263,
+      "withCommentary": 263,
+      "missing": 0,
+      "skippedHeadings": 1
+    },
+    "kodeks-morski": {
+      "shortTitle": "Kodeks morski",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KM-1545-2001",
+      "totalArticles": 386,
+      "withCommentary": 386,
+      "missing": 0,
+      "skippedHeadings": 0
+    },
+    "kodeks-wyborczy": {
+      "shortTitle": "Kodeks wyborczy",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-KWYB-112-2011",
+      "totalArticles": 595,
+      "withCommentary": 583,
+      "missing": 12,
+      "skippedHeadings": 1
+    },
+    "prawo-lotnicze": {
+      "shortTitle": "Prawo lotnicze",
+      "repo": "https://github.com/LexaurinTheDog/Komentar-PL-PLOT-1112-2002",
+      "totalArticles": 498,
+      "withCommentary": 490,
+      "missing": 8,
+      "skippedHeadings": 3
+    }
+  },
+  "totals": {
+    "acts": 24,
+    "articles": 9685,
+    "withCommentary": 9656,
+    "coverage": 99.7
+  }
+}

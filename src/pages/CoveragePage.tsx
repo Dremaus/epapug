@@ -20,7 +20,12 @@ const ACT_LABELS: Record<string, string> = {
   'prawo-przedsiebiorcow': 'Prawo przedsiębiorców',
   'dostep-do-informacji-publicznej': 'Ustawa o dostępie do informacji publicznej',
   ppsa: 'Prawo o postępowaniu przed sądami administracyjnymi',
-  'system-ubezpieczen-spolecznych': 'Ustawa o systemie ubezpieczeń społecznych'
+  'system-ubezpieczen-spolecznych': 'Ustawa o systemie ubezpieczeń społecznych',
+  kks: 'Kodeks karny skarbowy',
+  'kodeks-morski': 'Kodeks morski',
+  'kodeks-wyborczy': 'Kodeks wyborczy',
+  'prawo-lotnicze': 'Prawo lotnicze',
+  'prawo-o-ruchu-drogowym': 'Prawo o ruchu drogowym'
 };
 
 export default function CoveragePage() {
@@ -63,10 +68,21 @@ export default function CoveragePage() {
         </div>
       </div>
 
+      <div className="banner">
+        <h2>Komentarze do artykułów</h2>
+        <p>
+          Każdy artykuł w czytelni ma panel „Komentarz i źródła”. Pokazuje zweryfikowane wskazanie z rejestru źródeł
+          albo jawnie oznacza brak. Zakres publikacji nie jest liczony jako komentarz do artykułu.
+        </p>
+        <p className="small">
+          <Link to="/komentarze">Zobacz rzeczywiste pokrycie komentarzy</Link>
+        </p>
+      </div>
+
       <div className="banner banner-warn">
         <h2>Cel „200 wniosków na każdy akt”</h2>
         <p>
-          20 aktów × 200 = <strong>4 000 dokumentów</strong>. Każdy wymaga podstawy prawnej, organu, terminu,
+          24 akty × 200 = <strong>4 800 dokumentów</strong>. Każdy wymaga podstawy prawnej, organu, terminu,
           załączników, checklisty i przeglądu. Obecnie mamy {TEMPLATES.length} wzorów. Nie uzupełniamy tej liczby
           atrapami ani kopiami tego samego pisma.
         </p>

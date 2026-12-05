@@ -92,3 +92,20 @@ Przeglądarka wbudowana: wynik kontroli powyżej (skille `built-in-browser` i `b
 - `npx playwright test --workers=1`: **52/52 w 1,5 min**.
 - Parser `fetch-corpus.mjs` naprawiony: KRO ma 184 artykuły, art. 5–40 są osobnymi rekordami, art. 41 nie zawiera już ich tekstu. Korpus: 7 943 artykuły.
 - Uprzednia niestabilność równoległa nie wystąpiła w tym przebiegu; nie ma podstaw do blokowania commita. Jeśli wróci, należy ją badać osobno, ale domyślna bramka E2E jest zielona.
+
+## Sesja 6 (2026-12-05) — komentarze do artykułów
+
+Skill `verification-loop` + `accessibility` + `unslop-anything`.
+
+- **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite 7) w 2,2 s. 97 modułów. `CommentariesPage` 7,38 kB (2,62 kB gzip); `ActPage` 16,23 kB (5,59 kB gzip) — wzrost o panel komentarza i warstwę otwartą.
+- **Tests: PASS**. Vitest **19 plików, 150/150**. Nowe: `src/data/commentaries.test.ts` (5 testów integralności), `src/data/open-commentary.test.ts` (5 testów: licencja, brak mapowań spoza korpusu, treść/link, brak kolizji 221 vs 22¹, pokrycie) i `src/components/ArticleCommentary.test.tsx` (5 testów: wpis ekspercki, zakres, jawna luka, błąd rejestru, komentarz otwarty).
+- **E2E: PASS**. Playwright/Chromium **57/57** domyślnie i **57/57** z `--workers=1`. `e2e/commentaries.spec.ts` ma 5 testów: artykuł ze źródłem eksperckim, artykuł z komentarzem otwartym, artykuł bez żadnego komentarza, strona `/komentarze`, axe.
+- **A11y: PASS (axe)**. 0 violations na `/komentarze` i stronie aktu z panelem; `details/summary` ma 44 px, fokus widoczny, tabela ma `caption` i nagłówki `scope`.
+- **Komentarze otwarte: 9 656/9 685 (99,7%)**. Źródło: Open Commentary, autor Vojtěch Říha, Apache-2.0; 29 artykułów bez komentarza otwartego. Parser mapuje tylko istniejące artykuły i pomija indeksy górne, żeby nie mylić np. 22¹ z 221. Atrybucja: `public/open-commentary/NOTICE.md`, licencja: `public/licenses/Apache-2.0.txt`.
+- **Komentarze eksperckie: 31/9685 konkretnych**. 12 eksperckich, 8 urzędowych, 11 orzecznictwa, 163 tylko zakres, 9 491 bez źródła. 216 mapowań źródło–artykuł. Raport: `docs/COMMENTARIES.md`, decyzja: `docs/ADR/0006-komentarze.md`.
+- **Korpus i graf bez zmian**: 24 akty, 9 685 artykułów; 2 104 węzły, 5 551 krawędzi, 13 nierozstrzygniętych; 9 dziur numeracji (wszystkie nieobecne w źródłowych PDF).
+- **Bramki**: `npm run verify` zielony — corpus:verify 0 ostrzeżeń, audit:gaps 9, commentaries, testy 150/150, build, unslop 0, audit:skills 48/48.
+- **Przeglądarka**: `/komentarze`, `/akty/kk#art-148` i `/akty/kp#art-30` na `localhost:5173`; konsola 0 błędów, brak „undefined”, tabela przewijana w `.table-wrap` bez wychodzenia strony.
+- **Nie zweryfikowano**: prawnej trafności komentarza otwartego (to źródło wtórne, adwokat + AI, bez recenzji); 29 artykułów bez komentarza otwartego; cytatów eksperckich z opisów wydawców; firecrawl nie był dostępny (brak `FIRECRAWL_API_KEY` i MCP), więc nie pobierano płatnych źródeł.
+
+**Werdykt (sesja 6):** **READY do lokalnego demo warstwy komentarzy** z pokryciem otwartym 99,7% i jawną luką 29 artykułów. **NOT READY** do deklaracji, że komentarz otwarty jest recenzowaną literaturą lub poradą prawną.

@@ -12,6 +12,7 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - **9 685 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
 - 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
+- panel „Komentarz i źródła” przy każdym artykule: **9 656 z 9 685 artykułów** ma otwarty komentarz z projektu Open Commentary (Apache-2.0), a **31** ma konkretne wskazanie źródła eksperckiego lub urzędowego; **163** mają tylko zakres publikacji, **29** nie ma żadnego komentarza — bez generowania odpowiedzi modelem w czasie rzeczywistym,
 - 151 wzorów pism z podstawą prawną (43 karne, 24 administracyjne, 20 z prawa pracy, 19 cywilnych, 12 rodzinnych, 12 gospodarczych, 12 podatkowych, 4 konsumenckie, 4 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców,
 - przy każdym wzorze: status przeglądu prawnika (dziś 0 ze 151 przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
 - katalog pism `/katalog-pism` pogrupowany po kategorii, z filtrami (kategoria, ryzyko, odbiorca, przegląd prawnika, fraza) i licznikiem „wzory / 200” dla każdego aktu,
@@ -37,6 +38,8 @@ npm run build      # produkcyjny build
 npm run isap:diff  # raport: czy ISAP ma nowsze teksty lub nowelizacje (bez zmiany korpusu)
 npm run coverage   # docs/TEMPLATE_COVERAGE.md — liczby z danych, w tym n/200 na akt
 npm run graph      # docs/GRAPH.json, GRAPH.md, graph/hierarchy.html, public/graph/related.json
+npm run commentaries # public/commentaries.json + docs/COMMENTARIES.md
+npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.md (wymaga git/HTTP)
 ```
 
 `npm run corpus` wymaga dostępu do internetu. Jeśli `pdftotext` nie jest dostępny, instalacja korpusu zakończy się błędem — aplikacja nie publikuje niezweryfikowanych tekstów.
@@ -56,6 +59,7 @@ npm run graph      # docs/GRAPH.json, GRAPH.md, graph/hierarchy.html, public/gra
 - **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (6 kolekcji).
 
 - **Graf powiązań**: `scripts/lib/graph-core.mjs` (regex na korpusie, bez LLM), panel „Powiązane akty” w `src/components/RelatedActs.tsx`. Po zmianie korpusu, wzorów, procedur lub parsera uruchom `npm run graph`; test pilnuje aktualności. Analiza skupień: `python scripts/graphify-export.py` (wymaga graphify).
+- **Komentarze**: `scripts/build-commentaries.mjs` mapuje `public/sources.json` → `public/commentaries.json`; `scripts/fetch-open-commentary.mjs` pobiera otwarte komentarze Apache-2.0 z `open-commentary.com` → `public/open-commentary/`. Panel `src/components/ArticleCommentary.tsx`, strona `/komentarze`. Wpis konkretny, zakres i komentarz otwarty są rozdzielone, a brak źródła jest jawny. Żadna interpretacja nie jest generowana modelem.
 
 ## Zasady prawne
 
@@ -65,6 +69,7 @@ npm run graph      # docs/GRAPH.json, GRAPH.md, graph/hierarchy.html, public/gra
 4. Orzeczenia i interpretacje są perswazyjne, chyba że przepis stanowi inaczej.
 5. Wysokie ryzyko: czerwony banner, 112, skierowanie do prawnika.
 6. Wzory: eksport pliku, zero automatycznego składania i podpisu.
+7. Komentarze: wskazane źródło, cytat i ograniczenia. Otwarty komentarz Apache-2.0 jest oznaczony jako źródło wtórne (adwokat + AI, bez recenzji). Brak źródła jest luką, nie zaproszeniem do generowania interpretacji.
 
 ## Dokumentacja
 
@@ -78,6 +83,8 @@ npm run graph      # docs/GRAPH.json, GRAPH.md, graph/hierarchy.html, public/gra
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
 - [`docs/GRAPH.md`](docs/GRAPH.md) — graf powiązań, luki i relacje nieustalone
+- [`docs/COMMENTARIES.md`](docs/COMMENTARIES.md) — pokrycie źródeł eksperckich i metodyka mapowania
+- [`docs/OPEN_COMMENTARY.md`](docs/OPEN_COMMENTARY.md) — otwarte komentarze Apache-2.0, pokrycie i atrybucja
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)

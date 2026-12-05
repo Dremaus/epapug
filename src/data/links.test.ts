@@ -20,7 +20,7 @@ const sources = walk(path.join(ROOT, 'src'), ['.ts', '.tsx']).map((f) => ({ f, t
 const templateIds = new Set(TEMPLATES.map((t) => t.id));
 const guideIds = new Set(GUIDES.map((g) => g.id));
 const collectionIds = new Set(COLLECTIONS.map((c) => c.id));
-const ROUTES = new Set(['/', '/szukaj', '/akty', '/procedury', '/sprawy-karne', '/pokrycie', '/terminy', '/wzory', '/katalog-pism', '/zrodla', '/sprawy', '/o-aplikacji', '/prywatnosc', '/regulamin']);
+const ROUTES = new Set(['/', '/szukaj', '/akty', '/procedury', '/sprawy-karne', '/pokrycie', '/komentarze', '/terminy', '/wzory', '/katalog-pism', '/zrodla', '/sprawy', '/o-aplikacji', '/prywatnosc', '/regulamin']);
 
 describe('sesja 4 — brak martwych linków', () => {
   it('statyczne linki do wzorów, procedur i kolekcji w kodzie wskazują istniejące elementy', () => {
