@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
@@ -32,6 +32,63 @@ function ScrollToTop() {
   return null;
 }
 
+/**
+ * Nawigacja główna. Od 600 px: wszystkie linki w jednym ciągu (bez zmian względem sesji 3).
+ * Poniżej 600 px: 4 linki najczęstszych zadań + menu „Więcej” z pozostałymi (decyzja właściciela, sesja 4).
+ * Kolejność i nazwy linków są te same; zmienia się tylko miejsce pięciu linków na wąskim ekranie.
+ */
+const NAV_ITEMS: { to: string; label: string; primary: boolean }[] = [
+  { to: '/szukaj', label: 'Szukaj', primary: true },
+  { to: '/akty', label: 'Akty', primary: false },
+  { to: '/procedury', label: 'Procedury', primary: true },
+  { to: '/katalog-pism', label: 'Katalog pism', primary: true },
+  { to: '/sprawy-karne', label: 'Sprawy karne', primary: false },
+  { to: '/kolekcje/rodzina', label: 'Rodzina i spadek', primary: false },
+  { to: '/terminy', label: 'Terminy', primary: true },
+  { to: '/zrodla', label: 'Źródła', primary: false },
+  { to: '/sprawy', label: 'Moje sprawy', primary: false }
+];
+
+function MainNav() {
+  const { pathname } = useLocation();
+  const moreRef = useRef<HTMLDetailsElement>(null);
+  const secondary = NAV_ITEMS.filter((i) => !i.primary);
+  const activeSecondary = secondary.find((i) => pathname === i.to || pathname.startsWith(`${i.to}/`));
+
+  useEffect(() => {
+    if (moreRef.current) moreRef.current.open = false;
+  }, [pathname]);
+
+  function onMoreKeyDown(e: React.KeyboardEvent<HTMLDetailsElement>) {
+    if (e.key !== 'Escape' || !moreRef.current?.open) return;
+    moreRef.current.open = false;
+    moreRef.current.querySelector('summary')?.focus();
+  }
+
+  return (
+    <nav className="main-nav" aria-label="Nawigacja główna">
+      {NAV_ITEMS.map((i) => (
+        <NavLink key={i.to} to={i.to} className={i.primary ? undefined : 'nav-secondary'}>
+          {i.label}
+        </NavLink>
+      ))}
+      <details className="nav-more" ref={moreRef} onKeyDown={onMoreKeyDown}>
+        <summary className={activeSecondary ? 'is-active' : undefined}>
+          Więcej
+          {activeSecondary ? <span className="sr-only">: {activeSecondary.label} (bieżąca strona)</span> : null}
+        </summary>
+        <div className="nav-more-panel">
+          {secondary.map((i) => (
+            <NavLink key={i.to} to={i.to}>
+              {i.label}
+            </NavLink>
+          ))}
+        </div>
+      </details>
+    </nav>
+  );
+}
+
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -44,17 +101,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             e<span>Papug</span>
             <span className="wordmark-sub">Prawo. Źródła. Kontekst.</span>
           </Link>
-          <nav className="main-nav" aria-label="Nawigacja główna">
-            <NavLink to="/szukaj">Szukaj</NavLink>
-            <NavLink to="/akty">Akty</NavLink>
-            <NavLink to="/procedury">Procedury</NavLink>
-            <NavLink to="/katalog-pism">Katalog pism</NavLink>
-            <NavLink to="/sprawy-karne">Sprawy karne</NavLink>
-            <NavLink to="/kolekcje/rodzina">Rodzina i spadek</NavLink>
-            <NavLink to="/terminy">Terminy</NavLink>
-            <NavLink to="/zrodla">Źródła</NavLink>
-            <NavLink to="/sprawy">Moje sprawy</NavLink>
-          </nav>
+          <MainNav />
         </div>
       </header>
       <main id="main" className="page">

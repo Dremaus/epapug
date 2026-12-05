@@ -56,6 +56,8 @@ Skill `verification-loop`. Polecenia uruchomione w tej sesji przed commitem.
 - **Docs: PASS**. `npm run docs`, `npm run coverage` (generator pokrycia przepisany na ładowanie danych przez Vite SSR — wcześniejsze regexy zaniżały liczby wzorów na akt), `npm run isap:diff` (20/20 aktów sprawdzonych).
 - **Treść wzorów: PASS** (testy): brak „undefined”, każde wymagane pole ma podpowiedź i występuje w treści, wzory `high` mają watermark, brak martwych linków.
 
+- **Nawigacja „Więcej” (po zgodzie właściciela): PASS**. `e2e/nav-mobile.spec.ts`: RED 5/6 przed implementacją (test desktopu zielony od początku jako strażnik), potem 6/6; całość E2E 46/46. Przeglądarka: 360 px — nav 44 px, panel menu w granicach ekranu (156–348 px); 599 px — menu widoczne zamiast 5 linków; 600 i 768 px — 9 linków jak wcześniej; konsola w nowej karcie bez błędów. Znalezisko poboczne: `/akty` przy 360 px przewija się w poziomie o ok. 41 px przez karty aktów (problem sprzed tej zmiany).
+
 ## Czego nie zweryfikowano (sesja 4)
 
 - Prawnej trafności 25 nowych wzorów i 9 procedur poza 10 terminami porównanymi z treścią artykułów.

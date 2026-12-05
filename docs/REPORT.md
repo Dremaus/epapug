@@ -13,8 +13,8 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
 | Testy jednostkowe/integralności | Vitest | 98/98 |
-| Testy E2E | Playwright/Chromium | 40/40 |
-| Axe WCAG 2.2 AA | 18 stron | 0 violations |
+| Testy E2E | Playwright/Chromium | 46/46 |
+| Axe WCAG 2.2 AA | 19 widoków | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte (sesja 3) | patrz `docs/SKILL_AUDIT.json` |
@@ -53,8 +53,8 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Brak LLM w ustalaniu przepisów | **SPEŁNIONE** |
 | Wersjonowanie aktów i przepisy przejściowe | **CZĘŚCIOWO** — `validFrom`, nowelizacje; brak historii |
 | Wysokie ryzyko: banner, 112, prawnik | **SPEŁNIONE** |
-| E2E Chromium | **SPEŁNIONE** — 40/40 |
-| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 18 stronach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
+| E2E Chromium | **SPEŁNIONE** — 46/46 |
+| A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na 19 widokach, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
 | 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 151 redakcyjnych, 0 oficjalnych |
@@ -121,8 +121,8 @@ Liczby „po” z generatora (`npm run coverage` → `docs/TEMPLATE_COVERAGE.md`
 | Przekierowania starych id | 0 | 11 |
 | Wzory z etykietą przeglądu i datą stanu korpusu | 0 | 151 (przejrzane: 0) |
 | Testy Vitest | 71 | 98 |
-| Testy E2E | 31 | 40 |
-| Strony z axe (0 naruszeń) | 13 | 18 |
+| Testy E2E | 31 | 46 |
+| Strony z axe (0 naruszeń) | 13 | 19 |
 | Główny chunk JS | 769 kB | 38,5 kB (dane i vendor w osobnych chunkach: data-templates 425 kB, data-guides 94 kB, vendor-react 262 kB, vendor-docx 171 kB — ten ostatni tylko na stronie wzoru) |
 
 **Wzory na akt (n/200), przed → po.** Ta sama miara co w katalogu: wzór liczony raz na każdy cytowany akt.
@@ -159,12 +159,13 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 5. Katalog pogrupowany po kategorii (zwinięte grupy, filtr rozwija).
 6. Podział bundla: `manualChunks` (dane wzorów, procedur i biblioteki w osobnych plikach). Strona główna zostaje w głównym pliku — wersja z leniwą stroną główną (13,5 kB) zawieszała pierwsze ładowanie w E2E na zimnym starcie; diagnoza w `docs/GROWTH_LOG.md` (wpis 10).
 7. Po Council #6: `ChunkErrorBoundary` — przy nieudanym pobraniu chunka komunikat i „Spróbuj ponownie” zamiast pustej strony.
+8. Na decyzję właściciela: menu „Więcej” w nawigacji poniżej 600 px (opis niżej).
 
 **Uwaga:** głosy Council #6 dostały liczbę 13 kB i informację o 3 niepowodzeniach E2E; po radzie poprawiono przyczynę niepowodzeń (wynik: 38,5 kB, 3 zimne przebiegi 40/40). Werdykt się nie zmienia.
 
 **Werdykt Council #6:** lokalne demo TAK, publiczna beta NIE, produkcja NIE. Warunki bety: operator, polityka prywatności, naprawa parsera KRO (art. 5–40), sprawdzenie nowelizacji KSH i Ordynacji dla artykułów cytowanych w partii 4. Warunek produkcji: przegląd prawnika (zdanie odrębne Skeptica: zacząć od 10–15 najczęstszych wzorów i zamrozić przyrost treści w sesji 5).
 
-**Propozycja nawigacji na 360 px (NIE wdrożona — wymaga zgody właściciela).** Dziś 9 linków zawija się w 3 wiersze i zajmuje ok. 1/3 wysokości ekranu telefonu (sprawdzone w przeglądarce przy 360×780). Rekomendacja: poniżej 600 px pokazać 4 linki najczęstszych zadań (Szukaj, Katalog pism, Procedury, Terminy) i przycisk „Więcej” (`<details>` lub przycisk z `aria-expanded`) z pozostałymi pięcioma; od 600 px bez zmian. Alternatywa: jeden wiersz z poziomym przewijaniem — tańsza, ale ukrywa linki bez sygnału. Odrzucone: menu „hamburger” zakrywające treść. Kolejność i nazwy linków bez zmian.
+**Nawigacja na 360 px — wdrożona po zgodzie właściciela.** Wcześniej 9 linków zawijało się w 3 wiersze (ok. 1/3 wysokości ekranu przy 360×780). Teraz poniżej 600 px: 4 linki najczęstszych zadań (Szukaj, Procedury, Katalog pism, Terminy) w jednym wierszu (44 px) i menu „Więcej” (`<details>`) z pozostałymi pięcioma. Menu zamyka się po przejściu na stronę i klawiszem Escape (fokus wraca na „Więcej”); aktywna strona z menu podkreśla „Więcej”, a czytnik ekranu słyszy jej nazwę. Od 600 px nawigacja bez zmian (test E2E sprawdza 9 linków w dotychczasowej kolejności przy 1440 px). Nazwy i kolejność linków bez zmian. Testy: `e2e/nav-mobile.spec.ts` (6, w tym axe przy otwartym menu).
 
 **Luki sesji 4:**
 - Żaden wzór nie przeszedł przeglądu prawnika (0/151). Etykieta to uczciwa informacja, nie mitygacja.
@@ -176,7 +177,7 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 - Właściwość sądu przy rozdzielności majątkowej i uchyleniu uchwały — „sprawdź w KPC”, bo nie da się jej jednoznacznie wyprowadzić z cytowanych artykułów.
 - Pokrycie kodu testami nie zmierzone (brak `@vitest/coverage-v8`; nie dodano zależności bez zgody).
 - Mechanizm zawieszania leniwego chunka na pierwszym ekranie (Chromium + `vite preview` na Windows) nie jest w pełni wyjaśniony: serwer odpowiada w ~10 ms na `curl`, a hipoteza service workera została obalona eksperymentem. Obejście: strona główna w głównym pliku; inne trasy pozostają leniwe, a `ChunkErrorBoundary` pokazuje komunikat, jeśli chunk się nie wczyta.
-- Nawigacja 360 px — propozycja wyżej, czeka na decyzję.
+- Strona `/akty` przy 360 px wychodzi poza ekran o ok. 41 px (karty aktów z tabelą metadanych). To wcześniejszy problem, znaleziony przy weryfikacji nawigacji; nie poprawiony w tej sesji.
 
 ## 8. Jak uruchomić
 

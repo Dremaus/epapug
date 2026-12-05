@@ -587,3 +587,55 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 @media (max-width: 720px) {
   .provenance .catalog-meta div { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Sesja 4: menu „Więcej” w nawigacji głównej poniżej 600 px (decyzja właściciela). Od 600 px bez zmian. */
+.nav-more { display: none; position: relative; }
+.nav-more summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  padding: 0.35rem 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-bottom: 2px solid transparent;
+}
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary::after { content: "▾"; font-size: 0.75rem; }
+.nav-more[open] summary::after { content: "▴"; }
+.nav-more summary.is-active { color: var(--accent-dark); border-bottom-color: var(--accent); }
+.nav-more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.nav-more-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 20;
+  min-width: 12rem;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(28, 27, 24, 0.12);
+}
+.nav-more-panel a { padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 599px) {
+  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.65rem; }
+  .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.875rem; }
+  .main-nav > a.nav-secondary { display: none; }
+  .nav-more { display: block; margin-left: auto; }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

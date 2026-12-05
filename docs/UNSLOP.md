@@ -47,5 +47,5 @@ Skill `unslop-anything` (komenda `review`), zakres: `/katalog-pism` i strona wzo
 - **Powracający użytkownik w pośpiechu:** jedno kliknięcie więcej do listy (rozwinięcie grupy) — koszt przyjęty, bo filtr i wyszukiwarka nadal działają jednym ruchem. `summary` ma 46 px wysokości i widoczny fokus z klawiatury.
 - **Czytnik ekranu:** grupy to `section` z nagłówkiem `h2`, wzory `h3`; licznik wyników w `role="status"`; stan wczytywania daty korpusu w `role="status"`, błąd wczytania pokazany tekstem, nie pustką.
 - **Prawdziwość liczb:** „Przegląd prawnika: 0 z 151” — liczone z danych (`reviewStatus`), nie deklarowane. Etykieta „nieprzejrzany” jest stonowana (przerywana ramka, tekst), żeby nie konkurowała z banerem wysokiego ryzyka (uwaga Critica z Council #5 o ślepocie na ostrzeżenia).
-- **Otwarte (nie zmieniane bez zgody):** nawigacja główna zawija się na 360 px w 3 wiersze i zajmuje ok. 1/3 wysokości ekranu — propozycja w `docs/REPORT.md` (sekcja 7), struktura nawigacji bez zmian.
-- **Wynik:** zadania 2/2 wykonalne; 0 tells; 1 problem ergonomiczny (nawigacja 360 px) czeka na decyzję właściciela.
+- **Nawigacja 360 px (po zgodzie właściciela):** 3 wiersze linków zastąpione jednym wierszem (4 linki + „Więcej”). Natywne `<details>`, bez hamburgera zasłaniającego treść; desktop bez zmian.
+- **Wynik:** zadania 2/2 wykonalne; 0 tells; problem nawigacji rozwiązany. Nowe znalezisko: `/akty` przewija się w poziomie przy 360 px (karty aktów).
