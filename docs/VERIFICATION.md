@@ -148,6 +148,20 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 9):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 506/4 800 = 10,5% celu, nie 200/akt.
 
+## Sesja 10 (2026-12-05) — partia 8: +24 wzory KK/KKW
+
+- **Wzory: 506 → 530**. Nowy `src/data/templates/batch8-kk-kkw.ts` ma 24 wzory wyłącznie z KK i KKW: rozmowy telefoniczne (w tym obrońca i skarga na odmowę), widzenia, dieta, kantyna, opieka zdrowotna, kara dyscyplinarna, system programowany, klasyfikacja, przygotowanie do zwolnienia oraz środki karne i zabezpieczające (nawiązka, podanie wyroku, zakaz pojazdów, zakaz kontaktowania, przepadek, świadczenie pieniężne, pozbawienie praw, odstąpienie od kary, terapia, elektroniczna kontrola).
+- **Źródła:** teksty jednolite KK (Dz.U. 2026 poz. 1342) i KKW (Dz.U. 2026 poz. 1307) z API Sejmu; research rynkowy oparto na publicznych materiałach CZSW BIP, sw.gov.pl i wystąpieniach RPO. Nowy dokument: `docs/PRISON_TELECOM_MARKET.md`. Nie kopiowano formularzy ani wzorów komercyjnych.
+- **Tests: PASS**. Vitest **23 pliki, 176/176**. Nowy `src/data/batch8.test.ts` (7 testów: liczebność, wyłącznie KK/KKW, unikalność, cytacje w korpusie, jakość pól, brak kwot, oznaczenie wysokiego ryzyka). Wszystkie 43 cytowane artykuły istnieją w `public/corpus/acts/{kk,kkw}.json`.
+- **E2E: PASS**. Playwright/Chromium **57/57**.
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7. Nowy chunk `data-templates-batch8` 39,28 kB (10,04 kB gzip). Brak ostrzeżenia o chunku >500 kB.
+- **Graf: PASS**. **2 483 węzły, 6 588 krawędzi**, 13 nierozstrzygniętych; `docs/GRAPH.json` zregenerowany.
+- **Dokumentacja:** `TEMPLATES.md` 530, `TEMPLATE_COVERAGE.md` 530, `REVIEW_QUEUE.md` 530 (0 przejrzanych, **176 high**). `REPORT.md` zaktualizowany o realne liczby wzorów na akt (KK 27, KKW 28).
+- **Bramki:** unslop 0; `audit:skills` 48/48. `audit:citations` nie uruchomił się w tym worktree, bo brakuje lokalnych PDF-ów w `.tmp` (błąd `r.misses` niezwiązany ze zmianą); zastępczo każdą cytację sprawdza test batch8 względem JSON korpusu.
+- **Nie zweryfikowano:** 0/530 po przeglądzie prawnika; trafność doboru środka, sądu i terminu w konkretnej sprawie; dostępność poszczególnych instrumentów w danej jednostce penitencjarnej.
+
+**Werdykt (sesja 10):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 530/4 800 = 11,0% celu, nie 200/akt.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

@@ -1,12 +1,12 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 
 | Kategoria | Liczba |
 | --- | ---: |
-| Karne | 110 |
+| Karne | 134 |
 | Cywilne | 95 |
 | Administracja | 80 |
 | Podatki | 57 |
@@ -254,28 +254,42 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne5-kpk-prosba-o-ulaskawienie` | Karne | Prośba o ułaskawienie |  | 0 | elevated |  |  |
 | `karne7-kpk-skarga-sn-539a` | Karne | Skarga do Sądu Najwyższego na wyrok sądu odwoławczego uchylający wyrok |  | 0 | high |  |  |
 | `pub5-kkw-skarga-dyrektor-zk` | Karne | Skarga na decyzję dyrektora zakładu karnego |  | 0 | high |  |  |
+| `karne8-kkw-skarga-odmowa-telefonu` | Karne | Skarga na odmowę dostępu do telefonu |  | 0 | high |  |  |
 | `pub7-kpkw-sprzeciw-referendarz` | Karne | Sprzeciw od postanowienia lub zarządzenia referendarza sądowego w sprawie o wykroczenie |  | 0 | high |  |  |
 | `sprzeciw-od-wyroku-nakazowego` | Karne | Sprzeciw od wyroku nakazowego | KPK art. 506; KPKW art. 94 | 4 | high | 1.0 | current |
 | `karne-wniosek-dowodowy` | Karne | Wniosek dowodowy w sprawie karnej |  | 0 | elevated |  |  |
+| `karne8-kkw-rozmowa-dodatkowa` | Karne | Wniosek o dodatkową rozmowę telefoniczną w zakładzie karnym |  | 0 | elevated |  |  |
+| `karne8-kkw-widzenie-dodatkowe` | Karne | Wniosek o dodatkowe lub dłuższe widzenie |  | 0 | elevated |  |  |
 | `karne-wniosek-czynnosci-sledztwa` | Karne | Wniosek o dokonanie czynności w postępowaniu przygotowawczym |  | 0 | elevated |  |  |
 | `karne5-kpk-doprowadzenie-na-rozprawe` | Karne | Wniosek o doprowadzenie na rozprawę |  | 0 | high |  |  |
 | `karne6-kpk-opinia-psychiatryczna` | Karne | Wniosek o dopuszczenie dowodu z opinii biegłych lekarzy psychiatrów |  | 0 | elevated |  |  |
 | `karne7-kkw-przedstawiciel-skazanego` | Karne | Wniosek o dopuszczenie przedstawiciela skazanego do udziału w postępowaniu |  | 0 | elevated |  |  |
 | `wniosek-o-dostep-do-akt-karnych` | Karne | Wniosek o dostęp do akt sprawy karnej | KPK art. 156 | 5 | elevated | 1.0 | current |
+| `karne8-kk-elektroniczna-kontrola` | Karne | Wniosek o elektroniczną kontrolę miejsca pobytu |  | 0 | high |  |  |
 | `karne-wniosek-konfrontacja-okazanie` | Karne | Wniosek o konfrontację lub okazanie |  | 0 | elevated |  |  |
+| `karne8-kkw-rozmowa-obronca` | Karne | Wniosek o kontakt telefoniczny z obrońcą |  | 0 | high |  |  |
 | `karne7-kpk-klauzula-wykonalnosci` | Karne | Wniosek o nadanie klauzuli wykonalności orzeczeniu karnemu |  | 0 | elevated |  |  |
 | `karne5-kk-nadzwyczajne-zlagodzenie-kary` | Karne | Wniosek o nadzwyczajne złagodzenie kary |  | 0 | high |  |  |
 | `karne6-kw-nadzwyczajne-zlagodzenie` | Karne | Wniosek o nadzwyczajne złagodzenie kary lub odstąpienie od wymierzenia kary (wykroczenie) |  | 0 | high |  |  |
+| `karne8-kkw-system-programowany` | Karne | Wniosek o objęcie systemem programowanego oddziaływania |  | 0 | standard |  |  |
 | `karne-dozor-elektroniczny` | Karne | Wniosek o odbycie kary w systemie dozoru elektronicznego |  | 0 | high |  |  |
 | `karne6-kpk-odczytanie-zeznan` | Karne | Wniosek o odczytanie protokołu zeznań świadka na rozprawie |  | 0 | elevated |  |  |
 | `karne5-kpk-odroczenie-rozprawy-termin` | Karne | Wniosek o odroczenie rozprawy z powodu niezachowania terminu 7 dni |  | 0 | elevated |  |  |
 | `karne7-kkw-odroczenie-kow` | Karne | Wniosek o odroczenie wykonania kary ograniczenia wolności |  | 0 | elevated |  |  |
 | `karne-odroczenie-kary` | Karne | Wniosek o odroczenie wykonania kary pozbawienia wolności |  | 0 | high |  |  |
+| `karne8-kk-odstapienie-od-kary` | Karne | Wniosek o odstąpienie od wymierzenia kary w sprawie karnej |  | 0 | high |  |  |
 | `karne5-kpk-odszkodowanie-areszt` | Karne | Wniosek o odszkodowanie za niesłuszne tymczasowe aresztowanie |  | 0 | high |  |  |
 | `karne6-kw-nagana` | Karne | Wniosek o orzeczenie kary nagany |  | 0 | high |  |  |
 | `karne6-kk-kara-lagodniejszego-rodzaju` | Karne | Wniosek o orzeczenie kary ograniczenia wolności albo grzywny zamiast pozbawienia wolności |  | 0 | high |  |  |
+| `karne8-kk-pozbawienie-praw` | Karne | Wniosek o orzeczenie pozbawienia praw publicznych |  | 0 | elevated |  |  |
+| `karne8-kk-przepadek` | Karne | Wniosek o orzeczenie przepadku przedmiotów |  | 0 | elevated |  |  |
+| `karne8-kk-srodek-zabezpieczajacy` | Karne | Wniosek o orzeczenie środka zabezpieczającego |  | 0 | high |  |  |
+| `karne8-kk-swiadczenie-pieniezne` | Karne | Wniosek o orzeczenie świadczenia pieniężnego |  | 0 | elevated |  |  |
+| `karne8-kk-zakaz-pojazdow` | Karne | Wniosek o orzeczenie zakazu prowadzenia pojazdów |  | 0 | elevated |  |  |
+| `karne8-kk-podanie-wyroku` | Karne | Wniosek o podanie wyroku do publicznej wiadomości |  | 0 | elevated |  |  |
 | `karne5-kpk-podjecie-warunkowo-umorzonego` | Karne | Wniosek o podjęcie postępowania warunkowo umorzonego |  | 0 | elevated |  |  |
 | `karne5-kw-pouczenie` | Karne | Wniosek o poprzestanie na pouczeniu |  | 0 | high |  |  |
+| `karne8-kkw-posilek-dietetyczny` | Karne | Wniosek o posiłek zgodny z dietą lub wymogami religijnymi |  | 0 | standard |  |  |
 | `karne-wniosek-opinia-bieglego` | Karne | Wniosek o powołanie biegłego |  | 0 | elevated |  |  |
 | `pub7-kkw-przeniesienie-zaklad` | Karne | Wniosek o przeniesienie do zakładu karnego typu półotwartego lub otwartego |  | 0 | high |  |  |
 | `karne7-kkw-przeniesienie-zk` | Karne | Wniosek o przeniesienie do zakładu karnego ze względu na ważne względy rodzinne |  | 0 | elevated |  |  |
@@ -287,6 +301,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne-wniosek-przesluchanie-swiadka` | Karne | Wniosek o przesłuchanie świadka |  | 0 | elevated |  |  |
 | `karne5-kpk-swiadek-na-odleglosc` | Karne | Wniosek o przesłuchanie świadka na odległość |  | 0 | elevated |  |  |
 | `karne6-kpk-przesluchanie-z-bieglym-psychologiem` | Karne | Wniosek o przesłuchanie świadka z udziałem biegłego lekarza lub psychologa |  | 0 | elevated |  |  |
+| `karne8-kkw-przygotowanie-do-zwolnienia` | Karne | Wniosek o przygotowanie do zwolnienia i pomoc postpenitencjarną |  | 0 | elevated |  |  |
 | `karne-poreczenie-majatkowe` | Karne | Wniosek o przyjęcie poręczenia majątkowego |  | 0 | high |  |  |
 | `przywrocenie-terminu-karnego` | Karne | Wniosek o przywrócenie terminu w sprawie karnej | KPK art. 126 | 5 | high | 1.0 | current |
 | `karne7-kkw-zapomoga` | Karne | Wniosek o przyznanie zapomogi |  | 0 | elevated |  |  |
@@ -305,6 +320,10 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne6-kk-przedawnienie-wykonania-kary` | Karne | Wniosek o stwierdzenie upływu terminu do wykonania kary |  | 0 | elevated |  |  |
 | `karne6-kk-zatarcie-po-okresie-proby` | Karne | Wniosek o stwierdzenie zatarcia skazania po zakończeniu okresu próby |  | 0 | elevated |  |  |
 | `karne5-kw-zatarcie-ukarania` | Karne | Wniosek o stwierdzenie zatarcia ukarania |  | 0 | elevated |  |  |
+| `karne8-kkw-opieka-zdrowotna` | Karne | Wniosek o świadczenie zdrowotne w zakładzie karnym |  | 0 | elevated |  |  |
+| `karne8-kk-terapia` | Karne | Wniosek o terapię lub terapię uzależnień |  | 0 | high |  |  |
+| `karne8-kkw-uchylenie-kary-dyscyplinarnej` | Karne | Wniosek o uchylenie lub złagodzenie kary dyscyplinarnej |  | 0 | elevated |  |  |
+| `karne8-kk-uchylenie-srodka-zabezpieczajacego` | Karne | Wniosek o uchylenie lub zmianę środka zabezpieczającego |  | 0 | high |  |  |
 | `karne-uchylenie-zmiana-srodka` | Karne | Wniosek o uchylenie lub zmianę środka zapobiegawczego |  | 0 | high |  |  |
 | `karne-uchylenie-mandatu` | Karne | Wniosek o uchylenie prawomocnego mandatu karnego |  | 0 | high |  |  |
 | `karne7-kkw-nagroda-ulga` | Karne | Wniosek o udzielenie nagrody lub ulgi |  | 0 | elevated |  |  |
@@ -313,6 +332,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne-wniosek-umorzenie` | Karne | Wniosek o umorzenie postępowania karnego |  | 0 | high |  |  |
 | `karne-umorzenie-przedawnienie-wykroczenia` | Karne | Wniosek o umorzenie postępowania w sprawie o wykroczenie z powodu przedawnienia |  | 0 | elevated |  |  |
 | `karne6-kpk-porozumiewanie-z-obronca` | Karne | Wniosek o umożliwienie porozumiewania się z obrońcą bez obecności innych osób |  | 0 | high |  |  |
+| `karne8-kkw-zakupy-kantyna` | Karne | Wniosek o umożliwienie zakupów w kantynie |  | 0 | standard |  |  |
 | `karne7-kpk-wyjasnienia-na-pismie` | Karne | Wniosek o umożliwienie złożenia wyjaśnień na piśmie w postępowaniu przygotowawczym |  | 0 | elevated |  |  |
 | `karne5-kk-uznanie-srodka-karnego-za-wykonany` | Karne | Wniosek o uznanie środka karnego za wykonany |  | 0 | elevated |  |  |
 | `karne6-kpk-uzupelnienie-opinii-bieglego` | Karne | Wniosek o uzupełnienie opinii biegłego albo powołanie innego biegłego |  | 0 | elevated |  |  |
@@ -322,6 +342,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne5-kw-warunkowe-zawieszenie-aresztu` | Karne | Wniosek o warunkowe zawieszenie wykonania kary aresztu |  | 0 | high |  |  |
 | `karne6-kk-warunkowe-zawieszenie-wykonania-kary` | Karne | Wniosek o warunkowe zawieszenie wykonania kary pozbawienia wolności |  | 0 | high |  |  |
 | `karne7-kpk-tlumacz` | Karne | Wniosek o wezwanie tłumacza w postępowaniu karnym |  | 0 | elevated |  |  |
+| `karne8-kkw-widzenie-bez-dozoru` | Karne | Wniosek o widzenie bez osoby dozorującej |  | 0 | elevated |  |  |
 | `karne5-kpk-wyrok-laczny` | Karne | Wniosek o wydanie wyroku łącznego |  | 0 | elevated |  |  |
 | `karne5-kpk-wylaczenie-jawnosci` | Karne | Wniosek o wyłączenie jawności rozprawy |  | 0 | elevated |  |  |
 | `karne-wylaczenie-prokuratora` | Karne | Wniosek o wyłączenie prokuratora lub prowadzącego postępowanie |  | 0 | high |  |  |
@@ -329,10 +350,12 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne6-kpk-utrwalenie-rozprawy` | Karne | Wniosek o wyrażenie zgody na utrwalenie przebiegu rozprawy przez stronę |  | 0 | standard |  |  |
 | `wniosek-o-obronce-z-urzedu` | Karne | Wniosek o wyznaczenie obrońcy z urzędu | KPK art. 78; KPK art. 81; KPK art. 81a | 4 | high | 1.0 | current |
 | `karne5-kpk-wznowienie-postepowania` | Karne | Wniosek o wznowienie postępowania karnego |  | 0 | high |  |  |
+| `karne8-kk-zakaz-kontaktowania` | Karne | Wniosek o zakaz kontaktowania się lub zbliżania |  | 0 | high |  |  |
 | `karne6-kk-zaliczenie-pozbawienia-wolnosci` | Karne | Wniosek o zaliczenie okresu pozbawienia wolności na poczet kary |  | 0 | elevated |  |  |
 | `karne-zatarcie-skazania` | Karne | Wniosek o zatarcie skazania po 5 latach |  | 0 | elevated |  |  |
 | `karne5-kpk-zawieszenie-postepowania` | Karne | Wniosek o zawieszenie postępowania karnego z powodu długotrwałej przeszkody |  | 0 | elevated |  |  |
 | `karne-widzenie-areszt` | Karne | Wniosek o zgodę na widzenie z tymczasowo aresztowanym |  | 0 | elevated |  |  |
+| `karne8-kkw-zmiana-klasyfikacji` | Karne | Wniosek o zmianę klasyfikacji lub typu zakładu karnego |  | 0 | elevated |  |  |
 | `karne5-kk-zmiana-obowiazkow-proby` | Karne | Wniosek o zmianę obowiązków lub zwolnienie z obowiązków w okresie próby |  | 0 | elevated |  |  |
 | `karne6-kpk-zmiana-obroncy-z-urzedu` | Karne | Wniosek o zwolnienie obrońcy z urzędu i wyznaczenie innego obrońcy |  | 0 | elevated |  |  |
 | `zwolnienie-z-kosztow-karnych` | Karne | Wniosek o zwolnienie od kosztów sądowych | KPK art. 623 | 4 | elevated | 1.0 | current |
@@ -340,6 +363,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 | `karne-zwrot-rzeczy` | Karne | Wniosek o zwrot zatrzymanych rzeczy |  | 0 | elevated |  |  |
 | `karne-wniosek-338a` | Karne | Wniosek oskarżonego o wydanie wyroku skazującego bez postępowania dowodowego |  | 0 | high |  |  |
 | `karne-naprawienie-szkody` | Karne | Wniosek pokrzywdzonego o naprawienie szkody lub zadośćuczynienie |  | 0 | elevated |  |  |
+| `karne8-kk-nawiazka` | Karne | Wniosek pokrzywdzonego o orzeczenie nawiązki |  | 0 | elevated |  |  |
 | `karne-pelnomocnik-z-urzedu` | Karne | Wniosek pokrzywdzonego o wyznaczenie pełnomocnika z urzędu |  | 0 | elevated |  |  |
 | `karne7-kpk-zabezpieczenie-majatkowe` | Karne | Wniosek pokrzywdzonego o zabezpieczenie majątkowe w postępowaniu karnym |  | 0 | high |  |  |
 | `karne7-kpk-wzajemny-akt-oskarzenia` | Karne | Wzajemny akt oskarżenia w sprawie z oskarżenia prywatnego |  | 0 | elevated |  |  |
@@ -538,7 +562,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **506**. Rejestr jest generowany z pli
 
 ## Luki
 
-- Cel "200 na każdy akt" nie jest osiągnięty. 506 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
+- Cel "200 na każdy akt" nie jest osiągnięty. 530 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.

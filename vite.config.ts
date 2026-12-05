@@ -13,6 +13,7 @@ function chunkFor(id: string): string | undefined {
   if (p.includes('/src/data/templates/batch5-')) return 'data-templates-batch5';
   if (p.includes('/src/data/templates/batch6-')) return 'data-templates-batch6';
   if (p.includes('/src/data/templates/batch7-')) return 'data-templates-batch7';
+  if (p.includes('/src/data/templates/batch8-')) return 'data-templates-batch8';
   if (p.includes('/src/data/templates')) return 'data-templates';
   if (p.includes('/src/data/guides')) return 'data-guides';
   return undefined;

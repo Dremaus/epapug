@@ -4,17 +4,17 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
-- Wzory pism: **506**
+- Wzory pism: **530**
 - Procedury: **54**
 - Kategorie wzorów: **10**
 - Dziedziny procedur: **9**
-- Wzory przejrzane przez prawnika: **0 z 506**
+- Wzory przejrzane przez prawnika: **0 z 530**
 
 ## Wzory według kategorii
 
 | Kategoria | Liczba |
 | --- | ---: |
-| Karne | 110 |
+| Karne | 134 |
 | Cywilne | 95 |
 | Administracja | 80 |
 | Podatki | 57 |
@@ -52,10 +52,10 @@ Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cyto
 | Kodeks pracy | `kp` | 52 | 52/200 |
 | Kodeks rodzinny i opiekuńczy | `kro` | 45 | 45/200 |
 | Ordynacja podatkowa | `ordynacja-podatkowa` | 42 | 42/200 |
+| Kodeks karny wykonawczy | `kkw` | 28 | 28/200 |
+| Kodeks karny | `kk` | 27 | 27/200 |
 | Kodeks spółek handlowych | `ksh` | 27 | 27/200 |
 | Prawo przedsiębiorców | `prawo-przedsiebiorcow` | 23 | 23/200 |
-| Kodeks karny wykonawczy | `kkw` | 16 | 16/200 |
-| Kodeks karny | `kk` | 15 | 15/200 |
 | kks | `kks` | 10 | 10/200 |
 | Prawo o postępowaniu przed sądami administracyjnymi | `ppsa` | 10 | 10/200 |
 | Kodeks postępowania w sprawach o wykroczenia | `kpk-wykroczenia` | 9 | 9/200 |
@@ -72,7 +72,7 @@ Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cyto
 
 ## Wymóg 200 na akt — stan jawny
 
-Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **506**. Nie deklarujemy osiągnięcia celu.
+Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **530**. Nie deklarujemy osiągnięcia celu.
 
 Powody:
 - każdy wzór wymaga podstawy prawnej z istniejącego artykułu, organu, terminu, załączników i checklisty;
