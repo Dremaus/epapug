@@ -75,7 +75,11 @@ describe('sesja 4 — scalenie duplikatów', () => {
     'adm-wniosek-o-umorzenie-postepowania ~ adm6-kpa-wniosek-umorzenie-odwolawcze':
       'umorzenie postępowania odwoławczego po cofnięciu odwołania to odrębny tryb z art. 137–138 KPA',
     'karne5-kk-nadzwyczajne-zlagodzenie-kary ~ karne6-kw-nadzwyczajne-zlagodzenie':
-      'nadzwyczajne złagodzenie kary w Kodeksie wykroczeń (art. 39 KW) to inny akt niż KK art. 60'
+      'nadzwyczajne złagodzenie kary w Kodeksie wykroczeń (art. 39 KW) to inny akt niż KK art. 60',
+    'cyw-pozew-o-zaplate ~ cyw7-kc-pozew-wynagrodzenie-dzielo':
+      'wynagrodzenie z umowy o dzieło (art. 627/642 KC) to odrębne roszczenie od ogólnego pozwu o zapłatę',
+    'adm-wniosek-o-zaswiadczenie ~ adm7-kpa-wniosek-zaswiadczenie-milczace':
+      'zaświadczenie o milczącym załatwieniu sprawy (art. 122f KPA) to odrębny dokument od zaświadczenia z art. 217 KPA'
   };
 
   it('unikalność czynności: w kategorii żaden tytuł nie zawiera innego tytułu', () => {
@@ -98,8 +102,8 @@ describe('sesja 4 — scalenie duplikatów', () => {
 });
 
 describe('sesja 4 — partia 4 wzorów', () => {
-  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 6', () => {
-    expect(RECENT_BATCH).toBe('2026-12-05-s6');
+  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 7', () => {
+    expect(RECENT_BATCH).toBe('2026-12-05-s7');
     expect(NEW.length).toBeGreaterThanOrEqual(20);
     expect(NEW.length).toBeLessThanOrEqual(30);
   });

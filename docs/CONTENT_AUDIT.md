@@ -82,7 +82,7 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 
 | Element | Po rozbudowie |
 | --- | ---: |
-| Wzory pism | **395** |
+| Wzory pism | **506** |
 | Procedury | **54** |
 | Wzory karne | **43** |
 | Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
@@ -93,10 +93,10 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Komentarze: tylko zakres publikacji | **163** |
 | Komentarze: brak źródła eksperckiego | **9 491** |
 | Komentarze: brak jakiegokolwiek (open + ekspert) | **29** (open) |
-| Testy | 163/163 |
+| Testy | 169/169 |
 | E2E | 57/57, axe 0 |
 
-To wciąż **nie** 200 na akt. 395 wzorów to ok. 8,2% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 506 wzorów to ok. 10,5% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
 ## 7. Sesja 3 — partie treści (2026-12-05)
 
@@ -199,3 +199,26 @@ Dodano **120 wzorów** w 10 plikach `batch6-*.ts`. Stan: **395 wzorów** (8,2% c
 **Bramki:** Vitest **163/163**, E2E **57/57**, build PASS, axe 0, unslop 0. Graf: **2 348 węzłów, 6 260 krawędzi**. Chunki: `data-templates` 422,92 kB, `data-templates-batch5` 324,84 kB, `data-templates-batch6` 342,06 kB — każdy poniżej 500 kB.
 
 **Luka:** 0/395 po przeglądzie prawnym. Kolejka: `docs/REVIEW_QUEUE.md` (138 wysokiego ryzyka).
+
+## 12. Sesja 9 — partia 7 wzorów (2026-12-05)
+
+Dodano **111 wzorów** w 10 plikach `batch7-*.ts`. Stan: **506 wzorów** (10,5% celu 4 800 dla 24 aktów; 12,7% celu 4 000 dla 20 aktów).
+
+| Kategoria | Wzory |
+| --- | ---: |
+| Karne | 110 |
+| Cywilne | 95 |
+| Administracja | 80 |
+| Podatki | 57 |
+| Praca | 56 |
+| Gospodarcze | 49 |
+| Rodzinne | 46 |
+| RODO | 7 |
+| Konsument | 5 |
+| Najem | 1 |
+
+**Zasady:** cytacje sprawdzone względem korpusu; 0 duplikatów; 6–12 pól; checklisty i załączniki; brak kwot; terminy z artykułu albo „sprawdź”; wzory rodzinne wysokiego ryzyka. Część subagentów zgłosiła nasycenie aktu (KRO, podatki, akty publiczne) i zwróciła mniej niż 12 wzorów zamiast duplikować instrumenty.
+
+**Bramki:** Vitest **169/169**, E2E **57/57**, build PASS, axe 0, unslop 0. Graf: **2 459 węzłów, 6 533 krawędzi**. Chunki: `data-templates` 423,11 kB, `batch5` 324,84 kB, `batch6` 342,06 kB, `batch7` 316,33 kB — każdy poniżej 500 kB.
+
+**Luka:** 0/506 po przeglądzie prawnym. Kolejka: `docs/REVIEW_QUEUE.md` (168 wysokiego ryzyka).

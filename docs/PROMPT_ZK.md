@@ -36,7 +36,7 @@ Osadzony w ZK/AS, który ma dostęp wyłącznie do budki telefonicznej (PSTN/GSM
 
 ## KONTEKST ePapug
 
-- Korpus: 24 akty, 9 685 artykułów, teksty jednolite z API Sejmu; 395 wzorów, 54 procedury.
+- Korpus: 24 akty, 9 685 artykułów, teksty jednolite z API Sejmu; 506 wzorów, 54 procedury.
 - Zasady: cytowanie źródła, brak halucynacji, brak auto-send, wysokie ryzyko = banner + 112 + prawnik.
 - Aplikacja jest statyczna. **Kanał telefoniczny nie może być wkomponowany w SPA.** To osobna usługa (IVR Gateway) z własnym API, testami, deploymentem i runbookiem.
 - Istniejące dokumenty: `docs/REPORT.md`, `docs/THREAT_MODEL.md`, `docs/ADR/`, `docs/VERIFICATION.md`. Czytaj je przed projektowaniem.

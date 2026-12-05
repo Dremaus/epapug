@@ -6,8 +6,8 @@ Data: 2026-12-05. Ocena względem dostarczonego zakresu, nie pełnej specyfikacj
 
 | Oś | Ocena | Dowód | Luka |
 | --- | ---: | --- | --- |
-| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 163/163 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych; komentarze mapowane wyłącznie z rejestru źródeł i otwartego repozytorium Apache-2.0 | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
-| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, panel komentarzy (9 656/9 685 otwartych), 54 procedury, 395 wzorów (88 karnych), terminy, sejf, źródła, E2E, axe | 395/4800 wzorów przy celu 200/akt, 31/9685 konkretnych komentarzy eksperckich, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
+| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 169/169 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych; komentarze mapowane wyłącznie z rejestru źródeł i otwartego repozytorium Apache-2.0 | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
+| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, panel komentarzy (9 656/9 685 otwartych), 54 procedury, 506 wzorów (110 karnych), terminy, sejf, źródła, E2E, axe | 506/4800 wzorów przy celu 200/akt, 31/9685 konkretnych komentarzy eksperckich, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
 | **Clarity** | 4 | Spójny język, disclaimer blokujący, sekcje odpowiedzi, jawne źródła i daty | Długie strony aktu, brak onboardingu „problem → przepis”, brak słownika potocznego |
 | **Actionability** | 4 | Procedury z organem/terminem, wzory z polami i eksportem, kalkulator, checklisty | Wyszukiwanie wymaga języka ustawy; brak reprezentacji i auto-send (celowo) |
 | **Conciseness** | 4 | Zwięzły UI, brak marketingu, 0 unslop | `search.json` 7,5 MB; dokumentacja długa, ale potrzebna |
@@ -170,4 +170,16 @@ Zlecenie: przyspieszyć cel 200 wzorów/akt przez 10 równoległych subagentów.
 | **Conciseness** | 3 | 120 wzorów w 10 plikach; każdy chunk < 500 kB. | Dokumentacja i liczniki w wielu plikach wymagają synchronizacji. |
 
 **Ogółem: 3,7.** Partia 6 zwiększyła pokrycie do 395, ale nadal nie jest to produkt gotowy do publikacji. Największy zwrot da teraz przegląd prawny 20–30 wzorów wysokiego ryzyka, nie kolejne 120.
+
+# Samoocena — sesja 9: partia 7 wzorów (2026-12-05)
+
+| Oś | Ocena | Dowód | Luka |
+| --- | ---: | --- | --- |
+| **Accuracy** | 4 | 111 nowych wzorów; wszystkie cytacje w korpusie; `batch7.test.ts` blokuje nieistniejące artykuły i duplikaty. | 0/506 po przeglądzie prawnika; część terminów to „sprawdź”. |
+| **Completeness** | 3 | 395 → **506 wzorów**; KPK 68/200, KPC 62/200, KPA 56/200, KC 53/200, KP 52/200. | 506/4 800 = 10,5%; 0/506 po review; 168 wzorów wysokiego ryzyka. |
+| **Clarity** | 4 | Katalog n/200; kolejka przeglądu 30 pozycji z mieszaniem kategorii. | Część wzorów odsyła do KPC w opisie. |
+| **Actionability** | 4 | Test partii, generator kolejki, chunk `batch7` osobno. | Brak prawnika i pełnych relacji wzór–procedura. |
+| **Conciseness** | 3 | 111 wzorów w 10 plikach; każdy chunk < 500 kB. | Dokumentacja i liczniki w wielu plikach. |
+
+**Ogółem: 3,7.** Partia 7 zwiększyła pokrycie do 506. Subagenci zgłosili nasycenie KRO i części aktów publicznych — to zdrowe ograniczenie. Kolejny krok to przegląd prawny, nie partia 8.
 
