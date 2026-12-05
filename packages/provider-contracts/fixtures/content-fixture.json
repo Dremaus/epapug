@@ -1,0 +1,45 @@
+{
+  "note": "Mała, hermetyczna próbka wyprowadzona z realnego korpusu ePapug (public/corpus). Teksty 'przejrzany' zostały oczyszczone z artefaktów PDF i sformułowane neutralnie ('Przepis stanowi…'). Segment 'nieprzejrzany' zachowuje surowy tekst z artefaktami, by test udowodnił, że bramka go blokuje. Prod czyta public/corpus; tu fixture dla determinizmu testów.",
+  "actCodes": {
+    "10": { "actSlug": "konstytucja", "actShort": "Konstytucja RP" },
+    "40": { "actSlug": "kk", "actShort": "Kodeks karny" },
+    "41": { "actSlug": "kpk", "actShort": "Kodeks postępowania karnego" },
+    "60": { "actSlug": "kkw", "actShort": "Kodeks karny wykonawczy" }
+  },
+  "segments": {
+    "konstytucja:42": {
+      "kind": "legal_summary",
+      "free": true,
+      "actSlug": "konstytucja",
+      "article": "42",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/483/text.pdf?type=U",
+      "stateDate": "1997-10-17",
+      "stateDateKind": "entryIntoForce",
+      "version": "fixture-1",
+      "reviewStatus": "przejrzany",
+      "text": "Konstytucja Rzeczypospolitej Polskiej obowiązuje od 17 października 1997 roku; tekst zweryfikowany w korpusie ePapug. Przepis stanowi, że każdy, przeciw komu prowadzone jest postępowanie karne, ma prawo do obrony we wszystkich stadiach postępowania i może wybrać obrońcę lub korzystać z obrońcy z urzędu na zasadach określonych w ustawie. To jest informacja o treści artykułu 42 Konstytucji, nie porada prawna. Sprawdź aktualny tekst."
+    },
+    "kkw:8": {
+      "kind": "legal_summary",
+      "free": false,
+      "actSlug": "kkw",
+      "article": "8",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/1307/text.pdf?type=T",
+      "stateDate": "2026-09-02",
+      "version": "fixture-1",
+      "reviewStatus": "przejrzany",
+      "text": "Stan prawny na dzień 2 września 2026 roku. Przepis stanowi, że w postępowaniu wykonawczym skazany może korzystać z pomocy obrońcy, a skazany pozbawiony wolności może porozumiewać się ze swoim obrońcą lub pełnomocnikiem. To jest informacja o treści artykułu 8 Kodeksu karnego wykonawczego, nie porada prawna i nie jest to kontakt z obrońcą. Sprawdź aktualny tekst."
+    },
+    "kkw:105": {
+      "kind": "legal_summary",
+      "free": false,
+      "actSlug": "kkw",
+      "article": "105",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/1307/text.pdf?type=T",
+      "stateDate": "2026-09-02",
+      "version": "fixture-1",
+      "reviewStatus": "nieprzejrzany",
+      "text": "§ 1. Skazanemu należy umożliwiać utrzymywanie więzi przede wszystkim z rodziną i innymi osobami blis- kimi przez widzenia, korespondencję, rozmowy telefoniczne, paczki i przekazy pieniężne, a w uzasadnionych wypadkach, za zgodą dyrektora zakładu karnego, również przez inne środki łączności Dziennik Ustaw – 45 – Poz. 1307"
+    }
+  }
+}

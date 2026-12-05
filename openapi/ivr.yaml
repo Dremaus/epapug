@@ -1,0 +1,410 @@
+openapi: 3.1.0
+info:
+  title: ePapug IVR + Billing — kanał telefoniczny ZK/AS
+  version: 0.1.0
+  description: >
+    Kontrakt brzegu między bramą operatora budek a usługami ePapug
+    (ivr-gateway + billing). Zasady twarde: brak LLM na żywo, brak treści
+    zapytań w logach, cena ogłaszana przed naliczeniem, failed call = no charge.
+    Dokumentacja: docs/ZK_TELEPHONY.md, docs/BILLING.md, docs/THREAT_MODEL_ZK.md.
+  license:
+    name: wewnętrzny projekt
+servers:
+  - url: https://ivr.epapug.internal/v1
+    description: Prywatny link operatora (mTLS). Brak publicznego internetu po stronie ZK.
+tags:
+  - name: ivr
+    description: Sterowanie sesją IVR (brama operatora → gateway)
+  - name: billing
+    description: Rozliczenia, CDR, reconciliation
+  - name: ops
+    description: Zdrowie i obserwowalność
+
+security:
+  - mtls: []
+    hmac: []
+
+paths:
+  /calls:
+    post:
+      tags: [ivr]
+      operationId: startCall
+      summary: Rozpocznij sesję IVR; zwraca pierwszy plan audio (powitanie + disclaimer).
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StartCallRequest' }
+      responses:
+        '201':
+          description: Sesja utworzona.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CallStateResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /calls/{callId}/dtmf:
+    post:
+      tags: [ivr]
+      operationId: sendDtmf
+      summary: Przekaż zdarzenie DTMF; zwraca następny plan audio i dyrektywy billingowe.
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DtmfRequest' }
+      responses:
+        '200':
+          description: Następny stan.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CallStateResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /calls/{callId}/end:
+    post:
+      tags: [ivr]
+      operationId: endCall
+      summary: Zakończ sesję. Nie nalicza nic, co nie zostało potwierdzone (#).
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+      responses:
+        '200':
+          description: Sesja zakończona; podsumowanie naliczeń.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CallSummary' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /billing/cdr:
+    post:
+      tags: [billing]
+      operationId: ingestCdr
+      summary: Przyjmij paczkę CDR od operatora (REST). Legacy operator używa adaptera plikowego SFTP.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [records]
+              properties:
+                records:
+                  type: array
+                  items: { $ref: '#/components/schemas/CdrRecord' }
+      responses:
+        '202':
+          description: Przyjęto do ingestu.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted: { type: integer }
+                  duplicates: { type: integer }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /billing/reconcile:
+    post:
+      tags: [billing]
+      operationId: reconcile
+      summary: Uruchom reconciliation CDR ↔ ledger dla okresu.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [facilityId, from, to]
+              properties:
+                facilityId: { type: string }
+                from: { type: string, format: date }
+                to: { type: string, format: date }
+      responses:
+        '200':
+          description: Raport reconciliation.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReconcileReport' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /billing/refund:
+    post:
+      tags: [billing]
+      operationId: refund
+      summary: Zarejestruj zwrot (przeciwstawne wpisy w ledgerze). Nie dotyka danych karty.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefundRequest' }
+      responses:
+        '201':
+          description: Zwrot zaksięgowany.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LedgerTxn' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /health:
+    get:
+      tags: [ops]
+      operationId: health
+      security: []
+      summary: Zdrowie usługi (bez danych wrażliwych).
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ok, degraded] }
+                  corpusDate: { type: string }
+                  version: { type: string }
+
+components:
+  securitySchemes:
+    mtls:
+      type: mutualTLS
+    hmac:
+      type: apiKey
+      in: header
+      name: X-Signature
+      description: HMAC-SHA256 treści + nonce; ochrona przed replay (okno czasowe).
+
+  parameters:
+    CallId:
+      name: callId
+      in: path
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+      description: Powtórka z tym samym kluczem nie tworzy drugiego skutku.
+
+  responses:
+    Error:
+      description: Błąd. Kod z ApiError.code jest częścią kontraktu.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+
+  schemas:
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Stały kod błędu (część kontraktu; patrz packages/provider-contracts).
+          enum:
+            - INVALID_INPUT
+            - UNAUTHENTICATED
+            - FORBIDDEN
+            - CALL_NOT_FOUND
+            - IDEMPOTENCY_CONFLICT
+            - RATE_LIMITED
+            - ANI_NOT_ALLOWED
+            - CONTENT_NOT_REVIEWED
+            - CONTENT_NOT_FOUND
+            - REPLAY_DETECTED
+            - PROVIDER_UNAVAILABLE
+        message: { type: string }
+        details: {}
+
+    StartCallRequest:
+      type: object
+      required: [facilityId, ani, operatorCallId]
+      properties:
+        facilityId: { type: string }
+        ani: { type: string, description: Numer dzwoniącego (budka). Walidowany wobec puli Facility. }
+        operatorCallId: { type: string, description: Identyfikator połączenia u operatora (do reconciliation). }
+        language: { type: string, enum: [pl], default: pl }
+
+    DtmfRequest:
+      type: object
+      required: [key]
+      properties:
+        key:
+          type: string
+          description: Pojedynczy klawisz lub bufor zakończony #.
+          enum: ['0','1','2','3','4','5','6','7','8','9','*','#']
+        buffer:
+          type: string
+          pattern: '^[0-9]*$'
+          description: Opcjonalny bufor cyfr (np. numer artykułu) zatwierdzany #.
+
+    CallStateResponse:
+      type: object
+      required: [callId, state, audioPlan]
+      properties:
+        callId: { type: string }
+        state:
+          type: string
+          enum: [greeting, menu, pick_act, pick_article, offer_price, playing, help_legal, report, ended]
+        audioPlan: { $ref: '#/components/schemas/AudioPlan' }
+        billing: { $ref: '#/components/schemas/BillingDirective' }
+
+    AudioPlan:
+      type: object
+      description: Uporządkowana lista segmentów do odtworzenia. Brak LLM — tylko zatwierdzone segmenty.
+      required: [segments]
+      properties:
+        segments:
+          type: array
+          items: { $ref: '#/components/schemas/AudioSegment' }
+
+    AudioSegment:
+      type: object
+      required: [kind, text, free]
+      properties:
+        kind:
+          type: string
+          enum: [disclaimer, monitoring_notice, price_notice, prompt, legal_summary, legal_fulltext, risk_warning, error, cancel_notice]
+        text: { type: string, description: Tekst do TTS (offline). }
+        free: { type: boolean, description: Czy segment jest w darmowym minimum. }
+        actSlug: { type: string }
+        article: { type: string }
+        sourceUrl: { type: string }
+        stateDate: { type: string, description: Stan prawny (RRRR-MM-DD). }
+        version: { type: string }
+        reviewStatus:
+          type: string
+          enum: [przejrzany, nieprzejrzany]
+          description: Tylko 'przejrzany' może zostać odtworzony.
+
+    BillingDirective:
+      type: object
+      description: Co billing ma zrobić po tym kroku.
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [none, announce_price, commit_paid_content, cancel_no_charge]
+        price: { $ref: '#/components/schemas/Price' }
+
+    Price:
+      type: object
+      required: [currency, items, totalGrossMinor]
+      properties:
+        currency: { type: string, enum: [PLN] }
+        items:
+          type: array
+          items:
+            type: object
+            required: [chargeType, unitNetMinor]
+            properties:
+              chargeType:
+                type: string
+                enum: [SETUP, AIRTIME, SEGMENT, PRINT_PAGE, SHIPPING, CALLBACK]
+              unitNetMinor: { type: integer, description: Grosze netto za jednostkę. }
+              units: { type: integer, default: 1 }
+        vatRate: { type: number }
+        totalGrossMinor: { type: integer, description: Grosze brutto razem. }
+
+    CallSummary:
+      type: object
+      required: [callId, charged, totalGrossMinor]
+      properties:
+        callId: { type: string }
+        charged: { type: boolean }
+        totalGrossMinor: { type: integer }
+        txnIds:
+          type: array
+          items: { type: string }
+
+    CdrRecord:
+      type: object
+      required: [cdrId, operatorCallId, ani, startedAt, durationSec, chargedMinor, currency]
+      properties:
+        cdrId: { type: string }
+        operatorCallId: { type: string }
+        ani: { type: string }
+        startedAt: { type: string, format: date-time }
+        durationSec: { type: integer }
+        chargedMinor: { type: integer, description: Grosze naliczone przez operatora. }
+        currency: { type: string, enum: [PLN] }
+
+    ReconcileReport:
+      type: object
+      required: [facilityId, from, to, classes, totals, lines]
+      properties:
+        facilityId: { type: string }
+        from: { type: string }
+        to: { type: string }
+        classes:
+          type: object
+          properties:
+            match: { type: integer }
+            operator_only: { type: integer }
+            ledger_only: { type: integer }
+            amount_mismatch: { type: integer }
+            free_but_charged: { type: integer }
+        totals:
+          type: object
+          properties:
+            cdrGrossMinor: { type: integer }
+            ledgerGrossMinor: { type: integer }
+            refundsSuggestedMinor: { type: integer }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/ReconcileLine' }
+
+    ReconcileLine:
+      type: object
+      required: [operatorCallId, klass, cdrChargedMinor, ledgerGrossMinor, refundSuggestedMinor]
+      properties:
+        operatorCallId: { type: string }
+        klass:
+          type: string
+          enum: [match, operator_only, ledger_only, amount_mismatch, free_but_charged]
+        cdrChargedMinor: { type: integer }
+        ledgerGrossMinor: { type: integer }
+        refundSuggestedMinor: { type: integer }
+
+    RefundRequest:
+      type: object
+      required: [callId, reason]
+      properties:
+        callId: { type: string }
+        reason:
+          type: string
+          enum: [no_content_delivered, free_tier_charged, duplicate, price_not_announced]
+        amountGrossMinor: { type: integer, description: Pominięte = pełny zwrot naliczeń połączenia. }
+
+    LedgerTxn:
+      type: object
+      required: [txnId, entries, idempotencyKey]
+      properties:
+        txnId: { type: string }
+        idempotencyKey: { type: string }
+        entries:
+          type: array
+          items:
+            type: object
+            required: [account, amountMinor]
+            properties:
+              account:
+                type: string
+                enum: [receivable_operator, revenue_epapug, vat_payable, free_tier_contra, adjustment, refund]
+              amountMinor: { type: integer, description: Grosze; suma wpisów transakcji = 0. }
