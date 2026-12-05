@@ -1,0 +1,47 @@
+{
+  "name": "epapug",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ePapug — Prawo. Źródła. Kontekst. Informacyjna aplikacja o polskim prawie z cytowaniem źródeł.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "corpus": "node scripts/fetch-corpus.mjs",
+    "corpus:search": "node scripts/rebuild-search.mjs",
+    "corpus:verify": "node scripts/verify-corpus.mjs",
+    "docs": "node scripts/build-docs.mjs && node scripts/build-sources.mjs",
+    "audit:citations": "node scripts/audit-citations.mjs",
+    "audit:skills": "node scripts/skill-audit.mjs",
+    "audit:unslop": "node scripts/unslop-detector.mjs",
+    "audit:sources": "node scripts/build-sources.mjs && node scripts/source-audit.mjs",
+    "e2e": "playwright test",
+    "verify": "npm run corpus:verify && npm test && npm run build && npm run audit:unslop && npm run audit:skills"
+  },
+  "dependencies": {
+    "docx": "^9.5.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.53.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.2",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

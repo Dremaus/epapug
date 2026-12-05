@@ -1,0 +1,191 @@
+export interface ActArticle {
+  id: string;
+  number: string;
+  numberBase: number;
+  numberSuffix: string;
+  title: string;
+  text: string;
+  path: string[];
+  tokens: string[];
+}
+
+export interface ActAmendment {
+  group: string;
+  eli: string;
+  date: string | null;
+}
+
+export interface ActRecord {
+  slug: string;
+  eli: string;
+  shortTitle: string;
+  title: string;
+  domain: string;
+  status: string | null;
+  inForce: string | null;
+  announcementDate: string | null;
+  promulgation: string | null;
+  entryIntoForce: string | null;
+  validFrom: string | null;
+  changeDate: string | null;
+  displayAddress: string | null;
+  sourceUrl: string;
+  sourceTextUrl: string;
+  textSourceEli: string;
+  textSourceAddress: string | null;
+  textSourceStatusDate: string | null;
+  publisher: string;
+  accessedAt: string;
+  contentHash: string;
+  textKind: string;
+  coverage: 'structured' | 'fulltext' | 'metadata';
+  note: string | null;
+  amendments: ActAmendment[];
+  articleCount: number;
+  articles: ActArticle[];
+}
+
+export interface ActIndexEntry {
+  slug: string;
+  eli: string;
+  shortTitle: string;
+  title: string;
+  domain: string;
+  status: string | null;
+  validFrom: string | null;
+  changeDate: string | null;
+  displayAddress: string | null;
+  sourceUrl: string;
+  sourceTextUrl: string;
+  textSourceEli: string;
+  textSourceAddress: string | null;
+  contentHash: string;
+  coverage: string;
+  articleCount: number;
+  accessedAt: string;
+  note: string | null;
+}
+
+export interface CorpusIndex {
+  generatedAt: string;
+  source: string;
+  acts: ActIndexEntry[];
+  failures: { slug: string; eli: string; error: string }[];
+}
+
+export interface SearchChunk {
+  id: string;
+  act: string;
+  actShort: string;
+  art: string;
+  path: string[];
+  text: string;
+  tokens?: string[];
+}
+
+export interface SearchIndex {
+  generatedAt: string;
+  chunks: SearchChunk[];
+}
+
+export interface SearchHit {
+  chunk: SearchChunk;
+  score: number;
+  snippet: string;
+  matchedBy: 'article' | 'phrase' | 'tokens';
+}
+
+export interface Citation {
+  actSlug: string;
+  actShort: string;
+  article: string;
+  quote?: string;
+  sourceUrl?: string;
+  version?: string;
+}
+
+export type RiskLevel = 'standard' | 'elevated' | 'high';
+
+export interface GuideStep {
+  title: string;
+  detail: string;
+  citation?: Citation;
+}
+
+export interface Guide {
+  id: string;
+  audience: 'obywatel' | 'przedsiębiorca' | 'oba';
+  domain: string;
+  title: string;
+  problem: string;
+  authority: string;
+  deadline: string;
+  fee: string;
+  form: string;
+  appeal: string;
+  risks: string[];
+  steps: GuideStep[];
+  citations: Citation[];
+  risk: RiskLevel;
+  updatedAt: string;
+}
+
+export interface TemplateField {
+  id: string;
+  label: string;
+  hint: string;
+  type: 'text' | 'textarea' | 'date' | 'select' | 'checkbox';
+  required: boolean;
+  options?: string[];
+  example?: string;
+}
+
+export interface LetterTemplate {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  sourceType: 'official_form' | 'official_guidance' | 'editorial_derived';
+  sourceUrl: string;
+  sourceLabel: string;
+  license: string;
+  legalBasis: Citation[];
+  authority: string;
+  deadline: string;
+  risk: RiskLevel;
+  attachments: string[];
+  fields: TemplateField[];
+  body: (values: Record<string, string>) => string;
+  checklist: string[];
+  version: string;
+  lastReviewed: string;
+  status: 'current' | 'outdated';
+}
+
+export interface SourceRecord {
+  id: string;
+  type: 'scientific' | 'official_act' | 'official_explanation' | 'case_law' | 'interpretation' | 'specialist';
+  title: string;
+  author: string;
+  institution: string;
+  year: string;
+  url: string;
+  doiIsbn: string | null;
+  accessedAt: string;
+  legalStatus: 'binding' | 'interpretive' | 'informational' | 'persuasive';
+  relevantArticles: string[];
+  quote: string;
+  analysis: string;
+  limitations: string;
+  usedInRules: string[];
+  confidence: 'high' | 'medium' | 'low';
+  httpStatus?: number;
+  rejected?: boolean;
+  rejectionReason?: string;
+}
+
+export interface SourcesFile {
+  generatedAt: string;
+  note: string;
+  sources: SourceRecord[];
+}

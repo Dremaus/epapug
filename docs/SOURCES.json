@@ -1,0 +1,619 @@
+{
+  "generatedAt": "2026-12-05T12:07:11.220Z",
+  "note": "Rejestr nie jest kompletny. Zawiera 20 aktów z API Sejmu i 5 źródeł otwartych w tej sesji. Nie deklarujemy 1000 źródeł. Źródła komercyjne i strony tytułowe są oznaczone jako informacyjne, nie normatywne.",
+  "sources": [
+    {
+      "id": "act-konstytucja",
+      "type": "official_act",
+      "title": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "1997",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Konstytucja RP"
+      ],
+      "quote": "Dz.U. 1997 nr 78 poz. 483: Konstytucja RP — tekst jednolity, stan prawny na 1997-10-17.",
+      "analysis": "Źródło tekstu aktu w korpusie. 243 artykułów; hash sha256:513640e8836a9…; tekst pochodzi z pliku ISAP (Dz.U. 1997 nr 78 poz. 483).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kc",
+      "type": "official_act",
+      "title": "Ustawa z dnia 23 kwietnia 1964 r. - Kodeks cywilny.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/93",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks cywilny"
+      ],
+      "quote": "Dz.U. 1964 nr 16 poz. 93: Kodeks cywilny — tekst jednolity, stan prawny na 2026-05-19.",
+      "analysis": "Źródło tekstu aktu w korpusie. 1080 artykułów; hash sha256:a7c23a7d1694d…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 795).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kpc",
+      "type": "official_act",
+      "title": "Ustawa z dnia 17 listopada 1964 r. - Kodeks postępowania cywilnego.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/296",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks postępowania cywilnego"
+      ],
+      "quote": "Dz.U. 1964 nr 43 poz. 296: Kodeks postępowania cywilnego — tekst jednolity, stan prawny na 2026-03-25.",
+      "analysis": "Źródło tekstu aktu w korpusie. 1169 artykułów; hash sha256:9f5cf3b3dd7ba…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 468).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kk",
+      "type": "official_act",
+      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks karny"
+      ],
+      "quote": "Dz.U. 1997 nr 88 poz. 553: Kodeks karny — tekst jednolity, stan prawny na 2026-09-27.",
+      "analysis": "Źródło tekstu aktu w korpusie. 461 artykułów; hash sha256:c878a0fb98669…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1342).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kpk",
+      "type": "official_act",
+      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks postępowania karnego"
+      ],
+      "quote": "Dz.U. 1997 nr 89 poz. 555: Kodeks postępowania karnego — tekst jednolity, stan prawny na 2026-03-16.",
+      "analysis": "Źródło tekstu aktu w korpusie. 953 artykułów; hash sha256:747db55af97b8…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 490).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kkw",
+      "type": "official_act",
+      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks karny wykonawczy"
+      ],
+      "quote": "Dz.U. 1997 nr 90 poz. 557: Kodeks karny wykonawczy — tekst jednolity, stan prawny na 2026-09-02.",
+      "analysis": "Źródło tekstu aktu w korpusie. 433 artykułów; hash sha256:261022c4bf901…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1307).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kp",
+      "type": "official_act",
+      "title": "Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1974/141",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks pracy"
+      ],
+      "quote": "Dz.U. 1974 nr 24 poz. 141: Kodeks pracy — tekst jednolity, stan prawny na 2026-08-27.",
+      "analysis": "Źródło tekstu aktu w korpusie. 276 artykułów; hash sha256:ffd73d20fa953…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1245).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kpa",
+      "type": "official_act",
+      "title": "Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2025",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1960/168",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks postępowania administracyjnego"
+      ],
+      "quote": "Dz.U. 1960 nr 30 poz. 168: Kodeks postępowania administracyjnego — tekst jednolity, stan prawny na 2025-11-03.",
+      "analysis": "Źródło tekstu aktu w korpusie. 300 artykułów; hash sha256:057d735427beb…; tekst pochodzi z pliku ISAP (Dz.U. 2025 poz. 1691).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-ksh",
+      "type": "official_act",
+      "title": "Ustawa z dnia 15 września 2000 r. Kodeks spółek handlowych.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2023",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2000/1037",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks spółek handlowych"
+      ],
+      "quote": "Dz.U. 2000 nr 94 poz. 1037: Kodeks spółek handlowych — tekst jednolity, stan prawny na 2023-12-05.",
+      "analysis": "Źródło tekstu aktu w korpusie. 619 artykułów; hash sha256:aec6ce7f37ae9…; tekst pochodzi z pliku ISAP (Dz.U. 2024 poz. 18).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kro",
+      "type": "official_act",
+      "title": "Ustawa z dnia 25 lutego 1964 r. - Kodeks rodzinny i opiekuńczy.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/59",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks rodzinny i opiekuńczy"
+      ],
+      "quote": "Dz.U. 1964 nr 9 poz. 59: Kodeks rodzinny i opiekuńczy — tekst jednolity, stan prawny na 2026-02-19.",
+      "analysis": "Źródło tekstu aktu w korpusie. 148 artykułów; hash sha256:7a9bd294be56c…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 236).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-ordynacja-podatkowa",
+      "type": "official_act",
+      "title": "Ustawa z dnia 29 sierpnia 1997 r. - Ordynacja podatkowa.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/926",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Ordynacja podatkowa"
+      ],
+      "quote": "Dz.U. 1997 nr 137 poz. 926: Ordynacja podatkowa — tekst jednolity, stan prawny na 2026-04-21.",
+      "analysis": "Źródło tekstu aktu w korpusie. 721 artykułów; hash sha256:d9a2da3da56fc…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 622).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kw",
+      "type": "official_act",
+      "title": "Ustawa z dnia 20 maja 1971 r. Kodeks wykroczeń.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1971/114",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks wykroczeń"
+      ],
+      "quote": "Dz.U. 1971 nr 12 poz. 114: Kodeks wykroczeń — tekst jednolity, stan prawny na 2026-09-23.",
+      "analysis": "Źródło tekstu aktu w korpusie. 205 artykułów; hash sha256:f39fc76dc29af…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1372).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-kpk-wykroczenia",
+      "type": "official_act",
+      "title": "Ustawa z dnia 24 sierpnia 2001 r - Kodeks postępowania w sprawach o wykroczenia.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2001/1148",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Kodeks postępowania w sprawach o wykroczenia"
+      ],
+      "quote": "Dz.U. 2001 nr 106 poz. 1148: Kodeks postępowania w sprawach o wykroczenia — tekst jednolity, stan prawny na 2026-09-27.",
+      "analysis": "Źródło tekstu aktu w korpusie. 133 artykułów; hash sha256:50123e6323fa1…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1336).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-prawo-o-ruchu-drogowym",
+      "type": "official_act",
+      "title": "Ustawa z dnia 20 czerwca 1997 r. - Prawo o ruchu drogowym.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2024",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/602",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Prawo o ruchu drogowym"
+      ],
+      "quote": "Dz.U. 1997 nr 98 poz. 602: Prawo o ruchu drogowym — tekst jednolity, stan prawny na 2024-06-20.",
+      "analysis": "Źródło tekstu aktu w korpusie. 310 artykułów; hash sha256:bf1459d1690c0…; tekst pochodzi z pliku ISAP (Dz.U. 2024 poz. 1251).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-prawa-konsumenta",
+      "type": "official_act",
+      "title": "Ustawa z dnia 30 maja 2014 r. o prawach konsumenta",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2014/827",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Ustawa o prawach konsumenta"
+      ],
+      "quote": "Dz.U. 2014 poz. 827: Ustawa o prawach konsumenta — tekst jednolity, stan prawny na 2026-09-02.",
+      "analysis": "Źródło tekstu aktu w korpusie. 73 artykułów; hash sha256:e828088e23fc9…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1244).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-uodo",
+      "type": "official_act",
+      "title": "Ustawa z dnia 10 maja 2018 r. o ochronie danych osobowych",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2019",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/1000",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Ustawa o ochronie danych osobowych"
+      ],
+      "quote": "Dz.U. 2018 poz. 1000: Ustawa o ochronie danych osobowych — tekst jednolity, stan prawny na 2019-08-29.",
+      "analysis": "Źródło tekstu aktu w korpusie. 112 artykułów; hash sha256:941d885f009bc…; tekst pochodzi z pliku ISAP (Dz.U. 2019 poz. 1781).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-prawo-przedsiebiorcow",
+      "type": "official_act",
+      "title": "Ustawa z dnia 6 marca 2018 r. - Prawo przedsiębiorców",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/646",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Prawo przedsiębiorców"
+      ],
+      "quote": "Dz.U. 2018 poz. 646: Prawo przedsiębiorców — tekst jednolity, stan prawny na 2026-10-28.",
+      "analysis": "Źródło tekstu aktu w korpusie. 81 artykułów; hash sha256:c6209ee041525…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1484).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-dostep-do-informacji-publicznej",
+      "type": "official_act",
+      "title": "Ustawa z dnia 6 września 2001 r. o dostępie do informacji publicznej.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2022",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2001/1198",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Ustawa o dostępie do informacji publicznej"
+      ],
+      "quote": "Dz.U. 2001 nr 112 poz. 1198: Ustawa o dostępie do informacji publicznej — tekst jednolity, stan prawny na 2022-03-11.",
+      "analysis": "Źródło tekstu aktu w korpusie. 32 artykułów; hash sha256:c239cf0ab8320…; tekst pochodzi z pliku ISAP (Dz.U. 2022 poz. 902).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-ppsa",
+      "type": "official_act",
+      "title": "Ustawa z dnia 30 sierpnia 2002 r. Prawo o postępowaniu przed sądami administracyjnymi.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2002/1270",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Prawo o postępowaniu przed sądami administracyjnymi"
+      ],
+      "quote": "Dz.U. 2002 nr 153 poz. 1270: Prawo o postępowaniu przed sądami administracyjnymi — tekst jednolity, stan prawny na 2026-01-15.",
+      "analysis": "Źródło tekstu aktu w korpusie. 343 artykułów; hash sha256:74d109b702beb…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 143).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "act-system-ubezpieczen-spolecznych",
+      "type": "official_act",
+      "title": "Ustawa z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych.",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "2026",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1998/887",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Ustawa o systemie ubezpieczeń społecznych"
+      ],
+      "quote": "Dz.U. 1998 nr 137 poz. 887: Ustawa o systemie ubezpieczeń społecznych — tekst jednolity, stan prawny na 2026-10-04.",
+      "analysis": "Źródło tekstu aktu w korpusie. 215 artykułów; hash sha256:c006ec400a803…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1474).",
+      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
+      "usedInRules": [
+        "korpus aktów",
+        "wyszukiwanie",
+        "cytowanie"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "kpa-lexlege-269",
+      "type": "specialist",
+      "title": "KPA art. 269 — Prawomocność decyzji ostatecznych (LexLege)",
+      "author": "Bonnier",
+      "institution": "LexLege / Puls Biznesu",
+      "year": "2026",
+      "url": "https://lexlege.pl/kpa/art-269/",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "KPA art. 269"
+      ],
+      "quote": "Decyzje określone w innych przepisach prawnych jako prawomocne uważa się za ostateczne, chyba że z przepisów tych wynika, iż dotyczą one takiej decyzji, która została utrzymana w mocy w postępowaniu sądowym bądź też nie została zaskarżona w tym postępowaniu z powodu upływu terminu do wniesienia skargi.",
+      "analysis": "Komercyjny serwis informacyjny potwierdza brzmienie art. 269 KPA i datę stanu prawnego. Użyty wyłącznie jako sygnał do weryfikacji, nie jako źródło prawa.",
+      "limitations": "Serwis komercyjny, nie urzędowy. Nie zastępuje Dz.U. i ISAP. Cytat może być redakcyjnie przetworzony.",
+      "usedInRules": [
+        "weryfikacja KPA art. 269"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200
+    },
+    {
+      "id": "sejm-konstytucja-biblioteka",
+      "type": "official_explanation",
+      "title": "Konstytucja RP — strona tytułowa Biblioteki Sejmowej",
+      "author": "Biblioteka Sejmowa",
+      "institution": "Sejm RP",
+      "year": "2009",
+      "url": "https://biblioteka.sejm.gov.pl/tek01/txt/kpol/1997-0.html",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "Konstytucja RP"
+      ],
+      "quote": "Tekst uchwalony 2 kwietnia 1997 r. przez Zgromadzenie Narodowe. Źródło: Dziennik Ustaw: z 1997 r. nr 78, poz. 483; z 2001 nr 28, poz. 319; z 2006 r. nr 200, poz. 1471; z 2009 r. nr 114, poz. 946.",
+      "analysis": "Oficjalny punkt wejścia Biblioteki Sejmowej; potwierdza historię ogłoszenia i nowelizacji Konstytucji. Strona nie zawiera pełnego tekstu w jednym pliku.",
+      "limitations": "Strona tytułowa, nie pełny tekst. Nie użyta jako źródło treści artykułów.",
+      "usedInRules": [
+        "weryfikacja historii nowelizacji Konstytucji"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "dziennikustaw-kpa-tj-2025-1691",
+      "type": "official_act",
+      "title": "Dz.U. 2025 poz. 1691 — obwieszczenie o tekście jednolitym KPA",
+      "author": "Marszałek Sejmu",
+      "institution": "Dziennik Ustaw",
+      "year": "2025",
+      "url": "https://dziennikustaw.gov.pl/DU/2025/1691",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "KPA"
+      ],
+      "quote": "Dziennik Ustaw 2025 r. poz. 1691 — obwieszczenie Marszałka Sejmu w sprawie ogłoszenia jednolitego tekstu ustawy — Kodeks postępowania administracyjnego.",
+      "analysis": "Oficjalna strona wydania Dz.U. potwierdza istnienie i adres tekstu jednolitego KPA. Użyta do weryfikacji metadanych, nie do kopiowania treści.",
+      "limitations": "Strona udostępnia PDF; brak HTML pełnego tekstu. Wymaga pobrania pliku.",
+      "usedInRules": [
+        "weryfikacja źródła tekstu KPA"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "api-sejm-konstytucja",
+      "type": "official_act",
+      "title": "API Sejmu — Konstytucja RP (DU/1997/483)",
+      "author": "Sejm RP",
+      "institution": "ISAP / API Sejmu",
+      "year": "1997",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "Konstytucja RP"
+      ],
+      "quote": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
+      "analysis": "Rekord API potwierdza tytuł, adres Dz.U. i status aktu. Z tego rekordu pobrano tekst ujednolicony.",
+      "limitations": "API zwraca metadane i pliki; brak wersji historycznych w jednym endpointcie.",
+      "usedInRules": [
+        "ingest Konstytucji"
+      ],
+      "confidence": "high",
+      "httpStatus": 200
+    },
+    {
+      "id": "sejm-konstytucja-loader",
+      "type": "official_explanation",
+      "title": "Sejm RP — strona Konstytucji (loader)",
+      "author": "Sejm RP",
+      "institution": "Sejm RP",
+      "year": "2026",
+      "url": "https://www.sejm.gov.pl/prawo/konst/polski/noframe.htm",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [],
+      "quote": "Loading",
+      "analysis": "Próba otwarcia statycznego HTML zakończyła się stroną ładującą. Źródło odrzucone jako nieczytelne; nie użyto do treści.",
+      "limitations": "Brak treści w odpowiedzi; wymaga przeglądarki lub innego adresu.",
+      "usedInRules": [],
+      "confidence": "low",
+      "httpStatus": 200,
+      "rejected": true,
+      "rejectionReason": "Strona zwraca wyłącznie loader „Loading”, bez tekstu aktu. Nie można na niej oprzeć reguły."
+    }
+  ]
+}

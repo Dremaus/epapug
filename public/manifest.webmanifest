@@ -1,0 +1,19 @@
+{
+  "name": "ePapug — Prawo. Źródła. Kontekst.",
+  "short_name": "ePapug",
+  "description": "Informacyjna aplikacja o polskim prawie: przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#f6f2e9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import SearchForm from '../components/SearchForm';
+import { formatDate, loadCorpusIndex } from '../lib/corpus';
+import type { CorpusIndex } from '../lib/types';
+import { DISCLAIMER_VERSION } from '../lib/disclaimer';
+
+export default function HomePage() {
+  const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    loadCorpusIndex()
+      .then(setCorpus)
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  const articles = corpus?.acts.reduce((sum, a) => sum + a.articleCount, 0) ?? 0;
+
+  return (
+    <>
+      <section aria-labelledby="home-title">
+        <p className="eyebrow">Prawo. Źródła. Kontekst.</p>
+        <h1 id="home-title">
+          Prawo pokazane <br />
+          razem ze źródłem.
+        </h1>
+        <p className="lede">
+          ePapug pomaga odnaleźć przepis, zrozumieć procedurę i zobaczyć, skąd pochodzi każde zdanie. Nie zgaduje: jeśli
+          nie ma podstawy w korpusie, odmawia odpowiedzi.
+        </p>
+        <div style={{ marginTop: '1.6rem', maxWidth: '780px' }}>
+          <SearchForm />
+        </div>
+        <p className="small muted" style={{ marginTop: '1rem' }}>
+          Aplikacja informacyjna. Nie stanowi porady prawnej i nie tworzy relacji klient–prawnik. W zagrożeniu życia
+          dzwoń pod <a href="tel:112">112</a>.
+        </p>
+      </section>
+
+      <div className="stat-row" aria-label="Stan korpusu">
+        <div className="stat">
+          <strong>{corpus ? corpus.acts.length : '—'}</strong>
+          <span>aktów w korpusie</span>
+        </div>
+        <div className="stat">
+          <strong>{corpus ? articles.toLocaleString('pl-PL') : '—'}</strong>
+          <span>artykułów z tekstem</span>
+        </div>
+        <div className="stat">
+          <strong>{corpus ? formatDate(corpus.generatedAt) : '—'}</strong>
+          <span>ostatnia synchronizacja</span>
+        </div>
+        <div className="stat">
+          <strong>{DISCLAIMER_VERSION}</strong>
+          <span>wersja zastrzeżenia</span>
+        </div>
+      </div>
+
+      {error ? (
+        <div className="error-box" role="alert">
+          Nie udało się wczytać korpusu: {error}. Uruchom <code>npm run corpus</code>, aby pobrać teksty aktów.
+        </div>
+      ) : null}
+
+      <section aria-labelledby="start-title" style={{ marginTop: '2.4rem' }}>
+        <div className="rule-strong" style={{ paddingTop: '1.4rem' }}>
+          <p className="eyebrow">Cztery drogi</p>
+          <h2 id="start-title">Od problemu do przepisu</h2>
+        </div>
+        <div className="grid grid-4" style={{ marginTop: '1.2rem' }}>
+          <Link to="/akty" className="card card-link">
+            <p className="eyebrow">01 · Akty</p>
+            <h3>Czytelnia aktów</h3>
+            <p className="small">
+              Konstytucja, kodeksy i kluczowe ustawy. Spis treści, artykuły, stan prawny i nowelizacje.
+            </p>
+          </Link>
+          <Link to="/szukaj" className="card card-link">
+            <p className="eyebrow">02 · Szukaj</p>
+            <h3>Przepis, problem, cytat</h3>
+            <p className="small">
+              Wyszukiwanie po treści artykułów, numerze i nazwie aktu. Każdy wynik z cytatem i linkiem do źródła.
+            </p>
+          </Link>
+          <Link to="/procedury" className="card card-link">
+            <p className="eyebrow">03 · Procedury</p>
+            <h3>Krok po kroku</h3>
+            <p className="small">
+              Organ, termin, opłata, forma pisma i tryb odwoławczy. Wskazujemy podstawę i ryzyka.
+            </p>
+          </Link>
+          <Link to="/wzory" className="card card-link">
+            <p className="eyebrow">04 · Wzory</p>
+            <h3>Pisma z podstawą</h3>
+            <p className="small">
+              Deterministyczne wzory z polami, załącznikami i checklistą. Tylko eksport — bez automatycznego składania.
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="zasady-title" style={{ marginTop: '2.8rem' }}>
+        <div className="grid grid-2">
+          <div>
+            <p className="eyebrow">Jak to działa</p>
+            <h2 id="zasady-title">Cytat albo cisza</h2>
+            <p>
+              Każdy wynik wskazuje akt, artykuł i wersję tekstu. Nie używamy modelu językowego do ustalania przepisów.
+              Wyszukiwanie jest deterministyczne, a cytat pochodzi z tekstu pobranego z API Sejmu.
+            </p>
+            <p>
+              Jeżeli zapytanie wykracza poza korpus, ePapug nie dopowiada. Pokazuje brak podstawy i kieruje do
+              prawnika. To celowe ograniczenie, nie awaria.
+            </p>
+            <Link className="btn btn-secondary" to="/o-aplikacji">
+              Granice aplikacji
+            </Link>
+          </div>
+          <div className="banner banner-warn" style={{ margin: 0 }}>
+            <h2>Zanim skorzystasz</h2>
+            <p>
+              Informacje mogą być nieaktualne i nie odpowiadać Twojemu stanowi faktycznemu. Przed złożeniem pisma,
+              wniesieniem środka zaskarżenia lub stawieniem się w sądzie skonsultuj się z prawnikiem.
+            </p>
+            <p>
+              Pytania i dane nie są objęte tajemnicą zawodową. Nie wpisuj danych, których nie chcesz przechowywać
+              lokalnie.
+            </p>
+            <p>
+              <Link to="/prywatnosc">Jak chronimy dane</Link> · <a href="tel:112">112</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="akty-home-title" style={{ marginTop: '2.8rem' }}>
+        <div className="rule" />
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
+          <div>
+            <p className="eyebrow">Korpus</p>
+            <h2 id="akty-home-title">Akty w czytelni</h2>
+          </div>
+          <Link to="/akty">Wszystkie akty →</Link>
+        </div>
+        <div className="grid grid-3" style={{ marginTop: '1rem' }}>
+          {(corpus?.acts ?? []).slice(0, 6).map((act) => (
+            <Link key={act.slug} to={`/akty/${act.slug}`} className="card card-link">
+              <div className="tag-row">
+                <span className="tag tag-accent">{act.coverage === 'structured' ? 'struktura' : act.coverage}</span>
+                <span className="tag">{act.articleCount} art.</span>
+              </div>
+              <h3 style={{ marginTop: '0.6rem' }}>{act.shortTitle}</h3>
+              <p className="small muted" style={{ marginBottom: 0 }}>
+                {act.displayAddress} · stan na {formatDate(act.validFrom)}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
