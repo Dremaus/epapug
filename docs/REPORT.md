@@ -10,7 +10,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 7 907 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 16 |
 | Wzory pism | redakcyjne, DOCX/PDF, bez auto-send | 12 |
-| Źródła w rejestrze | akty + 5 otwartych źródeł | 25 |
+| Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
 | Testy jednostkowe/integralności | Vitest | 36/36 |
 | Testy E2E | Playwright/Chromium | 12/12 |
@@ -23,8 +23,8 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 
 ## 2. Czego NIE dostarczono (jawnie)
 
-- **1000 źródeł** — jest 25. Rejestr nie jest kompletny; audyt 10% objął 3 źródła.
-- **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — nie zbudowano.
+- **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
+- **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
 - **50 wzorów (w tym 20 oficjalnych)** — jest 12 redakcyjnych, 0 oficjalnych formularzy.
 - **80 procedur** — jest 16.
 - **50 skilli** — zastosowano 8; 42 nie zaliczono, bo nie zostały użyte.
@@ -45,7 +45,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | --- | --- |
 | Disclaimer blokuje start, zgoda zapisana, brak relacji klient–prawnik | **SPEŁNIONE** (E2E + test) |
 | Rejestr wszystkich „Kodeks” + kluczowe ustawy; coverage matrix | **CZĘŚCIOWO** — 20 aktów, macierz w `docs/COVERAGE.md` |
-| 1000 źródeł z notatkami | **NIESPEŁNIONE** — 25 |
+| 1000 źródeł z notatkami | **NIESPEŁNIONE** — 42 |
 | Każde twierdzenie ma cytat i datę | **CZĘŚCIOWO** — wyniki, procedury, wzory; teksty interfejsu nie |
 | 100 pytań + 30 edge cases | **SPEŁNIONE** — `docs/GOLDEN_DATASET.json`; nie wszystkie jako automaty |
 | Brak odpowiedzi bez źródła; jawna odmowa | **SPEŁNIONE** — logika + test |

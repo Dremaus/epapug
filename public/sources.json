@@ -1,619 +1,1091 @@
 {
-  "generatedAt": "2026-12-05T12:07:11.220Z",
-  "note": "Rejestr nie jest kompletny. Zawiera 20 aktów z API Sejmu i 5 źródeł otwartych w tej sesji. Nie deklarujemy 1000 źródeł. Źródła komercyjne i strony tytułowe są oznaczone jako informacyjne, nie normatywne.",
+  "generatedAt": "2026-12-05T00:00:00.000Z",
+  "note": "Rejestr źródeł ePapug. 40 źródeł przyjętych (14 official_explanation, 10 case_law, 10 scientific, 6 specialist) i 2 odrzuconych. Wszystkie przyjęte źródła otwarto 2026-12-05; cytaty ograniczono do 300 znaków. Źródła oficjalne nie są aktami prawa i nie zastępują ustawy. Orzeczenia i doktryna mają status wskazany w polu legalStatus; nie są traktowane jak tekst ustawy.",
   "sources": [
     {
-      "id": "act-konstytucja",
-      "type": "official_act",
-      "title": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "1997",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Konstytucja RP"
-      ],
-      "quote": "Dz.U. 1997 nr 78 poz. 483: Konstytucja RP — tekst jednolity, stan prawny na 1997-10-17.",
-      "analysis": "Źródło tekstu aktu w korpusie. 243 artykułów; hash sha256:513640e8836a9…; tekst pochodzi z pliku ISAP (Dz.U. 1997 nr 78 poz. 483).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kc",
-      "type": "official_act",
-      "title": "Ustawa z dnia 23 kwietnia 1964 r. - Kodeks cywilny.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/93",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks cywilny"
-      ],
-      "quote": "Dz.U. 1964 nr 16 poz. 93: Kodeks cywilny — tekst jednolity, stan prawny na 2026-05-19.",
-      "analysis": "Źródło tekstu aktu w korpusie. 1080 artykułów; hash sha256:a7c23a7d1694d…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 795).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kpc",
-      "type": "official_act",
-      "title": "Ustawa z dnia 17 listopada 1964 r. - Kodeks postępowania cywilnego.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/296",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks postępowania cywilnego"
-      ],
-      "quote": "Dz.U. 1964 nr 43 poz. 296: Kodeks postępowania cywilnego — tekst jednolity, stan prawny na 2026-03-25.",
-      "analysis": "Źródło tekstu aktu w korpusie. 1169 artykułów; hash sha256:9f5cf3b3dd7ba…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 468).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kk",
-      "type": "official_act",
-      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks karny"
-      ],
-      "quote": "Dz.U. 1997 nr 88 poz. 553: Kodeks karny — tekst jednolity, stan prawny na 2026-09-27.",
-      "analysis": "Źródło tekstu aktu w korpusie. 461 artykułów; hash sha256:c878a0fb98669…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1342).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kpk",
-      "type": "official_act",
-      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks postępowania karnego"
-      ],
-      "quote": "Dz.U. 1997 nr 89 poz. 555: Kodeks postępowania karnego — tekst jednolity, stan prawny na 2026-03-16.",
-      "analysis": "Źródło tekstu aktu w korpusie. 953 artykułów; hash sha256:747db55af97b8…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 490).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kkw",
-      "type": "official_act",
-      "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks karny wykonawczy"
-      ],
-      "quote": "Dz.U. 1997 nr 90 poz. 557: Kodeks karny wykonawczy — tekst jednolity, stan prawny na 2026-09-02.",
-      "analysis": "Źródło tekstu aktu w korpusie. 433 artykułów; hash sha256:261022c4bf901…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1307).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kp",
-      "type": "official_act",
-      "title": "Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1974/141",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks pracy"
-      ],
-      "quote": "Dz.U. 1974 nr 24 poz. 141: Kodeks pracy — tekst jednolity, stan prawny na 2026-08-27.",
-      "analysis": "Źródło tekstu aktu w korpusie. 276 artykułów; hash sha256:ffd73d20fa953…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1245).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kpa",
-      "type": "official_act",
-      "title": "Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
+      "id": "uodo-poradnik-naruszenia-2025",
+      "type": "official_explanation",
+      "title": "Poradnik dotyczący naruszeń ochrony danych osobowych",
+      "author": "Urząd Ochrony Danych Osobowych (Prezes UODO)",
+      "institution": "Urząd Ochrony Danych Osobowych",
       "year": "2025",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1960/168",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks postępowania administracyjnego"
-      ],
-      "quote": "Dz.U. 1960 nr 30 poz. 168: Kodeks postępowania administracyjnego — tekst jednolity, stan prawny na 2025-11-03.",
-      "analysis": "Źródło tekstu aktu w korpusie. 300 artykułów; hash sha256:057d735427beb…; tekst pochodzi z pliku ISAP (Dz.U. 2025 poz. 1691).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-ksh",
-      "type": "official_act",
-      "title": "Ustawa z dnia 15 września 2000 r. Kodeks spółek handlowych.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2023",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2000/1037",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks spółek handlowych"
-      ],
-      "quote": "Dz.U. 2000 nr 94 poz. 1037: Kodeks spółek handlowych — tekst jednolity, stan prawny na 2023-12-05.",
-      "analysis": "Źródło tekstu aktu w korpusie. 619 artykułów; hash sha256:aec6ce7f37ae9…; tekst pochodzi z pliku ISAP (Dz.U. 2024 poz. 18).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kro",
-      "type": "official_act",
-      "title": "Ustawa z dnia 25 lutego 1964 r. - Kodeks rodzinny i opiekuńczy.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1964/59",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks rodzinny i opiekuńczy"
-      ],
-      "quote": "Dz.U. 1964 nr 9 poz. 59: Kodeks rodzinny i opiekuńczy — tekst jednolity, stan prawny na 2026-02-19.",
-      "analysis": "Źródło tekstu aktu w korpusie. 148 artykułów; hash sha256:7a9bd294be56c…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 236).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-ordynacja-podatkowa",
-      "type": "official_act",
-      "title": "Ustawa z dnia 29 sierpnia 1997 r. - Ordynacja podatkowa.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/926",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Ordynacja podatkowa"
-      ],
-      "quote": "Dz.U. 1997 nr 137 poz. 926: Ordynacja podatkowa — tekst jednolity, stan prawny na 2026-04-21.",
-      "analysis": "Źródło tekstu aktu w korpusie. 721 artykułów; hash sha256:d9a2da3da56fc…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 622).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kw",
-      "type": "official_act",
-      "title": "Ustawa z dnia 20 maja 1971 r. Kodeks wykroczeń.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1971/114",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks wykroczeń"
-      ],
-      "quote": "Dz.U. 1971 nr 12 poz. 114: Kodeks wykroczeń — tekst jednolity, stan prawny na 2026-09-23.",
-      "analysis": "Źródło tekstu aktu w korpusie. 205 artykułów; hash sha256:f39fc76dc29af…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1372).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-kpk-wykroczenia",
-      "type": "official_act",
-      "title": "Ustawa z dnia 24 sierpnia 2001 r - Kodeks postępowania w sprawach o wykroczenia.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2001/1148",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Kodeks postępowania w sprawach o wykroczenia"
-      ],
-      "quote": "Dz.U. 2001 nr 106 poz. 1148: Kodeks postępowania w sprawach o wykroczenia — tekst jednolity, stan prawny na 2026-09-27.",
-      "analysis": "Źródło tekstu aktu w korpusie. 133 artykułów; hash sha256:50123e6323fa1…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1336).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-prawo-o-ruchu-drogowym",
-      "type": "official_act",
-      "title": "Ustawa z dnia 20 czerwca 1997 r. - Prawo o ruchu drogowym.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2024",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/602",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Prawo o ruchu drogowym"
-      ],
-      "quote": "Dz.U. 1997 nr 98 poz. 602: Prawo o ruchu drogowym — tekst jednolity, stan prawny na 2024-06-20.",
-      "analysis": "Źródło tekstu aktu w korpusie. 310 artykułów; hash sha256:bf1459d1690c0…; tekst pochodzi z pliku ISAP (Dz.U. 2024 poz. 1251).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-prawa-konsumenta",
-      "type": "official_act",
-      "title": "Ustawa z dnia 30 maja 2014 r. o prawach konsumenta",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2014/827",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Ustawa o prawach konsumenta"
-      ],
-      "quote": "Dz.U. 2014 poz. 827: Ustawa o prawach konsumenta — tekst jednolity, stan prawny na 2026-09-02.",
-      "analysis": "Źródło tekstu aktu w korpusie. 73 artykułów; hash sha256:e828088e23fc9…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1244).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-uodo",
-      "type": "official_act",
-      "title": "Ustawa z dnia 10 maja 2018 r. o ochronie danych osobowych",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2019",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/1000",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Ustawa o ochronie danych osobowych"
-      ],
-      "quote": "Dz.U. 2018 poz. 1000: Ustawa o ochronie danych osobowych — tekst jednolity, stan prawny na 2019-08-29.",
-      "analysis": "Źródło tekstu aktu w korpusie. 112 artykułów; hash sha256:941d885f009bc…; tekst pochodzi z pliku ISAP (Dz.U. 2019 poz. 1781).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-prawo-przedsiebiorcow",
-      "type": "official_act",
-      "title": "Ustawa z dnia 6 marca 2018 r. - Prawo przedsiębiorców",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/646",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Prawo przedsiębiorców"
-      ],
-      "quote": "Dz.U. 2018 poz. 646: Prawo przedsiębiorców — tekst jednolity, stan prawny na 2026-10-28.",
-      "analysis": "Źródło tekstu aktu w korpusie. 81 artykułów; hash sha256:c6209ee041525…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1484).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-dostep-do-informacji-publicznej",
-      "type": "official_act",
-      "title": "Ustawa z dnia 6 września 2001 r. o dostępie do informacji publicznej.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2022",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2001/1198",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Ustawa o dostępie do informacji publicznej"
-      ],
-      "quote": "Dz.U. 2001 nr 112 poz. 1198: Ustawa o dostępie do informacji publicznej — tekst jednolity, stan prawny na 2022-03-11.",
-      "analysis": "Źródło tekstu aktu w korpusie. 32 artykułów; hash sha256:c239cf0ab8320…; tekst pochodzi z pliku ISAP (Dz.U. 2022 poz. 902).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-ppsa",
-      "type": "official_act",
-      "title": "Ustawa z dnia 30 sierpnia 2002 r. Prawo o postępowaniu przed sądami administracyjnymi.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/2002/1270",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Prawo o postępowaniu przed sądami administracyjnymi"
-      ],
-      "quote": "Dz.U. 2002 nr 153 poz. 1270: Prawo o postępowaniu przed sądami administracyjnymi — tekst jednolity, stan prawny na 2026-01-15.",
-      "analysis": "Źródło tekstu aktu w korpusie. 343 artykułów; hash sha256:74d109b702beb…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 143).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "act-system-ubezpieczen-spolecznych",
-      "type": "official_act",
-      "title": "Ustawa z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych.",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "2026",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1998/887",
-      "doiIsbn": null,
-      "accessedAt": "2026-12-05",
-      "legalStatus": "binding",
-      "relevantArticles": [
-        "Ustawa o systemie ubezpieczeń społecznych"
-      ],
-      "quote": "Dz.U. 1998 nr 137 poz. 887: Ustawa o systemie ubezpieczeń społecznych — tekst jednolity, stan prawny na 2026-10-04.",
-      "analysis": "Źródło tekstu aktu w korpusie. 215 artykułów; hash sha256:c006ec400a803…; tekst pochodzi z pliku ISAP (Dz.U. 2026 poz. 1474).",
-      "limitations": "Akt może być nowelizowany po dacie pobrania. Brak wersji historycznych. Tekst z PDF może zawierać artefakty ekstrakcji.",
-      "usedInRules": [
-        "korpus aktów",
-        "wyszukiwanie",
-        "cytowanie"
-      ],
-      "confidence": "high",
-      "httpStatus": 200
-    },
-    {
-      "id": "kpa-lexlege-269",
-      "type": "specialist",
-      "title": "KPA art. 269 — Prawomocność decyzji ostatecznych (LexLege)",
-      "author": "Bonnier",
-      "institution": "LexLege / Puls Biznesu",
-      "year": "2026",
-      "url": "https://lexlege.pl/kpa/art-269/",
+      "url": "https://uodo.gov.pl/pl/598/3563",
       "doiIsbn": null,
       "accessedAt": "2026-12-05",
       "legalStatus": "informational",
       "relevantArticles": [
-        "KPA art. 269"
+        "art. 33 RODO",
+        "art. 34 RODO",
+        "art. 5 ust. 2 RODO"
       ],
-      "quote": "Decyzje określone w innych przepisach prawnych jako prawomocne uważa się za ostateczne, chyba że z przepisów tych wynika, iż dotyczą one takiej decyzji, która została utrzymana w mocy w postępowaniu sądowym bądź też nie została zaskarżona w tym postępowaniu z powodu upływu terminu do wniesienia skargi.",
-      "analysis": "Komercyjny serwis informacyjny potwierdza brzmienie art. 269 KPA i datę stanu prawnego. Użyty wyłącznie jako sygnał do weryfikacji, nie jako źródło prawa.",
-      "limitations": "Serwis komercyjny, nie urzędowy. Nie zastępuje Dz.U. i ISAP. Cytat może być redakcyjnie przetworzony.",
+      "quote": "Urząd Ochrony Danych Osobowych publikuje zaktualizowaną wersję poradnika dotyczącego naruszeń ochrony danych osobowych.",
+      "analysis": "Poradnik wyjaśnia procedurę zgłaszania naruszeń do Prezesa UODO, ocenę ryzyka i komunikację z osobami, których dane dotyczą. Potwierdza, że zgłoszenie jest obowiązkiem administratora, a próg zgłoszenia wyznacza ryzyko naruszenia praw lub wolności.",
+      "limitations": "Strona jest zapowiedzią wydawniczą i linkiem do PDF; nie jest aktem prawa. Poradnik nie zastępuje art. 33–34 RODO ani oceny konkretnego stanu faktycznego.",
       "usedInRules": [
-        "weryfikacja KPA art. 269"
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "uodo-rejestr-czynnosci",
+      "type": "official_explanation",
+      "title": "Rejestrowanie czynności przetwarzania",
+      "author": "Urząd Ochrony Danych Osobowych (Prezes UODO)",
+      "institution": "Urząd Ochrony Danych Osobowych",
+      "year": "2018",
+      "url": "https://uodo.gov.pl/pl/383/214",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 30 RODO"
+      ],
+      "quote": "Prezes Urzędu Ochrony Danych Osobowych (Prezes UODO), przygotował szablony rejestru czynności przetwarzania i rejestru kategorii czynności...",
+      "analysis": "Materiał omawia art. 30 RODO, wzory rejestru i sytuacje, w których obowiązek rejestracji obejmuje także podmioty zatrudniające mniej niż 250 osób. Potwierdza, że rejestr jest elementem rozliczalności, a nie jednorazowym dokumentem.",
+      "limitations": "Materiał z 2018 r.; nie uwzględnia późniejszych wytycznych EROD ani zmian organizacyjnych. Wzory są przykładowe, nie jedyne dopuszczalne.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "uokik-odstapienie-umowy",
+      "type": "official_explanation",
+      "title": "Odstąpienie od umowy",
+      "author": "Urząd Ochrony Konkurencji i Konsumentów",
+      "institution": "Urząd Ochrony Konkurencji i Konsumentów",
+      "year": "2026",
+      "url": "https://prawakonsumenta.uokik.gov.pl/prawo-odstapienia-od-umowy/",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 27–29 ustawy o prawach konsumenta",
+        "art. 38 ustawy o prawach konsumenta"
+      ],
+      "quote": "Konsument, który zawarł umowę na odległość lub poza lokalem przedsiębiorstwa, ma prawo odstąpić od niej bez podawania przyczyny.",
+      "analysis": "Strona UOKiK wyjaśnia termin 14 lub 30 dni, sposób złożenia oświadczenia i skutki odstąpienia. Potwierdza, że prawo nie przysługuje w sklepach tradycyjnych i że istnieją ustawowe wyłączenia.",
+      "limitations": "Strona informacyjna, nie wiąże sądu; rok oznacza rok dostępu. Omówienie nie zastępuje analizy wyłączeń z art. 38 ustawy o prawach konsumenta.",
+      "usedInRules": [
+        "odstapienie-umowa-odleglosc"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "uokik-niezgodnosc-towaru",
+      "type": "official_explanation",
+      "title": "Niezgodność towaru z umową",
+      "author": "Urząd Ochrony Konkurencji i Konsumentów",
+      "institution": "Urząd Ochrony Konkurencji i Konsumentów",
+      "year": "2026",
+      "url": "https://prawakonsumenta.uokik.gov.pl/reklamacja/niezgodnosc/",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 43a–43e ustawy o prawach konsumenta",
+        "art. 7a ustawy o prawach konsumenta"
+      ],
+      "quote": "Niezgodność towaru z umową to tryb dochodzenia odpowiedzialności od przedsiębiorcy w związku z ujawnionym brakiem zgodności towaru z umową.",
+      "analysis": "UOKiK opisuje kolejność roszczeń: naprawa lub wymiana, następnie obniżenie ceny albo odstąpienie, oraz 14-dniowy termin odpowiedzi sprzedawcy. Potwierdza, że paragon nie jest warunkiem przyjęcia reklamacji.",
+      "limitations": "Strona informacyjna, nie wiąże sądu; rok oznacza rok dostępu. Nie omawia szczegółowo sporów o istotność braku zgodności.",
+      "usedInRules": [
+        "reklamacja-konsumencka"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "pip-prawo-pracy-pierwsze-kroki-2023",
+      "type": "official_explanation",
+      "title": "Prawo pracy – pierwsze kroki",
+      "author": "Elżbieta Judasz",
+      "institution": "Państwowa Inspekcja Pracy",
+      "year": "2023",
+      "url": "https://legitnapraca.pip.gov.pl/docs/prawopracypierwkroki-internet-okl.pdf",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 30 § 3 k.p.",
+        "art. 36 k.p.",
+        "art. 45 k.p."
+      ],
+      "quote": "Do rozwiązania umowy o pracę z zachowaniem okresu wypowiedzenia dochodzi przez oświadczenie pracodawcy lub pracownika. Powinno być ono złożone na piśmie.",
+      "analysis": "Publikacja PIP omawia formy rozwiązania umowy o pracę, okresy wypowiedzenia, obowiązek pouczenia o odwołaniu i roszczenia pracownika. Potwierdza, że wypowiedzenie jest czynnością jednostronną, wymaga formy pisemnej i nie zależy od zgody drugiej strony.",
+      "limitations": "Stan prawny czerwiec 2023; nie obejmuje późniejszych nowelizacji Kodeksu pracy. Opracowanie informacyjne, nie wiążąca wykładnia.",
+      "usedInRules": [
+        "rozwiazanie-umowy-o-prace"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "kis-interpretacje-indywidualne",
+      "type": "official_explanation",
+      "title": "Interpretacje podatkowe – najważniejsze informacje o wniosku",
+      "author": "Ministerstwo Finansów / Krajowa Informacja Skarbowa",
+      "institution": "Ministerstwo Finansów / Krajowa Informacja Skarbowa",
+      "year": "2026",
+      "url": "https://podatki.gov.pl/interpretacje-podatkowe/najwazniejsze-informacje-o-wniosku",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 14b Ordynacji podatkowej"
+      ],
+      "quote": "Wniosek o wydanie interpretacji indywidualnej możesz złożyć, jeśli jesteś: osobą fizyczną, osobą prawną – np. spółką z o.o., jednostką organizacyjną niemającą osobowości prawnej...",
+      "analysis": "Serwis MF/KIS wyjaśnia, kto może złożyć wniosek ORD-IN, jakie elementy musi zawierać, ile wynosi opłata i w jakim terminie KIS wydaje interpretację. Potwierdza trzymiesięczny termin i skutek milczenia organu.",
+      "limitations": "Strona instruktażowa, nie interpretacja w konkretnej sprawie. Nie zastępuje formularza ORD-IN ani art. 14b Ordynacji podatkowej.",
+      "usedInRules": [
+        "wniosek-interpretacja-podatkowa"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "zus-zasilek-chorobowy-komu",
+      "type": "official_explanation",
+      "title": "Komu przysługuje zasiłek chorobowy z ubezpieczenia chorobowego",
+      "author": "Zakład Ubezpieczeń Społecznych",
+      "institution": "Zakład Ubezpieczeń Społecznych",
+      "year": "2026",
+      "url": "https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/z-ubezpieczenia-chorobowego/komu-przysluguje",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 4 ustawy o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa",
+        "art. 92 k.p."
+      ],
+      "quote": "Zasiłek chorobowy z ubezpieczenia chorobowego możesz otrzymać, jeśli jesteś objęty w ZUS: obowiązkowym ubezpieczeniem chorobowym, czyli: jesteś pracownikiem...",
+      "analysis": "Strona ZUS wylicza tytuły ubezpieczenia, okres wyczekiwania, okres zasiłkowy i przypadki braku prawa do zasiłku. Potwierdza 30-dniowy okres wyczekiwania dla ubezpieczenia obowiązkowego i 182 dni zasiłku.",
+      "limitations": "Strona opisuje stan na 30 listopada 2026; prawo do zasiłku zależy od indywidualnego okresu ubezpieczenia i orzeczenia lekarza.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "ms-karta-alimenty",
+      "type": "official_explanation",
+      "title": "Informacja o obowiązku alimentacyjnym (karta usługi 61/K/UU/SR)",
+      "author": "Ministerstwo Sprawiedliwości",
+      "institution": "Ministerstwo Sprawiedliwości (WSOI)",
+      "year": "2020",
+      "url": "https://wsoi.ms.gov.pl/Data/Files/_public/usuzup_sr_rodzniel/61_k_uu_sr-karta.pdf",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 128–135 KRO",
+        "art. 187 KPC"
+      ],
+      "quote": "Strona dochodząca roszczeń alimentacyjnych jest zwolniona od kosztów sądowych.",
+      "analysis": "Karta usługi opisuje właściwość sądu, wymagane dokumenty, elementy pozwu o alimenty i zwolnienie z kosztów. Potwierdza, że pozew składa się do sądu rejonowego według miejsca zamieszkania uprawnionego lub pozwanego.",
+      "limitations": "PDF opracowany w 2020 r.; wzory i dane kontaktowe mogą być nieaktualne. Karta nie jest wzorem pozwu w rozumieniu przepisów proceduralnych.",
+      "usedInRules": [
+        "alimenty-pozew"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "rcl-dobre-praktyki-legislacyjne",
+      "type": "official_explanation",
+      "title": "Dobre praktyki legislacyjne",
+      "author": "Rządowe Centrum Legislacji",
+      "institution": "Rządowe Centrum Legislacji",
+      "year": "2020",
+      "url": "https://rcl.gov.pl/edukacja/dobre-praktyki-legislacyjne/",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "Zasady techniki prawodawczej",
+        "Regulamin pracy Rady Ministrów"
+      ],
+      "quote": "Wykonywanie zawodu legislatora wymaga doskonałej znajomości systemu prawa oraz reguł tworzenia przepisów prawnych.",
+      "analysis": "RCL zebrało artykuły omawiające konkretne problemy redakcyjne: nowelizacje, odesłania, definicje i przepisy przejściowe. Publikacja pokazuje, że ZTP wymagają uzupełniającej wykładni praktycznej.",
+      "limitations": "Zbiór artykułów z około 2020 r., nie kompletny podręcznik. Strona nie podaje jednej daty publikacji; rok oznacza przybliżony okres wydania.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "rcl-opracowanie-projektu-ustawy",
+      "type": "official_explanation",
+      "title": "Opracowanie projektu ustawy",
+      "author": "Rządowe Centrum Legislacji",
+      "institution": "Rządowe Centrum Legislacji",
+      "year": "2026",
+      "url": "https://rcl.gov.pl/legislacja/rzadowy-proces-legislacyjny/opisy-procedur/projekt-ustawy/opracowanie-projektu-ustawy/",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "Zasady techniki prawodawczej",
+        "Regulamin pracy Rady Ministrów"
+      ],
+      "quote": "Dodatkowo redakcja przepisów prawnych powinna uwzględniać zasady techniki prawodawczej ustalone w rozporządzeniu Prezesa Rady Ministrów z dnia 20 czerwca 2002 r. w sprawie „Zasad techniki prawodawczej”...",
+      "analysis": "Strona opisuje etapy przygotowania projektu: OSR, uzgodnienia, konsultacje, uzasadnienie i tabelę zgodności. Potwierdza, że sam tekst ustawy nie wystarcza — konieczna jest ocena skutków i dokumentacja procesu.",
+      "limitations": "Opis procedury, nie poradnik redakcyjny. Nie zastępuje ZTP ani Regulaminu pracy Rady Ministrów.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "uzp-ekomentarz-art-16",
+      "type": "official_explanation",
+      "title": "Prawo zamówień publicznych. Komentarz – art. 16",
+      "author": "Urząd Zamówień Publicznych",
+      "institution": "Urząd Zamówień Publicznych",
+      "year": "",
+      "url": "https://ekomentarzpzp.uzp.gov.pl/prawo-zamowien-publicznych/art-16",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "interpretive",
+      "relevantArticles": [
+        "art. 16 Pzp",
+        "art. 37 Pzp"
+      ],
+      "quote": "Zamawiający przygotowuje i przeprowadza postępowanie o udzielenie zamówienia w sposób: 1) zapewniający zachowanie uczciwej konkurencji oraz równe traktowanie wykonawców; 2) przejrzysty; 3) proporcjonalny.",
+      "analysis": "Oficjalny komentarz UZP do art. 16 Pzp objaśnia trzy zasady proceduralne i ich praktyczne konsekwencje. Potwierdza, że przejrzystość obejmuje dokumentowanie czynności i uzasadnianie decyzji.",
+      "limitations": "Komentarz urzędowy, ale nie jest źródłem prawa wiążącym sąd. Strona nie podaje roku publikacji; odnosi się do stanu prawnego w chwili dostępu.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "knf-spor-instytucja-finansowa",
+      "type": "official_explanation",
+      "title": "Gdzie szukać pomocy w przypadku sporu z instytucją finansową",
+      "author": "Komisja Nadzoru Finansowego",
+      "institution": "Komisja Nadzoru Finansowego",
+      "year": "2026",
+      "url": "https://www.knf.gov.pl/dla_konsumenta/gdzie_szukac_pomocy_w_przypadku_sporu_z_instytucja_finansowa",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "ustawa o rozpatrywaniu reklamacji przez podmioty rynku finansowego",
+        "ustawa o Rzeczniku Finansowym"
+      ],
+      "quote": "W pierwszej kolejności należy złożyć reklamację w instytucji finansowej, opisując swoje zastrzeżenia dotyczące świadczonej przez podmiot usługi lub zaoferowanego produktu oraz określić oczekiwania co do sposobu rozpatrzenia reklamacji.",
+      "analysis": "KNF opisuje czterostopniową ścieżkę: reklamacja, Rzecznik Finansowy lub rzecznicy konsumentów, ADR, sąd. Potwierdza 30-dniowy termin odpowiedzi i 60-dniowy termin w sprawach szczególnie skomplikowanych.",
+      "limitations": "Strona informacyjna nadzorcy; nie rozstrzyga indywidualnego sporu i nie zastępuje ustawy reklamacyjnej. Data aktualizacji: 10 listopada 2026.",
+      "usedInRules": [
+        "reklamacja-konsumencka"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "nsa-informacja-etr-2026",
+      "type": "official_explanation",
+      "title": "Informacja o Naczelnym Sądzie Administracyjnym w tekście łatwym do czytania i zrozumienia (ETR)",
+      "author": "Naczelny Sąd Administracyjny",
+      "institution": "Naczelny Sąd Administracyjny",
+      "year": "2026",
+      "url": "https://nsa.gov.pl/media/qt2hqvt5/nsa_etr-30062026.pdf",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 3 § 2 PPSA",
+        "art. 53 PPSA"
+      ],
+      "quote": "Jeśli dostaniesz decyzję z urzędu i jesteś z niej niezadowolony możesz napisać skargę do sądu administracyjnego.",
+      "analysis": "Tekst ETR wyjaśnia dwuinstancyjność sądownictwa administracyjnego i możliwość zaskarżenia decyzji. Potwierdza, że skarga trafia najpierw do WSA, a od wyroku przysługuje środek do NSA.",
+      "limitations": "Tekst uproszczony; nie opisuje terminów, opłat ani wymogów formalnych skargi. Nie zastępuje PPSA.",
+      "usedInRules": [
+        "ponaglenie-bezczynnosc",
+        "informacja-publiczna"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tk-skarga-konstytucyjna",
+      "type": "official_explanation",
+      "title": "Skarga konstytucyjna – informacja o warunkach wnoszenia",
+      "author": "Trybunał Konstytucyjny",
+      "institution": "Trybunał Konstytucyjny",
+      "year": "2026",
+      "url": "https://trybunal.gov.pl/podstawowe-informacje/skarga-konstytucyjna",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "informational",
+      "relevantArticles": [
+        "art. 79 Konstytucji",
+        "art. 77 ustawy o organizacji i trybie postępowania przed TK"
+      ],
+      "quote": "Skargę konstytucyjną w imieniu skarżącego może sporządzić i wnieść wyłącznie wykwalifikowany pełnomocnik procesowy (adwokat albo radca prawny).",
+      "analysis": "Oficjalna instrukcja TK wyjaśnia przesłanki, trzymiesięczny termin, wymóg wyczerpania drogi prawnej i elementy skargi. Potwierdza obowiązkowe zastępstwo adwokata lub radcy prawnego.",
+      "limitations": "Strona informacyjna; nie zastępuje ustawy o organizacji i trybie postępowania przed TK. Strona nie podaje daty publikacji.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tsue-c-311-18-schrems-ii",
+      "type": "case_law",
+      "title": "Data Protection Commissioner v Facebook Ireland Limited and Maximillian Schrems (C-311/18) – wyrok TSUE z 16 lipca 2020 r.",
+      "author": "Trybunał Sprawiedliwości Unii Europejskiej (wielka izba)",
+      "institution": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "year": "2020",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2020-07/cp200091en.pdf",
+      "doiIsbn": "ECLI:EU:C:2020:559",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "art. 44–49 RODO",
+        "art. 7, 8 i 47 Karty Praw Podstawowych"
+      ],
+      "quote": "The Court of Justice invalidates Decision 2016/1250 on the adequacy of the protection provided by the EU-US Data Protection Shield.",
+      "analysis": "Trybunał uznał Privacy Shield za nieważny, bo prawo USA nie zapewnia ochrony zasadniczo równoważnej, a mechanizm Ombudspersona nie daje skutecznego środka prawnego. Potwierdza, że transfer do USA wymaga ważnej decyzji adequacy albo odpowiednich zabezpieczeń i oceny państwa trzeciego.",
+      "limitations": "Źródłem jest oficjalny komunikat prasowy CURIA, nie pełny wyrok. Teza o nieważności jest wiążąca, ale szczegóły wymagają tekstu wyroku.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
       ],
       "confidence": "medium",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
     },
     {
-      "id": "sejm-konstytucja-biblioteka",
-      "type": "official_explanation",
-      "title": "Konstytucja RP — strona tytułowa Biblioteki Sejmowej",
-      "author": "Biblioteka Sejmowa",
-      "institution": "Sejm RP",
-      "year": "2009",
-      "url": "https://biblioteka.sejm.gov.pl/tek01/txt/kpol/1997-0.html",
-      "doiIsbn": null,
+      "id": "tsue-c-154-21-osterreichische-post",
+      "type": "case_law",
+      "title": "Österreichische Post (C-154/21) – wyrok TSUE z 12 stycznia 2023 r.",
+      "author": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "institution": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "year": "2023",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2023-01/cp230004en.pdf",
+      "doiIsbn": "ECLI:EU:C:2023:3",
       "accessedAt": "2026-12-05",
-      "legalStatus": "informational",
+      "legalStatus": "binding",
       "relevantArticles": [
-        "Konstytucja RP"
+        "art. 15 ust. 1 lit. c RODO"
       ],
-      "quote": "Tekst uchwalony 2 kwietnia 1997 r. przez Zgromadzenie Narodowe. Źródło: Dziennik Ustaw: z 1997 r. nr 78, poz. 483; z 2001 nr 28, poz. 319; z 2006 r. nr 200, poz. 1471; z 2009 r. nr 114, poz. 946.",
-      "analysis": "Oficjalny punkt wejścia Biblioteki Sejmowej; potwierdza historię ogłoszenia i nowelizacji Konstytucji. Strona nie zawiera pełnego tekstu w jednym pliku.",
-      "limitations": "Strona tytułowa, nie pełny tekst. Nie użyta jako źródło treści artykułów.",
+      "quote": "Every person has the right to know to whom his or her personal data have been disclosed",
+      "analysis": "Wyrok potwierdza, że art. 15 ust. 1 lit. c RODO daje prawo do wskazania konkretnych odbiorców, a nie tylko ich kategorii, chyba że identyfikacja jest niemożliwa albo żądanie jest oczywiście bezzasadne lub nadmierne. Wzmacnia praktykę przejrzystości.",
+      "limitations": "Oficjalny komunikat prasowy CURIA, nie pełny wyrok; język angielski. Szczegóły wyjątków wymagają lektury uzasadnienia.",
       "usedInRules": [
-        "weryfikacja historii nowelizacji Konstytucji"
+        "rodo-wniosek-dostep"
       ],
-      "confidence": "high",
-      "httpStatus": 200
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
     },
     {
-      "id": "dziennikustaw-kpa-tj-2025-1691",
-      "type": "official_act",
-      "title": "Dz.U. 2025 poz. 1691 — obwieszczenie o tekście jednolitym KPA",
-      "author": "Marszałek Sejmu",
-      "institution": "Dziennik Ustaw",
+      "id": "tsue-c-307-22-ft-medical-records",
+      "type": "case_law",
+      "title": "FT (Copies of medical records) (C-307/22) – wyrok TSUE z 26 października 2023 r.",
+      "author": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "institution": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "year": "2023",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2023-10/cp230161en.pdf",
+      "doiIsbn": "ECLI:EU:C:2023:811",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "art. 15 ust. 3 RODO",
+        "art. 12 ust. 5 RODO"
+      ],
+      "quote": "Protection of personal data: a patient has the right to obtain a first copy of his or her medical records free of charge",
+      "analysis": "Trybunał potwierdził, że pierwsza kopia dokumentacji medycznej jest bezpłatna, a pacjent nie musi uzasadniać wniosku. Zakres kopii obejmuje dokumenty potrzebne do zrozumienia danych, w tym diagnozy i wyniki badań.",
+      "limitations": "Oficjalny komunikat prasowy CURIA, nie pełny wyrok. Sprawa dotyczy dokumentacji medycznej, nie wszystkich danych osobowych.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tsue-c-252-21-meta-platforms",
+      "type": "case_law",
+      "title": "Meta Platforms and Others (General terms of use of a social network) (C-252/21) – wyrok TSUE z 4 lipca 2023 r.",
+      "author": "Trybunał Sprawiedliwości Unii Europejskiej (wielka izba)",
+      "institution": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "year": "2023",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2023-07/cp230113en.pdf",
+      "doiIsbn": "ECLI:EU:C:2023:537",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "art. 6 ust. 1 RODO",
+        "art. 9 RODO",
+        "art. 51 i nast. RODO"
+      ],
+      "quote": "A national competition authority can find, in the context of the examination of an abuse of a dominant position, that the GDPR has been infringed",
+      "analysis": "Wyrok dopuszcza kumulację ochrony konkurencji i RODO: organ antymonopolowy może stwierdzić naruszenie RODO, ale musi współpracować z organem nadzoru. Potwierdza też, że dane wrażliwe nie stają się jawne tylko przez odwiedzanie stron.",
+      "limitations": "Oficjalny komunikat prasowy CURIA, nie pełny wyrok. Dotyczy głównie pozycji dominującej i mediów społecznościowych.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tsue-c-446-21-schrems-meta",
+      "type": "case_law",
+      "title": "Schrems (Communication of data to the general public) (C-446/21) – wyrok TSUE z 4 października 2024 r.",
+      "author": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "institution": "Trybunał Sprawiedliwości Unii Europejskiej",
+      "year": "2024",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2024-10/cp240166en.pdf",
+      "doiIsbn": "ECLI:EU:C:2024:822",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "art. 5 ust. 1 lit. c RODO",
+        "art. 9 ust. 2 lit. e RODO"
+      ],
+      "quote": "An online social network such as Facebook cannot use all of the personal data obtained for the purposes of targeted advertising, without restriction as to time and without distinction as to type of data",
+      "analysis": "Trybunał oparł zakaz na zasadzie minimalizacji danych z art. 5 ust. 1 lit. c RODO i uznał, że publiczne ujawnienie jednej informacji nie otwiera zgody na przetwarzanie innych danych o orientacji seksualnej. Wzmacnia kontrolę reklamy profilowanej.",
+      "limitations": "Oficjalny komunikat prasowy CURIA, nie pełny wyrok. Część ustaleń pozostawiono sądowi krajowemu.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tk-sk-17-18",
+      "type": "case_law",
+      "title": "Wyrok TK z 3 grudnia 2025 r., SK 17/18 – wznowienie postępowania cywilnego wskutek wyroku zakresowego",
+      "author": "Trybunał Konstytucyjny",
+      "institution": "Trybunał Konstytucyjny",
       "year": "2025",
-      "url": "https://dziennikustaw.gov.pl/DU/2025/1691",
+      "url": "https://trybunal.gov.pl/postepowanie-i-orzeczenia/wyroki/art/wznowienie-postepowania-cywilnego-wskutek-wyroku-zakresowego-trybunalu-konstytucyjnego-2",
       "doiIsbn": null,
       "accessedAt": "2026-12-05",
       "legalStatus": "binding",
       "relevantArticles": [
-        "KPA"
+        "art. 190 ust. 4 Konstytucji",
+        "art. 401(1) KPC",
+        "art. 399 § 2 KPC"
       ],
-      "quote": "Dziennik Ustaw 2025 r. poz. 1691 — obwieszczenie Marszałka Sejmu w sprawie ogłoszenia jednolitego tekstu ustawy — Kodeks postępowania administracyjnego.",
-      "analysis": "Oficjalna strona wydania Dz.U. potwierdza istnienie i adres tekstu jednolitego KPA. Użyta do weryfikacji metadanych, nie do kopiowania treści.",
-      "limitations": "Strona udostępnia PDF; brak HTML pełnego tekstu. Wymaga pobrania pliku.",
-      "usedInRules": [
-        "weryfikacja źródła tekstu KPA"
-      ],
+      "quote": "Art. 401 1 ustawy – Kodeks postępowania cywilnego w zakresie, w jakim nie stanowi podstawy do wznowienia postępowania w przypadku wydania przez Trybunał Konstytucyjny wyroku orzekającego o niezgodności z Konstytucją określonego znaczenia aktu normatywnego...",
+      "analysis": "TK rozszerzył skutek wznowienia postępowania na wyroki interpretacyjne i stwierdził niekonstytucyjność zawężającej wykładni art. 401(1) KPC. Orzeczenie ma znaczenie dla obywateli, którzy nie mogli wznowić sprawy po wyroku zakresowym TK.",
+      "limitations": "Wyrok dotyczy KPC, nie RODO ani prawa konsumenckiego. Skutki dla konkretnej sprawy wymagają analizy jej stanu faktycznego.",
+      "usedInRules": [],
       "confidence": "high",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
     },
     {
-      "id": "api-sejm-konstytucja",
-      "type": "official_act",
-      "title": "API Sejmu — Konstytucja RP (DU/1997/483)",
-      "author": "Sejm RP",
-      "institution": "ISAP / API Sejmu",
-      "year": "1997",
-      "url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+      "id": "nsa-iii-osk-2184-22",
+      "type": "case_law",
+      "title": "Wyrok NSA z 25 września 2024 r., III OSK 2184/22",
+      "author": "Naczelny Sąd Administracyjny",
+      "institution": "Naczelny Sąd Administracyjny",
+      "year": "2024",
+      "url": "https://orzeczenia.nsa.gov.pl/doc/171C94372A",
       "doiIsbn": null,
       "accessedAt": "2026-12-05",
       "legalStatus": "binding",
       "relevantArticles": [
-        "Konstytucja RP"
+        "art. 78 ust. 2 RODO",
+        "art. 35 KPA"
       ],
-      "quote": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
-      "analysis": "Rekord API potwierdza tytuł, adres Dz.U. i status aktu. Z tego rekordu pobrano tekst ujednolicony.",
-      "limitations": "API zwraca metadane i pliki; brak wersji historycznych w jednym endpointcie.",
+      "quote": "Rozpatrzenie skargi w rozumieniu art. 78 ust. 2 RODO ... oznacza wydanie decyzji administracyjnej.",
+      "analysis": "NSA potwierdził, że trzymiesięczny termin z art. 78 ust. 2 RODO jest terminem załatwienia sprawy, a nie tylko terminem informowania. Bezczynność Prezesa UODO może być przedmiotem skargi do WSA.",
+      "limitations": "Orzeczenie dotyczy konkretnego stanu faktycznego i wykładni przepisów; nie jest aktem prawa. Pełny tekst zawiera obszerne rozważania procesowe.",
       "usedInRules": [
-        "ingest Konstytucji"
+        "rodo-wniosek-dostep",
+        "ponaglenie-bezczynnosc"
       ],
       "confidence": "high",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
     },
     {
-      "id": "sejm-konstytucja-loader",
-      "type": "official_explanation",
-      "title": "Sejm RP — strona Konstytucji (loader)",
-      "author": "Sejm RP",
-      "institution": "Sejm RP",
+      "id": "nsa-iii-osk-7187-21",
+      "type": "case_law",
+      "title": "Wyrok NSA z 21 lutego 2023 r., III OSK 7187/21",
+      "author": "Naczelny Sąd Administracyjny",
+      "institution": "Naczelny Sąd Administracyjny",
+      "year": "2023",
+      "url": "https://orzeczenia.nsa.gov.pl/doc/2F385443AC",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "binding",
+      "relevantArticles": [
+        "art. 149 § 1 PPSA",
+        "art. 13 ust. 1 ustawy o dostępie do informacji publicznej"
+      ],
+      "quote": "Stwierdzenie, że organ dopuścił się bezczynności, nawet jeżeli wniosek strony został załatwiony przez organ w toku postępowania sądowego ... obliguje sąd administracyjny do oceny, czy bezczynność organu miała miejsce z rażącym naruszeniem prawa.",
+      "analysis": "NSA wyjaśnił, że bezczynność ma charakter obiektywny i nie znika przez późniejsze załatwienie wniosku. Sąd musi ocenić charakter naruszenia i może wymierzyć grzywnę lub przyznać sumę pieniężną.",
+      "limitations": "Sprawa dotyczy dostępu do informacji publicznej, nie RODO; wykładnia art. 149 PPSA ma jednak znaczenie ogólne.",
+      "usedInRules": [
+        "ponaglenie-bezczynnosc",
+        "informacja-publiczna"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "sn-ii-cskp-592-24",
+      "type": "case_law",
+      "title": "Wyrok SN z 25 lutego 2026 r., II CSKP 592/24",
+      "author": "Sąd Najwyższy (Izba Cywilna)",
+      "institution": "Sąd Najwyższy",
       "year": "2026",
-      "url": "https://www.sejm.gov.pl/prawo/konst/polski/noframe.htm",
+      "url": "https://repozytorium2.sn.pl/api/v1/orzeczenia/OLRiw58BIwBcG5O9a7sf/plik/html",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 23 KC",
+        "art. 24 KC",
+        "art. 448 KC"
+      ],
+      "quote": "Tym zatem, co podlega ocenie jako ewentualne dobro osobiste, nie może być sama więź osoby ze zwierzęciem.",
+      "analysis": "SN uznał, że więź emocjonalna ze zwierzęciem nie jest dobrem osobistym w rozumieniu art. 23 KC, a ochrona dóbr osobistych nie może być rozszerzana bez wyraźnej podstawy. Orzeczenie porządkuje granicę między szkodą majątkową a ochroną niemajątkową.",
+      "limitations": "Wyrok dotyczy prawa cywilnego i konkretnego stanu faktycznego; nie odnosi się do RODO ani prawa konsumenckiego.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "sn-iii-czp-32-24",
+      "type": "case_law",
+      "title": "Uchwała SN z 24 września 2025 r., III CZP 32/24",
+      "author": "Sąd Najwyższy (Izba Cywilna)",
+      "institution": "Sąd Najwyższy",
+      "year": "2025",
+      "url": "https://repozytorium2.sn.pl/api/v1/orzeczenia/vrRaqJ8BIwBcG5O9JArU/plik/html",
+      "doiIsbn": null,
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 361 KC",
+        "art. 363 KC",
+        "art. 822 KC"
+      ],
+      "quote": "Ustalenie wysokości odszkodowania z ubezpieczenia odpowiedzialności cywilnej posiadaczy pojazdów mechanicznych jako równowartości hipotetycznych kosztów naprawy jest dopuszczalne także wtedy, gdy poszkodowany naprawił pojazd.",
+      "analysis": "Uchwała potwierdza kosztorysową metodę ustalania odszkodowania komunikacyjnego i warunki uwzględniania rabatów. Wpływa na praktykę likwidacji szkód i roszczenia konsumentów.",
+      "limitations": "Uchwała dotyczy ubezpieczenia OC posiadaczy pojazdów; nie rozstrzyga wszystkich sporów o wysokość odszkodowania.",
+      "usedInRules": [
+        "reklamacja-konsumencka"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "novelli-taddeo-floridi-2024-accountability",
+      "type": "scientific",
+      "title": "Accountability in artificial intelligence: what it is and how it works",
+      "author": "Claudio Novelli; Mariarosaria Taddeo; Luciano Floridi",
+      "institution": "AI & Society (Springer)",
+      "year": "2024",
+      "url": "https://link.springer.com/article/10.1007/s00146-023-01635-y",
+      "doiIsbn": "10.1007/s00146-023-01635-y",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 5 RODO",
+        "art. 22 RODO",
+        "AI Act"
+      ],
+      "quote": "Accountability is a cornerstone of the governance of artificial intelligence (AI). However, it is often defined too imprecisely because its multifaceted nature and the sociotechnical structure of AI systems imply a variety of values, practices, and measures to which accountability in AI can refer.",
+      "analysis": "Autorzy rozkładają rozliczalność AI na warunki możliwości i siedem cech: kontekst, zakres, podmiot, forum, standardy, proces i skutki. Artykuł pomaga uzasadnić, dlaczego samo „wyjaśnienie” nie wystarcza — potrzebne są forum, standardy i konsekwencje.",
+      "limitations": "Artykuł teoretyczny z zakresu governance AI, nie analiza polskiego prawa. Nie zastępuje wykładni RODO ani AI Act.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "damico-2025-dma-consent",
+      "type": "scientific",
+      "title": "The DMA's Consent Moment and its Relationship with the GDPR",
+      "author": "Alessia S. D'Amico",
+      "institution": "European Journal of Risk Regulation (Cambridge University Press)",
+      "year": "2025",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EC81E79B3839BDDD441CF6EC2BFB6BA6/S1867299X24000382a.pdf/div-class-title-the-dma-s-consent-moment-and-its-relationship-with-the-gdpr-div.pdf",
+      "doiIsbn": "10.1017/err.2024.38",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 5 ust. 2 DMA",
+        "art. 4 pkt 11 RODO"
+      ],
+      "quote": "Article 5(2) prohibits gatekeepers from engaging in forms of accumulation and cross-use of personal data, unless they receive users’ consent, defined by reference to the General Data Protection Regulation (GDPR).",
+      "analysis": "Autorka porównuje zgodę w DMA i RODO i pokazuje, że DMA zaostrza wymóg „dobrowolności” wobec gatekeeperów. Potwierdza, że zgoda nie może być fikcją, gdy odmowa jest kosztowna.",
+      "limitations": "Analiza prawa UE, nie polskiego wdrożenia. Artykuł opublikowany w 2025 r. w wolumenie 16 EJRR.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "sposini-2024-neuromarketing",
+      "type": "scientific",
+      "title": "Neuromarketing and Eye-Tracking Technologies Under the European Framework: Towards the GDPR and Beyond",
+      "author": "L. Sposini",
+      "institution": "Journal of Consumer Policy (Springer)",
+      "year": "2024",
+      "url": "https://link.springer.com/article/10.1007/s10603-023-09559-2",
+      "doiIsbn": "10.1007/s10603-023-09559-2",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 6 RODO",
+        "art. 9 RODO",
+        "DSA",
+        "AI Act"
+      ],
+      "quote": "This paper assesses the limits of the current formulation of the GDPR which does not take expressly into account the category of inferred data as a special category of data.",
+      "analysis": "Autor pokazuje, że dane wnioskowane (np. emocje, preferencje) nie mieszczą się wprost w katalogu danych wrażliwych, a techniki neuromarketingu mogą omijać standardową ochronę. Wskazuje DSA i AI Act jako uzupełnienie RODO.",
+      "limitations": "Analiza prawnoporównawcza, nie polska ustawa o ochronie danych osobowych. Nie każde przetwarzanie danych wnioskowanych jest nielegalne.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "prusinowski-2019-likwidacja-stanowiska",
+      "type": "scientific",
+      "title": "Likwidacja stanowiska pracy a wypowiedzenie umowy o pracę",
+      "author": "Piotr Prusinowski",
+      "institution": "Studia z Zakresu Prawa Pracy i Polityki Społecznej (Uniwersytet Jagielloński)",
+      "year": "2019",
+      "url": "https://www.ejournals.eu/pliki/art/14223/",
+      "doiIsbn": "10.4467/25444654SPP.19.007.10271",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 30 § 3 k.p.",
+        "art. 36 k.p.",
+        "art. 45 k.p."
+      ],
+      "quote": "The concept of elimination of a job position does not appear in the Labour Code, however, it is commonly used in legal discussion.",
+      "analysis": "Autor analizuje, kiedy likwidacja stanowiska uzasadnia wypowiedzenie, i pokazuje, że pojęcie „stanowiska” jest nieostre. Wniosek: sama zmiana nazwy lub struktury nie wystarcza, jeśli praca nadal jest wykonywana.",
+      "limitations": "Artykuł doktrynalny z 2019 r.; nie uwzględnia najnowszego orzecznictwa SN. Nie jest wiążącą wykładnią.",
+      "usedInRules": [
+        "rozwiazanie-umowy-o-prace"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "baginska-2018-reklamacja-finansowa",
+      "type": "scientific",
+      "title": "Skutki prawne nieudzielenia w terminie odpowiedzi na reklamację klienta podmiotu rynku finansowego",
+      "author": "Ewa Bagińska",
+      "institution": "Wiadomości Ubezpieczeniowe (Polska Izba Ubezpieczeń)",
+      "year": "2018",
+      "url": "https://piu.org.pl/wp-content/uploads/2018/07/WU-2018-01_02-Baginska-1.pdf",
+      "doiIsbn": "10.33995/wu2018.1.2",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 8 ustawy o rozpatrywaniu reklamacji przez podmioty rynku finansowego"
+      ],
+      "quote": "W artykule zbadano skutki prawne braku lub opóźnienia odpowiedzi na reklamację klienta rynku finansowego na podstawie ustawy z dnia 5 sierpnia 2015 roku o rozpatrywaniu reklamacji przez podmioty rynku finansowego i o Rzeczniku Finansowym.",
+      "analysis": "Autorka wyjaśnia, że fikcja uznania reklamacji nie tworzy automatycznie tytułu do zapłaty, lecz zmienia rozkład ciężaru dowodu w procesie. Potwierdza, że klient nadal musi wykazać zasadność roszczenia.",
+      "limitations": "Artykuł z 2018 r.; dotyczy rynku finansowego, nie wszystkich reklamacji konsumenckich.",
+      "usedInRules": [
+        "reklamacja-konsumencka"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "kopec-2018-ponaglenie",
+      "type": "scientific",
+      "title": "„Ponaglenie” – nowa instytucja w Kodeksie postępowania administracyjnego służąca przeciwdziałaniu bezczynności organów administracji publicznej i przewlekłości postępowania administracyjnego",
+      "author": "Jadwiga Kopeć",
+      "institution": "Zbliżenia Cywilizacyjne",
+      "year": "2018",
+      "url": "https://wyd.edu.pl/images/Czasopisma_naukowe/ikonka_okladki/ZC_XIV_1_2018/ZC_XIV_1_2018_Kope.pdf",
+      "doiIsbn": "10.21784/ZC.2018.003",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 37 KPA",
+        "art. 36 KPA"
+      ],
+      "quote": "Celem niniejszego artykułu jest ocena aktualnych regulacji Kodeksu postępowania administracyjnego służących przeciwdziałaniu bezczynności organów i przewlekłości postępowania administracyjnego.",
+      "analysis": "Autorka omawia ponaglenie wprowadzone nowelizacją z 2017 r., jego przesłanki, organ właściwy i skutki. Potwierdza, że ponaglenie jest środkiem poprzedzającym skargę do WSA na bezczynność.",
+      "limitations": "Artykuł z 2018 r.; nie uwzględnia późniejszych zmian KPA i orzecznictwa. Opracowanie doktrynalne.",
+      "usedInRules": [
+        "ponaglenie-bezczynnosc"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "kolasa-2024-ai-rodo",
+      "type": "scientific",
+      "title": "Sztuczna inteligencja (AI) vs. ochrona danych osobowych (RODO) – jak zapewnić zgodność rozwiązań AI z podstawowymi mechanizmami systemu ochrony danych osobowych w ramach Unii Europejskiej?",
+      "author": "Gabriel Z. Kolasa",
+      "institution": "Acta Iuridica Resoviensia (Uniwersytet Rzeszowski)",
+      "year": "2024",
+      "url": "https://journals.ur.edu.pl/zeszyty-sp/article/download/8756/7888",
+      "doiIsbn": "10.15584/actaires.2024.1.7",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 5 RODO",
+        "art. 22 RODO",
+        "art. 25 RODO"
+      ],
+      "quote": "Sztuczna inteligencja (a co najmniej systemy tak określane w odbiorze publicznym) szturmem weszła do powszechnego używania i coraz więcej można zauważyć zastosowań masowego przetwarzania danych za jej pomocą, w tym także danych osobowych.",
+      "analysis": "Autor zestawia zasady RODO z praktyką systemów AI i wskazuje problemy z minimalizacją, przejrzystością i rozliczalnością. Artykuł pomaga mapować ogólne obowiązki RODO na konkretne zastosowania AI.",
+      "limitations": "Artykuł przeglądowy, nie zawiera własnych badań empirycznych. Nie analizuje szczegółowo AI Act.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "solarski-2017-dlugi-spadkowe",
+      "type": "scientific",
+      "title": "Nowe zasady odpowiedzialności za długi spadkowe w prawie polskim",
+      "author": "Szymon Solarski",
+      "institution": "Przegląd Prawa i Administracji (Uniwersytet Wrocławski)",
+      "year": "2017",
+      "url": "https://wuwr.pl/ppa/article/download/7643/7289",
+      "doiIsbn": "10.19195/0137-1134.109.12",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 1012 KC",
+        "art. 1015 KC",
+        "art. 1030 KC"
+      ],
+      "quote": "Od dnia 18 października 2015 r. obowiązują w prawie polskim nowe zasady odpowiedzialności za długi spadkowe.",
+      "analysis": "Autor omawia przyjęcie i odrzucenie spadku, odpowiedzialność za długi oraz zmiany wprowadzone nowelizacją z 2015 r. Potwierdza, że spadkobierca odpowiada za długi tylko do wysokości stanu czynnego spadku.",
+      "limitations": "Artykuł z 2017 r.; nie uwzględnia późniejszych zmian KC i orzecznictwa. Opracowanie doktrynalne.",
+      "usedInRules": [
+        "stwierdzenie-nabycia-spadku"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "mroz-2019-najem-okazjonalny",
+      "type": "scientific",
+      "title": "Zakończenie najmu okazjonalnego i opróżnienie lokalu",
+      "author": "Arkadiusz Mróz",
+      "institution": "Zeszyty Prawnicze (Uniwersytet Kardynała Stefana Wyszyńskiego)",
+      "year": "2019",
+      "url": "https://czasopisma.uksw.edu.pl/index.php/zp/article/download/3545/3246",
+      "doiIsbn": "10.21697/zp.2019.19.2.04",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 673 KC",
+        "art. 19a ustawy o ochronie praw lokatorów"
+      ],
+      "quote": "Artykuł jest ostatnim z trzech artykułów prezentujących szczegółowe rozważania dotyczące konstrukcji najmu okazjonalnego lokalu oraz jej praktycznego znaczenia dla funkcjonowania rynku najmu lokali mieszkalnych w Polsce.",
+      "analysis": "Autor analizuje zakończenie najmu okazjonalnego, skuteczność wypowiedzenia i procedurę opróżnienia lokalu. Wskazuje, że szczególna forma i załączniki są warunkiem skuteczności tej umowy.",
+      "limitations": "Artykuł z 2019 r.; dotyczy najmu okazjonalnego, nie najmu zwykłego. Nie zastępuje wykładni sądowej.",
+      "usedInRules": [
+        "wypowiedzenie-najmu"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "sylwestrzak-2022-obowiazek-alimentacyjny",
+      "type": "scientific",
+      "title": "Obowiązek alimentacyjny rodziców wobec małoletniego dziecka – uwagi konstrukcyjne",
+      "author": "Anna Sylwestrzak",
+      "institution": "Studia Prawnoustrojowe (Uniwersytet Warmińsko-Mazurski)",
+      "year": "2022",
+      "url": "https://czasopisma.uwm.edu.pl/index.php/sp/article/download/8113/6510",
+      "doiIsbn": "10.31648/sp.8113",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 133 KRO",
+        "art. 135 KRO"
+      ],
+      "quote": "Obowiązek alimentacyjny rodziców wobec małoletnich dzieci, mimo kilkukrotnych nowelizacji przepisów tytułu II działu III Kodeksu rodzinnego i opiekuńczego, wykazuje dużą stabilność trzonu swej konstrukcji.",
+      "analysis": "Autorka analizuje konstrukcję obowiązku alimentacyjnego, jego źródło i sposób spełnienia świadczenia. Wskazuje, że wysokość alimentów zależy od usprawiedliwionych potrzeb uprawnionego i możliwości zobowiązanego.",
+      "limitations": "Artykuł doktrynalny; nie zawiera wzorów pism ani procedury. Nie zastępuje art. 133–135 KRO w konkretnej sprawie.",
+      "usedInRules": [
+        "alimenty-pozew"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "adamiak-borkowski-kpa-komentarz-2026",
+      "type": "specialist",
+      "title": "Kodeks postępowania administracyjnego. Komentarz",
+      "author": "Barbara Adamiak; Janusz Borkowski",
+      "institution": "Wydawnictwo C.H. Beck",
+      "year": "2026",
+      "url": "https://www.ksiegarnia.beck.pl/23754-kodeks-postepowania-administracyjnego-komentarz-barbara-adamiak",
+      "doiIsbn": "978-83-8411-716-3",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 35–37 KPA",
+        "art. 127–140 KPA"
+      ],
+      "quote": "Jednotomowy komentarz do KPA. Stanowi on nieodzowną pomoc w rozwiązywaniu problemów administracyjnych. W Komentarzu przedstawiono problemy procedury administracyjnej pod kątem potrzeb praktyków.",
+      "analysis": "Komentarz omawia całość KPA, w tym postępowanie odwoławcze, zażaleniowe, ponaglenie i bezczynność. Jest źródłem doktrynalnym wspierającym interpretację przepisów, nie wiąże sądów.",
+      "limitations": "Publikacja komercyjna; pełna treść jest płatna. Notatka oparta na opisie wydawcy, bez cytowania zamkniętej treści.",
+      "usedInRules": [
+        "odwolanie-decyzja-administracyjna",
+        "ponaglenie-bezczynnosc"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "gniewek-machnikowski-kc-komentarz-2023",
+      "type": "specialist",
+      "title": "Kodeks cywilny. Komentarz",
+      "author": "Edward Gniewek (red.); Piotr Machnikowski (red.)",
+      "institution": "Wydawnictwo C.H. Beck",
+      "year": "2023",
+      "url": "https://nowewydanie.pl/produkt/kodeks-cywilny-komentarz-2/",
+      "doiIsbn": "978-83-8291-780-2",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 23–24 KC",
+        "art. 556–576 KC",
+        "art. 922–1030 KC"
+      ],
+      "quote": "Kodeks cywilny. Komentarz pod redakcją prof. Edwarda Gniewka oraz prof. Piotra Machnikowskiego jest uznanym dziełem zbiorowym szkoły wrocławskiej.",
+      "analysis": "Komentarz obejmuje część ogólną, prawo rzeczowe, zobowiązania i spadki, w tym odpowiedzialność za długi spadkowe oraz rękojmię. Wspiera wykładnię art. 23–24, 556–576 i 922–1030 KC.",
+      "limitations": "Stan prawny 1.10.2023; komentarz komercyjny, bez pełnego dostępu. Opis wydawcy nie zastępuje lektury tezy.",
+      "usedInRules": [
+        "reklamacja-konsumencka",
+        "wypowiedzenie-najmu",
+        "stwierdzenie-nabycia-spadku"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "bielak-jomaa-lubasz-rodo-komentarz-2017",
+      "type": "specialist",
+      "title": "RODO. Ogólne rozporządzenie o ochronie danych. Komentarz",
+      "author": "Edyta Bielak-Jomaa (red.); Dominik Lubasz (red.)",
+      "institution": "Wolters Kluwer",
+      "year": "2017",
+      "url": "https://www.profinfo.pl/sklep/rodo-ogolne-rozporzadzenie-o-ochronie-danych-komentarz,57959.html",
+      "doiIsbn": "978-83-8124-014-7",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 5–22 RODO"
+      ],
+      "quote": "W komentarzu znajdziesz odpowiedzi, jak przygotować się do największych od wielu lat, rewolucyjnych zmian w zakresie ochrony danych osobowych wprowadzonych przez rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679.",
+      "analysis": "Komentarz omawia obowiązki administratora, podstawy przetwarzania, prawa osób i transfery danych. Jest jednym z pierwszych polskich komentarzy do RODO, cytowanym w praktyce.",
+      "limitations": "Stan prawny 1.10.2017; nie uwzględnia późniejszego orzecznictwa TSUE i wytycznych EROD. Publikacja komercyjna.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "lubasz-namyslowska-prawa-konsumenta-2025",
+      "type": "specialist",
+      "title": "Ustawa o prawach konsumenta. Komentarz",
+      "author": "Dominik Lubasz (red.); Monika Namysłowska (red.)",
+      "institution": "Wolters Kluwer",
+      "year": "2025",
+      "url": "https://static.profinfo.pl/file/core_products/2025/4/28/aa144b125649052120e1f81f7d228798/ustawa-o-prawach-konsumenta-komentarz.pdf",
+      "doiIsbn": "978-83-8390-322-4",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 27–38 ustawy o prawach konsumenta",
+        "art. 43a–43e ustawy o prawach konsumenta"
+      ],
+      "quote": "Ustawa o prawach konsumenta to jeden z najważniejszych aktów prawnych w Polsce, który reguluje prawa i obowiązki konsumentów oraz określa standardy ochrony ich interesów.",
+      "analysis": "Komentarz omawia m.in. odstąpienie od umowy, niezgodność towaru z umową i treści cyfrowe po nowelizacjach 2022–2023. Wspiera wykładnię art. 27–38 i 43a–43e ustawy.",
+      "limitations": "Stan prawny 28.02.2025; publicznie udostępniony fragment obejmuje wprowadzenie, nie pełną treść komentarza.",
+      "usedInRules": [
+        "reklamacja-konsumencka",
+        "odstapienie-umowa-odleglosc"
+      ],
+      "confidence": "medium",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "tomzik-2025-mediacje-rodo",
+      "type": "specialist",
+      "title": "Mediacje w sprawie o ochronę danych osobowych",
+      "author": "Dobrosława Tomzik",
+      "institution": "Palestra",
+      "year": "2025",
+      "url": "https://ojs.academicon.pl/palestra/article/download/9918/10117",
+      "doiIsbn": "10.54383/0031-0344.2025.04.7",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 77–79 RODO",
+        "art. 183 KPC"
+      ],
+      "quote": "Zgodnie z tematem pracy analizie poddano przepisy prawa cywilnego, karnego i administracyjnego w odniesieniu do potencjalnej możliwości poddania sporów wynikających z naruszenia przepisów o ochronie danych osobowych pod mediacje.",
+      "analysis": "Autorka analizuje, czy spory o naruszenie RODO można kierować do mediacji w sprawach cywilnych, karnych i administracyjnych. Wskazuje na potencjał mediacji jako alternatywy dla kar administracyjnych.",
+      "limitations": "Artykuł doktrynalny, nie wiąże organów. Dostępny jest abstrakt i fragment; pełna treść może być objęta prenumeratą.",
+      "usedInRules": [
+        "rodo-wniosek-dostep"
+      ],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "sikon-2024-ai-konkurencja-konsument",
+      "type": "specialist",
+      "title": "Sztuczna inteligencja a prawo ochrony konkurencji i konsumentów",
+      "author": "Barbara Sikoń",
+      "institution": "Palestra",
+      "year": "2024",
+      "url": "https://ojs.academicon.pl/palestra/article/download/8972/9225",
+      "doiIsbn": "10.54383/0031-0344.2024.06.2",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 6 RODO",
+        "art. 102 TFUE",
+        "AI Act"
+      ],
+      "quote": "Głównym celem niniejszego artykułu jest udzielenie odpowiedzi na pytanie, jak zgodnie z de lege lata obowiązującymi przepisami prawa prawidłowo określić status prawny i definicję sztucznej inteligencji.",
+      "analysis": "Artykuł omawia zastosowania AI w relacjach z konsumentami (chatboty, rekomendacje) i odpowiedzialność przedsiębiorców za działania algorytmów. Wskazuje luki regulacyjne i potrzebę precyzyjnych przepisów.",
+      "limitations": "Opracowanie doktrynalne sprzed AI Act; nie analizuje w pełni rozporządzenia 2024/1689.",
+      "usedInRules": [],
+      "confidence": "high",
+      "httpStatus": 200,
+      "rejected": false,
+      "rejectionReason": null
+    },
+    {
+      "id": "pip-stosunek-pracy-html",
+      "type": "official_explanation",
+      "title": "Stosunek pracy – porady prawne PIP (wersja HTML)",
+      "author": "Państwowa Inspekcja Pracy",
+      "institution": "Państwowa Inspekcja Pracy",
+      "year": "2026",
+      "url": "https://www.pip.gov.pl/dla-pracodawcow/porady-prawne/stosunek-pracy/",
       "doiIsbn": null,
       "accessedAt": "2026-12-05",
       "legalStatus": "informational",
-      "relevantArticles": [],
-      "quote": "Loading",
-      "analysis": "Próba otwarcia statycznego HTML zakończyła się stroną ładującą. Źródło odrzucone jako nieczytelne; nie użyto do treści.",
-      "limitations": "Brak treści w odpowiedzi; wymaga przeglądarki lub innego adresu.",
+      "relevantArticles": [
+        "art. 30 k.p.",
+        "art. 36 k.p."
+      ],
+      "quote": "",
+      "analysis": "Strona została otwarta, ale zwróciła wyłącznie formularz weryfikacji „Potwierdź, że nie jesteś robotem”; nie udało się odczytać treści merytorycznej.",
+      "limitations": "CAPTCHA blokuje automatyczny dostęp. Źródło zastąpiono publikacją PDF PIP „Prawo pracy – pierwsze kroki”.",
       "usedInRules": [],
       "confidence": "low",
       "httpStatus": 200,
       "rejected": true,
-      "rejectionReason": "Strona zwraca wyłącznie loader „Loading”, bez tekstu aktu. Nie można na niej oprzeć reguły."
+      "rejectionReason": "CAPTCHA uniemożliwiła odczyt treści; do rejestru przyjęto PDF PIP „Prawo pracy – pierwsze kroki”."
+    },
+    {
+      "id": "osap-niezgodnosc-skan",
+      "type": "scientific",
+      "title": "Pojęcie niezgodności rzeczy sprzedanej z umową",
+      "author": "Maciej Koszowski",
+      "institution": "The Opole Studies in Administration and Law",
+      "year": "2017",
+      "url": "https://doi.org/10.25167/osap.1286",
+      "doiIsbn": "10.25167/osap.1286",
+      "accessedAt": "2026-12-05",
+      "legalStatus": "persuasive",
+      "relevantArticles": [
+        "art. 43a–43e ustawy o prawach konsumenta"
+      ],
+      "quote": "",
+      "analysis": "PDF został pobrany, ale jest skanem bez warstwy tekstowej; nie udało się zweryfikować abstraktu ani cytatu.",
+      "limitations": "Brak dostępnego tekstu; źródło odrzucone i nieużyte w regułach.",
+      "usedInRules": [],
+      "confidence": "low",
+      "httpStatus": 200,
+      "rejected": true,
+      "rejectionReason": "Skan bez warstwy tekstowej; nie można potwierdzić cytatu."
     }
   ]
 }

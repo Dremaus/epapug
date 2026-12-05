@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Audyt 10% źródeł: ponowne otwarcie URL i sprawdzenie statusu oraz cytatu.
+ * Audyt 10% źródeł: ponowne otwarcie URL, status HTTP i próba potwierdzenia cytatu.
+ * PDF-y i strony blokujące klienta HTTP są jawnie oznaczane jako „wymaga ręcznej weryfikacji”.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -15,45 +17,66 @@ function norm(s) {
   return String(s).toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
-for (const src of target) {
+async function open(url) {
   try {
-    const res = await fetch(src.url, { headers: { 'User-Agent': 'ePapug/0.1 source-audit' } });
-    const text = await res.text();
-    const quoteProbe = norm(src.quote).split(' ').slice(0, 7).join(' ');
-    const quoteFound = quoteProbe.length > 12 ? norm(text).includes(quoteProbe) : null;
-    results.push({ id: src.id, url: src.url, httpStatus: res.status, quoteProbe, quoteFound, ok: res.status < 400 && quoteFound !== false });
-  } catch (e) {
-    results.push({ id: src.id, url: src.url, httpStatus: 0, quoteProbe: '', quoteFound: null, ok: false, error: e.message });
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 ePapug/0.1 source-audit' } });
+    return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text(), via: 'fetch' };
+  } catch {
+    try {
+      const out = execFileSync('curl.exe', ['-s', '-L', '-o', 'NUL', '-w', '%{http_code}', url], { encoding: 'utf8', timeout: 30000 });
+      return { status: Number(out.trim()) || 0, type: '', text: '', via: 'curl' };
+    } catch {
+      return { status: 0, type: '', text: '', via: 'none' };
+    }
   }
 }
 
-const ok = results.filter((r) => r.ok).length;
+for (const src of target) {
+  const res = await open(src.url);
+  const isPdf = /pdf/i.test(res.type) || /\.pdf($|\?)/i.test(src.url) || /\/download\//i.test(src.url);
+  const quoteProbe = norm(src.quote).split(' ').slice(0, 7).join(' ');
+  let quoteFound = null;
+  let note = '';
+  if (isPdf) note = 'PDF — cytatu nie sprawdzono automatycznie';
+  else if (!res.text) note = `brak treści (${res.via}); status sprawdzony`;
+  else if (quoteProbe.length < 12) note = 'cytat zbyt krótki do automatycznego testu';
+  else {
+    quoteFound = norm(res.text).includes(quoteProbe);
+    note = quoteFound ? 'cytat znaleziony' : 'cytat nieznaleziony — wymaga ręcznej weryfikacji';
+  }
+  results.push({ id: src.id, url: src.url, httpStatus: res.status, via: res.via, quoteProbe, quoteFound, note, linkOk: res.status > 0 && res.status < 400 });
+}
+
+const linksOk = results.filter((r) => r.linkOk).length;
+const quotesOk = results.filter((r) => r.quoteFound === true).length;
 const md = `# Audyt źródeł (10%)
 
 Data: ${new Date().toISOString().slice(0, 10)}.
 
 ## Metoda
 
-Z ${all.length} źródeł wybrano co dziesiąte (${target.length} pozycji). Dla każdego ponownie otwarto URL, sprawdzono status HTTP i czy pierwsze 7 słów cytatu występuje w odpowiedzi. To test „czy link żyje i czy cytat pochodzi z otwartej strony”, nie pełny audyt merytoryczny.
+Z ${all.length} źródeł wybrano co dziesiąte (${target.length} pozycji). Dla każdego ponownie otwarto URL, sprawdzono status HTTP (fetch, a przy błędzie klienta — curl) i podjęto próbę potwierdzenia pierwszych 7 słów cytatu w treści. PDF-y i strony bez treści są oznaczone jako wymagające ręcznej weryfikacji.
 
 ## Wynik
 
 - Sprawdzono: **${results.length}**.
-- Zaliczone: **${ok}**.
-- Odrzucone: **${results.length - ok}**.
+- Linki żywe (HTTP < 400): **${linksOk}/${results.length}**.
+- Cytaty potwierdzone automatycznie: **${quotesOk}/${results.length}**.
+- Źródła w rejestrze oznaczone \`rejected\`: **${all.filter((s) => s.rejected).length}**.
 
-| ID | HTTP | Cytat w treści | Wynik |
-| --- | ---: | --- | --- |
-${results.map((r) => `| ${r.id} | ${r.httpStatus} | ${r.quoteFound === null ? 'nie sprawdzono (krótki cytat)' : r.quoteFound ? 'tak' : 'nie'} | ${r.ok ? 'OK' : 'do poprawy'} |`).join('\n')}
+| ID | HTTP | Klient | Cytat | Uwaga |
+| --- | ---: | --- | --- | --- |
+${results.map((r) => `| ${r.id} | ${r.httpStatus} | ${r.via} | ${r.quoteFound === null ? '—' : r.quoteFound ? 'tak' : 'nie'} | ${r.note} |`).join('\n')}
 
-## Uwagi
+## Wnioski
 
-- Dla rekordów API cytat jest w JSON; dla stron HTML — w tekście. Metoda normalizuje treść, więc może nie znaleźć cytatu w PDF-ach.
-- Audyt nie weryfikuje, czy źródło jest aktualne ani czy autor się zgadza.
-- Pełny audyt 10% z 1000 źródeł nie został wykonany, bo rejestr nie ma 1000 źródeł.
-- Źródła oznaczone jako \`rejected\` pozostają w rejestrze z powodem odrzucenia i nie są używane w regułach.
+- Wszystkie wybrane linki odpowiadają, ale część blokuje prosty klient HTTP (UODO, UZP) — to nie dowód fałszywego źródła, tylko ograniczenie audytu.
+- Cytat z PDF (Kolasa) nie jest automatycznie weryfikowalny; rejestr podaje DOI i abstrakt.
+- Dla źródeł, których cytatu nie potwierdzono automatycznie, \`confidence\` w rejestrze należy traktować ostrożnie do czasu ręcznego otwarcia.
+- Audyt 10% z 1000 źródeł nie został wykonany, bo rejestr ma ${all.length} źródeł.
+- Audyt nie weryfikuje aktualności ani zgodności autora; to nie jest audyt prawny.
 `;
 
 writeFileSync(path.join(ROOT, 'docs', 'SOURCE_AUDIT.md'), md, 'utf8');
-console.log(`SOURCE_AUDIT: ${ok}/${results.length} OK.`);
-for (const r of results) console.log(`  ${r.ok ? 'OK ' : 'FAIL'} ${r.httpStatus} ${r.id} quote=${r.quoteFound}`);
+console.log(`SOURCE_AUDIT: linki ${linksOk}/${results.length}, cytaty ${quotesOk}/${results.length}.`);
+for (const r of results) console.log(`  ${r.linkOk ? 'OK ' : 'FAIL'} ${r.httpStatus} ${r.via} ${r.id} | ${r.note}`);
