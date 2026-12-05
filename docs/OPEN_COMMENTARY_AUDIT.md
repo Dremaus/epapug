@@ -39,6 +39,17 @@ Sprawdzone wpisy: KC 415, KPC 183, KK 148, KPK 125, KP 30, KPA 35, KSH 212, KRO 
 - KPC 183 po poprawce zawiera wyłącznie informację o uchyleniu, bez nagłówków działu i bez tekstu art. 183¹.
 - Żaden z sprawdzonych wpisów nie powtarza dosłownego brzmienia przepisu.
 
+## Lista 29 braków
+
+- **Kodeks karny**: 178c, 178d, 255b
+- **Kodeks karny wykonawczy**: 153b
+- **Kodeks wykroczeń**: 52aa, 86c, 89a
+- **Ustawa o systemie ubezpieczeń społecznych**: 38b, 68ac
+- **Kodeks wyborczy**: 103d, 103e, 103f, 103g, 103h, 103i, 103j, 103k, 103m, 103n, 103o, 103p
+- **Prawo lotnicze**: 66c, 66d, 66e, 66f, 66g, 66h, 66i, 209uo
+
+To artykuły nowe, techniczne lub takie, dla których repozytorium źródłowe ma tylko przypis. Lista jest generowana z `public/open-commentary/index.json` (`missingKeys`).
+
 ## Ograniczenia
 
 - To audyt techniczny, nie prawny. Nie sprawdza, czy teza komentarza jest trafna.
