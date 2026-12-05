@@ -50,6 +50,8 @@ Sprawdzone wpisy: KC 415, KPC 183, KK 148, KPK 125, KP 30, KPA 35, KSH 212, KRO 
 
 To artykuły nowe, techniczne lub takie, dla których repozytorium źródłowe ma tylko przypis. Lista jest generowana z `public/open-commentary/index.json` (`missingKeys`).
 
+**To nie jest błąd parsera.** Sprawdzenie nagłówków w repozytoriach pokazuje, że źródło kończy się przed tymi numerami: KK ma 178, 178a i 178b, ale nie ma 178c/178d; Kodeks wyborczy ma 103c, ale nie ma 103d; Prawo lotnicze ma 66b, ale nie ma 66c. Uzupełnienie wymaga nowszej wersji repozytorium albo innego źródła — nie da się go wygenerować z istniejącego tekstu.
+
 ## Ograniczenia
 
 - To audyt techniczny, nie prawny. Nie sprawdza, czy teza komentarza jest trafna.
