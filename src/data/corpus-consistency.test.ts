@@ -48,6 +48,16 @@ describe('spójność korpusu', () => {
     }
   });
 
+  it('KRO 5–40 są osobnymi artykułami, a nie tekstem wchłoniętym przez art. 41', () => {
+    const kro = bySlug.get('kro');
+    expect(kro).toBeTruthy();
+    for (const n of [5, 6, 40, 41]) {
+      expect(kro?.articles.some((a) => a.numberBase === n), `KRO art. ${n}`).toBe(true);
+    }
+    const art41 = kro?.articles.find((a) => a.numberBase === 41);
+    expect(art41?.text ?? '').not.toContain('Kierownik urzędu stanu cywilnego');
+  });
+
   it('każdy przewodnik ma komplet pól i istniejące cytaty', () => {
     for (const guide of GUIDES) {
       expect(guide.title.length).toBeGreaterThan(5);

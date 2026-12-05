@@ -203,5 +203,5 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 - 13 odesłań nierozstrzygniętych; „tej ustawy” i skróty zdefiniowane w akcie nierozwiązane;
 - indeks górny sklejony z numerem może wskazać inny istniejący artykuł;
 - kwalifikacja par materialne ↔ procesowe i większość relacji lex specialis: nieustalona — wymaga prawnika;
-- KRO art. 5–40 naprawione (184 artykuły); nie sprawdzono jeszcze, czy pozostałe dziury w numeracji (KP, KPA, KPC, KPK, KSH, Ordynacja, Prawo o ruchu drogowym) to uchylenia, czy błąd parsera;
-- równoległy E2E jest niestabilny (zawieszone `page.goto`), zob. [VERIFICATION.md](VERIFICATION.md).
+- KRO art. 5–40 naprawione (184 artykuły). Pozostałe dziury w numeracji sprawdzone względem PDF w [CORPUS_GAPS.md](CORPUS_GAPS.md): żaden brakujący numer nie występuje w źródłowym PDF, więc to prawdopodobnie uchylenia, nie błąd parsera. Nadal wymaga to potwierdzenia w ISAP.
+- E2E domyślnie: 52/52 w 31,5 s; `--workers=1`: 52/52. Uprzednia niestabilność nie wystąpiła po naprawie korpusu. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
