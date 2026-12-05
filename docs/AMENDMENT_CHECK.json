@@ -1,0 +1,4173 @@
+{
+  "generatedAt": "2026-12-05T16:10:02.634Z",
+  "today": "2026-12-05",
+  "note": "Raport. Korpus i dane NIE zostały zmienione. Wynik parsera to wskazówka do ręcznej weryfikacji.",
+  "acts": [
+    {
+      "slug": "konstytucja",
+      "act": "Konstytucja RP",
+      "statusDate": "1997-10-17",
+      "textAddress": "Dz.U. 1997 nr 78 poz. 483",
+      "amendments": [
+        {
+          "eli": "DU/2009/946",
+          "dateForAct": "2009-10-21",
+          "inForce": true,
+          "title": "Ustawa z dnia 7 maja 2009 r. o zmianie Konstytucji Rzeczypospolitej Polskiej",
+          "address": "Dz.U. 2009 nr 114 poz. 946",
+          "segments": 0,
+          "touched": [],
+          "citedHits": [],
+          "status": "konstytucja — zmiany Konstytucji mają inną formę; sprawdź ręcznie"
+        },
+        {
+          "eli": "DU/2006/1471",
+          "dateForAct": "2006-11-07",
+          "inForce": true,
+          "title": "Ustawa z dnia 8 września 2006 r. o zmianie Konstytucji Rzeczypospolitej Polskiej",
+          "address": "Dz.U. 2006 nr 200 poz. 1471",
+          "segments": 0,
+          "touched": [],
+          "citedHits": [],
+          "status": "konstytucja — zmiany Konstytucji mają inną formę; sprawdź ręcznie"
+        }
+      ]
+    },
+    {
+      "slug": "kc",
+      "act": "Kodeks cywilny",
+      "statusDate": "2026-05-19",
+      "textAddress": "Dz.U. 2026 poz. 795",
+      "amendments": [
+        {
+          "eli": "DU/2026/507",
+          "dateForAct": "2028-11-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 13 marca 2026 r. o zmianie ustawy o Centralnej Ewidencji i Informacji o Działalności Gospodarczej i Punkcie Informacji dla Przedsiębiorcy oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 507",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "860",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 860",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "poz. 184) w art. 860 dodaje się § 3 i 4 w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kpc",
+      "act": "Kodeks postępowania cywilnego",
+      "statusDate": "2026-03-25",
+      "textAddress": "Dz.U. 2026 poz. 468",
+      "amendments": [
+        {
+          "eli": "DU/2026/830",
+          "dateForAct": "2026-07-08",
+          "inForce": true,
+          "title": "Ustawa z dnia 29 maja 2026 r. o szczególnych środkach ochrony w postępowaniu cywilnym osób uczestniczących w debacie publicznej",
+          "address": "Dz.U. 2026 poz. 830",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "4",
+              "sup": "1",
+              "supInferred": false,
+              "raw": "art. 4[1]",
+              "indirect": false,
+              "amendingArticle": "18",
+              "instruction": "w art. 4[1] dodaje się zdanie drugie w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/473",
+          "dateForAct": "2026-07-08",
+          "inForce": true,
+          "title": "Ustawa z dnia 11 marca 2026 r. o zmianie ustawy o Państwowej Inspekcji Pracy oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 473",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "631",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 631",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) art. 631 i art. 632 otrzymują brzmienie:"
+            },
+            {
+              "article": "632",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 632",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) art. 631 i art. 632 otrzymują brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/26",
+          "dateForAct": "2026-04-13",
+          "inForce": true,
+          "title": "Ustawa z dnia 18 grudnia 2025 r. o zmianie ustawy o systemie ubezpieczeń społecznych oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 26",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "477",
+              "sup": "8",
+              "supInferred": true,
+              "raw": "art. 4778",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "1) w art. 4778 w § 2 w pkt 4b kropkę zastępuje się średnikiem i dodaje się pkt 4c w brzmieniu:"
+            },
+            {
+              "article": "477",
+              "sup": "9",
+              "supInferred": true,
+              "raw": "art. 4779",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "2) w art. 4779:"
+            },
+            {
+              "article": "477",
+              "sup": "14",
+              "supInferred": true,
+              "raw": "art. 47714",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "3) w art. 47714 § 4 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1608",
+          "dateForAct": "2027-01-03",
+          "inForce": false,
+          "title": "Ustawa z dnia 8 października 2026 r. o zmianie ustawy - Kodeks postępowania cywilnego",
+          "address": "Dz.U. 2026 poz. 1608",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "477",
+              "sup": "14",
+              "supInferred": false,
+              "raw": "art. 477[14]",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1003, 1046 i 1296) w art. 477[14]:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1296",
+          "dateForAct": "2026-11-06",
+          "inForce": true,
+          "title": "Ustawa z dnia 4 września 2026 r. o zmianie ustawy o świadczeniu usług drogą elektroniczną oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1296",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "17",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1003 i 1046) w art. 17 w pkt 4[5] kropkę zastępuje się średnikiem i dodaje się pkt 4[6] w brzmieniu:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "17",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1003 i 1046) w art. 17 w pkt 4[5] kropkę zastępuje się średnikiem i dodaje się pkt 4[6] w brzmieniu:",
+              "citedBy": [
+                "procedura:rod-pochodzenie-dziecka",
+                "procedura:rod-rozwod",
+                "wzór:rod-pozew-rozwod",
+                "wzór:rod-ustalenie-ojcostwa",
+                "wzór:rod-zaprzeczenie-ojcostwa"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1046",
+          "dateForAct": "2026-11-05",
+          "inForce": true,
+          "title": "Ustawa z dnia 19 czerwca 2026 r. o zmianie ustawy - Kodeks pracy oraz ustawy - Kodeks postępowania cywilnego",
+          "address": "Dz.U. 2026 poz. 1046",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "47",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 47",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) w art. 47 w § 2 w pkt 1 w lit. c średnik zastępuje się przecinkiem i dodaje się lit. d w brzmieniu:"
+            },
+            {
+              "article": "461",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 461",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "2) w art. 461 § 1[1] otrzymuje brzmienie:"
+            },
+            {
+              "article": "477",
+              "sup": "6",
+              "supInferred": false,
+              "raw": "art. 477[6]",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "3) po art. 477[6] dodaje się art. 477[6a] w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1003",
+          "dateForAct": "2026-10-28",
+          "inForce": true,
+          "title": "Ustawa z dnia 3 lipca 2026 r. o systemach sztucznej inteligencji",
+          "address": "Dz.U. 2026 poz. 1003",
+          "segments": 1,
+          "touched": [],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kk",
+      "act": "Kodeks karny",
+      "statusDate": "2026-09-27",
+      "textAddress": "Dz.U. 2026 poz. 1342",
+      "amendments": [
+        {
+          "eli": "DU/2026/1466",
+          "dateForAct": "2026-11-21",
+          "inForce": true,
+          "title": "Ustawa z dnia 8 października 2026 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1466",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "42",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 42",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) w art. 42:"
+            },
+            {
+              "article": "84",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 84",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "2) w art. 84 § 2 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kpk",
+      "act": "Kodeks postępowania karnego",
+      "statusDate": "2026-03-16",
+      "textAddress": "Dz.U. 2026 poz. 490",
+      "amendments": [
+        {
+          "eli": "DU/2026/901",
+          "dateForAct": "2026-07-21",
+          "inForce": true,
+          "title": "Ustawa z dnia 11 czerwca 2026 r. o zmianie ustawy - Kodeks postępowania karnego oraz ustawy - Kodeks karny skarbowy",
+          "address": "Dz.U. 2026 poz. 901",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "87",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 87",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "i 882) w art. 87 dodaje się § 4 i 5 w brzmieniu:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "87",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 87",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "i 882) w art. 87 dodaje się § 4 i 5 w brzmieniu:",
+              "citedBy": [
+                "procedura:karne-pokrzywdzony-w-procesie",
+                "wzór:karne-pelnomocnik-z-urzedu"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/882",
+          "dateForAct": "2026-07-16",
+          "inForce": true,
+          "title": "Ustawa z dnia 15 maja 2026 r. o zmianie ustawy - Kodeks postępowania karnego",
+          "address": "Dz.U. 2026 poz. 882",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "607k",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607k",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 607k:"
+            },
+            {
+              "article": "607m",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607m",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 607m w § 3 w zdaniu pierwszym wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "607t",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607t",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 607t § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "607y",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607y",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) po art. 607y dodaje się art. 607ya w brzmieniu:"
+            },
+            {
+              "article": "607ya",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607ya",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) po art. 607y dodaje się art. 607ya w brzmieniu:"
+            },
+            {
+              "article": "607zb",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607zb",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) w art. 607zb § 3 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/760",
+          "dateForAct": "2026-06-12",
+          "inForce": true,
+          "title": "Ustawa z dnia 15 maja 2026 r. o udziale Rzeczypospolitej Polskiej w systemie Eurodac",
+          "address": "Dz.U. 2026 poz. 760",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "213",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 213",
+              "indirect": false,
+              "amendingArticle": "36",
+              "instruction": "1) w art. 213 § 1c otrzymuje brzmienie:"
+            },
+            {
+              "article": "21h",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 21h",
+              "indirect": false,
+              "amendingArticle": "36",
+              "instruction": "skopijnej numer rejestracyjny zbioru automatycznie przetwarzającego dane biometryczne, o którym mowa w art. 21h"
+            },
+            {
+              "article": "74",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 74",
+              "indirect": false,
+              "amendingArticle": "36",
+              "instruction": "ust. 1 pkt 2 ustawy z dnia 6 kwietnia 1990 r. o Policji, zamieszcza się w aktach postępowania. Przepis art. 74 § 2 pkt 1"
+            },
+            {
+              "article": "332",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 332",
+              "indirect": false,
+              "amendingArticle": "36",
+              "instruction": "2) w art. 332 w § 1 pkt 1b i 1c otrzymują brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/638",
+          "dateForAct": "2026-05-28",
+          "inForce": true,
+          "title": "Ustawa z dnia 27 marca 2026 r. o zmianie ustawy - Kodeks postępowania karnego",
+          "address": "Dz.U. 2026 poz. 638",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "25",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 25",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "Art. 1. W ustawie z dnia 6 czerwca 1997 r. – Kodeks postępowania karnego (Dz. U. z 2026 r. poz. 490 i 421) w art. 25"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/421",
+          "dateForAct": "2026-04-14",
+          "inForce": true,
+          "title": "Ustawa z dnia 13 lutego 2026 r. o zmianie ustawy o Krajowym Rejestrze Karnym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 421",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "213",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 213",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "1) w art. 213 po § 1b dodaje się § 1c w brzmieniu:"
+            },
+            {
+              "article": "21h",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 21h",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "skopijnej numer rejestracyjny zbioru automatycznie przetwarzającego dane daktyloskopijne, o którym mowa w art. 21h"
+            },
+            {
+              "article": "74",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 74",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "i 421), zamieszcza się w aktach postępowania. Przepis art. 74 § 2 pkt 1 i § 3a stosuje się odpowiednio.”;"
+            },
+            {
+              "article": "332",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 332",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "2) w art. 332 w § 1 po pkt 1a dodaje się pkt 1b i 1c w brzmieniu:"
+            },
+            {
+              "article": "336",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 336",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "3) w art. 336 w § 2 zdanie pierwsze otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/187",
+          "dateForAct": "2028-05-19",
+          "inForce": false,
+          "title": "Ustawa z dnia 23 stycznia 2026 r. o zawodzie psychologa oraz samorządzie zawodowym psychologów",
+          "address": "Dz.U. 2026 poz. 187",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "180",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 180",
+              "indirect": false,
+              "amendingArticle": "134",
+              "instruction": "1420 i 1872) w art. 180 w § 2 w zdaniu pierwszym po wyrazach „…” dodaje się wyrazy „…”."
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1600",
+          "dateForAct": "2026-12-18",
+          "inForce": false,
+          "title": "Ustawa z dnia 8 października 2026 r. o zmianie ustawy - Kodeks postępowania karnego oraz ustawy o doręczeniach elektronicznych",
+          "address": "Dz.U. 2026 poz. 1600",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "81a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 81a w § 3 pkt 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "119",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 119",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 119 w § 1 pkt 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "132",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 132",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 132 w § 3 zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "148a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 148a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 148a:"
+            },
+            {
+              "article": "191",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 191",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) w art. 191 § 1a otrzymuje brzmienie:"
+            },
+            {
+              "article": "192a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 192a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) w art. 192a w § 1 w zdaniu pierwszym wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "299a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 299a § 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "332",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 332",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "8) w art. 332 w § 1 pkt 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "333",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 333",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "9) w art. 333 w § 3 zdanie drugie otrzymuje brzmienie:"
+            },
+            {
+              "article": "589y",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 589y",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "10) w art. 589y w § 1 pkt 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "607c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 607c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "11) w art. 607c w § 1 pkt 1 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "81a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 81a w § 3 pkt 1 otrzymuje brzmienie:",
+              "citedBy": [
+                "procedura:obronca-z-urzedu",
+                "wzór:wniosek-o-obronce-z-urzedu"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kkw",
+      "act": "Kodeks karny wykonawczy",
+      "statusDate": "2026-09-02",
+      "textAddress": "Dz.U. 2026 poz. 1307",
+      "amendments": [
+        {
+          "eli": "DU/2026/1592",
+          "dateForAct": "2027-06-03",
+          "inForce": false,
+          "title": "Ustawa z dnia 22 października 2026 r. o zmianie ustawy - Kodeks karny wykonawczy",
+          "address": "Dz.U. 2026 poz. 1592",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "43la",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 43la",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "Art. 1. W ustawie z dnia 6 czerwca 1997 r. – Kodeks karny wykonawczy (Dz. U. z 2026 r. poz. 1307) w art. 43la:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "43la",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 43la",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "Art. 1. W ustawie z dnia 6 czerwca 1997 r. – Kodeks karny wykonawczy (Dz. U. z 2026 r. poz. 1307) w art. 43la:",
+              "citedBy": [
+                "procedura:karne-wykonanie-kary",
+                "wzór:karne-dozor-elektroniczny"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kp",
+      "act": "Kodeks pracy",
+      "statusDate": "2026-08-27",
+      "textAddress": "Dz.U. 2026 poz. 1245",
+      "amendments": [
+        {
+          "eli": "DU/2026/1046",
+          "dateForAct": "2026-11-05",
+          "inForce": true,
+          "title": "Ustawa z dnia 19 czerwca 2026 r. o zmianie ustawy - Kodeks pracy oraz ustawy - Kodeks postępowania cywilnego",
+          "address": "Dz.U. 2026 poz. 1046",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "94",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 94",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 94:"
+            },
+            {
+              "article": "94",
+              "sup": "3",
+              "supInferred": false,
+              "raw": "art. 94[3]",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) art. 94[3] otrzymuje brzmienie:"
+            },
+            {
+              "article": "104",
+              "sup": "1",
+              "supInferred": false,
+              "raw": "art. 104[1]",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 104[1] w § 1 w pkt 9 kropkę zastępuje się średnikiem i dodaje się pkt 10 w brzmieniu:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "94",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 94",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 94:",
+              "citedBy": [
+                "wzór:praca-skarga-pip",
+                "wzór:praca-wniosek-zalegle-wynagrodzenie"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "94",
+              "sup": "3",
+              "supInferred": false,
+              "raw": "art. 94[3]",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) art. 94[3] otrzymuje brzmienie:",
+              "citedBy": [
+                "wzór:praca-skarga-pip",
+                "wzór:praca-wniosek-zalegle-wynagrodzenie"
+              ],
+              "kind": "indeks górny scalony z cytowanym artykułem bazowym"
+            }
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kpa",
+      "act": "Kodeks postępowania administracyjnego",
+      "statusDate": "2025-11-03",
+      "textAddress": "Dz.U. 2025 poz. 1691",
+      "amendments": []
+    },
+    {
+      "slug": "ksh",
+      "act": "Kodeks spółek handlowych",
+      "statusDate": "2023-12-05",
+      "textAddress": "Dz.U. 2024 poz. 18",
+      "amendments": [
+        {
+          "eli": "DU/2026/644",
+          "dateForAct": "2030-01-10",
+          "inForce": false,
+          "title": "Ustawa z dnia 17 kwietnia 2026 r. o zmianie niektórych ustaw w związku z przekazywaniem informacji do europejskiego pojedynczego punktu dostępu",
+          "address": "Dz.U. 2026 poz. 644",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "402",
+              "sup": "6",
+              "supInferred": true,
+              "raw": "art. 4026",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "1) po art. 4026 dodaje się art. 4027 w brzmieniu:"
+            },
+            {
+              "article": "402",
+              "sup": "7",
+              "supInferred": true,
+              "raw": "art. 4027",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "1) po art. 4026 dodaje się art. 4027 w brzmieniu:"
+            },
+            {
+              "article": "402",
+              "sup": "4",
+              "supInferred": true,
+              "raw": "art. 4024",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "§ 2. Informacje, o których mowa w art. 4024 § 1 i art. 4025 § 1 i 2, są opatrywane następującymi metadanymi"
+            },
+            {
+              "article": "402",
+              "sup": "5",
+              "supInferred": true,
+              "raw": "art. 4025",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "§ 2. Informacje, o których mowa w art. 4024 § 1 i art. 4025 § 1 i 2, są opatrywane następującymi metadanymi"
+            },
+            {
+              "article": "2",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 2",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "w rozumieniu art. 2 pkt 7 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2023/2859 z dnia 13 grudnia 2023 r."
+            },
+            {
+              "article": "7",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 7",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "określonym zgodnie z wykonawczymi standardami technicznymi wydanymi na podstawie art. 7 ust. 4 rozporzą-"
+            },
+            {
+              "article": "14c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14c",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "6) metadanymi określonymi w wykonawczych standardach technicznych wydanych na podstawie art. 14c ust. 4"
+            },
+            {
+              "article": "1",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 1",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "w europejskim pojedynczym punkcie dostępu, o którym mowa w art. 1 ust. 1 rozporządzenia 2023/2859.”;"
+            },
+            {
+              "article": "421",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 421",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "2) po art. 421 dodaje się art. 4211 w brzmieniu:"
+            },
+            {
+              "article": "421",
+              "sup": "1",
+              "supInferred": true,
+              "raw": "art. 4211",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "2) po art. 421 dodaje się art. 4211 w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/187",
+          "dateForAct": "2028-05-19",
+          "inForce": false,
+          "title": "Ustawa z dnia 23 stycznia 2026 r. o zawodzie psychologa oraz samorządzie zawodowym psychologów",
+          "address": "Dz.U. 2026 poz. 187",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "88",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 88",
+              "indirect": false,
+              "amendingArticle": "138",
+              "instruction": "poz. 176) art. 88 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/176",
+          "dateForAct": "2027-02-18",
+          "inForce": false,
+          "title": "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy - Kodeks spółek handlowych oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 176",
+          "segments": 2,
+          "touched": [
+            {
+              "article": "130",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 130",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 130 pkt 5 otrzymuje brzmienie:"
+            },
+            {
+              "article": "300",
+              "sup": "32",
+              "supInferred": true,
+              "raw": "art. 30032",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 30032:"
+            },
+            {
+              "article": "300",
+              "sup": "33",
+              "supInferred": true,
+              "raw": "art. 30033",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 30033:"
+            },
+            {
+              "article": "300",
+              "sup": "34",
+              "supInferred": true,
+              "raw": "art. 30034",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 30034:"
+            },
+            {
+              "article": "300",
+              "sup": "35",
+              "supInferred": true,
+              "raw": "art. 30035",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) w art. 30035:"
+            },
+            {
+              "article": "300",
+              "sup": "37",
+              "supInferred": true,
+              "raw": "art. 30037",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) w art. 30037 § 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "304",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 304",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 304 w § 1 pkt 5 otrzymuje brzmienie:"
+            },
+            {
+              "article": "328",
+              "sup": "2",
+              "supInferred": true,
+              "raw": "art. 3282",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "8) w art. 3282:"
+            },
+            {
+              "article": "328",
+              "sup": "3",
+              "supInferred": true,
+              "raw": "art. 3283",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "9) w art. 3283:"
+            },
+            {
+              "article": "328",
+              "sup": "4",
+              "supInferred": true,
+              "raw": "art. 3284",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "10) w art. 3284:"
+            },
+            {
+              "article": "328",
+              "sup": "5",
+              "supInferred": true,
+              "raw": "art. 3285",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "11) w art. 3285:"
+            },
+            {
+              "article": "328",
+              "sup": "8",
+              "supInferred": true,
+              "raw": "art. 3288",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "12) w art. 3288 w § 1 po pkt 2 dodaje się pkt 21 w brzmieniu:"
+            },
+            {
+              "article": "328",
+              "sup": "9",
+              "supInferred": true,
+              "raw": "art. 3289",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "13) w art. 3289 § 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "328",
+              "sup": "11",
+              "supInferred": true,
+              "raw": "art. 32811",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "14) w art. 32811 dodaje się § 3 w brzmieniu:"
+            },
+            {
+              "article": "328",
+              "sup": "13",
+              "supInferred": true,
+              "raw": "art. 32813",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "15) w art. 32813:"
+            },
+            {
+              "article": "334",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 334",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "16) uchyla się art. 334;"
+            },
+            {
+              "article": "337",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 337",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "17) w art. 337:"
+            },
+            {
+              "article": "351",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 351",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "18) w art. 351:"
+            },
+            {
+              "article": "352",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 352",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "19) w art. 352 zdanie drugie otrzymuje brzmienie:"
+            },
+            {
+              "article": "356",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 356",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "20) w art. 356 § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "361",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 361",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "21) w art. 361 w § 1 skreśla się zdanie drugie;"
+            },
+            {
+              "article": "402",
+              "sup": "2",
+              "supInferred": true,
+              "raw": "art. 4022",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "22) w art. 4022 w pkt 3 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "406",
+              "sup": "1",
+              "supInferred": true,
+              "raw": "art. 4061",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "23) w art. 4061 uchyla się § 2;"
+            },
+            {
+              "article": "432",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 432",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "24) w art. 432 w § 1 uchyla się pkt 2;"
+            },
+            {
+              "article": "434",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 434",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "25) w art. 434 w § 3 zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "453",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 453",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "26) w art. 453 w § 2 skreśla się wyrazy „…”;"
+            },
+            {
+              "article": "476",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 476",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "27) w art. 476:"
+            },
+            {
+              "article": "592",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 592",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "28) w art. 592:"
+            },
+            {
+              "article": "593",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 593",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "29) w art. 593 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "594",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 594",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "30) w art. 594 w § 1:"
+            },
+            {
+              "article": "15",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 15",
+              "indirect": true,
+              "amendingArticle": "28",
+              "instruction": "1) w art. 15 ust. 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "18",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 18",
+              "indirect": true,
+              "amendingArticle": "28",
+              "instruction": "2) w art. 18 dodaje się ust. 3 w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1440",
+          "dateForAct": "2026-12-03",
+          "inForce": true,
+          "title": "Ustawa z dnia 4 września 2026 r. o zmianie ustawy - Kodeks spółek handlowych oraz ustawy o zmianie ustawy - Kodeks spółek handlowych oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1440",
+          "segments": 2,
+          "touched": [
+            {
+              "article": "238",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 238",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 238 § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "243",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 243",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 243 w § 2 zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "300",
+              "sup": "95",
+              "supInferred": false,
+              "raw": "art. 300[95]",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 300[95] § 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "1",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 1",
+              "indirect": true,
+              "amendingArticle": "2",
+              "instruction": "ustaw (Dz. U. poz. 176) w art. 1 w pkt 27 wprowadza się następujące zmiany:"
+            },
+            {
+              "article": "476",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 476",
+              "indirect": true,
+              "amendingArticle": "2",
+              "instruction": "1) w lit. a, w art. 476 w § 1[1] w pkt 2 wyrazy „…” zastępuje się wyrazami „…”;"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2024/96",
+          "dateForAct": "2024-01-26",
+          "inForce": true,
+          "title": "Wyrok Trybunału Konstytucyjnego z dnia 18 stycznia 2024 r. sygn. akt K 29/23",
+          "address": "Dz.U. 2024 poz. 96",
+          "segments": 0,
+          "touched": [],
+          "citedHits": [],
+          "status": "wyrok Trybunału Konstytucyjnego (nie ustawa zmieniająca) — sprawdź zakres ręcznie"
+        }
+      ]
+    },
+    {
+      "slug": "kro",
+      "act": "Kodeks rodzinny i opiekuńczy",
+      "statusDate": "2026-02-19",
+      "textAddress": "Dz.U. 2026 poz. 236",
+      "amendments": []
+    },
+    {
+      "slug": "ordynacja-podatkowa",
+      "act": "Ordynacja podatkowa",
+      "statusDate": "2026-04-21",
+      "textAddress": "Dz.U. 2026 poz. 622",
+      "amendments": [
+        {
+          "eli": "DU/2026/875",
+          "dateForAct": "2027-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 11 czerwca 2026 r. o zmianie niektórych ustaw w celu uproszczenia procedur administracyjnych w sprawach rozstrzyganych w drodze decyzji administracyjnych albo załatwianych milcząco",
+          "address": "Dz.U. 2026 poz. 875",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "67a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67a",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "Art. 6. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, 825 i 846) w art. 67a"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "67a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67a",
+              "indirect": false,
+              "amendingArticle": "6",
+              "instruction": "Art. 6. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, 825 i 846) w art. 67a",
+              "citedBy": [
+                "wzór:pod-raty-67a",
+                "wzór:pod-umorzenie-67a"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/846",
+          "dateForAct": "2026-10-01",
+          "inForce": true,
+          "title": "Ustawa z dnia 29 maja 2026 r. o zmianie ustawy - Ordynacja podatkowa oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 846",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "12",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 12",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 12 w § 5 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "14b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 14b w § 2a w pkt 3 kropkę zastępuje się średnikiem i dodaje się pkt 4 w brzmieniu:"
+            },
+            {
+              "article": "17",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 17 w § 1 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "17a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 17a wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "18c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 18c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) w art. 18c:"
+            },
+            {
+              "article": "21",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 21",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) w art. 21 § 3a otrzymuje brzmienie:"
+            },
+            {
+              "article": "52",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 52",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 52 w § 1 w pkt 2 lit. b otrzymuje brzmienie:"
+            },
+            {
+              "article": "59",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 59",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "8) w art. 59 w § 1 pkt 8 otrzymuje brzmienie:"
+            },
+            {
+              "article": "60",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 60",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "9) w art. 60 w § 1b w zdaniu pierwszym po wyrazach „…” dodaje się wyrazy „…”;"
+            },
+            {
+              "article": "62",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 62",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "10) w art. 62 § 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "62b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 62b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "11) w art. 62b w § 1 w pkt 3 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "63",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 63",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "12) w art. 63 § 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "67a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "13) w art. 67a w § 1 pkt 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "67d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "14) w art. 67d w § 1 we wprowadzeniu do wyliczenia po wyrazach „…” dodaje się wyrazy „…”;"
+            },
+            {
+              "article": "74",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 74",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "15) w art. 74 pkt 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "75",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 75",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "16) w art. 75:"
+            },
+            {
+              "article": "76b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 76b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "17) w art. 76b:"
+            },
+            {
+              "article": "77",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 77",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "18) w art. 77:"
+            },
+            {
+              "article": "78",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 78",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "19) w art. 78 w § 3:"
+            },
+            {
+              "article": "79",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 79",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "20) w art. 79:"
+            },
+            {
+              "article": "80",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "21) w art. 80 § 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "81",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "22) w art. 81:"
+            },
+            {
+              "article": "81b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "23) w art. 81b w § 2a zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "86a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "24) art. 86a otrzymuje brzmienie:"
+            },
+            {
+              "article": "23v",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 23v",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "podstawie art. 23v ust. 2 ustawy z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych lub art. 11j"
+            },
+            {
+              "article": "11j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 11j",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "podstawie art. 23v ust. 2 ustawy z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych lub art. 11j"
+            },
+            {
+              "article": "86b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "25) w art. 86b:"
+            },
+            {
+              "article": "86c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "26) w art. 86c:"
+            },
+            {
+              "article": "86d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "27) uchyla się art. 86d;"
+            },
+            {
+              "article": "86da",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86da",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "28) w art. 86da:"
+            },
+            {
+              "article": "86e",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86e",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "29) w art. 86e:"
+            },
+            {
+              "article": "86f",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86f",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "30) w art. 86f:"
+            },
+            {
+              "article": "86g",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86g",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "31) w art. 86g:"
+            },
+            {
+              "article": "86h",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86h",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "32) w art. 86h:"
+            },
+            {
+              "article": "86i",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86i",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "33) w art. 86i:"
+            },
+            {
+              "article": "86ia",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86ia",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "34) uchyla się art. 86ia;"
+            },
+            {
+              "article": "86j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86j",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "35) w art. 86j:"
+            },
+            {
+              "article": "86k",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86k",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "36) uchyla się art. 86k–86m;"
+            },
+            {
+              "article": "86m",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86m",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": null
+            },
+            {
+              "article": "86n",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86n",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "37) w art. 86n:"
+            },
+            {
+              "article": "86na",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86na",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "38) w art. 86na wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "86o",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 86o",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "39) art. 86o otrzymuje brzmienie:"
+            },
+            {
+              "article": "117ba",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 117ba",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "40) w art. 117ba po § 3 dodaje się § 3a w brzmieniu:"
+            },
+            {
+              "article": "119m",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 119m",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "41) w art. 119m uchyla się § 3;"
+            },
+            {
+              "article": "119zzl",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 119zzl",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "42) w art. 119zzl w § 3 pkt 4 otrzymuje brzmienie:"
+            },
+            {
+              "article": "133",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 133",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "43) w art. 133:"
+            },
+            {
+              "article": "138a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 138a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "44) w art. 138a dodaje się § 6 w brzmieniu:"
+            },
+            {
+              "article": "138c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 138c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "45) w art. 138c § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "138d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 138d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "46) w art. 138d:"
+            },
+            {
+              "article": "144",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 144",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "47) w art. 144 uchyla się § 5;"
+            },
+            {
+              "article": "144b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 144b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "48) w art. 144b:"
+            },
+            {
+              "article": "145",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 145",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "49) w art. 145:"
+            },
+            {
+              "article": "148",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 148",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "50) w art. 148 § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "151",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 151",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "51) w art. 151 w § 1 zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "153",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 153",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "52) w art. 153 dodaje się § 3 w brzmieniu:"
+            },
+            {
+              "article": "154a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 154a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "53) w art. 154a w § 3 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "165",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 165",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "54) w art. 165:"
+            },
+            {
+              "article": "199a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 199a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "55) po art. 199a dodaje się art. 199b w brzmieniu:"
+            },
+            {
+              "article": "199b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 199b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "55) po art. 199a dodaje się art. 199b w brzmieniu:"
+            },
+            {
+              "article": "210",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 210",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "56) w art. 210 § 1a otrzymuje brzmienie:"
+            },
+            {
+              "article": "213",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 213",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "57) w art. 213 § 5 otrzymuje brzmienie:"
+            },
+            {
+              "article": "228",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 228",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "58) w art. 228 w § 1 pkt 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "274",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 274",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "59) w art. 274:"
+            },
+            {
+              "article": "293",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 293",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "60) w art. 293 w § 2 pkt 3 otrzymuje brzmienie:"
+            },
+            {
+              "article": "294",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 294",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "61) w art. 294 w § 1:"
+            },
+            {
+              "article": "295c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 295c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "62) art. 295c otrzymuje brzmienie:"
+            },
+            {
+              "article": "296",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 296",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "63) skreśla się użyty w art. 296 w § 1 we wprowadzeniu do wyliczenia, w § 2 w zdaniu pierwszym i drugim i w § 3 oraz"
+            },
+            {
+              "article": "297",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "w art. 297 w § 3, w różnej liczbie i różnym przypadku, wyraz „…”;"
+            },
+            {
+              "article": "297b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "65) w art. 297b wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "297d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "66) w art. 297d dotychczasową treść oznacza się jako § 1 i dodaje się § 2 w brzmieniu:"
+            },
+            {
+              "article": "297e",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297e",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "67) w art. 297e w § 1:"
+            },
+            {
+              "article": "298",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 298",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "68) w art. 298 po pkt 6g dodaje się pkt 6h w brzmieniu:"
+            },
+            {
+              "article": "299",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "69) skreśla się użyte w art. 299 w § 1 i 2 oraz w art. 299d wyrazy „…”;"
+            },
+            {
+              "article": "299d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "69) skreśla się użyte w art. 299 w § 1 i 2 oraz w art. 299d wyrazy „…”;"
+            },
+            {
+              "article": "299a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "71) w art. 299a wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "299aa",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299aa",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "72) po art. 299a dodaje się art. 299aa w brzmieniu:"
+            },
+            {
+              "article": "299b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "73) w art. 299b § 1 i 2 otrzymują brzmienie:"
+            },
+            {
+              "article": "299c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "74) art. 299c otrzymuje brzmienie:"
+            },
+            {
+              "article": "299e",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299e",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "75) w art. 299e:"
+            },
+            {
+              "article": "299j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299j",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "76) po art. 299j dodaje się art. 299k w brzmieniu:"
+            },
+            {
+              "article": "299k",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299k",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "76) po art. 299j dodaje się art. 299k w brzmieniu:"
+            },
+            {
+              "article": "306h",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 306h",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "77) w art. 306h § 2 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "14b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 14b w § 2a w pkt 3 kropkę zastępuje się średnikiem i dodaje się pkt 4 w brzmieniu:",
+              "citedBy": [
+                "procedura:wniosek-interpretacja-podatkowa",
+                "wzór:pod-interpretacja-14b"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "67a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "13) w art. 67a w § 1 pkt 3 otrzymuje brzmienie:",
+              "citedBy": [
+                "wzór:pod-raty-67a",
+                "wzór:pod-umorzenie-67a"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "75",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 75",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "16) w art. 75:",
+              "citedBy": [
+                "wzór:pod-zwrot-vat"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "77",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 77",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "18) w art. 77:",
+              "citedBy": [
+                "wzór:pod-zwrot-vat"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "81",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "22) w art. 81:",
+              "citedBy": [
+                "wzór:pod-korekta-81"
+              ],
+              "kind": "bezpośrednio"
+            },
+            {
+              "article": "81b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 81b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "23) w art. 81b w § 2a zdanie pierwsze otrzymuje brzmienie:",
+              "citedBy": [
+                "wzór:pod-korekta-81"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/825",
+          "dateForAct": "2026-09-24",
+          "inForce": true,
+          "title": "Ustawa z dnia 29 maja 2026 r. o zmianie ustawy - Ordynacja podatkowa",
+          "address": "Dz.U. 2026 poz. 825",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "14i",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14i",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 14i dodaje się § 6 i 7 w brzmieniu:"
+            },
+            {
+              "article": "14j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14j",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 14j § 3 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/473",
+          "dateForAct": "2026-07-08",
+          "inForce": true,
+          "title": "Ustawa z dnia 11 marca 2026 r. o zmianie ustawy o Państwowej Inspekcji Pracy oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 473",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "70",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 70",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "1) w art. 70:"
+            },
+            {
+              "article": "70c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 70c",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "2) po art. 70c dodaje się art. 70ca w brzmieniu:"
+            },
+            {
+              "article": "70ca",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 70ca",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "2) po art. 70c dodaje się art. 70ca w brzmieniu:"
+            },
+            {
+              "article": "71",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 71",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "3) w art. 71 we wprowadzeniu do wyliczenia wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "201",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 201",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "4) w art. 201 po § 1a dodaje się § 1aa w brzmieniu:"
+            },
+            {
+              "article": "299i",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299i",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "5) po art. 299i dodaje się art. 299j w brzmieniu:"
+            },
+            {
+              "article": "299j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299j",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "5) po art. 299i dodaje się art. 299j w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1542",
+          "dateForAct": "2027-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 22 października 2026 r. o zmianie ustawy o wspieraniu nowych inwestycji oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1542",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "299",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299",
+              "indirect": false,
+              "amendingArticle": "9",
+              "instruction": "Art. 9. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, z późn. zm.6)) w art. 299"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1206",
+          "dateForAct": "2027-01-11",
+          "inForce": false,
+          "title": "Ustawa z dnia 31 lipca 2026 r. o zmianie ustawy - Prawo bankowe oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1206",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "119zg",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 119zg",
+              "indirect": false,
+              "amendingArticle": "3",
+              "instruction": "w art. 119zg w pkt 1 lit. c otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1154",
+          "dateForAct": "2026-09-16",
+          "inForce": true,
+          "title": "Ustawa z dnia 17 lipca 2026 r. o zmianie ustawy o jakości handlowej artykułów rolno-spożywczych oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1154",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "299",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "w art. 299 w § 3 pkt 17 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1098",
+          "dateForAct": "2027-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 3 lipca 2026 r. o osobistych kontach inwestycyjnych",
+          "address": "Dz.U. 2026 poz. 1098",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "3b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 3b",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "1) w art. 3b § 2 i 3 otrzymują brzmienie:"
+            },
+            {
+              "article": "297",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "2) w art. 297:"
+            },
+            {
+              "article": "298",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 298",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "3) w art. 298 wprowadzenie do wyliczenia otrzymuje brzmienie:"
+            },
+            {
+              "article": "299",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "4) w art. 299 § 1 otrzymuje brzmienie:"
+            },
+            {
+              "article": "299c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 299c",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "5) art. 299c otrzymuje brzmienie:"
+            },
+            {
+              "article": "306",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 306",
+              "indirect": false,
+              "amendingArticle": "35",
+              "instruction": "6) w art. 306 § 2 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1669",
+          "dateForAct": "2027-04-02",
+          "inForce": false,
+          "title": "Ustawa z dnia 17 października 2025 r. o zmianie ustawy o ochronie praw nabywcy lokalu mieszkalnego lub domu jednorodzinnego oraz Deweloperskim Funduszu Gwarancyjnym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 1669",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "297e",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 297e",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "Art. 4. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2025 r. poz. 111, z późn. zm.3)) w art. 297e"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1235",
+          "dateForAct": "2026-07-12",
+          "inForce": true,
+          "title": "Ustawa z dnia 5 sierpnia 2025 r. o certyfikacji wykonawców zamówień publicznych",
+          "address": "Dz.U. 2025 poz. 1235",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "306h",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 306h",
+              "indirect": false,
+              "amendingArticle": "36",
+              "instruction": "w art. 306h w § 1 w pkt 4 kropkę zastępuje się średnikiem i dodaje się pkt 5 w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "kw",
+      "act": "Kodeks wykroczeń",
+      "statusDate": "2026-09-23",
+      "textAddress": "Dz.U. 2026 poz. 1372",
+      "amendments": []
+    },
+    {
+      "slug": "kpk-wykroczenia",
+      "act": "Kodeks postępowania w sprawach o wykroczenia",
+      "statusDate": "2026-09-27",
+      "textAddress": "Dz.U. 2026 poz. 1336",
+      "amendments": [
+        {
+          "eli": "DU/2020/2320",
+          "dateForAct": "2029-10-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 18 listopada 2020 r. o doręczeniach elektronicznych",
+          "address": "Dz.U. 2020 poz. 2320",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "38",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 38",
+              "indirect": false,
+              "amendingArticle": "93",
+              "instruction": "poz. 729, 956, 1423 i 2112) w art. 38:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "prawo-o-ruchu-drogowym",
+      "act": "Prawo o ruchu drogowym",
+      "statusDate": "2024-06-20",
+      "textAddress": "Dz.U. 2024 poz. 1251",
+      "amendments": [
+        {
+          "eli": "DU/2026/875",
+          "dateForAct": "2027-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 11 czerwca 2026 r. o zmianie niektórych ustaw w celu uproszczenia procedur administracyjnych w sprawach rozstrzyganych w drodze decyzji administracyjnych albo załatwianych milcząco",
+          "address": "Dz.U. 2026 poz. 875",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "53",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "w art. 53:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/180",
+          "dateForAct": "2026-05-18",
+          "inForce": true,
+          "title": "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 180",
+          "segments": 2,
+          "touched": [
+            {
+              "article": "2",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 2",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 2 w pkt 37:"
+            },
+            {
+              "article": "6",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 6",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 6:"
+            },
+            {
+              "article": "53",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 53 w ust. 1:"
+            },
+            {
+              "article": "66",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 66",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 66 w ust. 7 wyrazy „…” zastępuje się wyrazami „…”."
+            },
+            {
+              "article": "4",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 4",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "1) w art. 4:"
+            },
+            {
+              "article": "51",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 51",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "a) w pkt 11 w art. 51 w ust. 4b wyrazy „…” zastępuje się wyrazami „…”,"
+            },
+            {
+              "article": "9",
+              "sup": "1",
+              "supInferred": true,
+              "raw": "art. 91",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "b) w pkt 20 w art. 91 ust. 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "93a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 93a",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "– w art. 93a w ust. 1 wyrazy „…” zastępuje się wyrazami „…”,"
+            },
+            {
+              "article": "93b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 93b",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "– w art. 93b w ust. 1:"
+            },
+            {
+              "article": "9",
+              "sup": "4",
+              "supInferred": true,
+              "raw": "art. 94",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "d) w pkt 23 w art. 94 w ust. 5:"
+            },
+            {
+              "article": "104a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 104a",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "e) w pkt 29 w art. 104a w ust. 1 w pkt 2 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "9",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 9",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "2) w art. 9:"
+            },
+            {
+              "article": "12",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 12",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "3) w art. 12 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "16",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 16",
+              "indirect": true,
+              "amendingArticle": "4",
+              "instruction": "4) art. 16 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1466",
+          "dateForAct": "2026-11-21",
+          "inForce": true,
+          "title": "Ustawa z dnia 8 października 2026 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1466",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "135",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 135:"
+            },
+            {
+              "article": "135a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 135a:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1073",
+          "dateForAct": "2027-05-11",
+          "inForce": false,
+          "title": "Ustawa z dnia 17 lipca 2026 r. o zmianie ustawy o zastawie rejestrowym i rejestrze zastawów oraz ustawy - Prawo o ruchu drogowym",
+          "address": "Dz.U. 2026 poz. 1073",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "80b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80b",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) w art. 80b w ust. 1 w pkt 7 po lit. h dodaje się lit. ha w brzmieniu:"
+            },
+            {
+              "article": "80ba",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80ba",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "2) w art. 80ba w ust. 1 pkt 5 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/820",
+          "dateForAct": "2025-07-25",
+          "inForce": true,
+          "title": "Ustawa z dnia 9 maja 2025 r. o zmianie ustawy o Służbie Więziennej oraz niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 820",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "80c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80c",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "1) w art. 80c w ust. 1 uchyla się pkt 7b;"
+            },
+            {
+              "article": "100ah",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 100ah",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "2) w art. 100ah w ust. 1 uchyla się pkt 9a."
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1872",
+          "dateForAct": "2026-01-29",
+          "inForce": true,
+          "title": "Ustawa z dnia 4 grudnia 2025 r. o zmianie niektórych ustaw w celu poprawy bezpieczeństwa ruchu drogowego",
+          "address": "Dz.U. 2025 poz. 1872",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "60",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 60",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "1) w art. 60 dodaje się ust. 5 w brzmieniu:"
+            },
+            {
+              "article": "65j",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 65j",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "2) po art. 65j dodaje się art. 65ja w brzmieniu:"
+            },
+            {
+              "article": "65ja",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 65ja",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "2) po art. 65j dodaje się art. 65ja w brzmieniu:"
+            },
+            {
+              "article": "135",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "3) w art. 135 w ust. 1 w pkt 2 w lit. b na końcu średnik zastępuje się przecinkiem i dodaje się wyraz „…” oraz dodaje się"
+            },
+            {
+              "article": "135a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135a",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "4) w art. 135a w ust. 1 w pkt 2 w lit. b na końcu średnik zastępuje się przecinkiem i dodaje się wyraz „…” oraz dodaje"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1843",
+          "dateForAct": "2026-06-24",
+          "inForce": true,
+          "title": "Ustawa z dnia 21 listopada 2025 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 1843",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "2",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 2",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 2 w pkt 87 kropkę zastępuje się średnikiem i dodaje się pkt 88–90 w brzmieniu:"
+            },
+            {
+              "article": "3",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 3",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "89) pojazd w pełni zautomatyzowany – pojazd w pełni zautomatyzowany w rozumieniu art. 3 pkt 22 rozporządzenia"
+            },
+            {
+              "article": "80s",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80s",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "indywidualnego pojazdu, lub podmiot uprawniony, o którym mowa w art. 80s ust. 2.”;"
+            },
+            {
+              "article": "65k",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 65k",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) uchyla się art. 65k;"
+            },
+            {
+              "article": "65l",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 65l",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) art. 65l–65n otrzymują brzmienie:"
+            },
+            {
+              "article": "65n",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 65n",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) prowadzenie rejestru zdarzeń, o których mowa w art. 65n ust. 1 pkt 4;"
+            },
+            {
+              "article": "4a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 4a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "tywane wyłącznie do prowadzenia działalności badawczo-rozwojowej w rozumieniu art. 4a pkt 26 ustawy z dnia 15 lutego"
+            },
+            {
+              "article": "66",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 66",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "d) informację o spełnieniu warunków określonych w art. 66 ust. 1 i ust. 4 pkt 1–4,"
+            },
+            {
+              "article": "79a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 79a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "mowa w art. 79a, lub służby technicznej, potwierdzającą, że dany pojazd zautomatyzowany lub pojazd w pełni"
+            },
+            {
+              "article": "67",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 67",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "9) kopię decyzji o udzieleniu zezwolenia na odstępstwo od warunków technicznych, o której mowa w art. 67 ust. 1,"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1734",
+          "dateForAct": "2026-06-10",
+          "inForce": true,
+          "title": "Ustawa z dnia 7 listopada 2025 r. o zmianie ustawy - Prawo o ruchu drogowym",
+          "address": "Dz.U. 2025 poz. 1734",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "71",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 71",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 71 w ust. 4 zdanie pierwsze otrzymuje brzmienie:"
+            },
+            {
+              "article": "72",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 72",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 72:"
+            },
+            {
+              "article": "72a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 72a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) po art. 72 dodaje się art. 72a w brzmieniu:"
+            },
+            {
+              "article": "73",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 73",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 73:"
+            },
+            {
+              "article": "20a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 20a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "nicznej, po uwierzytelnieniu na zasadach określonych w art. 20a ust. 1 ustawy z dnia 17 lutego 2005 r. o infor-"
+            },
+            {
+              "article": "2",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 2",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) aplikacji mObywatel w rozumieniu art. 2 pkt 1 ustawy z dnia 26 maja 2023 r. o aplikacji mObywatel (Dz. U."
+            },
+            {
+              "article": "80b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80b",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "– w zakresie i na zasadach określonych w art. 80b–80bb."
+            },
+            {
+              "article": "80bb",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80bb",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": null
+            },
+            {
+              "article": "73aa",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 73aa",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) w art. 73aa:"
+            },
+            {
+              "article": "73c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 73c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) w art. 73c w ust. 11 skreśla się wyrazy „…”;"
+            },
+            {
+              "article": "74",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 74",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 74:"
+            },
+            {
+              "article": "80a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "8) w art. 80a:"
+            },
+            {
+              "article": "80ba",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80ba",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "10) w art. 80ba w ust. 1 w pkt 1 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "80c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "11) w art. 80c w ust. 3 po wyrazach „…” dodaje się wyrazy „…”;"
+            },
+            {
+              "article": "80ca",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80ca",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "12) po art. 80ca dodaje się art. 80caa w brzmieniu:"
+            },
+            {
+              "article": "80caa",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80caa",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "12) po art. 80ca dodaje się art. 80caa w brzmieniu:"
+            },
+            {
+              "article": "80d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "13) w art. 80d:"
+            },
+            {
+              "article": "80ra",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80ra",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "14) po art. 80ra dodaje się art. 80rb w brzmieniu:"
+            },
+            {
+              "article": "80rb",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80rb",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "14) po art. 80ra dodaje się art. 80rb w brzmieniu:"
+            },
+            {
+              "article": "100ah",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 100ah",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "15) w art. 100ah w ust. 2 po wyrazach „…” dodaje się wyrazy „…”;"
+            },
+            {
+              "article": "140c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 140c",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "16) w art. 140c w ust. 2 w pkt 10 skreśla się wyrazy „…”;"
+            },
+            {
+              "article": "140mb",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 140mb",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "17) w art. 140mb:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1676",
+          "dateForAct": "2026-03-03",
+          "inForce": true,
+          "title": "Ustawa z dnia 17 października 2025 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 1676",
+          "segments": 3,
+          "touched": [
+            {
+              "article": "6",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 6",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 6 w ust. 3 w pkt 1 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "20",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 20",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 20 w ust. 6 w pkt 1 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "32",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 32",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "3) w art. 32 w ust. 6a liczbę „…” zastępuje się liczbą „…”;"
+            },
+            {
+              "article": "33",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 33",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "4) w art. 33:"
+            },
+            {
+              "article": "33d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 33d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "5) art. 33d otrzymuje brzmienie:"
+            },
+            {
+              "article": "53",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) po art. 53 dodaje się art. 53a w brzmieniu:"
+            },
+            {
+              "article": "53a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "6) po art. 53 dodaje się art. 53a w brzmieniu:"
+            },
+            {
+              "article": "100aa",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 100aa",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "7) w art. 100aa w ust. 4:"
+            },
+            {
+              "article": "100ac",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 100ac",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "9) w art. 100ac w ust. 1:"
+            },
+            {
+              "article": "129",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 129",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "10) w art. 129 w ust. 2:"
+            },
+            {
+              "article": "129ja",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 129ja",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "11) art. 129ja otrzymuje brzmienie:"
+            },
+            {
+              "article": "135",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "12) w art. 135 w ust. 1:"
+            },
+            {
+              "article": "135a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 135a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "13) w art. 135a:"
+            },
+            {
+              "article": "137",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 137",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "14) w art. 137 po ust. 4 dodaje się ust. 4a w brzmieniu:"
+            },
+            {
+              "article": "140d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 140d",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "15) w art. 140d w pkt 4 po wyrazach „…” dodaje się wyrazy „…”;"
+            },
+            {
+              "article": "148a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 148a",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "16) w art. 148a w ust. 1 wyrazy „…” zastępuje się wyrazami „…”."
+            },
+            {
+              "article": "13",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 13",
+              "indirect": true,
+              "amendingArticle": "6",
+              "instruction": "1) w art. 13 ust. 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "14",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 14",
+              "indirect": true,
+              "amendingArticle": "6",
+              "instruction": "2) w art. 14:"
+            },
+            {
+              "article": "17",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17",
+              "indirect": true,
+              "amendingArticle": "8",
+              "instruction": "(Dz. U. poz. 2328, z 2022 r. poz. 1002 i 1715 oraz z 2023 r. poz. 1123, 1234 i 1723) w art. 17:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1006",
+          "dateForAct": "2025-08-09",
+          "inForce": true,
+          "title": "Ustawa z dnia 25 czerwca 2025 r. o zmianie ustawy o informatyzacji działalności podmiotów realizujących zadania publiczne oraz niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 1006",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "80c",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 80c",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "1) w art. 80c:"
+            },
+            {
+              "article": "100ah",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 100ah",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "2) w art. 100ah:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2024/834",
+          "dateForAct": "2024-07-01",
+          "inForce": true,
+          "title": "Ustawa z dnia 15 maja 2024 r. o zmianie niektórych ustaw związanych z funkcjonowaniem administracji rządowej",
+          "address": "Dz.U. 2024 poz. 834",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "20",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 20",
+              "indirect": false,
+              "amendingArticle": "8",
+              "instruction": "w art. 20 w ust. 5a wyrazy „…” zastępuje się wyrazami „…”."
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "prawa-konsumenta",
+      "act": "Ustawa o prawach konsumenta",
+      "statusDate": "2026-09-02",
+      "textAddress": "Dz.U. 2026 poz. 1244",
+      "amendments": [
+        {
+          "eli": "DU/2026/1353",
+          "dateForAct": "2027-09-27",
+          "inForce": false,
+          "title": "Ustawa z dnia 4 września 2026 r. o zmianie ustawy o przeciwdziałaniu nieuczciwym praktykom rynkowym oraz ustawy o prawach konsumenta",
+          "address": "Dz.U. 2026 poz. 1353",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "2",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 2",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "2) w art. 2:"
+            },
+            {
+              "article": "7ab",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 7ab",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "3) po art. 7ab dodaje się art. 7ac w brzmieniu:"
+            },
+            {
+              "article": "7ac",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 7ac",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "3) po art. 7ab dodaje się art. 7ac w brzmieniu:"
+            },
+            {
+              "article": "8",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 8",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "4) w art. 8:"
+            },
+            {
+              "article": "12",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 12",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "5) w art. 12:"
+            },
+            {
+              "article": "17",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 17",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "6) w art. 17 w ust. 1 wyrazy „…” zastępuje się wyrazami „…”."
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "uodo",
+      "act": "Ustawa o ochronie danych osobowych",
+      "statusDate": "2019-08-29",
+      "textAddress": "Dz.U. 2019 poz. 1781",
+      "amendments": [
+        {
+          "eli": "DU/2026/548",
+          "dateForAct": "2026-07-23",
+          "inForce": true,
+          "title": "Ustawa z dnia 27 marca 2026 r. o zarządzaniu danymi",
+          "address": "Dz.U. 2026 poz. 548",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "34",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 34",
+              "indirect": false,
+              "amendingArticle": "38",
+              "instruction": "poz. 252) w art. 34 po ust. 2 dodaje się ust. 2a w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/252",
+          "dateForAct": "2026-04-03",
+          "inForce": true,
+          "title": "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy o krajowym systemie cyberbezpieczeństwa oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 252",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "104",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 104",
+              "indirect": false,
+              "amendingArticle": "16",
+              "instruction": "Art. 16. W ustawie z dnia 10 maja 2018 r. o ochronie danych osobowych (Dz. U. z 2019 r. poz. 1781) art. 104 otrzy-"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1003",
+          "dateForAct": "2026-10-28",
+          "inForce": true,
+          "title": "Ustawa z dnia 3 lipca 2026 r. o systemach sztucznej inteligencji",
+          "address": "Dz.U. 2026 poz. 1003",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "59",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 59",
+              "indirect": false,
+              "amendingArticle": "123",
+              "instruction": "poz. 252 i 548) po art. 59 dodaje się art. 59a w brzmieniu:"
+            },
+            {
+              "article": "59a",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 59a",
+              "indirect": false,
+              "amendingArticle": "123",
+              "instruction": "poz. 252 i 548) po art. 59 dodaje się art. 59a w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "prawo-przedsiebiorcow",
+      "act": "Prawo przedsiębiorców",
+      "statusDate": "2026-10-28",
+      "textAddress": "Dz.U. 2026 poz. 1484",
+      "amendments": [
+        {
+          "eli": "DU/2026/1542",
+          "dateForAct": "2027-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 22 października 2026 r. o zmianie ustawy o wspieraniu nowych inwestycji oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1542",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "47",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 47",
+              "indirect": false,
+              "amendingArticle": "19",
+              "instruction": "Art. 19. W ustawie z dnia 6 marca 2018 r. – Prawo przedsiębiorców (Dz. U. z 2026 r. poz. 1484) w art. 47 po ust. 1b"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "dostep-do-informacji-publicznej",
+      "act": "Ustawa o dostępie do informacji publicznej",
+      "statusDate": "2022-03-11",
+      "textAddress": "Dz.U. 2022 poz. 902",
+      "amendments": [
+        {
+          "eli": "DU/2025/1844",
+          "dateForAct": "2026-07-01",
+          "inForce": true,
+          "title": "Ustawa z dnia 4 grudnia 2025 r. zmieniająca ustawę o zmianie ustawy - Kodeks karny oraz niektórych innych ustaw oraz o zmianie niektórych innych ustaw",
+          "address": "Dz.U. 2025 poz. 1844",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "10",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 10",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "Art. 2. W ustawie z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz. U. z 2022 r. poz. 902) w art. 10"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "10",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 10",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "Art. 2. W ustawie z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz. U. z 2022 r. poz. 902) w art. 10",
+              "citedBy": [
+                "procedura:informacja-publiczna",
+                "wzór:adm-wniosek-o-informacje-publiczna"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "ppsa",
+      "act": "Prawo o postępowaniu przed sądami administracyjnymi",
+      "statusDate": "2026-01-15",
+      "textAddress": "Dz.U. 2026 poz. 143",
+      "amendments": [
+        {
+          "eli": "DU/2026/846",
+          "dateForAct": "2026-06-26",
+          "inForce": true,
+          "title": "Ustawa z dnia 29 maja 2026 r. o zmianie ustawy - Ordynacja podatkowa oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 846",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "53",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53",
+              "indirect": false,
+              "amendingArticle": "10",
+              "instruction": "1) w art. 53 w § 1 wyrazy „…” zastępuje się wyrazami „…”;"
+            },
+            {
+              "article": "264",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 264",
+              "indirect": false,
+              "amendingArticle": "10",
+              "instruction": "2) w art. 264 w § 2 po wyrazach „…” dodaje się wyrazy „…”."
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "53",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 53",
+              "indirect": false,
+              "amendingArticle": "10",
+              "instruction": "1) w art. 53 w § 1 wyrazy „…” zastępuje się wyrazami „…”;",
+              "citedBy": [
+                "procedura:adm-bezczynnosc-wsa",
+                "procedura:adm-skarga-wsa",
+                "wzór:adm-skarga-do-wsa",
+                "wzór:adm-skarga-na-bezczynnosc"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1882",
+          "dateForAct": "2026-03-01",
+          "inForce": true,
+          "title": "Ustawa z dnia 4 grudnia 2025 r. o zmianie ustawy o doradztwie podatkowym oraz ustawy - Prawo o postępowaniu przed sądami administracyjnymi",
+          "address": "Dz.U. 2025 poz. 1882",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "175",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 175",
+              "indirect": false,
+              "amendingArticle": "2",
+              "instruction": "poz. 935 i 1685 oraz z 2025 r. poz. 769 i 1427) w art. 175 w § 3 pkt 1 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2023/1860",
+          "dateForAct": "2029-10-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 7 lipca 2023 r. o zmianie ustawy - Kodeks postępowania cywilnego, ustawy - Prawo o ustroju sądów powszechnych, ustawy - Kodeks postępowania karnego oraz niektórych innych ustaw",
+          "address": "Dz.U. 2023 poz. 1860",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "66",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 66",
+              "indirect": false,
+              "amendingArticle": "14",
+              "instruction": "poz. 1634 i 1705) art. 66 otrzymuje brzmienie:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "slug": "system-ubezpieczen-spolecznych",
+      "act": "Ustawa o systemie ubezpieczeń społecznych",
+      "statusDate": "2026-10-04",
+      "textAddress": "Dz.U. 2026 poz. 1474",
+      "amendments": [
+        {
+          "eli": "DU/2026/507",
+          "dateForAct": "2028-11-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 13 marca 2026 r. o zmianie ustawy o Centralnej Ewidencji i Informacji o Działalności Gospodarczej i Punkcie Informacji dla Przedsiębiorcy oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 507",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "36b",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 36b",
+              "indirect": false,
+              "amendingArticle": "5",
+              "instruction": "1) w art. 36b ust. 2 otrzymuje brzmienie:"
+            },
+            {
+              "article": "43",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 43",
+              "indirect": false,
+              "amendingArticle": "5",
+              "instruction": "2) w art. 43 po ust. 5a dodaje się ust. 5aa w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1605",
+          "dateForAct": "2028-01-01",
+          "inForce": false,
+          "title": "Ustawa z dnia 22 października 2026 r. o zmianie ustawy o postępowaniu w sprawach dotyczących pomocy publicznej oraz niektórych innych ustaw",
+          "address": "Dz.U. 2026 poz. 1605",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "36d",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 36d",
+              "indirect": false,
+              "amendingArticle": "4",
+              "instruction": "w art. 36d:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2026/1556",
+          "dateForAct": "2026-12-10",
+          "inForce": false,
+          "title": "Ustawa z dnia 22 października 2026 r. o asystencji osobistej osób z niepełnosprawnościami",
+          "address": "Dz.U. 2026 poz. 1556",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "4",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 4",
+              "indirect": false,
+              "amendingArticle": "112",
+              "instruction": "1) w art. 4 w pkt 2 w lit. ze średnik zastępuje się przecinkiem i dodaje się lit. zf w brzmieniu:"
+            },
+            {
+              "article": "6",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 6",
+              "indirect": false,
+              "amendingArticle": "112",
+              "instruction": "2) w art. 6 po ust. 4c dodaje się ust. 4d w brzmieniu:"
+            },
+            {
+              "article": "13",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 13",
+              "indirect": false,
+              "amendingArticle": "112",
+              "instruction": "3) w art. 13 po pkt 2a dodaje się pkt 2b i 2c w brzmieniu:"
+            }
+          ],
+          "citedHits": [],
+          "status": "ok"
+        },
+        {
+          "eli": "DU/2025/1413",
+          "dateForAct": "2026-11-01",
+          "inForce": true,
+          "title": "Ustawa z dnia 12 września 2025 r. o zmianie ustawy o systemie ubezpieczeń społecznych",
+          "address": "Dz.U. 2025 poz. 1413",
+          "segments": 1,
+          "touched": [
+            {
+              "article": "45",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 45",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "1) w art. 45 w ust. 1 w pkt 3 kropkę zastępuje się średnikiem i dodaje się pkt 4 w brzmieniu:"
+            },
+            {
+              "article": "50",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 50",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 50:"
+            }
+          ],
+          "citedHits": [
+            {
+              "article": "50",
+              "sup": null,
+              "supInferred": false,
+              "raw": "art. 50",
+              "indirect": false,
+              "amendingArticle": "1",
+              "instruction": "2) w art. 50:",
+              "citedBy": [
+                "wzór:praca-wniosek-zaswiadczenie-zus"
+              ],
+              "kind": "bezpośrednio"
+            }
+          ],
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "act": "kpc",
+      "actShort": "Kodeks postępowania cywilnego",
+      "amendment": "DU/2026/1296",
+      "address": "Dz.U. 2026 poz. 1296",
+      "dateForAct": "2026-11-06",
+      "inForce": true,
+      "article": "17",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 17",
+      "indirect": false,
+      "amendingArticle": "2",
+      "instruction": "1003 i 1046) w art. 17 w pkt 4[5] kropkę zastępuje się średnikiem i dodaje się pkt 4[6] w brzmieniu:",
+      "citedBy": [
+        "procedura:rod-pochodzenie-dziecka",
+        "procedura:rod-rozwod",
+        "wzór:rod-pozew-rozwod",
+        "wzór:rod-ustalenie-ojcostwa",
+        "wzór:rod-zaprzeczenie-ojcostwa"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "kpk",
+      "actShort": "Kodeks postępowania karnego",
+      "amendment": "DU/2026/901",
+      "address": "Dz.U. 2026 poz. 901",
+      "dateForAct": "2026-07-21",
+      "inForce": true,
+      "article": "87",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 87",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "i 882) w art. 87 dodaje się § 4 i 5 w brzmieniu:",
+      "citedBy": [
+        "procedura:karne-pokrzywdzony-w-procesie",
+        "wzór:karne-pelnomocnik-z-urzedu"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "kpk",
+      "actShort": "Kodeks postępowania karnego",
+      "amendment": "DU/2026/1600",
+      "address": "Dz.U. 2026 poz. 1600",
+      "dateForAct": "2026-12-18",
+      "inForce": false,
+      "article": "81a",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 81a",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "1) w art. 81a w § 3 pkt 1 otrzymuje brzmienie:",
+      "citedBy": [
+        "procedura:obronca-z-urzedu",
+        "wzór:wniosek-o-obronce-z-urzedu"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "kkw",
+      "actShort": "Kodeks karny wykonawczy",
+      "amendment": "DU/2026/1592",
+      "address": "Dz.U. 2026 poz. 1592",
+      "dateForAct": "2027-06-03",
+      "inForce": false,
+      "article": "43la",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 43la",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "Art. 1. W ustawie z dnia 6 czerwca 1997 r. – Kodeks karny wykonawczy (Dz. U. z 2026 r. poz. 1307) w art. 43la:",
+      "citedBy": [
+        "procedura:karne-wykonanie-kary",
+        "wzór:karne-dozor-elektroniczny"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "kp",
+      "actShort": "Kodeks pracy",
+      "amendment": "DU/2026/1046",
+      "address": "Dz.U. 2026 poz. 1046",
+      "dateForAct": "2026-11-05",
+      "inForce": true,
+      "article": "94",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 94",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "4) w art. 94:",
+      "citedBy": [
+        "wzór:praca-skarga-pip",
+        "wzór:praca-wniosek-zalegle-wynagrodzenie"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "kp",
+      "actShort": "Kodeks pracy",
+      "amendment": "DU/2026/1046",
+      "address": "Dz.U. 2026 poz. 1046",
+      "dateForAct": "2026-11-05",
+      "inForce": true,
+      "article": "94",
+      "sup": "3",
+      "supInferred": false,
+      "raw": "art. 94[3]",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "5) art. 94[3] otrzymuje brzmienie:",
+      "citedBy": [
+        "wzór:praca-skarga-pip",
+        "wzór:praca-wniosek-zalegle-wynagrodzenie"
+      ],
+      "kind": "indeks górny scalony z cytowanym artykułem bazowym"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/875",
+      "address": "Dz.U. 2026 poz. 875",
+      "dateForAct": "2027-01-01",
+      "inForce": false,
+      "article": "67a",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 67a",
+      "indirect": false,
+      "amendingArticle": "6",
+      "instruction": "Art. 6. W ustawie z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, 825 i 846) w art. 67a",
+      "citedBy": [
+        "wzór:pod-raty-67a",
+        "wzór:pod-umorzenie-67a"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "14b",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 14b",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "2) w art. 14b w § 2a w pkt 3 kropkę zastępuje się średnikiem i dodaje się pkt 4 w brzmieniu:",
+      "citedBy": [
+        "procedura:wniosek-interpretacja-podatkowa",
+        "wzór:pod-interpretacja-14b"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "67a",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 67a",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "13) w art. 67a w § 1 pkt 3 otrzymuje brzmienie:",
+      "citedBy": [
+        "wzór:pod-raty-67a",
+        "wzór:pod-umorzenie-67a"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "75",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 75",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "16) w art. 75:",
+      "citedBy": [
+        "wzór:pod-zwrot-vat"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "77",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 77",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "18) w art. 77:",
+      "citedBy": [
+        "wzór:pod-zwrot-vat"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "81",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 81",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "22) w art. 81:",
+      "citedBy": [
+        "wzór:pod-korekta-81"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ordynacja-podatkowa",
+      "actShort": "Ordynacja podatkowa",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-10-01",
+      "inForce": true,
+      "article": "81b",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 81b",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "23) w art. 81b w § 2a zdanie pierwsze otrzymuje brzmienie:",
+      "citedBy": [
+        "wzór:pod-korekta-81"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "dostep-do-informacji-publicznej",
+      "actShort": "Ustawa o dostępie do informacji publicznej",
+      "amendment": "DU/2025/1844",
+      "address": "Dz.U. 2025 poz. 1844",
+      "dateForAct": "2026-07-01",
+      "inForce": true,
+      "article": "10",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 10",
+      "indirect": false,
+      "amendingArticle": "2",
+      "instruction": "Art. 2. W ustawie z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz. U. z 2022 r. poz. 902) w art. 10",
+      "citedBy": [
+        "procedura:informacja-publiczna",
+        "wzór:adm-wniosek-o-informacje-publiczna"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "ppsa",
+      "actShort": "Prawo o postępowaniu przed sądami administracyjnymi",
+      "amendment": "DU/2026/846",
+      "address": "Dz.U. 2026 poz. 846",
+      "dateForAct": "2026-06-26",
+      "inForce": true,
+      "article": "53",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 53",
+      "indirect": false,
+      "amendingArticle": "10",
+      "instruction": "1) w art. 53 w § 1 wyrazy „…” zastępuje się wyrazami „…”;",
+      "citedBy": [
+        "procedura:adm-bezczynnosc-wsa",
+        "procedura:adm-skarga-wsa",
+        "wzór:adm-skarga-do-wsa",
+        "wzór:adm-skarga-na-bezczynnosc"
+      ],
+      "kind": "bezpośrednio"
+    },
+    {
+      "act": "system-ubezpieczen-spolecznych",
+      "actShort": "Ustawa o systemie ubezpieczeń społecznych",
+      "amendment": "DU/2025/1413",
+      "address": "Dz.U. 2025 poz. 1413",
+      "dateForAct": "2026-11-01",
+      "inForce": true,
+      "article": "50",
+      "sup": null,
+      "supInferred": false,
+      "raw": "art. 50",
+      "indirect": false,
+      "amendingArticle": "1",
+      "instruction": "2) w art. 50:",
+      "citedBy": [
+        "wzór:praca-wniosek-zaswiadczenie-zus"
+      ],
+      "kind": "bezpośrednio"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "amendments": 60,
+    "parsed": 57,
+    "manual": 3,
+    "hits": 16,
+    "hitsInForce": 13,
+    "affectedItems": 26,
+    "errors": 0
+  }
+}
