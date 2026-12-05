@@ -79,6 +79,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/TEMPLATE_COVERAGE.md`](docs/TEMPLATE_COVERAGE.md) — pokrycie wzorów i procedur
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
+- [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
