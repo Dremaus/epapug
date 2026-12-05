@@ -58,7 +58,12 @@ function cite(t) {
     .join(', ');
 }
 
-const first = [...byRisk.high, ...byRisk.elevated].slice(0, 30);
+// Mieszamy kategorie w obrębie ryzyka: pierwsza kolejka nie może być wyłącznie karna.
+const CAT_ORDER = ['Rodzinne', 'Karne', 'Cywilne', 'Praca', 'Podatki', 'Gospodarcze', 'Administracja', 'RODO', 'Konsument', 'Najem'];
+const catRank = (c) => (CAT_ORDER.includes(c) ? CAT_ORDER.indexOf(c) : CAT_ORDER.length);
+const highSorted = [...byRisk.high].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
+const elevatedSorted = [...byRisk.elevated].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
+const first = [...highSorted, ...elevatedSorted].slice(0, 30);
 const rows = first
   .map(
     (t, i) =>
@@ -88,7 +93,7 @@ Wygenerowano: ${new Date().toISOString().slice(0, 10)}. Liczby z \`src/data/temp
 
 ## Pierwsza kolejka (30)
 
-Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kolejność plików. To propozycja, nie kolejność prawna.
+Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kategorie: rodzinne, karne, cywilne, praca, podatki, gospodarcze, administracja. To propozycja, nie kolejność prawna.
 
 | # | Ryzyko | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- | --- |
