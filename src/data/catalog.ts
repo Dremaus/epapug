@@ -5,7 +5,7 @@ import { normalize } from '../lib/search';
 export const PROGRAM_TARGET_PER_ACT = 200;
 
 /** Identyfikator partii dodanej w tej sesji (pole `addedIn` wzoru). */
-export const RECENT_BATCH = '2026-12-05-s9';
+export const RECENT_BATCH = '2026-12-06-s10';
 
 export type Audience = 'obywatel' | 'przedsiębiorca' | 'oba';
 
@@ -74,7 +74,7 @@ export function catalogCounts(templates: LetterTemplate[]): CatalogCounts {
 }
 
 /** Kategorie, które kolekcje deklarują, a które nie mają wzorów — pokazywane jako jawna luka. */
-export const KNOWN_CATEGORIES = ['Karne', 'Rodzinne', 'Cywilne', 'Administracja', 'Praca', 'Konsument', 'Najem', 'Gospodarcze', 'Podatki', 'RODO'];
+export const KNOWN_CATEGORIES = ['Karne', 'Prawa człowieka', 'Rodzinne', 'Cywilne', 'Administracja', 'Praca', 'Konsument', 'Najem', 'Gospodarcze', 'Podatki', 'RODO'];
 
 
 /** Status przeglądu prawnika. „Przejrzany” bez recenzenta i daty to błąd danych, nie wzór przejrzany. */

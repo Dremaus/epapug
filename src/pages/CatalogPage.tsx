@@ -37,7 +37,10 @@ export default function CatalogPage() {
   }
 
   const counts = useMemo(() => catalogCounts(TEMPLATES), []);
-  const actName = useMemo(() => new Map(TEMPLATES.flatMap((t) => t.legalBasis.map((c) => [c.actSlug, c.actShort] as const))), []);
+  const actName = useMemo(
+    () => new Map(TEMPLATES.flatMap((t) => t.legalBasis.filter((c) => c.actSlug).map((c) => [c.actSlug, c.actShort] as const))),
+    []
+  );
   const results = useMemo(() => filterCatalog(TEMPLATES, { category, risk, audience, review, q }), [category, risk, audience, review, q]);
   const groups = useMemo(() => groupCatalog(results), [results]);
   const reviewed = useMemo(() => TEMPLATES.filter((t) => reviewStatus(t) === 'przejrzany').length, []);

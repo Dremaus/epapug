@@ -405,6 +405,12 @@ W praktyce polskiej szczególnie ważne są:
 - State of Proceedings: https://app.echr.coe.int/SOP/index.aspx?lg=eng
 - eComms: https://ecomms.echr.coe.int
 
-## 23. Zastrzeżenie
+## 23. Powiązane materiały
+
+- Wzory proceduralne ETPC: `src/data/templates/batch10-etpc.ts` — szkic skargi, Rule 39, pomoc prawna, Wielka Izba, wykładnia, wznowienie, sprostowanie, przywrócenie, ugoda, uwagi do Komitetu Ministrów, anonimizacja, pełnomocnictwo.
+- Helsińska Fundacja Praw Człowieka: `docs/HFHR.md` — pomoc prawna, litygacja, interwencje i kontakt.
+- Skargi osadzonych: `docs/PRISON_COMPLAINTS.md` i partia 9 katalogu.
+
+## 24. Zastrzeżenie
 
 To dokument analityczny. Nie zastępuje pełnomocnika, nie ocenia szans konkretnej skargi i nie gwarantuje, że Trybunał przyjmie sprawę. Regulamin, praktyka i statystyki zmieniają się; przed złożeniem pisma sprawdź aktualny formularz, Practice Directions i stan sprawy w SOP/HUDOC.

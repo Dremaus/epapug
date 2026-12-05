@@ -1,18 +1,18 @@
 # Graf powiązań ePapug
 
-> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-05. Hash grafu: `sha256:eef4161ff577a2469067ed4a51cdbf9071197a518ab078cf5fe3069749f18ffc`.
+> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-05. Hash grafu: `sha256:5c83467f3399d8f31536586749985c8ea7f04093e8208864b71d3002cf075c5c`.
 >
 > **Informacja, nie porada prawna.** Graf jest niepełny i nieprzejrzany przez prawnika. Brak krawędzi nie oznacza braku związku. Typ relacji pochodzi z frazy w tym samym zdaniu; zakresu tej frazy parser nie analizuje. Decyzje: [ADR-0005](ADR/0005-graf-powiazan.md). Dane: [GRAPH.json](GRAPH.json). Diagram: [graph/hierarchy.html](graph/hierarchy.html). Analiza graphify: [graphify/GRAPH_REPORT.md](graphify/GRAPH_REPORT.md).
 
 ## Liczby
 
-Razem: 2499 węzłów, 6627 krawędzi.
+Razem: 2513 węzłów, 6651 krawędzi.
 
 | Węzły | Liczba |
 | --- | --- |
 | akt_zmieniajacy | 1499 |
-| wzor | 546 |
-| akt_zewnetrzny | 334 |
+| wzor | 558 |
+| akt_zewnetrzny | 336 |
 | procedura | 54 |
 | zrodlo | 42 |
 | akt | 24 |
@@ -21,7 +21,7 @@ Razem: 2499 węzłów, 6627 krawędzi.
 | --- | --- |
 | nowelizacja | 2443 |
 | odeslanie | 1986 |
-| podstawa_wzoru | 1520 |
+| podstawa_wzoru | 1544 |
 | podstawa_procedury | 257 |
 | odpowiednie | 146 |
 | posilkowe | 97 |
@@ -36,7 +36,7 @@ Razem: 2499 węzłów, 6627 krawędzi.
 | --- | --- |
 | metadane | 2443 |
 | przepis | 2289 |
-| wzor | 1520 |
+| wzor | 1544 |
 | procedura | 257 |
 | rejestr_zrodel | 92 |
 | konstytucja | 26 |

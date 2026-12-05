@@ -81,7 +81,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
-- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 546 wzorów, 184 wysokiego ryzyka
+- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 558 wzorów, 188 wysokiego ryzyka
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
@@ -98,6 +98,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/OPEN_COMMENTARY.md`](docs/OPEN_COMMENTARY.md) — otwarte komentarze Apache-2.0, pokrycie i atrybucja
 - [`docs/PRISON_COMPLAINTS.md`](docs/PRISON_COMPLAINTS.md) — skargi, wnioski i prośby osadzonych: dane, prawo i strategia
 - [`docs/ETPC_PROCEDURES.md`](docs/ETPC_PROCEDURES.md) — mapa wszystkich procedur Europejskiego Trybunału Praw Człowieka
+- [`docs/HFHR.md`](docs/HFHR.md) — Helsińska Fundacja Praw Człowieka: programy, pomoc prawna i procedury
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)

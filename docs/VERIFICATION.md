@@ -186,6 +186,21 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 12):** dokumentacja ETPC gotowa do użytku wewnętrznego i jako podstawa przyszłych przewodników. **NOT READY** do traktowania jako porada prawna lub formularz.
 
+## Sesja 13 (2026-12-06) — partia 10: wzory ETPC i dokument HFPC
+
+- **Wzory: 546 → 558**. Nowy `src/data/templates/batch10-etpc.ts` ma 12 pism proceduralnych: szkic skargi, Rule 39, pomoc prawna, odwołanie do Wielkiej Izby, wykładnia, wznowienie, sprostowanie, przywrócenie na listę, ugoda, uwagi do Komitetu Ministrów, anonimizacja i pełnomocnictwo.
+- **Nowa kategoria:** `Prawa człowieka` (11. kategoria w katalogu). `KNOWN_CATEGORIES` i grupowanie katalogu zaktualizowane.
+- **Model cytacji:** wzory ETPC mają `actSlug: ''` i `sourceUrl` do oficjalnej Konwencji lub Regulaminu. `batch10.test.ts` sprawdza każdą cytację względem allowlisty artykułów EKPC i numerów Rules; nie sprawdza ich względem polskiego korpusu, bo EKPC nie jest aktem korpusu. To jawne rozszerzenie, nie udawanie aktu krajowego.
+- **UI:** `CitationBlock` nie pokazuje już martwego linku „Pokaż tekst przepisu” dla cytacji zewnętrznych; `CatalogPage` pomija puste `actSlug` w mapie nazw aktów.
+- **Tests: PASS**. Vitest **25 plików, 190/190**. Nowy `batch10.test.ts` (7 testów: liczebność, allowlista źródeł, unikalność, jakość pól, brak kwot, ryzyko, brak udawania oficjalnego formularza).
+- **E2E: PASS**. Playwright/Chromium **57/57**.
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7. Nowy chunk `data-templates-batch10` 24,74 kB. Brak ostrzeżenia o chunku >500 kB.
+- **Graf: PASS**. **2 513 węzłów, 6 651 krawędzi**, 13 nierozstrzygniętych; `docs/GRAPH.json` zregenerowany.
+- **Dokumentacja:** `TEMPLATES.md` 558, `TEMPLATE_COVERAGE.md` 558, `REVIEW_QUEUE.md` 558 (0 przejrzanych, **188 high**). Nowy `docs/HFHR.md` — Helsińska Fundacja Praw Człowieka: status, działy, pomoc listowna, Program Interwencji Prawnej, litygacja, Program Niewinność, migracje, monitoring, WATCH DOCS, dane za 2024 r. i praktyczna procedura.
+- **Nie zweryfikowano:** 0/558 po przeglądzie prawnika; poprawności merytorycznej wzorów ETPC w konkretnej sprawie; aktualności oferty HFPC poza stroną z grudnia 2026 r.; tego, czy polski sąd lub ETPC uzna dany dokument za wystarczający.
+
+**Werdykt (sesja 13):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. Wzory ETPC są proceduralne, nie są oficjalnym formularzem Trybunału. 558/4 800 = 11,6% celu, nie 200/akt.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

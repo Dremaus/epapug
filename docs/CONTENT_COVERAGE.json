@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T23:10:08.553Z",
-  "templateCount": 546,
+  "generatedAt": "2026-12-05T23:32:07.617Z",
+  "templateCount": 558,
   "guideCount": 54,
   "reviewedCount": 0,
   "categories": {
@@ -13,7 +13,8 @@
     "Podatki": 57,
     "Konsument": 5,
     "RODO": 7,
-    "Praca": 56
+    "Praca": 56,
+    "Prawa człowieka": 12
   },
   "domains": {
     "administracyjne": 10,
@@ -52,5 +53,5 @@
     "kodeks-wyborczy": 3,
     "prawo-lotnicze": 3
   },
-  "externalOnly": 3
+  "externalOnly": 15
 }

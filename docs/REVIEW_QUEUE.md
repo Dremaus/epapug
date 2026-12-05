@@ -4,12 +4,12 @@ Wygenerowano: 2026-12-05. Liczby z `src/data/templates.ts`.
 
 ## Stan
 
-- Wzory: **546**
+- Wzory: **558**
 - Przejrzane przez prawnika: **0**
-- Do przeglądu: **546**
-- Wysokie ryzyko: **184**
-- Podwyższone ryzyko: **238**
-- Standardowe: **124**
+- Do przeglądu: **558**
+- Wysokie ryzyko: **188**
+- Podwyższone ryzyko: **242**
+- Standardowe: **128**
 
 ## Pierwsza kolejka (30)
 
@@ -59,6 +59,7 @@ Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kateg
 | Praca | 56 |
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
+| Prawa człowieka | 12 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |
