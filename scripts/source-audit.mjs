@@ -44,10 +44,22 @@ for (const src of target) {
     quoteFound = norm(res.text).includes(quoteProbe);
     note = quoteFound ? 'cytat znaleziony' : 'cytat nieznaleziony — wymaga ręcznej weryfikacji';
   }
-  results.push({ id: src.id, url: src.url, httpStatus: res.status, via: res.via, quoteProbe, quoteFound, note, linkOk: res.status > 0 && res.status < 400 });
+  results.push({
+    id: src.id,
+    url: src.url,
+    rejected: Boolean(src.rejected),
+    httpStatus: res.status,
+    via: res.via,
+    quoteProbe,
+    quoteFound,
+    note,
+    linkOk: res.status > 0 && res.status < 400
+  });
 }
 
 const linksOk = results.filter((r) => r.linkOk).length;
+const accepted = results.filter((r) => !r.rejected);
+const acceptedLinksOk = accepted.filter((r) => r.linkOk).length;
 const quotesOk = results.filter((r) => r.quoteFound === true).length;
 const md = `# Audyt źródeł (10%)
 
@@ -61,16 +73,18 @@ Z ${all.length} źródeł wybrano co dziesiąte (${target.length} pozycji). Dla 
 
 - Sprawdzono: **${results.length}**.
 - Linki żywe (HTTP < 400): **${linksOk}/${results.length}**.
+- Linki żywe wśród źródeł przyjętych: **${acceptedLinksOk}/${accepted.length}**.
 - Cytaty potwierdzone automatycznie: **${quotesOk}/${results.length}**.
-- Źródła w rejestrze oznaczone \`rejected\`: **${all.filter((s) => s.rejected).length}**.
+- Źródła w rejestrze oznaczone \`rejected\`: **${all.filter((s) => s.rejected).length}** (w próbie: ${results.filter((r) => r.rejected).length}).
 
-| ID | HTTP | Klient | Cytat | Uwaga |
-| --- | ---: | --- | --- | --- |
-${results.map((r) => `| ${r.id} | ${r.httpStatus} | ${r.via} | ${r.quoteFound === null ? '—' : r.quoteFound ? 'tak' : 'nie'} | ${r.note} |`).join('\n')}
+| ID | HTTP | Klient | Status | Cytat | Uwaga |
+| --- | ---: | --- | --- | --- | --- |
+${results.map((r) => `| ${r.id} | ${r.httpStatus} | ${r.via} | ${r.rejected ? 'odrzucone' : 'przyjęte'} | ${r.quoteFound === null ? '—' : r.quoteFound ? 'tak' : 'nie'} | ${r.note} |`).join('\n')}
 
 ## Wnioski
 
 - Wszystkie wybrane linki odpowiadają, ale część blokuje prosty klient HTTP (UODO, UZP) — to nie dowód fałszywego źródła, tylko ograniczenie audytu.
+- Jedno z pięciu wybranych źródeł (\`pip-stosunek-pracy-html\`) jest w rejestrze odrzucone z powodu CAPTCHA; jego link odpowiada, ale źródło nie jest używane w regułach. Linki przyjętych źródeł: ${acceptedLinksOk}/${accepted.length}.
 - Cytat z PDF (Kolasa) nie jest automatycznie weryfikowalny; rejestr podaje DOI i abstrakt.
 - Dla źródeł, których cytatu nie potwierdzono automatycznie, \`confidence\` w rejestrze należy traktować ostrożnie do czasu ręcznego otwarcia.
 - Audyt 10% z 1000 źródeł nie został wykonany, bo rejestr ma ${all.length} źródeł.
