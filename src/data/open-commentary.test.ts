@@ -63,6 +63,19 @@ describe('otwarte komentarze (Apache-2.0)', () => {
     }
   });
 
+  it('nie zaczyna komentarza od przypisu ani nagłówka strukturalnego', () => {
+    for (const slug of Object.keys(index.acts)) {
+      const file = JSON.parse(
+        readFileSync(path.join(root, 'public', 'open-commentary', `${slug}.json`), 'utf8')
+      ) as OpenCommentaryActFile;
+      for (const [key, entry] of Object.entries(file.articles)) {
+        expect(entry.text, `${slug} art. ${key}`).not.toMatch(
+          /^(Odnośnik w tekście jednolitym|Przypis|Źródło:|KSIĘGA|TYTUŁ|DZIAŁ|Rozdział|Oddział)(\s|$)/i
+        );
+      }
+    }
+  });
+
   it('nie myli artykułu 221 z indeksem górnym 22¹', () => {
     const kc = JSON.parse(
       readFileSync(path.join(root, 'public', 'open-commentary', 'kc.json'), 'utf8')
