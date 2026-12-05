@@ -123,3 +123,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Nie zweryfikowano:** 0/275 wzorów po przeglądzie prawnika; część wzorów cytuje tylko akt macierzyński i odsyła do KPC w opisie; relacje wzór–procedura dla nowych wzorów są częściowe.
 
 **Werdykt (sesja 7):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego i uzupełnienia relacji. 275/4 800 to 5,7% celu, nie osiągnięcie 200/akt.
+
+## Sesja 8 (2026-12-05) — partia 6: +120 wzorów
+
+- **Wzory: 275 → 395**. 10 subagentów po 12 wzorów; wszystkie cytacje sprawdzone względem korpusu. Bez duplikatów ID i tytułów.
+- **Tests: PASS**. Vitest **21 plików, 163/163**. Nowy `src/data/batch6.test.ts` (6 testów). `session4.test.ts` dostał uzasadnienia dla nowych, choć podobnych tytułów (np. odsetki vs zapłata, wznowienie TK vs ogólne).
+- **E2E: PASS**. Playwright/Chromium **57/57**.
+- **Build: PASS**. `data-templates` 422,92 kB, `data-templates-batch5` 324,84 kB, `data-templates-batch6` 342,06 kB; brak ostrzeżenia >500 kB.
+- **Graf: PASS**. **2 348 węzłów, 6 260 krawędzi**, 13 nierozstrzygniętych.
+- **Dokumentacja:** `TEMPLATES.md` 395, `TEMPLATE_COVERAGE.md` 395, `REVIEW_QUEUE.md` 395 (138 high), `TEMPLATE_SOURCES.md` z klasyfikacją źródeł.
+- **Nie zweryfikowano:** 0/395 po przeglądzie prawnika; część wzorów cytuje tylko akt macierzysty; relacje wzór–procedura są częściowe.
+
+**Werdykt (sesja 8):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 395/4 800 = 8,2% celu, nie 200/akt.

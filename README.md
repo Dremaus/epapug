@@ -13,8 +13,8 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - deterministyczne wyszukiwanie z cytowaniem,
 - 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
 - panel „Komentarz i źródła” przy każdym artykule: **9 656 z 9 685 artykułów** ma otwarty komentarz z projektu Open Commentary (Apache-2.0), a **31** ma konkretne wskazanie źródła eksperckiego lub urzędowego; **163** mają tylko zakres publikacji, **29** nie ma żadnego komentarza — bez generowania odpowiedzi modelem w czasie rzeczywistym,
-- **275 wzorów pism** z podstawą prawną (65 karnych, 44 administracyjne, 32 z prawa pracy, 47 cywilnych, 24 rodzinne, 25 gospodarczych, 28 podatkowych, 4 konsumenckie, 5 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **5,7% celu 4 800** (24 akty × 200),
-- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 275** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
+- **395 wzorów pism** z podstawą prawną (88 karnych, 64 administracyjne, 44 z prawa pracy, 71 cywilnych, 36 rodzinnych, 38 gospodarczych, 43 podatkowe, 4 konsumenckie, 6 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **8,2% celu 4 800** (24 akty × 200),
+- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 395** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
 - katalog pism `/katalog-pism` pogrupowany po kategorii, z filtrami (kategoria, ryzyko, odbiorca, przegląd prawnika, fraza) i licznikiem „wzory / 200” dla każdego aktu,
 - raport różnic korpus ↔ ISAP (`npm run isap:diff` → `docs/ISAP_DIFF.md`; tylko raport, korpus się nie zmienia),
 - 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
@@ -80,7 +80,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
-- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 275 wzorów, 107 wysokiego ryzyka
+- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 395 wzorów, 138 wysokiego ryzyka
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne

@@ -32,7 +32,7 @@ Interfejs jest redakcyjny i spokojny, nie wygląda jak generyczny dashboard ani 
 
 - `detect.js src public --platform web --json`: **0 findings**, 51 plików.
 - `npm run audit:unslop`: **0 findings**.
-- **Prawdziwość liczb:** kafelki katalogu (275 wzorów, 107 wysokiego ryzyka, 124 z ostatniej partii, 10 kategorii) i tabela "n/200" są liczone przez `catalogCounts` z danych. Nie ma liczb wpisanych na sztywno. Nie ma globalnego paska postępu do 4000; jest tylko tabela n/200 na stronie pokrycia, liczona z danych, bez zachęty do dopychania liczby.
+- **Prawdziwość liczb:** kafelki katalogu (395 wzorów, 138 wysokiego ryzyka, 120 z ostatniej partii, 10 kategorii) i tabela "n/200" są liczone przez `catalogCounts` z danych. Nie ma liczb wpisanych na sztywno. Nie ma globalnego paska postępu do 4000; jest tylko tabela n/200 na stronie pokrycia, liczona z danych, bez zachęty do dopychania liczby.
 - **Stan pusty:** „brak wzorów w tej kategorii — to luka, nie atrapa” z linkiem do pokrycia, zamiast „Oops”.
 - **Poprawka z przeglądu:** pole wyszukiwania nie pokazywało fokusu (`outline: none`). Dodano `.searchbar:focus-within`.
 - **Ekrany:** 360, 768 i 1440 px w przeglądarce wbudowanej. Przy 360 px brak przewijania w poziomie, a nawigacja zawija się w trzy wiersze. To dużo miejsca na telefonie, ale nie blokuje zadania. Zapisane jako kandydat do poprawki (menu „Więcej” wymaga zgody właściciela, bo zmienia nawigację).

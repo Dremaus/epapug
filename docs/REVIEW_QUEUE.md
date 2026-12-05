@@ -4,12 +4,12 @@ Wygenerowano: 2026-12-05. Liczby z `src/data/templates.ts`.
 
 ## Stan
 
-- Wzory: **275**
+- Wzory: **395**
 - Przejrzane przez prawnika: **0**
-- Do przeglądu: **275**
-- Wysokie ryzyko: **107**
-- Podwyższone ryzyko: **111**
-- Standardowe: **57**
+- Do przeglądu: **395**
+- Wysokie ryzyko: **138**
+- Podwyższone ryzyko: **170**
+- Standardowe: **87**
 
 ## Pierwsza kolejka (30)
 
@@ -52,14 +52,14 @@ Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kolej
 
 | Kategoria | Wzory |
 | --- | ---: |
-| Karne | 65 |
-| Cywilne | 47 |
-| Administracja | 44 |
-| Praca | 32 |
-| Podatki | 28 |
-| Gospodarcze | 25 |
-| Rodzinne | 24 |
-| RODO | 5 |
+| Karne | 88 |
+| Cywilne | 71 |
+| Administracja | 64 |
+| Praca | 44 |
+| Podatki | 43 |
+| Gospodarcze | 38 |
+| Rodzinne | 36 |
+| RODO | 6 |
 | Konsument | 4 |
 | Najem | 1 |
 
