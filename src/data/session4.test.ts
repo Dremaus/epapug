@@ -57,7 +57,11 @@ describe('sesja 4 — scalenie duplikatów', () => {
 
   /** Pary o podobnym tytule, które są różnymi czynnościami — każda z uzasadnieniem. */
   const DISTINCT: Record<string, string> = {
-    'cyw-pozew-o-zaplate ~ cyw-pozew-zachowek': 'zachowek to odrębne roszczenie spadkowe (art. 991 KC), nie ogólny pozew o zapłatę'
+    'cyw-pozew-o-zaplate ~ cyw-pozew-zachowek': 'zachowek to odrębne roszczenie spadkowe (art. 991 KC), nie ogólny pozew o zapłatę',
+    'cyw-pozew-o-zaplate ~ cyw5-kc-pozew-czynsz-najmu':
+      'pozew o zapłatę czynszu najmu to roszczenie z konkretnej umowy najmu, nie ogólny pozew o zapłatę',
+    'karne-wniosek-przesluchanie-swiadka ~ karne5-kpk-swiadek-na-odleglosc':
+      'przesłuchanie świadka na odległość to odrębny tryb z art. 177 § 1a KPK, nie ogólny wniosek o przesłuchanie'
   };
 
   it('unikalność czynności: w kategorii żaden tytuł nie zawiera innego tytułu', () => {
@@ -80,8 +84,8 @@ describe('sesja 4 — scalenie duplikatów', () => {
 });
 
 describe('sesja 4 — partia 4 wzorów', () => {
-  it('partia 4 liczy 20–30 wzorów i jest oznaczona jako ostatnia partia', () => {
-    expect(RECENT_BATCH).toBe(BATCH4);
+  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 5', () => {
+    expect(RECENT_BATCH).toBe('2026-12-05-s5');
     expect(NEW.length).toBeGreaterThanOrEqual(20);
     expect(NEW.length).toBeLessThanOrEqual(30);
   });

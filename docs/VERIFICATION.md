@@ -109,3 +109,17 @@ Skill `verification-loop` + `accessibility` + `unslop-anything`.
 - **Nie zweryfikowano**: prawnej trafności komentarza otwartego (to źródło wtórne, adwokat + AI, bez recenzji); 29 artykułów bez komentarza otwartego; cytatów eksperckich z opisów wydawców; firecrawl nie był dostępny (brak `FIRECRAWL_API_KEY` i MCP), więc nie pobierano płatnych źródeł.
 
 **Werdykt (sesja 6):** **READY do lokalnego demo warstwy komentarzy** z pokryciem otwartym 99,7% i jawną luką 29 artykułów. **NOT READY** do deklaracji, że komentarz otwarty jest recenzowaną literaturą lub poradą prawną.
+
+## Sesja 7 (2026-12-05) — partia 5: 124 nowe wzory
+
+Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola).
+
+- **Wzory: 151 → 275**. 10 subagentów dodało po 12 wzorów w osobnych plikach `batch5-*`; dodatkowo 4 wzory oparte na formularzach BIP. Wszystkie cytacje sprawdzone względem `public/corpus/acts/*.json`.
+- **Tests: PASS**. Vitest **20 plików, 157/157**. Nowy `src/data/batch5.test.ts` (6 testów: liczebność, unikalność, cytacje, jakość pól, brak kwot, ryzyko rodzinne). Pełny zestaw obejmuje też testy ZK/AS dodane przez równoległego agenta.
+- **E2E: PASS**. Playwright/Chromium **57/57** domyślnie. Naprawiono poziome przewijanie `/pokrycie` przy 320 px przez `.table-wrap` wokół tabeli n/200.
+- **Build: PASS**. `tsc --noEmit` + Vite. `data-templates` rozdzielono na `data-templates` 422,73 kB i `data-templates-batch5` 324,84 kB; brak ostrzeżenia o chunku >500 kB. `data-template-helpers` 2,55 kB.
+- **Graf: PASS**. Po dodaniu `podstawa_wzoru`: **2 228 węzłów, 5 883 krawędzi**, 13 nierozstrzygniętych.
+- **Dokumentacja:** `docs/TEMPLATE_COVERAGE.md` i `docs/TEMPLATES.md` wygenerowane z danych: 275 wzorów, 10 kategorii. `docs/TEMPLATE_SOURCES.md` klasyfikuje źródła oficjalne i komercyjne.
+- **Nie zweryfikowano:** 0/275 wzorów po przeglądzie prawnika; część wzorów cytuje tylko akt macierzyński i odsyła do KPC w opisie; relacje wzór–procedura dla nowych wzorów są częściowe.
+
+**Werdykt (sesja 7):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego i uzupełnienia relacji. 275/4 800 to 5,7% celu, nie osiągnięcie 200/akt.

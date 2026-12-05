@@ -81,7 +81,7 @@ ${rows
 
 ## Luki
 
-- Cel „200 na każdy akt” nie jest osiągnięty. ${rows.length} wzorów łącznie to nie 4 000.
+- Cel "200 na każdy akt" nie jest osiągnięty. ${rows.length} wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: \`docs/TEMPLATE_COVERAGE.md\`.

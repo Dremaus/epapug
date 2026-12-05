@@ -6,6 +6,17 @@ import { LABOR_TEMPLATES } from './templates/labor';
 import { CRIMINAL_TEMPLATES_S3 } from './templates/criminal-s3';
 import { FAMILY_CIVIL_TEMPLATES } from './templates/family-civil';
 import { BATCH4_TEMPLATES } from './templates/batch4';
+import { BATCH5_KPK } from './templates/batch5-kpk';
+import { BATCH5_KPC } from './templates/batch5-kpc';
+import { BATCH5_KPA } from './templates/batch5-kpa';
+import { BATCH5_KC } from './templates/batch5-kc';
+import { BATCH5_KP } from './templates/batch5-kp';
+import { BATCH5_TAX } from './templates/batch5-tax';
+import { BATCH5_KRO } from './templates/batch5-kro';
+import { BATCH5_BUSINESS } from './templates/batch5-business';
+import { BATCH5_CRIMINAL } from './templates/batch5-criminal';
+import { BATCH5_PUBLIC } from './templates/batch5-public';
+import { BATCH5_OFFICIAL } from './templates/batch5-official';
 
 function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -119,7 +130,18 @@ export const TEMPLATES: LetterTemplate[] = [
   ...ADMINISTRATIVE_TEMPLATES,
   ...BUSINESS_TEMPLATES,
   ...LABOR_TEMPLATES,
-  ...BATCH4_TEMPLATES
+  ...BATCH4_TEMPLATES,
+  ...BATCH5_KPK,
+  ...BATCH5_KPC,
+  ...BATCH5_KPA,
+  ...BATCH5_KC,
+  ...BATCH5_KP,
+  ...BATCH5_TAX,
+  ...BATCH5_KRO,
+  ...BATCH5_BUSINESS,
+  ...BATCH5_CRIMINAL,
+  ...BATCH5_PUBLIC,
+  ...BATCH5_OFFICIAL
 ].map(withHints);
 
 export const TEMPLATE_CATEGORIES = [...new Set(TEMPLATES.map((t) => t.category))].sort();

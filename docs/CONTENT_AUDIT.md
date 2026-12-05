@@ -82,7 +82,7 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 
 | Element | Po rozbudowie |
 | --- | ---: |
-| Wzory pism | **151** |
+| Wzory pism | **275** |
 | Procedury | **54** |
 | Wzory karne | **43** |
 | Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
@@ -93,10 +93,10 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 | Komentarze: tylko zakres publikacji | **163** |
 | Komentarze: brak źródła eksperckiego | **9 491** |
 | Komentarze: brak jakiegokolwiek (open + ekspert) | **29** (open) |
-| Testy | 150/150 |
+| Testy | 157/157 |
 | E2E | 57/57, axe 0 |
 
-To wciąż **nie** 200 na akt. 151 wzorów to ok. 3,1% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 275 wzorów to ok. 5,7% celu 4 800 dokumentów (24 akty × 200). Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
 ## 7. Sesja 3 — partie treści (2026-12-05)
 
@@ -153,3 +153,26 @@ To nadal **nie** 200 na akt: najwyższy wynik to KPK 32/200.
 - **ekspercka:** 31 artykułów z konkretnym wskazaniem źródła (12 eksperckich, 8 urzędowych, 11 orzecznictwa), 163 wyłącznie ze wskazaniem zakresu, 9 491 bez źródła.
 
 Nie wygenerowano ani jednego komentarza na żywo. Otwarty komentarz jest źródłem wtórnym; pełne pokrycie eksperckie wymaga licencji na publikacje i przeglądu prawnika. Szczegóły: `docs/COMMENTARIES.md` i `docs/OPEN_COMMENTARY.md`.
+
+## 10. Sesja 7 — partia 5 wzorów (2026-12-05)
+
+Dodano **124 wzory** w 11 plikach `src/data/templates/batch5-*.ts`. Stan: **275 wzorów** łącznie (5,7% celu 4 800 dla 24 aktów; 6,9% celu 4 000 dla 20 aktów).
+
+| Obszar | Nowe | Razem |
+| --- | ---: | ---: |
+| Karne | 24 | 65 |
+| Cywilne | 28 | 47 |
+| Administracja | 12 | 44 |
+| Praca | 12 | 32 |
+| Podatki | 16 | 28 |
+| Gospodarcze | 12 | 25 |
+| Rodzinne | 12 | 24 |
+| RODO | 0 | 5 |
+| Konsument | 0 | 4 |
+| Najem | 0 | 1 |
+
+**Zasady partii:** każda cytacja sprawdzona względem `public/corpus/acts/*.json`; zero duplikatów ID i tytułów; 6–12 pól, min. 4 checklisty, min. 1 załącznik; brak kwot w złotych; terminy z artykułu albo „sprawdź”; wzory rodzinne wysokiego ryzyka. Cztery wzory cywilne są oparte na formularzach oficjalnych BIP Sądu Okręgowego w Warszawie i linkują do źródła, ale treść jest redakcyjna.
+
+**Bramki:** Vitest **157/157**, E2E **57/57**, build PASS, axe 0, unslop 0. Graf po dodaniu `podstawa_wzoru` ma **2 228 węzłów i 5 883 krawędzi**. `data-templates` rozdzielono na `data-templates` (422,73 kB) i `data-templates-batch5` (324,84 kB), żeby nie przekraczać progu 500 kB.
+
+**Luka:** 0 z 275 wzorów ma przegląd prawnika. To nadal demo, nie produkt gotowy do publikacji.

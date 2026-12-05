@@ -9,26 +9,26 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 24 |
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 9 685 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
-| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 151 |
+| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 275 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Komentarze otwarte | Apache-2.0, adwokat + AI, bez recenzji | 9 656 / 9 685 |
 | Komentarze eksperckie | konkretne wskazanie / tylko zakres / brak źródła | 31 / 163 / 9 491 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 150/150 |
+| Testy jednostkowe/integralności | Vitest | 157/157 |
 | Testy E2E | Playwright/Chromium, domyślnie i `--workers=1` | 57/57 |
 | Axe WCAG 2.2 AA | strony objęte E2E, w tym `/komentarze` i akt | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte | 48/48 w `docs/SKILL_AUDIT.json` |
 
-**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, panel „Komentarz i źródła” z jawnym pokryciem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 151 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
+**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, panel „Komentarz i źródła” z jawnym pokryciem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 275 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
 
 ## 2. Czego NIE dostarczono (jawnie)
 
 - **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
 - **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
-- **50 wzorów (w tym 20 oficjalnych)** — jest 151 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
-- **200 wniosków na każdy akt** — 24 × 200 = 4 800; jest 151 wzorów łącznie. To świadoma luka, nie deklaracja.
+- **50 wzorów (w tym 20 oficjalnych)** — jest 275 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
+- **200 wniosków na każdy akt** — 24 × 200 = 4 800; jest 275 wzorów łącznie. To świadoma luka, nie deklaracja.
 - **80 procedur** — jest 54.
 - **50 skilli** — zastosowano 48; 2 nie zaliczono, bo nie zostały użyte.
 - **Pełny rejestr wszystkich aktów „Kodeks”** — 24 akty; dodano Kodeks karny skarbowy, Kodeks morski i Kodeks wyborczy oraz Prawo lotnicze. Brak m.in. Kodeksu postępowania wojskowego i Kodeksu handlowego (akty uchylone).
@@ -60,9 +60,9 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na stronach objętych E2E, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
-| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 151 redakcyjnych, 0 oficjalnych |
-| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 151 łącznie |
-| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 151 wzorów; DOCX nie otwierany w Wordzie |
+| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 275 redakcyjnych, 0 oficjalnych |
+| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 275 łącznie |
+| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 275 wzorów; DOCX nie otwierany w Wordzie |
 | 50 skilli | **NIESPEŁNIONE** — 8 |
 | Unslop 0 | **SPEŁNIONE** |
 | Council 2x | **SPEŁNIONE** |
@@ -171,7 +171,7 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 **Nawigacja na 360 px — wdrożona po zgodzie właściciela.** Wcześniej 9 linków zawijało się w 3 wiersze (ok. 1/3 wysokości ekranu przy 360×780). Teraz poniżej 600 px: 4 linki najczęstszych zadań (Szukaj, Procedury, Katalog pism, Terminy) w jednym wierszu (44 px) i menu „Więcej” (`<details>`) z pozostałymi pięcioma. Menu zamyka się po przejściu na stronę i klawiszem Escape (fokus wraca na „Więcej”); aktywna strona z menu podkreśla „Więcej”, a czytnik ekranu słyszy jej nazwę. Od 600 px nawigacja bez zmian (test E2E sprawdza 9 linków w dotychczasowej kolejności przy 1440 px). Nazwy i kolejność linków bez zmian. Testy: `e2e/nav-mobile.spec.ts` (6, w tym axe przy otwartym menu).
 
 **Luki sesji 4:**
-- Żaden wzór nie przeszedł przeglądu prawnika (0/151). Etykieta to uczciwa informacja, nie mitygacja.
+- Żaden wzór nie przeszedł przeglądu prawnika (0/275). Etykieta to uczciwa informacja, nie mitygacja.
 - Czynny żal pominięty: Kodeksu karnego skarbowego nie ma w korpusie.
 - ~~W korpusie brakuje art. 5–40 KRO~~ — naprawione w parserze `fetch-corpus.mjs`; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Wzory majątkowe mogą cytować pełny zakres.
 - Raport ISAP (`docs/ISAP_DIFF.md`): 0 nowszych tekstów jednolitych, ale 17 aktów ma nowelizacje datowane po dacie stanu tekstu w korpusie, m.in. KSH (5) i Ordynacja podatkowa (10) — oba używane w partii 4. Przed produkcją trzeba sprawdzić, czy cytowane artykuły się nie zmieniły.
@@ -198,7 +198,7 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 
 ## 9. Sesja 5 (2026-12-05) — graf powiązań
 
-**Dostarczono:** `npm run graph -- --force`; **2104 węzły i 5551 krawędzi** (pełne listy nowelizacji, bez limitu 400), każda z cytatem i datą stanu korpusu; [GRAPH.md](GRAPH.md), [GRAPH.json](GRAPH.json), [diagram hierarchii](graph/hierarchy.html), [analiza graphify](graphify/GRAPH_REPORT.md); panel „Powiązane akty” na stronie aktu; 22 testy Vitest grafu i panelu, 4 testy E2E. `public/corpus` i `public/sources.json` bez zmian.
+**Dostarczono:** `npm run graph -- --force`; **2 228 węzłów i 5 883 krawędzi** (pełne listy nowelizacji, bez limitu 400; po dodaniu podstawa_wzoru w partii 5), każda z cytatem i datą stanu korpusu; [GRAPH.md](GRAPH.md), [GRAPH.json](GRAPH.json), [diagram hierarchii](graph/hierarchy.html), [analiza graphify](graphify/GRAPH_REPORT.md); panel „Powiązane akty” na stronie aktu; 22 testy Vitest grafu i panelu, 4 testy E2E. `public/corpus` i `public/sources.json` bez zmian.
 
 **Luki:**
 
@@ -226,4 +226,4 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 - cytaty eksperckie pochodzą z opisów źródeł, nie z pełnych tez; nie zastępują lektury publikacji;
 - firecrawl nie był dostępny (brak klucza i MCP), więc nie pobrano nowych źródeł płatnych.
 
-**Bramki:** Vitest 150/150; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
+**Bramki:** Vitest 157/157; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).

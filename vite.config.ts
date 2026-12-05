@@ -9,6 +9,8 @@ function chunkFor(id: string): string | undefined {
   const p = id.split('\\').join('/');
   if (p.includes('/node_modules/docx/')) return 'vendor-docx';
   if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(p)) return 'vendor-react';
+  if (p.includes('/src/data/template-helpers')) return 'data-template-helpers';
+  if (p.includes('/src/data/templates/batch5-')) return 'data-templates-batch5';
   if (p.includes('/src/data/templates')) return 'data-templates';
   if (p.includes('/src/data/guides')) return 'data-guides';
   return undefined;

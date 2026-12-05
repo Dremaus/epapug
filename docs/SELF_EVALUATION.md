@@ -6,8 +6,8 @@ Data: 2026-12-05. Ocena względem dostarczonego zakresu, nie pełnej specyfikacj
 
 | Oś | Ocena | Dowód | Luka |
 | --- | ---: | --- | --- |
-| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 150/150 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych; komentarze mapowane wyłącznie z rejestru źródeł i otwartego repozytorium Apache-2.0 | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
-| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, panel komentarzy (9 656/9 685 otwartych), 54 procedury, 151 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 151/4800 wzorów przy celu 200/akt, 31/9685 konkretnych komentarzy eksperckich, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
+| **Accuracy** | 4 | 24 akty z API Sejmu, 9685 artykułów, 157/157 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych; komentarze mapowane wyłącznie z rejestru źródeł i otwartego repozytorium Apache-2.0 | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
+| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, panel komentarzy (9 656/9 685 otwartych), 54 procedury, 275 wzorów (65 karnych), terminy, sejf, źródła, E2E, axe | 275/4800 wzorów przy celu 200/akt, 31/9685 konkretnych komentarzy eksperckich, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
 | **Clarity** | 4 | Spójny język, disclaimer blokujący, sekcje odpowiedzi, jawne źródła i daty | Długie strony aktu, brak onboardingu „problem → przepis”, brak słownika potocznego |
 | **Actionability** | 4 | Procedury z organem/terminem, wzory z polami i eksportem, kalkulator, checklisty | Wyszukiwanie wymaga języka ustawy; brak reprezentacji i auto-send (celowo) |
 | **Conciseness** | 4 | Zwięzły UI, brak marketingu, 0 unslop | `search.json` 7,5 MB; dokumentacja długa, ale potrzebna |
@@ -144,4 +144,18 @@ Zlecenie: każdy artykuł z każdego kodeksu ma mieć komentarz z publikacji eks
 ## Co zmienił council
 
 Council potwierdził: nie generować komentarzy, bo to łamie zasadę „brak źródła = brak odpowiedzi”. Rekomendacja: warstwa wskazań + jawna luka + licencja jako osobny projekt. Po radzie właściciel wskazał Open Commentary (Apache-2.0), co pozwoliło pokryć 9 656/9 685 artykułów bez naruszania licencji. Decyzja w `docs/ADR/0006-komentarze.md`.
+
+# Samoocena — sesja 7: partia 5 wzorów (2026-12-05)
+
+Zlecenie: przyspieszyć cel 200 wzorów/akt przez 10 równoległych subagentów.
+
+| Oś | Ocena | Dowód | Luka |
+| --- | ---: | --- | --- |
+| **Accuracy** | 4 | Wszystkie 124 nowe wzory mają cytacje sprawdzone względem korpusu; test `batch5.test.ts` blokuje nieistniejące artykuły i duplikaty. | 0/275 wzorów po przeglądzie prawnika; część terminów to „sprawdź”. |
+| **Completeness** | 3 | 151 → **275 wzorów**; 10 aktów zyskało nowe partię; KPK 44/200, KPC 38/200, KPA 33/200. | Nadal 275/4 800 (5,7%); 0/275 po review; 20 aktów ma <50 wzorów. |
+| **Clarity** | 4 | Każdy wzór ma organ, termin, załączniki, checklistę i ryzyko; katalog pokazuje n/200. | Część wzorów ma ogólne „sprawdź w KPC”, bo partia cytowała tylko akt macierzysty. |
+| **Actionability** | 4 | Nowe pliki `batch5-*` są gotowe do dalszych partii; test partii jest jednym poleceniem. | Brak przeglądu prawnego i brak relacji do procedur dla nowych wzorów. |
+| **Conciseness** | 3 | 124 wzory w 11 plikach; chunk `data-templates` rozdzielony na dwa. | Dokumentacja i liczniki wymagają synchronizacji w wielu plikach. |
+
+**Ogółem: 3,6.** Partia jest realna i sprawdzalna, ale nie zmienia faktu, że 200/akt wymaga setek godzin przeglądu prawnego, nie kolejnych 10 subagentów.
 

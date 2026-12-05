@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GUIDES } from '../data/guides';
 import { TEMPLATES } from '../data/templates';
+import { PROGRAM_TARGET_PER_ACT } from '../data/catalog';
 
 const ACT_LABELS: Record<string, string> = {
   kc: 'Kodeks cywilny',
@@ -122,20 +123,43 @@ export default function CoveragePage() {
       </div>
 
       <section className="card" style={{ marginTop: '1rem' }} aria-labelledby="acts-title">
-        <h2 id="acts-title">Wzory cytujące akt</h2>
-        <p className="small muted">Jedna pozycja może cytować kilka aktów, więc suma jest większa od liczby wzorów.</p>
-        <table className="meta-table">
-          <tbody>
-            {[...acts.entries()].sort((a, b) => b[1] - a[1]).map(([slug, count]) => (
-              <tr key={slug}>
-                <th>{ACT_LABELS[slug] ?? slug}</th>
-                <td>
-                  {count} <span className="mono small">({slug})</span>
-                </td>
+        <h2 id="acts-title">Wzory cytujące akt — cel {PROGRAM_TARGET_PER_ACT}/akt</h2>
+        <p className="small muted">
+          Jedna pozycja może cytować kilka aktów, więc suma jest większa od liczby wzorów. Cel programu to{' '}
+          {PROGRAM_TARGET_PER_ACT} wzorów na akt; nie deklarujemy jego osiągnięcia.
+        </p>
+        <div className="table-wrap">
+          <table className="meta-table">
+            <thead>
+              <tr>
+                <th>Akt</th>
+                <th>Wzory</th>
+                <th>Cel</th>
+                <th>Pokrycie</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {[...acts.entries()].sort((a, b) => b[1] - a[1]).map(([slug, count]) => {
+                const percent = Math.min(100, (count / PROGRAM_TARGET_PER_ACT) * 100);
+                return (
+                  <tr key={slug}>
+                    <th>
+                      {ACT_LABELS[slug] ?? slug} <span className="mono small">({slug})</span>
+                    </th>
+                    <td>{count}</td>
+                    <td>{PROGRAM_TARGET_PER_ACT}</td>
+                    <td>
+                      <div className="coverage-bar" aria-hidden="true">
+                        <span style={{ width: `${percent}%` }} />
+                      </div>
+                      <span className="small muted">{percent.toFixed(1).replace('.', ',')}%</span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div className="card" style={{ marginTop: '1rem' }}>
