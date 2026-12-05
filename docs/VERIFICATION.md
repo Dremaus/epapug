@@ -162,6 +162,30 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 10):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 530/4 800 = 11,0% celu, nie 200/akt.
 
+## Sesja 11 (2026-12-06) — partia 9: +16 wzorów o skargach osadzonych
+
+- **Wzory: 530 → 546**. Nowy `src/data/templates/batch9-kkw-complaints.ts` obejmuje pełny obieg skargi, wniosku i prośby: traktowanie, warunki bytowe, opiekę zdrowotną, termin 7 dni, pozostawienie bez rozpoznania, uzasadnienie decyzji, sposób załatwienia, sędziego penitencjarnego, przedstawiciela, korespondencję z obrońcą, skargę międzynarodową, potwierdzenie złożenia, skargę na komisję penitencjarną, zawiadomienie o przestępstwie, powództwo cywilne i petycję do RPO.
+- **Research:** `docs/PRISON_COMPLAINTS.md` — publiczne dane 2014–2018 (36–41 tys. skarg rocznie, 12–14% osadzonych, ok. 1% zasadnych), wizytacja RPO w ZK Iława (2022), cztery filtry art. 6 § 3 KKW, termin art. 6 § 4 KKW, art. 7, 33–34, 42, 102–103 i 105 KKW oraz rozporządzenie MS z 14.09.2022 r. (Dz.U. 2022 poz. 1960). Rozporządzenie nie jest w korpusie, więc nie występuje w `legalBasis`.
+- **Tests: PASS**. Vitest **24 pliki, 183/183**. Nowy `src/data/batch9.test.ts` (7 testów: liczebność, wyłącznie akty z korpusu, unikalność, jakość pól, brak kwot, oznaczenie ryzyka, temat). Wszystkie cytowane artykuły istnieją w `public/corpus/acts/*.json`.
+- **E2E: PASS**. Playwright/Chromium **57/57**.
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7. Nowy chunk `data-templates-batch9` 38,54 kB. Brak ostrzeżenia o chunku >500 kB.
+- **Graf: PASS**. **2 499 węzłów, 6 627 krawędzi**, 13 nierozstrzygniętych; `docs/GRAPH.json` zregenerowany.
+- **Dokumentacja:** `TEMPLATES.md` 546, `TEMPLATE_COVERAGE.md` 546, `REVIEW_QUEUE.md` 546 (0 przejrzanych, **184 high**). `REPORT.md` zaktualizowany (KKW 41/200, KPK 69/200, KC 54/200, Konstytucja 5/200).
+- **Bramki:** unslop 0; `audit:skills` 48/48. `audit:citations` nadal nie uruchamia się w tym worktree z powodu braku lokalnych PDF-ów w `.tmp`; cytacje weryfikuje test batch9 względem JSON korpusu.
+- **Nie zweryfikowano:** 0/546 po przeglądzie prawnika; dopuszczalności skargi międzynarodowej w konkretnej sprawie; praktyki poszczególnych jednostek co do ewidencji i potwierdzeń; tego, czy rozporządzenie wykonawcze zostanie włączone do korpusu.
+
+**Werdykt (sesja 11):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 546/4 800 = 11,4% celu, nie 200/akt.
+
+## Sesja 12 (2026-12-06) — mapa procedur ETPC
+
+- **Dokument:** `docs/ETPC_PROCEDURES.md` — 30 dróg proceduralnych: skarga indywidualna i międzypaństwowa, Rule 47, formacje 1/3/7/17, dopuszczalność, Rule 39, komunikacja, ugoda, deklaracja jednostronna, wyrok, słuszne zadośćuczynienie, pilot, wykładnia, wznowienie, sprostowanie, skreślenie, wykonanie, art. 46 § 3–5, opinie doradcze art. 47–49 i Protokół 16, pomoc prawna, interwencja trzecia, priorytety, publikacja.
+- **Źródła:** Regulamin Trybunału 15.09.2025, Practical Guide on Admissibility 31.08.2026, Konwencja, Protokół 16, raport roczny 2025, statystyki miesięczne 2026, profil Polski (lipiec 2026), raport MSZ 2025, dokumenty Komitetu Ministrów. Linki w dokumencie.
+- **Dane:** 31 800 aplikacji allocated w 2025 r.; 53 450 pending na 31.12.2025; 33 550 allocated i 59 800 pending na 31.10.2026; Polska 3 650 pending na 30.09.2026; 1 812 spraw polskich rozstrzygniętych w 2025 r., 17 wyroków i 20 naruszeń; 162 orzeczenia polskie pod nadzorem Komitetu Ministrów na koniec 2025 r.
+- **Zakres zmian:** wyłącznie dokumentacja. Bez zmian w kodzie, wzorach, testach i bramkach. Obowiązuje wynik sesji 11: Vitest **183/183**, E2E **57/57**, build PASS, graf 2 499 węzłów / 6 627 krawędzi.
+- **Nie zweryfikowano:** przyszłych zmian Regulaminu po 2026 r.; indywidualnych szans konkretnej skargi; zgodności opisu z praktyką krajową w każdej sprawie. Dokument nie jest poradą prawną.
+
+**Werdykt (sesja 12):** dokumentacja ETPC gotowa do użytku wewnętrznego i jako podstawa przyszłych przewodników. **NOT READY** do traktowania jako porada prawna lub formularz.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

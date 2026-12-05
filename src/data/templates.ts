@@ -38,6 +38,7 @@ import { BATCH7_BUSINESS } from './templates/batch7-business';
 import { BATCH7_CRIMINAL } from './templates/batch7-criminal';
 import { BATCH7_PUBLIC } from './templates/batch7-public';
 import { BATCH8_KK_KKW } from './templates/batch8-kk-kkw';
+import { BATCH9_KKW_COMPLAINTS } from './templates/batch9-kkw-complaints';
 
 function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -183,7 +184,8 @@ export const TEMPLATES: LetterTemplate[] = [
   ...BATCH7_BUSINESS,
   ...BATCH7_CRIMINAL,
   ...BATCH7_PUBLIC,
-  ...BATCH8_KK_KKW
+  ...BATCH8_KK_KKW,
+  ...BATCH9_KKW_COMPLAINTS
 ].map(withHints);
 
 export const TEMPLATE_CATEGORIES = [...new Set(TEMPLATES.map((t) => t.category))].sort();

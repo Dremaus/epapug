@@ -5,7 +5,7 @@ import { normalize } from '../lib/search';
 export const PROGRAM_TARGET_PER_ACT = 200;
 
 /** Identyfikator partii dodanej w tej sesji (pole `addedIn` wzoru). */
-export const RECENT_BATCH = '2026-12-05-s8';
+export const RECENT_BATCH = '2026-12-05-s9';
 
 export type Audience = 'obywatel' | 'przedsiębiorca' | 'oba';
 

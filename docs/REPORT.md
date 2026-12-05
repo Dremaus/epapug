@@ -9,26 +9,26 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 24 |
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 9 685 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
-| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 530 |
+| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 546 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Komentarze otwarte | Apache-2.0, adwokat + AI, bez recenzji | 9 656 / 9 685 |
 | Komentarze eksperckie | konkretne wskazanie / tylko zakres / brak źródła | 31 / 163 / 9 491 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 176/176 |
+| Testy jednostkowe/integralności | Vitest | 183/183 |
 | Testy E2E | Playwright/Chromium, domyślnie i `--workers=1` | 57/57 |
 | Axe WCAG 2.2 AA | strony objęte E2E, w tym `/komentarze` i akt | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte | 48/48 w `docs/SKILL_AUDIT.json` |
 
-**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, panel „Komentarz i źródła” z jawnym pokryciem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 530 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
+**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, panel „Komentarz i źródła” z jawnym pokryciem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 546 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
 
 ## 2. Czego NIE dostarczono (jawnie)
 
 - **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
 - **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
-- **50 wzorów (w tym 20 oficjalnych)** — jest 530 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
-- **200 wniosków na każdy akt** — 24 × 200 = 4 800; jest 530 wzorów łącznie. To świadoma luka, nie deklaracja.
+- **50 wzorów (w tym 20 oficjalnych)** — jest 546 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
+- **200 wniosków na każdy akt** — 24 × 200 = 4 800; jest 546 wzorów łącznie. To świadoma luka, nie deklaracja.
 - **80 procedur** — jest 54.
 - **50 skilli** — zastosowano 48; 2 nie zaliczono, bo nie zostały użyte.
 - **Pełny rejestr wszystkich aktów „Kodeks”** — 24 akty; dodano Kodeks karny skarbowy, Kodeks morski i Kodeks wyborczy oraz Prawo lotnicze. Brak m.in. Kodeksu postępowania wojskowego i Kodeksu handlowego (akty uchylone).
@@ -60,9 +60,9 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0 na stronach objętych E2E, 360/768/1440 sprawdzone w przeglądarce; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
-| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 530 redakcyjnych, 0 oficjalnych |
-| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 530 łącznie |
-| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 530 wzorów; DOCX nie otwierany w Wordzie |
+| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 546 redakcyjnych, 0 oficjalnych |
+| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 546 łącznie |
+| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 546 wzorów; DOCX nie otwierany w Wordzie |
 | 50 skilli | **NIESPEŁNIONE** — 8 |
 | Unslop 0 | **SPEŁNIONE** |
 | Council 2x | **SPEŁNIONE** |
@@ -103,7 +103,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Strony z axe | 7 | 13 |
 | Główny chunk JS | 904 kB | 769 kB (trasy ładowane leniwie) |
 
-Wzory na akt (katalog, stan 2026-12-05, cel programu 200; liczba wzorów cytujących dany akt): KPK 68/200, KPC 62/200, KPA 56/200, KC 53/200, KP 52/200, KRO 45/200, Ordynacja podatkowa 42/200, KKW 28/200, KK 27/200, KSH 27/200, prawo przedsiębiorców 23/200, PPSA 10/200, KKS 10/200, KPKW 9/200, KW 8/200, system ubezpieczeń społecznych 6/200, prawo o ruchu drogowym 6/200, prawa konsumenta 5/200, dostęp do informacji publicznej 4/200, UODO 4/200, Konstytucja 3/200, Kodeks morski 3/200, Kodeks wyborczy 3/200, prawo lotnicze 3/200. Jeden wzór może cytować kilka aktów, więc suma przekracza 530.
+Wzory na akt (katalog, stan 2026-12-06, cel programu 200; liczba wzorów cytujących dany akt): KPK 69/200, KPC 62/200, KPA 56/200, KC 54/200, KP 52/200, KRO 45/200, Ordynacja podatkowa 42/200, KKW 41/200, KK 27/200, KSH 27/200, prawo przedsiębiorców 23/200, PPSA 10/200, KKS 10/200, KPKW 9/200, KW 8/200, system ubezpieczeń społecznych 6/200, prawo o ruchu drogowym 6/200, prawa konsumenta 5/200, Konstytucja 5/200, dostęp do informacji publicznej 4/200, UODO 4/200, Kodeks morski 3/200, Kodeks wyborczy 3/200, prawo lotnicze 3/200. Jeden wzór może cytować kilka aktów, więc suma przekracza 546.
 
 **Luki sesji 3:**
 - Nowe wzory nie mają przeglądu prawnika. Council #4 wymaga go przed produkcją, zwłaszcza dla pism terminowych karnych i rodzinnych.
@@ -171,7 +171,7 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 **Nawigacja na 360 px — wdrożona po zgodzie właściciela.** Wcześniej 9 linków zawijało się w 3 wiersze (ok. 1/3 wysokości ekranu przy 360×780). Teraz poniżej 600 px: 4 linki najczęstszych zadań (Szukaj, Procedury, Katalog pism, Terminy) w jednym wierszu (44 px) i menu „Więcej” (`<details>`) z pozostałymi pięcioma. Menu zamyka się po przejściu na stronę i klawiszem Escape (fokus wraca na „Więcej”); aktywna strona z menu podkreśla „Więcej”, a czytnik ekranu słyszy jej nazwę. Od 600 px nawigacja bez zmian (test E2E sprawdza 9 linków w dotychczasowej kolejności przy 1440 px). Nazwy i kolejność linków bez zmian. Testy: `e2e/nav-mobile.spec.ts` (6, w tym axe przy otwartym menu).
 
 **Luki sesji 4:**
-- Żaden wzór nie przeszedł przeglądu prawnika (0/530). Etykieta to uczciwa informacja, nie mitygacja.
+- Żaden wzór nie przeszedł przeglądu prawnika (0/546). Etykieta to uczciwa informacja, nie mitygacja.
 - Czynny żal pominięty: Kodeksu karnego skarbowego nie ma w korpusie.
 - ~~W korpusie brakuje art. 5–40 KRO~~ — naprawione w parserze `fetch-corpus.mjs`; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Wzory majątkowe mogą cytować pełny zakres.
 - Raport ISAP (`docs/ISAP_DIFF.md`): 0 nowszych tekstów jednolitych, ale 17 aktów ma nowelizacje datowane po dacie stanu tekstu w korpusie, m.in. KSH (5) i Ordynacja podatkowa (10) — oba używane w partii 4. Przed produkcją trzeba sprawdzić, czy cytowane artykuły się nie zmieniły.
@@ -226,7 +226,7 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 - cytaty eksperckie pochodzą z opisów źródeł, nie z pełnych tez; nie zastępują lektury publikacji;
 - firecrawl nie był dostępny (brak klucza i MCP), więc nie pobrano nowych źródeł płatnych.
 
-**Bramki:** Vitest 176/176; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
+**Bramki:** Vitest 183/183; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
 
 ## 13. Kanał ZK/AS — scalony z master
 
@@ -236,4 +236,20 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 
 **Bramki ZK:** `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS, DPIA po stronie administratora i przeglądu prawnego.
 
-**Scalenie:** `master` zawiera 530 wzorów i kanał ZK/AS. Wcześniejsze commity ZK były na `zk-telephony`; merge przeniósł je do `master` bez utraty partii 5–7.
+**Scalenie:** `master` zawiera 546 wzorów i kanał ZK/AS. Wcześniejsze commity ZK były na `zk-telephony`; merge przeniósł je do `master` bez utraty partii 5–7.
+
+## 14. Warstwa skarg osadzonych — partia 9
+
+**Dostarczono:** 16 wzorów opisujących pełny obieg skargi, wniosku i prośby: od skargi na traktowanie, warunki bytowe i opiekę zdrowotną, przez termin 7 dni, pozostawienie bez rozpoznania, uzasadnienie decyzji i sposób załatwienia, po sędziego penitencjarnego, przedstawiciela, korespondencję z obrońcą, skargę międzynarodową, potwierdzenie złożenia pisma, skargę na komisję penitencjarną, zawiadomienie o przestępstwie, powództwo cywilne i petycję do RPO.
+
+**Research:** `docs/PRISON_COMPLAINTS.md` zbiera publiczne dane o skali (36–41 tys. skarg rocznie w latach 2014–2018, 12–14% osadzonych, ok. 1% skarg zasadnych), cztery filtry z art. 6 § 3 KKW, termin 7 dni z art. 6 § 4 KKW oraz praktykę RPO i TK. Wzory cytują wyłącznie akty z korpusu; rozporządzenie wykonawcze z 14.09.2022 r. (Dz.U. 2022 poz. 1960) jest przywołane jako wskazówka, nie jako podstawa w `legalBasis`.
+
+**Bramki:** Vitest **183/183**, w tym `src/data/batch9.test.ts` (7 testów: liczebność, cytacje w korpusie, unikalność, jakość pól, brak kwot, ryzyko, temat). E2E i build bez zmian. Kolejka przeglądu: **546 wzorów, 0 przejrzanych, 184 high**.
+
+## 15. ETPC — mapa wszystkich procedur
+
+**Dostarczono:** `docs/ETPC_PROCEDURES.md` — analiza 30 dróg proceduralnych przed Europejskim Trybunałem Praw Człowieka i wokół jego orzeczeń: skarga indywidualna i międzypaństwowa, filtr Rule 47, formacje (1 / 3 / 7 / 17 sędziów), dopuszczalność, środek tymczasowy Rule 39, komunikacja, ugoda, deklaracja jednostronna, wyrok, słuszne zadośćuczynienie, wyrok pilotażowy, wykładnia, wznowienie, sprostowanie, skreślenie i przywrócenie, nadzór Komitetu Ministrów, art. 46 § 3–5, opinie doradcze art. 47–49 i Protokół 16, pomoc prawna, interwencja trzecia, priorytety, publikacja.
+
+**Dane:** statystyki 2025/2026 (31 800 skarg allocated w 2025 r., 53 450 pending na koniec 2025 r.; 33 550 allocated i 59 800 pending na 31.10.2026), Polska 3 650 pending na 30.09.2026, 1 812 spraw rozstrzygniętych w 2025 r. i 162 orzeczenia pod nadzorem Komitetu Ministrów. Źródła: Regulamin 15.09.2025, Practical Guide 31.08.2026, raport roczny 2025, profil Polski 2026, dokumenty Komitetu Ministrów.
+
+**Zasada:** to dokument analityczny, nie formularz i nie porada prawna. Konwencja i Regulamin nie są w korpusie aktów, więc nie dodano wzorów ETPC do katalogu; istniejący `karne9-kkw-skarga-miedzynarodowa` opisuje krajową drogę z art. 103 KKW, a nie samą skargę do Trybunału.

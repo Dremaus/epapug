@@ -1,12 +1,12 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-05. Liczba wzorów: **546**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 
 | Kategoria | Liczba |
 | --- | ---: |
-| Karne | 134 |
+| Karne | 150 |
 | Cywilne | 95 |
 | Administracja | 80 |
 | Podatki | 57 |
@@ -251,12 +251,25 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z pli
 | `karne-oskarzyciel-posilkowy` | Karne | Oświadczenie o działaniu w charakterze oskarżyciela posiłkowego |  | 0 | elevated |  |  |
 | `odmowa-przyjecia-mandatu` | Karne | Oświadczenie o odmowie przyjęcia mandatu karnego | KPKW art. 99; KPKW art. 98 | 5 | high | 1.0 | current |
 | `oswiadczenie-o-ustanowieniu-obroncy` | Karne | Oświadczenie o ustanowieniu obrońcy | KPK art. 83; KPK art. 82 | 4 | elevated | 1.0 | current |
+| `karne9-kkw-przedstawiciel` | Karne | Oświadczenie o ustanowieniu przedstawiciela (osoby godnej zaufania) |  | 0 | standard |  |  |
+| `karne9-kon-petycja-rpo` | Karne | Petycja do Rzecznika Praw Obywatelskich o zbadanie sprawy osadzonego |  | 0 | elevated |  |  |
+| `karne9-kc-zadoscuczynienie-warunki` | Karne | Pozew o zadośćuczynienie za niezgodne z prawem warunki odbywania kary |  | 0 | high |  |  |
 | `karne5-kpk-prosba-o-ulaskawienie` | Karne | Prośba o ułaskawienie |  | 0 | elevated |  |  |
+| `karne9-kkw-skarga-miedzynarodowa` | Karne | Skarga do organu międzynarodowego ochrony praw człowieka |  | 0 | high |  |  |
 | `karne7-kpk-skarga-sn-539a` | Karne | Skarga do Sądu Najwyższego na wyrok sądu odwoławczego uchylający wyrok |  | 0 | high |  |  |
 | `pub5-kkw-skarga-dyrektor-zk` | Karne | Skarga na decyzję dyrektora zakładu karnego |  | 0 | high |  |  |
+| `karne9-kkw-skarga-komisja` | Karne | Skarga na decyzję komisji penitencjarnej |  | 0 | high |  |  |
+| `karne9-kkw-korespondencja-obronca` | Karne | Skarga na kontrolę lub zatrzymanie korespondencji z obrońcą |  | 0 | high |  |  |
+| `karne9-kkw-skarga-traktowanie` | Karne | Skarga na nieludzkie lub poniżające traktowanie w zakładzie karnym |  | 0 | high |  |  |
 | `karne8-kkw-skarga-odmowa-telefonu` | Karne | Skarga na odmowę dostępu do telefonu |  | 0 | high |  |  |
+| `karne9-kkw-skarga-opieka-zdrowotna` | Karne | Skarga na odmowę lub opóźnienie świadczenia zdrowotnego |  | 0 | high |  |  |
+| `karne9-kkw-skarga-bez-rozpoznania` | Karne | Skarga na pozostawienie wniosku, skargi lub prośby bez rozpoznania |  | 0 | high |  |  |
+| `karne9-kkw-skarga-na-zalatwienie` | Karne | Skarga na sposób załatwienia wcześniejszej skargi lub prośby |  | 0 | elevated |  |  |
+| `karne9-kkw-skarga-warunki-bytowe` | Karne | Skarga na warunki bytowe w celi mieszkalnej |  | 0 | elevated |  |  |
+| `karne9-kkw-skarga-po-terminie` | Karne | Skarga po terminie 7 dni z wyjaśnieniem przyczyn opóźnienia |  | 0 | elevated |  |  |
 | `pub7-kpkw-sprzeciw-referendarz` | Karne | Sprzeciw od postanowienia lub zarządzenia referendarza sądowego w sprawie o wykroczenie |  | 0 | high |  |  |
 | `sprzeciw-od-wyroku-nakazowego` | Karne | Sprzeciw od wyroku nakazowego | KPK art. 506; KPKW art. 94 | 4 | high | 1.0 | current |
+| `karne9-kkw-sedzia-penitencjarny` | Karne | Wniosek do sędziego penitencjarnego o zbadanie sprawy |  | 0 | elevated |  |  |
 | `karne-wniosek-dowodowy` | Karne | Wniosek dowodowy w sprawie karnej |  | 0 | elevated |  |  |
 | `karne8-kkw-rozmowa-dodatkowa` | Karne | Wniosek o dodatkową rozmowę telefoniczną w zakładzie karnym |  | 0 | elevated |  |  |
 | `karne8-kkw-widzenie-dodatkowe` | Karne | Wniosek o dodatkowe lub dłuższe widzenie |  | 0 | elevated |  |  |
@@ -286,10 +299,12 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z pli
 | `karne8-kk-srodek-zabezpieczajacy` | Karne | Wniosek o orzeczenie środka zabezpieczającego |  | 0 | high |  |  |
 | `karne8-kk-swiadczenie-pieniezne` | Karne | Wniosek o orzeczenie świadczenia pieniężnego |  | 0 | elevated |  |  |
 | `karne8-kk-zakaz-pojazdow` | Karne | Wniosek o orzeczenie zakazu prowadzenia pojazdów |  | 0 | elevated |  |  |
+| `karne9-kkw-wniosek-o-uzasadnienie` | Karne | Wniosek o pisemne uzasadnienie decyzji i pouczenie o zaskarżeniu |  | 0 | elevated |  |  |
 | `karne8-kk-podanie-wyroku` | Karne | Wniosek o podanie wyroku do publicznej wiadomości |  | 0 | elevated |  |  |
 | `karne5-kpk-podjecie-warunkowo-umorzonego` | Karne | Wniosek o podjęcie postępowania warunkowo umorzonego |  | 0 | elevated |  |  |
 | `karne5-kw-pouczenie` | Karne | Wniosek o poprzestanie na pouczeniu |  | 0 | high |  |  |
 | `karne8-kkw-posilek-dietetyczny` | Karne | Wniosek o posiłek zgodny z dietą lub wymogami religijnymi |  | 0 | standard |  |  |
+| `karne9-kkw-potwierdzenie-zlozenia` | Karne | Wniosek o potwierdzenie przyjęcia pisma i wpisanie do ewidencji |  | 0 | standard |  |  |
 | `karne-wniosek-opinia-bieglego` | Karne | Wniosek o powołanie biegłego |  | 0 | elevated |  |  |
 | `pub7-kkw-przeniesienie-zaklad` | Karne | Wniosek o przeniesienie do zakładu karnego typu półotwartego lub otwartego |  | 0 | high |  |  |
 | `karne7-kkw-przeniesienie-zk` | Karne | Wniosek o przeniesienie do zakładu karnego ze względu na ważne względy rodzinne |  | 0 | elevated |  |  |
@@ -368,6 +383,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z pli
 | `karne7-kpk-zabezpieczenie-majatkowe` | Karne | Wniosek pokrzywdzonego o zabezpieczenie majątkowe w postępowaniu karnym |  | 0 | high |  |  |
 | `karne7-kpk-wzajemny-akt-oskarzenia` | Karne | Wzajemny akt oskarżenia w sprawie z oskarżenia prywatnego |  | 0 | elevated |  |  |
 | `zawiadomienie-o-przestepstwie` | Karne | Zawiadomienie o podejrzeniu popełnienia przestępstwa | KPK art. 304; KPK art. 305; KPK art. 49 | 5 | elevated | 1.0 | current |
+| `karne9-kpk-zawiadomienie-przestepstwo` | Karne | Zawiadomienie o przestępstwie popełnionym przez funkcjonariusza |  | 0 | high |  |  |
 | `pub6-kpkw-zazalenie-wniosek-ukaranie` | Karne | Zażalenie na niewniesienie wniosku o ukaranie |  | 0 | high |  |  |
 | `zazalenie-odmowa-wszczecia` | Karne | Zażalenie na odmowę wszczęcia śledztwa | KPK art. 306; KPK art. 460 | 5 | high | 1.0 | current |
 | `karne7-kpk-zazalenie-zabezpieczenie` | Karne | Zażalenie na postanowienie o zabezpieczeniu majątkowym |  | 0 | high |  |  |
@@ -562,7 +578,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **530**. Rejestr jest generowany z pli
 
 ## Luki
 
-- Cel "200 na każdy akt" nie jest osiągnięty. 530 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
+- Cel "200 na każdy akt" nie jest osiągnięty. 546 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.
