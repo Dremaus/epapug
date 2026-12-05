@@ -82,13 +82,13 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 
 | Element | Po rozbudowie |
 | --- | ---: |
-| Wzory pism | **90** |
-| Procedury | **24** |
-| Wzory karne | **12** |
-| Procedury karne | **8** (w tym poprawiona procedura mandatowa) |
-| Kategorie wzorów | 8 |
+| Wzory pism | **137** |
+| Procedury | **41** |
+| Wzory karne | **43** |
+| Procedury karne | **14** (w tym poprawiona procedura mandatowa) |
+| Kategorie wzorów | 10 |
 | Wyszukiwanie treści | przepisy + procedury + wzory |
-| Testy | 46/46 |
+| Testy | 71/71 |
 | E2E | 17/17, axe 0 |
 
-To wciąż **nie** 200 na akt. 90 wzorów to ok. 2,25% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 137 wzorów to ok. 3,4% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.

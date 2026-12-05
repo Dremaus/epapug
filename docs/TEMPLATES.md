@@ -1,17 +1,19 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-05. Liczba wzorów: **137**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 
 | Kategoria | Liczba |
 | --- | ---: |
+| Karne | 43 |
 | Administracja | 30 |
 | Praca | 21 |
-| Karne | 12 |
+| Cywilne | 10 |
 | Podatki | 8 |
 | Gospodarcze | 7 |
 | Konsument | 6 |
+| Rodzinne | 6 |
 | RODO | 5 |
 | Najem | 1 |
 
@@ -49,6 +51,16 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plik
 | `adm-wniosek-o-zwrot-wpisu` | Administracja | Wniosek o zwrot wpisu sądowego | PPSA art. 230; PPSA art. 232 | 11 | standard | 1.0 | current |
 | `zazalenie-postanowienie` | Administracja | Zażalenie na postanowienie | KPA art. 141; KPA art. 142 | 10 | elevated | 1.0 | current |
 | `adm-zazalenie-na-postanowienie` | Administracja | Zażalenie na postanowienie | KPA art. 141; KPA art. 142; KPA art. 143; KPA art. 144 | 12 | elevated | 1.0 | current |
+| `cyw-odrzucenie-spadku` | Cywilne | Oświadczenie o odrzuceniu spadku — wniosek o odebranie |  | 0 | high |  |  |
+| `cyw-pozew-o-zaplate` | Cywilne | Pozew o zapłatę |  | 0 | high |  |  |
+| `cyw-pozew-zachowek` | Cywilne | Pozew o zapłatę zachowku |  | 0 | high |  |  |
+| `cyw-wezwanie-do-zaplaty` | Cywilne | Przedsądowe wezwanie do zapłaty |  | 0 | elevated |  |  |
+| `cyw-sprzeciw-nakaz-zaplaty` | Cywilne | Sprzeciw od nakazu zapłaty (postępowanie upominawcze) |  | 0 | high |  |  |
+| `cyw-dzial-spadku` | Cywilne | Wniosek o dział spadku |  | 0 | high |  |  |
+| `cyw-stwierdzenie-nabycia-spadku` | Cywilne | Wniosek o stwierdzenie nabycia spadku |  | 0 | elevated |  |  |
+| `cyw-zabezpieczenie-roszczenia` | Cywilne | Wniosek o udzielenie zabezpieczenia roszczenia |  | 0 | high |  |  |
+| `cyw-pelnomocnik-z-urzedu` | Cywilne | Wniosek o ustanowienie adwokata lub radcy prawnego z urzędu (sprawa cywilna) |  | 0 | elevated |  |  |
+| `cyw-zarzuty-nakaz-nakazowy` | Cywilne | Zarzuty od nakazu zapłaty (postępowanie nakazowe) |  | 0 | high |  |  |
 | `biz-spolka-zoo-rejestracja` | Gospodarcze | Rejestracja spółki z o.o. — lista dokumentów i pismo przewodnie | KSH art. 157; KSH art. 163; KSH art. 164; KSH art. 166; KSH art. 167 | 12 | high | 1.0 | current |
 | `biz-interpretacja-pp` | Gospodarcze | Wniosek o interpretację indywidualną prawa przedsiębiorców | Prawo przedsiębiorców art. 34; Prawo przedsiębiorców art. 35 | 11 | elevated | 1.0 | current |
 | `biz-koncesja-wniosek` | Gospodarcze | Wniosek o udzielenie koncesji lub zezwolenia | Prawo przedsiębiorców art. 32; Prawo przedsiębiorców art. 37; Prawo przedsiębiorców art. 41 | 12 | high | 1.0 | current |
@@ -56,16 +68,47 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plik
 | `biz-rejestr-dzialalnosci-regulowanej` | Gospodarcze | Wniosek o wpis do rejestru działalności regulowanej | Prawo przedsiębiorców art. 43; Prawo przedsiębiorców art. 44 | 11 | elevated | 1.0 | current |
 | `biz-przeksztalcenie-wniosek` | Gospodarcze | Zgłoszenie przekształcenia spółki — pismo przewodnie | KSH art. 551; KSH art. 552; KSH art. 556; KSH art. 557 | 12 | high | 1.0 | current |
 | `biz-krs-zmiana` | Gospodarcze | Zgłoszenie zmiany danych do KRS | KSH art. 168; KSH art. 255; KSH art. 256 | 11 | high | 1.0 | current |
+| `karne-apelacja` | Karne | Apelacja od wyroku sądu pierwszej instancji (szkielet) |  | 0 | high |  |  |
+| `karne-apelacja-wykroczenia` | Karne | Apelacja od wyroku w sprawie o wykroczenie (szkielet) |  | 0 | high |  |  |
+| `karne-oskarzyciel-posilkowy` | Karne | Oświadczenie o działaniu w charakterze oskarżyciela posiłkowego |  | 0 | elevated |  |  |
 | `odmowa-przyjecia-mandatu` | Karne | Oświadczenie o odmowie przyjęcia mandatu karnego | KPKW art. 99; KPKW art. 98 | 5 | high | 1.0 | current |
 | `oswiadczenie-o-ustanowieniu-obroncy` | Karne | Oświadczenie o ustanowieniu obrońcy | KPK art. 83; KPK art. 82 | 4 | elevated | 1.0 | current |
 | `sprzeciw-od-wyroku-nakazowego` | Karne | Sprzeciw od wyroku nakazowego | KPK art. 506; KPKW art. 94 | 4 | high | 1.0 | current |
+| `karne-wniosek-dowodowy` | Karne | Wniosek dowodowy w sprawie karnej |  | 0 | elevated |  |  |
+| `karne-wniosek-czynnosci-sledztwa` | Karne | Wniosek o dokonanie czynności w postępowaniu przygotowawczym |  | 0 | elevated |  |  |
 | `wniosek-o-dostep-do-akt-karnych` | Karne | Wniosek o dostęp do akt sprawy karnej | KPK art. 156 | 5 | elevated | 1.0 | current |
+| `karne-wniosek-konfrontacja-okazanie` | Karne | Wniosek o konfrontację lub okazanie |  | 0 | elevated |  |  |
+| `karne-dozor-elektroniczny` | Karne | Wniosek o odbycie kary w systemie dozoru elektronicznego |  | 0 | high |  |  |
+| `karne-odroczenie-kary` | Karne | Wniosek o odroczenie wykonania kary pozbawienia wolności |  | 0 | high |  |  |
+| `karne-wniosek-opinia-bieglego` | Karne | Wniosek o powołanie biegłego |  | 0 | elevated |  |  |
+| `karne-wniosek-przesluchanie-swiadka` | Karne | Wniosek o przesłuchanie świadka |  | 0 | elevated |  |  |
+| `karne-poreczenie-majatkowe` | Karne | Wniosek o przyjęcie poręczenia majątkowego |  | 0 | high |  |  |
 | `przywrocenie-terminu-karnego` | Karne | Wniosek o przywrócenie terminu w sprawie karnej | KPK art. 126 | 5 | high | 1.0 | current |
+| `karne-raty-grzywny` | Karne | Wniosek o rozłożenie grzywny na raty |  | 0 | elevated |  |  |
+| `karne-wniosek-387` | Karne | Wniosek o skazanie bez przeprowadzenia postępowania dowodowego na rozprawie |  | 0 | high |  |  |
 | `wniosek-o-odpis-wyroku` | Karne | Wniosek o sporządzenie i doręczenie uzasadnienia wyroku | KPK art. 422 | 4 | high | 1.0 | current |
+| `karne-sprostowanie-protokolu` | Karne | Wniosek o sprostowanie protokołu rozprawy lub posiedzenia |  | 0 | elevated |  |  |
+| `karne-uchylenie-zmiana-srodka` | Karne | Wniosek o uchylenie lub zmianę środka zapobiegawczego |  | 0 | high |  |  |
+| `karne-uchylenie-mandatu` | Karne | Wniosek o uchylenie prawomocnego mandatu karnego |  | 0 | high |  |  |
+| `karne-przerwa-w-karze` | Karne | Wniosek o udzielenie przerwy w wykonaniu kary |  | 0 | high |  |  |
+| `karne-wniosek-umorzenie` | Karne | Wniosek o umorzenie postępowania karnego |  | 0 | high |  |  |
+| `karne-umorzenie-przedawnienie-wykroczenia` | Karne | Wniosek o umorzenie postępowania w sprawie o wykroczenie z powodu przedawnienia |  | 0 | elevated |  |  |
+| `karne-warunkowe-zwolnienie` | Karne | Wniosek o warunkowe przedterminowe zwolnienie |  | 0 | high |  |  |
+| `karne-wylaczenie-prokuratora` | Karne | Wniosek o wyłączenie prokuratora lub prowadzącego postępowanie |  | 0 | high |  |  |
+| `karne-wylaczenie-sedziego` | Karne | Wniosek o wyłączenie sędziego |  | 0 | high |  |  |
 | `wniosek-o-obronce-z-urzedu` | Karne | Wniosek o wyznaczenie obrońcy z urzędu | KPK art. 78; KPK art. 81; KPK art. 81a | 4 | high | 1.0 | current |
+| `karne-zatarcie-skazania` | Karne | Wniosek o zatarcie skazania po 5 latach |  | 0 | elevated |  |  |
+| `karne-widzenie-areszt` | Karne | Wniosek o zgodę na widzenie z tymczasowo aresztowanym |  | 0 | elevated |  |  |
 | `zwolnienie-z-kosztow-karnych` | Karne | Wniosek o zwolnienie od kosztów sądowych | KPK art. 623 | 4 | elevated | 1.0 | current |
+| `karne-zwrot-rzeczy` | Karne | Wniosek o zwrot zatrzymanych rzeczy |  | 0 | elevated |  |  |
+| `karne-wniosek-338a` | Karne | Wniosek oskarżonego o wydanie wyroku skazującego bez postępowania dowodowego |  | 0 | high |  |  |
+| `karne-naprawienie-szkody` | Karne | Wniosek pokrzywdzonego o naprawienie szkody lub zadośćuczynienie |  | 0 | elevated |  |  |
+| `karne-pelnomocnik-z-urzedu` | Karne | Wniosek pokrzywdzonego o wyznaczenie pełnomocnika z urzędu |  | 0 | elevated |  |  |
 | `zawiadomienie-o-przestepstwie` | Karne | Zawiadomienie o podejrzeniu popełnienia przestępstwa | KPK art. 304; KPK art. 305; KPK art. 49 | 5 | elevated | 1.0 | current |
 | `zazalenie-odmowa-wszczecia` | Karne | Zażalenie na odmowę wszczęcia śledztwa | KPK art. 306; KPK art. 460 | 5 | high | 1.0 | current |
+| `karne-zazalenie-srodek-zapobiegawczy` | Karne | Zażalenie na postanowienie w przedmiocie środka zapobiegawczego |  | 0 | high |  |  |
+| `karne-zazalenie-postanowienie` | Karne | Zażalenie na postanowienie w sprawie karnej |  | 0 | high |  |  |
+| `karne-zazalenie-przeszukanie` | Karne | Zażalenie na przeszukanie lub zatrzymanie rzeczy |  | 0 | high |  |  |
 | `zazalenie-umorzenie` | Karne | Zażalenie na umorzenie postępowania | KPK art. 306; KPK art. 460 | 5 | high | 1.0 | current |
 | `zazalenie-na-zatrzymanie` | Karne | Zażalenie na zatrzymanie | KPK art. 246 | 4 | high | 1.0 | current |
 | `odstapienie-umowy` | Konsument | Odstąpienie od umowy zawartej na odległość | Ustawa o prawach konsumenta art. 27; Ustawa o prawach konsumenta art. 28; Ustawa o prawach konsumenta art. 38 | 8 | elevated | 1.0 | current |
@@ -109,6 +152,12 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plik
 | `rodo-usuniecie-17` | RODO | RODO — wniosek o usunięcie danych | RODO art. 17; RODO art. 12 | 9 | elevated | 1.0 | current |
 | `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | RODO art. 77; Ustawa o ochronie danych osobowych art. 60 | 10 | high | 1.0 | current |
 | `wniosek-rodo` | RODO | Wniosek o dostęp do danych osobowych | RODO art. 15; RODO art. 12 | 7 | standard | 1.0 | current |
+| `rod-pozew-alimenty` | Rodzinne | Pozew o alimenty na dziecko |  | 0 | high |  |  |
+| `rod-pozew-rozwod` | Rodzinne | Pozew o rozwód (szkielet) |  | 0 | high |  |  |
+| `rod-zmiana-alimentow` | Rodzinne | Pozew o zmianę wysokości alimentów (podwyższenie lub obniżenie) |  | 0 | high |  |  |
+| `rod-istotne-sprawy-dziecka` | Rodzinne | Wniosek o rozstrzygnięcie istotnej sprawy dziecka |  | 0 | high |  |  |
+| `rod-kontakty-z-dzieckiem` | Rodzinne | Wniosek o ustalenie kontaktów z dzieckiem |  | 0 | high |  |  |
+| `rod-zabezpieczenie-alimentow` | Rodzinne | Wniosek o zabezpieczenie alimentów na czas trwania sprawy |  | 0 | high |  |  |
 
 ## Zasady
 
@@ -120,7 +169,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plik
 
 ## Luki
 
-- Cel „200 na każdy akt” nie jest osiągnięty. 90 wzorów łącznie to nie 4 000.
+- Cel „200 na każdy akt” nie jest osiągnięty. 137 wzorów łącznie to nie 4 000.
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.

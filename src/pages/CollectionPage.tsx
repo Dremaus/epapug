@@ -21,7 +21,7 @@ export default function CollectionPage({ collectionId }: { collectionId?: string
   }, []);
 
   const guides = useMemo(
-    () => (collection?.guideDomain ? GUIDES.filter((g) => g.domain === collection.guideDomain) : []),
+    () => (collection ? GUIDES.filter((g) => collection.guideDomains.includes(g.domain)) : []),
     [collection]
   );
   const templates = useMemo(

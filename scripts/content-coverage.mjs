@@ -15,7 +15,7 @@ function readAll(base, dir) {
   const sub = path.join(DATA, dir);
   if (existsSync(sub)) {
     for (const f of readdirSync(sub)) {
-      if (f.endsWith('.ts')) files.push(path.join(sub, f));
+      if (f.endsWith('.ts') && !f.endsWith('helpers.ts')) files.push(path.join(sub, f));
     }
   }
   return files.filter((f) => existsSync(f)).map((f) => ({ file: path.relative(ROOT, f), text: readFileSync(f, 'utf8') }));

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T12:59:32.317Z",
-  "templateCount": 90,
-  "guideCount": 24,
+  "generatedAt": "2026-12-05T14:20:09.849Z",
+  "templateCount": 137,
+  "guideCount": 41,
   "categories": {
     "Administracja": 30,
     "Konsument": 6,
@@ -10,15 +10,17 @@
     "RODO": 5,
     "Podatki": 8,
     "Gospodarcze": 7,
-    "Karne": 12
+    "Karne": 43,
+    "Rodzinne": 6,
+    "Cywilne": 10
   },
   "domains": {
-    "administracyjne": 6,
+    "administracyjne": 9,
     "konsumenckie": 2,
-    "praca": 1,
-    "cywilne": 2,
-    "rodzinne": 1,
-    "karne": 8,
+    "praca": 4,
+    "cywilne": 5,
+    "rodzinne": 3,
+    "karne": 14,
     "podatkowe": 1,
     "gospodarcze": 2,
     "rodo": 1
@@ -26,7 +28,7 @@
   "actCitations": {
     "kpa": 70,
     "dostep-do-informacji-publicznej": 9,
-    "kc": 3,
+    "kc": 4,
     "prawa-konsumenta": 19,
     "kp": 45,
     "ordynacja-podatkowa": 18,
@@ -34,8 +36,13 @@
     "ksh": 12,
     "prawo-przedsiebiorcow": 9,
     "uodo": 1,
-    "kpk": 18,
-    "kpk-wykroczenia": 3,
+    "kpk": 19,
+    "kk": 1,
+    "kkw": 1,
+    "kpk-wykroczenia": 4,
+    "kw": 1,
+    "kro": 1,
+    "kpc": 1,
     "system-ubezpieczen-spolecznych": 16
   }
 }

@@ -18,7 +18,7 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 
 **Konsekwencje:** 20 aktów, 7907 artykułów, 16 procedur, 12 wzorów, 9 zastosowanych skilli, rejestr źródeł ~35–45. Raport luk jawny.
 
-**Po rozbudowie treści (ta sama sesja):** 24 procedury, 90 wzorów (w tym 12 karnych), kolekcja „Sprawy karne”, globalne wyszukiwanie treści. Cel 200/akt nadal nieosiągnięty — świadomie, bez atrap.
+**Po rozbudowie treści (ta sama sesja):** 41 procedur, 137 wzorów (w tym 43 karne), kolekcja „Sprawy karne”, globalne wyszukiwanie treści. Cel 200/akt nadal nieosiągnięty — świadomie, bez atrap.
 
 ---
 
@@ -51,3 +51,28 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - Wersje historyczne, orzecznictwo, RODO w korpusie — poza zakresem v0.1.
 - 50 wzorów i 80 procedur — nie zbudowano.
 - Cold start — search.json nadal 7,5 MB; wymaga podziału/CDN.
+
+---
+
+# Sesja 3 (2026-12-05) — katalog pism i partie treści
+
+## Council #3 — zakres sesji i granica doradztwa (start)
+
+**Pytanie:** Czy realizować plan sesji (katalog pism + partia karna ok. 22 wzorów + partia rodzinno-cywilna ok. 15 wzorów + procedury admin/praca/ZUS), i gdzie przebiega granica informacja / porada?
+
+**Kontekst przekazany głosom:** 20 aktów, 90 wzorów, 24 procedury, test istnienia cytatu, artykuły z indeksem górnym (np. 183¹ KPC, 61¹ KRO) scalone w korpusie z artykułem bazowym, brak audytu prawnego. Głosy Skeptic/Pragmatist/Critic: świeże subagenty (model sonnet), bez transkryptu.
+
+**Architect (przed odczytem głosów):** GO, partiami: karne ok. 20–25, rodzinne/cywilne ok. 15, admin jako procedury. Największa luka to katalog i nawigacja, nie liczba wzorów. Ryzyko: rodzinne i spadkowe zacierają granicę porady.
+
+**Skeptic:** Warunkowe GO, ale katalog + partia karna najpierw; partie 2–3 dopiero po przeglądzie jakości. Test istnienia cytatu nie sprawdza trafności. Granica: informacja = co mówi przepis, kroki, terminy cytowane z ustawy, pusty wzór; porada = wybór podstaw, „w Twojej sprawie powinieneś”. Wzory, które przesądzają zarzuty, mają mieć ramę „opcji”. Instytucje z artykułów z indeksem górnym (mediacja, separacja) wykluczyć albo jawnie oznaczyć. Pasek postępu do 4000 to wektor do dopychania liczby.
+
+**Pragmatist:** GO, przyciąć zakres: katalog + partia karna to minimum, partie 2–3 jako stretch. Katalog zwraca się niezależnie od liczby wzorów. Liczniki mają mówić „rośnie, redakcyjnie”, nie „90 z 4000 = porażka”. Rzadkie filtry muszą prowadzić do procedur i tekstu aktu.
+
+**Critic:** Warunkowe GO. Rodzinne/cywilne i katalog — tak; z partii karnej wstrzymać pisma terminowe (apelacja, areszt, warunkowe zwolnienie) do przeglądu prawnika. „Sprawdź aktualny przepis” bywa czytane jako opcjonalne; brak terminu w piśmie terminowym jest groźniejszy niż brak pisma. Opłaty sądowe (ustawa o kosztach) są poza korpusem.
+
+### Werdykt
+- **Konsensus:** katalog i nawigacja najpierw; test istnienia cytatu ≠ trafność; terminy mają być cytowane z treści artykułu albo jawnie oznaczone „sprawdź”; brak paska postępu do 4000.
+- **Najsilniejsze zdanie odrębne (Critic, częściowo Skeptic):** wstrzymać wzory terminowe wysokiego ryzyka (apelacja karna, areszt, warunkowe zwolnienie) do przeglądu prawnika. **Odrzucone częściowo:** właściciel projektu wprost zlecił te kategorie. Wprowadzamy je jako `high`, z banerem, 112, watermarkiem, terminem zacytowanym dosłownie z artykułu (art. 445 § 1 KPK, art. 254 § 1 KPK, art. 161 § 3–4 KKW) i z checklistą „obrońca”. Zdanie odrębne pozostaje w mocy jako warunek produkcyjny: bez przeglądu prawnika te wzory nie wychodzą poza demo.
+- **Premise check:** Skeptic zakwestionował wolumen jako cel — przyjęte: liczymy realne wzory, nie postęp do 4000.
+- **Zmiana stanowiska Architekta:** tak — (1) brak wzorów na mediację (183¹ KPC) i separację (61¹ KRO), bo nie da się ich zacytować jako odrębnych artykułów; (2) w UI liczba „X/200” bez paska postępu, z wyjaśnieniem kosztu; (3) w treści pism zarzuty jako pole użytkownika, nie gotowe podstawy; (4) partia 3 to procedury, nie nowe wzory.
+- **Rekomendacja:** GO. Kolejność: testy niezmienników → katalog/nawigacja → partia karna → partia rodzinno-cywilna → procedury admin/praca/ZUS → bramki.

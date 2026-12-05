@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Citation } from '../lib/types';
 
 export function articleAnchor(article: string): string | null {
-  const m = /(\d+\s*[a-z]?)/i.exec(article);
+  const m = /(\d+\s*[a-z]*)/i.exec(article);
   return m ? `art-${m[1].replace(/\s+/g, '').toLowerCase()}` : null;
 }
 

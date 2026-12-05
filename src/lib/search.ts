@@ -41,7 +41,11 @@ export const SYNONYMS: Record<string, string[]> = {
   prokurator: ['sledztwo', 'oskarzenie', 'postepowanie'],
   akta: ['dokumenty', 'wglad', 'kopie'],
   dowod: ['dowody', 'swiadek', 'biegly'],
-  swiadek: ['dowod', 'zeznania']
+  swiadek: ['dowod', 'zeznania'],
+  apelacja: ['zazalenie', 'srodek', 'odwolawczy', 'sad'],
+  pozew: ['powodztwo', 'sad', 'roszczenie'],
+  powodztwo: ['pozew', 'sad', 'roszczenie'],
+  roszczenie: ['pozew', 'powodztwo', 'zaplata']
 };
 
 export function normalize(s: string): string {

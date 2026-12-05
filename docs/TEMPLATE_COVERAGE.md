@@ -4,21 +4,23 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
-- Wzory pism: **90**
-- Procedury: **24**
-- Kategorie wzorów: **8**
+- Wzory pism: **137**
+- Procedury: **41**
+- Kategorie wzorów: **10**
 - Dziedziny procedur: **9**
 
 ## Wzory według kategorii
 
 | Kategoria | Liczba |
 | --- | ---: |
+| Karne | 43 |
 | Administracja | 30 |
 | Praca | 21 |
-| Karne | 12 |
+| Cywilne | 10 |
 | Podatki | 8 |
 | Gospodarcze | 7 |
 | Konsument | 6 |
+| Rodzinne | 6 |
 | RODO | 5 |
 | Najem | 1 |
 
@@ -26,13 +28,13 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 | Dziedzina | Liczba |
 | --- | ---: |
-| karne | 8 |
-| administracyjne | 6 |
+| karne | 14 |
+| administracyjne | 9 |
+| cywilne | 5 |
+| praca | 4 |
+| rodzinne | 3 |
 | konsumenckie | 2 |
-| cywilne | 2 |
 | gospodarcze | 2 |
-| praca | 1 |
-| rodzinne | 1 |
 | podatkowe | 1 |
 | rodo | 1 |
 
@@ -45,20 +47,25 @@ Jedna pozycja może cytować kilka aktów, więc suma jest większa od liczby wz
 | Kodeks postępowania administracyjnego | `kpa` | 70 |
 | Kodeks pracy | `kp` | 45 |
 | Ustawa o prawach konsumenta | `prawa-konsumenta` | 19 |
+| Kodeks postępowania karnego | `kpk` | 19 |
 | Ordynacja podatkowa | `ordynacja-podatkowa` | 18 |
-| Kodeks postępowania karnego | `kpk` | 18 |
 | Prawo o postępowaniu przed sądami administracyjnymi | `ppsa` | 17 |
 | Ustawa o systemie ubezpieczeń społecznych | `system-ubezpieczen-spolecznych` | 16 |
 | Kodeks spółek handlowych | `ksh` | 12 |
 | Ustawa o dostępie do informacji publicznej | `dostep-do-informacji-publicznej` | 9 |
 | Prawo przedsiębiorców | `prawo-przedsiebiorcow` | 9 |
-| Kodeks cywilny | `kc` | 3 |
-| Kodeks postępowania w sprawach o wykroczenia | `kpk-wykroczenia` | 3 |
+| Kodeks cywilny | `kc` | 4 |
+| Kodeks postępowania w sprawach o wykroczenia | `kpk-wykroczenia` | 4 |
 | Ustawa o ochronie danych osobowych | `uodo` | 1 |
+| Kodeks karny | `kk` | 1 |
+| Kodeks karny wykonawczy | `kkw` | 1 |
+| Kodeks wykroczeń | `kw` | 1 |
+| Kodeks rodzinny i opiekuńczy | `kro` | 1 |
+| Kodeks postępowania cywilnego | `kpc` | 1 |
 
 ## Wymóg 200 na akt — stan jawny
 
-Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **90**. Nie deklarujemy osiągnięcia celu.
+Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **137**. Nie deklarujemy osiągnięcia celu.
 
 Powody:
 - każdy wzór wymaga podstawy prawnej z istniejącego artykułu, organu, terminu, załączników i checklisty;

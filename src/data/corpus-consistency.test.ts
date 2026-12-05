@@ -13,7 +13,7 @@ const bySlug = new Map(acts.map((a) => [a.slug, a]));
 function hasArticle(actSlug: string, article: string): boolean {
   const act = bySlug.get(actSlug);
   if (!act) return false;
-  const m = /(\d+)\s*([a-z]?)/i.exec(article);
+  const m = /(\d+)\s*([a-z]*)/i.exec(article);
   if (!m) return false;
   const base = Number(m[1]);
   const suffix = (m[2] ?? '').toLowerCase();

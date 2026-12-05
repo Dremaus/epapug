@@ -6,8 +6,8 @@ Data: 2026-12-05. Ocena względem dostarczonego zakresu, nie pełnej specyfikacj
 
 | Oś | Ocena | Dowód | Luka |
 | --- | ---: | --- | --- |
-| **Accuracy** | 4 | 20 aktów z API Sejmu, 7907 artykułów, 36/36 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
-| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, 24 procedury, 90 wzorów (12 karnych), terminy, sejf, źródła, E2E, axe | 90/4000 wzorów przy celu 200/akt, 24/80 procedur, 8/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
+| **Accuracy** | 4 | 20 aktów z API Sejmu, 7907 artykułów, 71/71 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
+| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, 41 procedur, 137 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 137/4000 wzorów przy celu 200/akt, 41/80 procedur, 8/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
 | **Clarity** | 4 | Spójny język, disclaimer blokujący, sekcje odpowiedzi, jawne źródła i daty | Długie strony aktu, brak onboardingu „problem → przepis”, brak słownika potocznego |
 | **Actionability** | 4 | Procedury z organem/terminem, wzory z polami i eksportem, kalkulator, checklisty | Wyszukiwanie wymaga języka ustawy; brak reprezentacji i auto-send (celowo) |
 | **Conciseness** | 4 | Zwięzły UI, brak marketingu, 0 unslop | `search.json` 7,5 MB; dokumentacja długa, ale potrzebna |

@@ -3,6 +3,8 @@ import { CRIMINAL_TEMPLATES } from './templates/criminal';
 import { ADMINISTRATIVE_TEMPLATES } from './templates/administrative';
 import { BUSINESS_TEMPLATES } from './templates/business';
 import { LABOR_TEMPLATES } from './templates/labor';
+import { CRIMINAL_TEMPLATES_S3 } from './templates/criminal-s3';
+import { FAMILY_CIVIL_TEMPLATES } from './templates/family-civil';
 
 function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -688,12 +690,47 @@ Uwaga: sprawdź aktualną opłatę i sposób złożenia wniosku.${SIGN(values)}`
   }
 ];
 
+/**
+ * Podpowiedzi dla typowych pól. Wcześniejsze partie miały puste `hint` przy polach wymaganych;
+ * uzupełniamy je jednym mechanizmem zamiast ręcznie w 60 miejscach. Pole z własną podpowiedzią jej nie traci.
+ */
+const DEFAULT_HINTS: Record<string, string> = {
+  imieNazwisko: 'Imię i nazwisko albo nazwa podmiotu, który składa pismo.',
+  adres: 'Adres do korespondencji; na ten adres organ doręczy odpowiedź.',
+  miejscowosc: 'Miejscowość, w której podpisujesz pismo.',
+  data: 'Data podpisania lub nadania pisma.',
+  podpis: 'Wpisz imię i nazwisko; dokument podpisujesz osobiście.',
+  telefon: 'Opcjonalnie — ułatwia kontakt.',
+  email: 'Opcjonalnie — ułatwia kontakt.',
+  organ: 'Pełna nazwa i adres organu lub sądu — sprawdź w pouczeniu.',
+  sygnatura: 'Sygnatura lub numer sprawy z pisma, które otrzymałeś.',
+  pracodawca: 'Pełna nazwa i adres pracodawcy z umowy o pracę.',
+  stanowisko: 'Stanowisko zgodnie z umową o pracę albo własne stanowisko w sprawie.',
+  administrator: 'Nazwa i adres administratora danych — sprawdź w klauzuli informacyjnej.',
+  nip: 'Numer NIP, jeżeli go masz.',
+  pesel: 'Podaj tylko, jeżeli organ wymaga PESEL do identyfikacji.',
+  uzasadnienie: 'Fakty i okoliczności, które uzasadniają żądanie. Bez ocen.',
+  zadanie: 'Czego dokładnie żądasz od organu lub adresata.'
+};
+
+function withHints(t: LetterTemplate): LetterTemplate {
+  if (t.fields.every((f) => f.hint.trim())) return t;
+  return {
+    ...t,
+    fields: t.fields.map((f) =>
+      f.hint.trim() ? f : { ...f, hint: DEFAULT_HINTS[f.id] ?? `Uzupełnij: ${f.label.toLowerCase()}. Wpisz fakty, bez ocen prawnych.` }
+    )
+  };
+}
+
 export const TEMPLATES: LetterTemplate[] = [
   ...BASE_TEMPLATES,
   ...CRIMINAL_TEMPLATES,
+  ...CRIMINAL_TEMPLATES_S3,
+  ...FAMILY_CIVIL_TEMPLATES,
   ...ADMINISTRATIVE_TEMPLATES,
   ...BUSINESS_TEMPLATES,
   ...LABOR_TEMPLATES
-];
+].map(withHints);
 
 export const TEMPLATE_CATEGORIES = [...new Set(TEMPLATES.map((t) => t.category))].sort();

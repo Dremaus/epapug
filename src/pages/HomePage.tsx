@@ -123,7 +123,7 @@ export default function HomePage() {
         </div>
         <div className="grid grid-3" style={{ marginTop: '1rem' }}>
           {COLLECTIONS.slice(0, 3).map((collection) => {
-            const guideCount = collection.guideDomain ? GUIDES.filter((g) => g.domain === collection.guideDomain).length : 0;
+            const guideCount = GUIDES.filter((g) => collection.guideDomains.includes(g.domain)).length;
             const templateCount = TEMPLATES.filter((t) => collection.templateCategories.includes(t.category)).length;
             return (
               <Link

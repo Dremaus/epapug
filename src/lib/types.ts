@@ -128,6 +128,8 @@ export interface Guide {
   citations: Citation[];
   risk: RiskLevel;
   updatedAt: string;
+  /** Jawne powiązania z wzorami (id z TEMPLATES). */
+  templateIds?: string[];
 }
 
 export interface TemplateField {
@@ -160,6 +162,10 @@ export interface LetterTemplate {
   version: string;
   lastReviewed: string;
   status: 'current' | 'outdated';
+  /** Identyfikator partii, w której dodano wzór (np. „2026-12-05-s3”). */
+  addedIn?: string;
+  /** Odbiorca; gdy brak — wyliczany z kategorii w src/data/catalog.ts. */
+  audience?: 'obywatel' | 'przedsiębiorca' | 'oba';
 }
 
 export interface SourceRecord {

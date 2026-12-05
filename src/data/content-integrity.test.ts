@@ -7,7 +7,7 @@ describe('kolekcje i treści karne', () => {
   it('kolekcja spraw karnych istnieje i ma mapowanie', () => {
     const criminal = COLLECTIONS.find((c) => c.id === 'sprawy-karne');
     expect(criminal).toBeTruthy();
-    expect(criminal?.guideDomain).toBe('karne');
+    expect(criminal?.guideDomains).toContain('karne');
     expect(criminal?.templateCategories).toContain('Karne');
   });
 

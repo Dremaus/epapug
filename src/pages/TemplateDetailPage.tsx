@@ -7,6 +7,7 @@ import CitationBlock from '../components/CitationBlock';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
 import { appendAudit, DISCLAIMER_VERSION } from '../lib/disclaimer';
+import { watermarkText } from '../lib/watermark';
 
 const TEMPLATE_DISCLAIMER = `To jest wyłącznie wzór dokumentu, a nie porada prawna. Twórca aplikacji ePapug nie ponosi odpowiedzialności za skutki wykorzystania, modyfikacji, złożenia lub zaniechania złożenia dokumentu. Przed użyciem zweryfikuj treść, podstawę prawną, właściwy organ, termin i załączniki z prawnikiem. Użytkownik ponosi pełną odpowiedzialność za treść i skutki użycia.`;
 
@@ -66,7 +67,7 @@ export default function TemplateDetailPage() {
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: tpl.risk === 'high' ? 'WZÓR — WYMAGA WERYFIKACJI PRAWNIKA' : 'WZÓR — SPRAWDŹ PRZED UŻYCIEM',
+                    text: watermarkText(tpl.risk),
                     bold: true,
                     color: tpl.risk === 'high' ? '8F2D24' : '256B5A',
                     size: 20
@@ -275,7 +276,7 @@ export default function TemplateDetailPage() {
             </p>
             <div className="template-preview" aria-live="polite">
               <div className={template.risk === 'high' ? 'watermark' : 'watermark watermark-muted'}>
-                {template.risk === 'high' ? 'WZÓR — WYMAGA WERYFIKACJI PRAWNIKA' : 'WZÓR — SPRAWDŹ PRZED UŻYCIEM'}
+                {watermarkText(template.risk)}
               </div>
               {preview}
               <div style={{ marginTop: '1.6rem', borderTop: '1px solid var(--line)', paddingTop: '0.8rem', fontFamily: 'var(--sans)', fontSize: '0.72rem', color: 'var(--muted)' }}>
