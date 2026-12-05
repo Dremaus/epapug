@@ -123,7 +123,8 @@ function parseArticles(text, act) {
   const accepted = [];
   let prev = null;
   const seen = new Set();
-  for (const m of matches) {
+  for (let mi = 0; mi < matches.length; mi++) {
+    const m = matches[mi];
     const base = Number(m[1]);
     const suffix = m[2] || '';
     const key = `${base}${suffix}`;
@@ -134,6 +135,15 @@ function parseArticles(text, act) {
       const greater = base > prev.base || (base === prev.base && suffix && suffix > prev.suffix);
       if (!greater) continue;
       if (base > prev.base + 40) continue;
+      // Odesłanie do odległego artykułu bywa wcześniej niż własne nagłówki
+      // brakujących artykułów (np. KRO: art. 41 przed art. 5–40). Jeśli
+      // brakujące numery występują później, potraktuj bieżące trafienie jako
+      // odesłanie, a nie początek artykułu.
+      const laterMissing = matches.slice(mi + 1).some((x) => {
+        const laterBase = Number(x[1]);
+        return laterBase > prev.base && laterBase < base;
+      });
+      if (laterMissing) continue;
     }
     accepted.push({ index: m.index ?? 0, end: (m.index ?? 0) + m[0].length, base, suffix });
     seen.add(key);

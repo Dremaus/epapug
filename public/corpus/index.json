@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T11:50:19.329Z",
+  "generatedAt": "2026-12-05T18:20:43.338Z",
   "source": "api.sejm.gov.pl/eli",
   "acts": [
     {
@@ -198,7 +198,7 @@
       "textSourceAddress": "Dz.U. 2026 poz. 236",
       "contentHash": "sha256:7a9bd294be56c6d70f07e75227491a6cc31e62ad6a78e7c89698419b14545bbd",
       "coverage": "structured",
-      "articleCount": 148,
+      "articleCount": 184,
       "accessedAt": "2026-12-05",
       "note": null
     },

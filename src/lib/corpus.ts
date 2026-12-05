@@ -25,6 +25,10 @@ export function loadSearchIndex() {
   return loadJson<import('./types').SearchIndex>('/corpus/search.json');
 }
 
+export function loadRelatedActs() {
+  return loadJson<import('./types').RelatedActsFile>('/graph/related.json');
+}
+
 export function loadSources() {
   return loadJson<import('./types').SourcesFile>('/sources.json');
 }

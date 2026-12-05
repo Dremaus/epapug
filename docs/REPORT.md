@@ -7,19 +7,19 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Obszar | Stan | Liczba |
 | --- | --- | ---: |
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 20 |
-| Artykuły w korpusie | wyszukiwanie + cytowanie | 7 907 |
+| Artykuły w korpusie | wyszukiwanie + cytowanie | 7 943 |
 | Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 54 |
 | Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; 0 przejrzanych przez prawnika | 151 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 98/98 |
-| Testy E2E | Playwright/Chromium | 48/48 |
+| Testy jednostkowe/integralności | Vitest | 133/133 |
+| Testy E2E | Playwright/Chromium | 52/52 |
 | Axe WCAG 2.2 AA | 19 widoków | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
-| Skille zastosowane | przeczytane i użyte (sesja 3) | patrz `docs/SKILL_AUDIT.json` |
+| Skille zastosowane | przeczytane i użyte | 48/48 w `docs/SKILL_AUDIT.json` |
 
-**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, wersje/nowelizacje (metadane), 45 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 137 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
+**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, wersje/nowelizacje (metadane), 54 procedur, katalog pism z filtrami, 6 kolekcji z „Co dalej” i „Pytaniami do prawnika”, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 151 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
 
 ## 2. Czego NIE dostarczono (jawnie)
 
@@ -28,7 +28,7 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 - **50 wzorów (w tym 20 oficjalnych)** — jest 151 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
 - **200 wniosków na każdy akt** — 20 × 200 = 4 000; jest 151 wzorów łącznie (stan n/200 w sekcji 7). To świadoma luka, nie deklaracja.
 - **80 procedur** — jest 54.
-- **50 skilli** — zastosowano 8; 42 nie zaliczono, bo nie zostały użyte.
+- **50 skilli** — zastosowano 48; 2 nie zaliczono, bo nie zostały użyte.
 - **Pełny rejestr wszystkich aktów „Kodeks”** — tylko 20 aktów; brak m.in. Kodeksu morskiego, lotniczego, wojskowego.
 - **Wersje historyczne i przepisy przejściowe na dowolną datę** — tylko tekst jednolity + metadane nowelizacji.
 - **Orzecznictwo i interpretacje w korpusie** — tylko linki w rejestrze źródeł.
@@ -170,7 +170,7 @@ Spadki (KPA, KP, prawa konsumenta, informacja publiczna) wynikają ze scalenia d
 **Luki sesji 4:**
 - Żaden wzór nie przeszedł przeglądu prawnika (0/151). Etykieta to uczciwa informacja, nie mitygacja.
 - Czynny żal pominięty: Kodeksu karnego skarbowego nie ma w korpusie.
-- W korpusie brakuje art. 5–40 KRO (m.in. wspólność ustawowa) — błąd parsera do naprawy w `fetch-corpus.mjs`; wzory majątkowe cytują tylko art. 43, 46, 47, 52.
+- ~~W korpusie brakuje art. 5–40 KRO~~ — naprawione w parserze `fetch-corpus.mjs`; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Wzory majątkowe mogą cytować pełny zakres.
 - Raport ISAP (`docs/ISAP_DIFF.md`): 0 nowszych tekstów jednolitych, ale 17 aktów ma nowelizacje datowane po dacie stanu tekstu w korpusie, m.in. KSH (5) i Ordynacja podatkowa (10) — oba używane w partii 4. Przed produkcją trzeba sprawdzić, czy cytowane artykuły się nie zmieniły.
 - **Sprawdzone (`node scripts/amendment-check.mjs` → `docs/AMENDMENT_CHECK.md`):** parser poleceń zmian w 60 nowelizacjach (57 odczytanych, 3 do ręcznego sprawdzenia: 2 zmiany Konstytucji, 1 wyrok TK). Artykuły KSH i Ordynacji cytowane w partii 4 **nie** są zmieniane; jedyne trafienie partii 4 to art. 17 KPC (dodany pkt 4⁶; wzory cytują pkt 1). **Do aktualizacji** — 13 trafień w zmiany już obowiązujące, w starszych wzorach i procedurach: Ordynacja art. 14b, 67a, 75, 77, 81, 81b; KP art. 94; KPK art. 87; PPSA art. 53; dostęp do informacji publicznej art. 10; ustawa o systemie ubezpieczeń społecznych art. 50; KPC art. 17. Przyszłe zmiany: KKW art. 43la (2027-06-03), KPK art. 81a (2026-12-18), Ordynacja art. 67a (2027-01-01).
 - Korpus przechowuje najwyżej 400 powiązań na akt; dla 7 aktów lista jest obcięta, więc raport nie wyznacza „nowych” nowelizacji, tylko te po dacie stanu.
@@ -192,3 +192,16 @@ npm run build
 ```
 
 Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, ADR, threat model i ten raport.
+
+## 9. Sesja 5 (2026-12-05) — graf powiązań
+
+**Dostarczono:** `npm run graph`; 1422 węzły i 3985 krawędzi, każda z cytatem i datą stanu korpusu; [GRAPH.md](GRAPH.md), [GRAPH.json](GRAPH.json), [diagram hierarchii](graph/hierarchy.html), [analiza graphify](graphify/GRAPH_REPORT.md); panel „Powiązane akty” na stronie aktu; 22 testy Vitest grafu i panelu, 4 testy E2E. `public/corpus` i `public/sources.json` bez zmian.
+
+**Luki:**
+
+- precyzję sprawdził tylko autor na próbkach (45 i 40 krawędzi) względem tekstu korpusu, nie PDF i nie prawnik; po ostatniej zmianie reguł nie było trzeciej próbki;
+- 13 odesłań nierozstrzygniętych; „tej ustawy” i skróty zdefiniowane w akcie nierozwiązane;
+- indeks górny sklejony z numerem może wskazać inny istniejący artykuł;
+- kwalifikacja par materialne ↔ procesowe i większość relacji lex specialis: nieustalona — wymaga prawnika;
+- KRO art. 5–40 naprawione (184 artykuły); nie sprawdzono jeszcze, czy pozostałe dziury w numeracji (KP, KPA, KPC, KPK, KSH, Ordynacja, Prawo o ruchu drogowym) to uchylenia, czy błąd parsera;
+- równoległy E2E jest niestabilny (zawieszone `page.goto`), zob. [VERIFICATION.md](VERIFICATION.md).

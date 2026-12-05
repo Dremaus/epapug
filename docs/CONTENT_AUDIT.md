@@ -82,16 +82,16 @@ Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Pri
 
 | Element | Po rozbudowie |
 | --- | ---: |
-| Wzory pism | **137** |
-| Procedury | **45** |
+| Wzory pism | **151** |
+| Procedury | **54** |
 | Wzory karne | **43** |
 | Procedury karne | **15** (w tym poprawiona procedura mandatowa) |
 | Kategorie wzorów | 10 |
 | Wyszukiwanie treści | przepisy + procedury + wzory |
-| Testy | 71/71 |
-| E2E | 31/31, axe 0 na 13 stronach |
+| Testy | 133/133 |
+| E2E | 52/52, axe 0 |
 
-To wciąż **nie** 200 na akt. 137 wzorów to ok. 3,4% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
+To wciąż **nie** 200 na akt. 151 wzorów to ok. 3,8% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.
 
 ## 7. Sesja 3 — partie treści (2026-12-05)
 
@@ -134,6 +134,6 @@ Liczby z `npm run coverage` (`docs/TEMPLATE_COVERAGE.md`).
 
 **Scalone duplikaty (stare id → następca):** `odwolanie-decyzja` → `adm-odwolanie-od-decyzji`, `ponaglenie` → `adm-ponaglenie`, `przywrocenie-terminu` → `adm-przywrocenie-terminu`, `wniosek-informacja-publiczna` → `adm-wniosek-o-informacje-publiczna`, `wniosek-zaswiadczenie` → `adm-wniosek-o-zaswiadczenie`, `zazalenie-postanowienie` → `adm-zazalenie-na-postanowienie`, `odstapienie-umowy` → `kons-odstapienie-27`, `reklamacja-konsumencka` → `kons-reklamacja-7a`, `wniosek-interpretacja` → `pod-interpretacja-14b`, `wypowiedzenie-praca` → `praca-wypowiedzenie-pracownika`, `wniosek-rodo` → `rodo-dostep-15`.
 
-**Znalezione luki korpusu:** brak art. 5–40 KRO; listy nowelizacji obcięte do 400 pozycji (7 aktów); 17 aktów z nowelizacjami po dacie stanu tekstu (`docs/ISAP_DIFF.md`).
+**Luki korpusu:** KRO art. 5–40 zostało naprawione (parser odrzuca odesłanie do odległego artykułu, jeśli brakujące numery występują później); KRO ma 184 artykuły. Pozostają: listy nowelizacji obcięte do 400 pozycji (7 aktów) i 17 aktów z nowelizacjami po dacie stanu tekstu (`docs/ISAP_DIFF.md`).
 
 To nadal **nie** 200 na akt: najwyższy wynik to KPK 32/200.

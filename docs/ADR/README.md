@@ -1,0 +1,7 @@
+# Decyzje architektoniczne
+
+- [0001](0001-static-spa-corpus.md) — Statyczna SPA z korpusem z API Sejmu
+- [0002](0002-no-llm-for-law.md) — Brak LLM w ustalaniu przepisów
+- [0003](0003-local-encrypted-cases.md) — Lokalny sejf spraw zamiast konta
+- [0004](0004-editorial-templates.md) — Wzory redakcyjne, eksport bez składania
+- [0005](0005-graf-powiazan.md) — parser deterministyczny, graphify tylko do analizy

@@ -18,7 +18,7 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 
 **Konsekwencje:** 20 aktów, 7907 artykułów, 16 procedur, 12 wzorów, 9 zastosowanych skilli, rejestr źródeł ~35–45. Raport luk jawny.
 
-**Po rozbudowie treści (ta sama sesja):** 41 procedur, 137 wzorów (w tym 43 karne), kolekcja „Sprawy karne”, globalne wyszukiwanie treści. Cel 200/akt nadal nieosiągnięty — świadomie, bez atrap.
+**Po rozbudowie treści (ta sama sesja):** 54 procedury, 151 wzorów (w tym 43 karne), kolekcja „Sprawy karne”, globalne wyszukiwanie treści. Cel 200/akt nadal nieosiągnięty — świadomie, bez atrap.
 
 ---
 
@@ -41,7 +41,7 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - Watermark na wszystkich wzorach (nie tylko high-risk).
 - Sekcja „Kiedy nie używać tego wzoru”.
 - Obsługa `QuotaExceededError` i wersja formatu `v:1`.
-- E2E + axe: 17/17, 0 violations.
+- E2E + axe: 52/52, 0 violations.
 - Audyt 100 artykułów względem PDF: 98/100 (2 zbyt krótkie).
 - Jawny raport luk i cold startu.
 
@@ -144,3 +144,47 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - **Premise check:** Skeptic zakwestionował trójpodział demo/beta/produkcja — prawdziwa bramka to aktualność i odpowiedzialność za treść. Przyjęte.
 - **Zmiana stanowiska Architekta:** tak — (1) wdrożono od razu uwagę Pragmatista: `ChunkErrorBoundary` z komunikatem i „Spróbuj ponownie” zamiast białego ekranu przy nieudanym pobraniu chunka (test jednostkowy); (2) do warunków bety dopisano naprawę parsera KRO i sprawdzenie nowelizacji KSH/Ordynacji dla cytowanych artykułów; (3) zastrzeżenie Critica, że wzory rodzinne „cicho cytują brakujące artykuły”, sprawdzono: test spójności korpusu wymusza istnienie każdego cytowanego artykułu, a wzory partii 4 nie cytują art. 5–40 KRO — luka dotyczy kompletności wiedzy, nie fałszywych cytatów.
 - **Rekomendacja:** **SHIP: lokalne demo TAK. Publiczna beta NIE. Produkcja NIE.**
+
+# Sesja 5 (2026-12-05) — graf powiązań
+
+## Council #7 — zakres i metoda wydobywania relacji (start)
+
+**Pytanie:** Jaki zakres i jaką metodę wydobywania relacji przyjąć dla grafu powiązań między dokumentami ePapug?
+
+**Kontekst przekazany głosom:** 20 aktów, 7907 artykułów z PDF (dzielenia, sklejone słowa, przypisy), 42 źródła, 151 wzorów, 54 procedury, obcięte listy nowelizacji, zakaz LLM, brak przeglądu prawnika. Głosy: świeże subagenty (model sonnet), bez transkryptu i plików.
+
+**Architect (przed odczytem głosów):** parser regex na znormalizowanym tekście z mapą pozycji, cytat dosłowny; powiązania między dokumentami, wewnątrz aktu tylko klauzule posiłkowe; hierarchia tylko z cytatu; graphify tylko do klastrów i wizualizacji.
+
+**Skeptic:** nie graf, lecz spis dosłownych odesłań bez typowania i bez UI do czasu ręcznej próbki. Typowanie to interpretacja przebrana za ekstrakcję. Przypisy z PDF dadzą fałszywe krawędzie z doskonałym cytatem.
+
+**Pragmatist:** parser raz dla odesłań między aktami i wewnętrznych; typować tylko frazy jednoznaczne; od razu lista w UI; relevantArticles i podstawy wzorów oznaczyć osobno. Raport nierozwiązanych odesłań to darmowy test jakości ekstrakcji.
+
+**Critic:** wąsko (odsyła / odpowiednie stosowanie), plik z raportem pokrycia, UI po próbce ok. 200 krawędzi z PDF. Indeksy górne to cicha fałszywa krawędź. Hierarchia konstytucyjna jako krawędź sugeruje analizę zgodności, której nikt nie zrobił.
+
+### Werdykt
+- **Konsensus (4/4):** parser bez LLM; przypisy i nagłówki stron odfiltrować; „tej ustawy” i niejasne cele nie linkować; nierozstrzygnięte pokazać; brak krawędzi nie oznacza braku związku; listy nowelizacji oznaczyć jako niepełne; źródła i podstawy wzorów to osobne pochodzenie (redakcja), nie przepis.
+- **Najsilniejsze zdanie odrębne (Skeptic):** nie typować relacji wcale. **Odrzucone częściowo:** właściciel zlecił typy. Typ nadajemy wyłącznie z frazy sygnałowej obecnej w tym samym zdaniu i zapisujemy tę frazę (`sygnal`); bez frazy jest zwykłe „odesłanie”. Lex specialis i para materialne–procesowe bez cytatu: „nieustalona — wymaga prawnika”.
+- **Premise check:** Skeptic zakwestionował potrzebę „grafu”. Dla użytkownika w UI pokazujemy listę „Powiązane akty”, nie rysunek grafu.
+- **Zmiana stanowiska Architekta:** tak — (1) filtr przypisów jako osobny typ wykluczony; (2) lista nierozstrzygniętych jako element wyniku; (3) próbka kontrolna przed commitem (sprawdza agent względem tekstu korpusu, nie prawnik i nie PDF — jawnie); (4) hierarchia konstytucyjna z dopiskiem, że nie oznacza badania zgodności.
+- **Rekomendacja:** GO w tym zakresie.
+
+## Council #8 — ship/no-go grafu powiązań
+
+**Pytanie:** Czy wydać (lokalny commit) graf powiązań i panel „Powiązane akty”?
+
+**Kontekst przekazany głosom:** liczby grafu, test dosłowności cytatów, precyzja tylko z próbek autora, indeksy górne, luki, wyniki testów wraz z niestabilnością równoległego E2E (także na `HEAD`, ale w jednym A/B bieżące drzewo gorsze), brak operatora, polityki i prawnika. Głosy: świeże subagenty (model sonnet), bez transkryptu i plików.
+
+**Architect (przed odczytem głosów):** SHIP do lokalnego demo z zastrzeżeniami; beta i produkcja NIE.
+
+**Skeptic:** lokalnie warunkowo, jako „eksperymentalne”. Dosłowny cytat nie dowodzi poprawnego celu ani typu. Brak krawędzi zostanie odczytany jako brak związku. Regresji w E2E nie wykluczono. Alternatywa: domyślnie wyłączona flaga. Lokalny commit to nie publikacja.
+
+**Pragmatist:** SHIP lokalnie: tanie, odwracalne, cytat można sprawdzić. Następny krok: ręczna losowa próbka 50 krawędzi, osobno indeksy górne, i lista dla prawnika.
+
+**Critic:** lokalnie jako „eksperymentalne”. Ryzyko odwróconego sensu przy typie z frazy bez analizy zakresu. Przed betą próbka warstwowana (ok. 300), typy niepewne neutralnie.
+
+### Werdykt
+- **Konsensus (4/4):** lokalne demo SHIP; publiczna beta NO-GO; produkcja NO-GO.
+- **Zdanie odrębne (Skeptic):** commit tylko za domyślnie wyłączoną flagą. **Odrzucone:** właściciel zlecił powiązania, panel jest zwinięty, nic nie jest publikowane (bez pusha). Wraca przed jakąkolwiek publikacją.
+- **Zmiana po radzie:** panel dostał dopisek „Funkcja eksperymentalna”.
+- **Warunki przed betą:** niezależna losowa próbka warstwowana względem PDF z progiem ustalonym z góry (ostrzej dla „nie stosuje się”), kontrola indeksów górnych, przyczyna niestabilności E2E, operator, polityka prywatności, prawnik.
+- **Rekomendacja:** **SHIP lokalnie. NO-GO dla bety i produkcji.**

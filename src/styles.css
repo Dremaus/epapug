@@ -649,3 +649,17 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .main-nav { gap: 0.4rem; }
   .main-nav > a, .nav-more summary { font-size: 0.78rem; }
 }
+
+/* Powiązane akty (graf odesłań) */
+.related { border: 1px solid var(--line-strong); padding: 0 0.9rem; margin: 1rem 0; overflow-wrap: anywhere; }
+.related summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.4rem; }
+.related summary::before { content: "▸"; }
+.related[open] summary::before { content: "▾"; }
+.related-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.2rem; padding-bottom: 0.9rem; }
+.related-column { min-width: 0; }
+.related-column h3 { font-size: 0.95rem; font-family: var(--sans); }
+.related-column ul { list-style: none; padding: 0; margin: 0; }
+.related-column li { border-top: 1px solid var(--line); padding: 0.6rem 0; }
+.related-column li > a { display: inline-block; min-height: 24px; }
+.related-column p { margin: 0.2rem 0; }
+.related-column blockquote { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }

@@ -94,6 +94,14 @@ Zagrożenie: `/wzory/constructor` lub `/wzory/__proto__` trafiały w klucze prot
 
 Parametr URL `przeglad` przechodzi przez białą listę (`przejrzany`, `nieprzejrzany`); inna wartość = brak filtra. Status „przejrzany” bez recenzenta i daty rzuca błąd zamiast udawać przegląd. Skrypt `scripts/isap-diff.mjs` wykonuje tylko żądania GET do `api.sejm.gov.pl` z ogólnym User-Agent, zapisuje wyłącznie `docs/ISAP_DIFF.*` i nigdy nie modyfikuje `public/corpus`.
 
+### T15. Graf powiązań (sesja 5, security-review)
+
+- **XSS:** `RelatedActs` renderuje etykiety i cytaty jako węzły tekstowe React, bez `dangerouslySetInnerHTML`; dane akt wybiera przez `Object.hasOwn`. `docs/graph/hierarchy.html` jest statyczny, bez skryptów, a teksty z korpusu przechodzą przez funkcję ucieczki znaków w `scripts/lib/graph-diagram.mjs`.
+- **Zewnętrzne skrypty:** HTML generowany przez graphify ładował `vis-network` z unpkg bez SRI, więc go nie generujemy i nie trzymamy w repo.
+- **Sekrety i sieć:** `scripts/build-graph.mjs` czyta tylko pliki repozytorium i nie wysyła żądań.
+- **Zależności:** `npm audit` 2026-12-05: 0 podatności; sesja nie dodała pakietów npm. graphify to narzędzie Pythona spoza `package.json`, uruchamiane ręcznie.
+- **Residual:** fałszywa krawędź może wprowadzić w błąd (T2); panel pokazuje cytat, link do artykułu i zastrzeżenie.
+
 ## 4. Założenia i poza zakresem
 
 - Brak kont, haseł serwerowych, płatności i e-maili.

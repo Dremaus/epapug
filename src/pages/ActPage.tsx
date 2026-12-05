@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { formatDate, formatDateTime, loadAct } from '../lib/corpus';
 import type { ActRecord } from '../lib/types';
+import { RelatedActs } from '../components/RelatedActs';
 import { appendAudit } from '../lib/disclaimer';
 
 function downloadJson(act: ActRecord) {
@@ -149,6 +150,8 @@ export default function ActPage() {
           </span>
         ) : null}
       </div>
+
+      <RelatedActs slug={act.slug} key={act.slug} />
 
       <div className="act-layout">
         <aside className="toc no-print" aria-label="Spis treści aktu">

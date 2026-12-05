@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T15:35:03.772Z",
+  "generatedAt": "2026-12-05T18:26:49.548Z",
   "note": "Zaliczono wyłącznie skille przeczytane i zastosowane. Nie deklarujemy 50 użytych skilli; to byłoby fałszywe. Pełna lista dostępnych skilli jest w środowisku, nie w tym audycie.",
   "summary": {
     "requested": 50,
-    "uniqueApplied": 10,
-    "entries": 20,
-    "totalUses": 23,
+    "uniqueApplied": 28,
+    "entries": 48,
+    "totalUses": 52,
     "failed": 0,
-    "gap": 40
+    "gap": 22
   },
   "skills": [
     {
@@ -442,6 +442,566 @@
       "checks": [
         {
           "file": "docs/GROWTH_LOG.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "graphify",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/graphify/GRAPH_REPORT.md"
+      ],
+      "pattern": "/God nodes/",
+      "artifact": "docs/graphify/GRAPH_REPORT.md",
+      "description": "klastry i god nodes z gotowej ekstrakcji, bez LLM",
+      "checks": [
+        {
+          "file": "docs/graphify/GRAPH_REPORT.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "council",
+      "session": 5,
+      "uses": 2,
+      "evidence": [
+        "docs/COUNCIL.md"
+      ],
+      "pattern": "/Council #7[\\s\\S]*Council #8[\\s\\S]*Zdanie odrębne/",
+      "artifact": "docs/COUNCIL.md",
+      "description": "zakres i typowanie z fraz (#7); dopisek „eksperymentalna”, no-go bety (#8)",
+      "checks": [
+        {
+          "file": "docs/COUNCIL.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "search-first",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/npm search/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "własny parser po przeszukaniu repo i npm",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "regex-vs-llm-structured-text",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "scripts/lib/graph-core.mjs"
+      ],
+      "pattern": "/unresolved/",
+      "artifact": "scripts/lib/graph-core.mjs",
+      "description": "sam regex i raport nierozstrzygniętych",
+      "checks": [
+        {
+          "file": "scripts/lib/graph-core.mjs",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "architecture-decision-records",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/ADR-0005[\\s\\S]*Alternatives Considered/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "ADR-0005 z modelem grafu",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "change-impact",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/Impact \\(change-impact[\\s\\S]*Po wdrożeniu/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "lista wpływu i zgodność z diffem",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "context-and-decisions",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/## Pojęcia/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "słownik pojęć w ADR",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "iterative-retrieval",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/iterative-retrieval[\\s\\S]*168/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "mapowanie sufiksów ze spacją, 168 → 13",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "coding-standards",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/0005-graf-powiazan.md"
+      ],
+      "pattern": "/coding-standards/",
+      "artifact": "docs/ADR/0005-graf-powiazan.md",
+      "description": "czyste funkcje parsera",
+      "checks": [
+        {
+          "file": "docs/ADR/0005-graf-powiazan.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "typescript-patterns",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "src/lib/types.ts"
+      ],
+      "pattern": "/RelatedActsFile/",
+      "artifact": "src/lib/types.ts",
+      "description": "typy danych panelu, Object.hasOwn",
+      "checks": [
+        {
+          "file": "src/lib/types.ts",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "tdd-workflow",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "scripts/graph.test.mjs"
+      ],
+      "pattern": "/describe\\(/",
+      "artifact": "scripts/graph.test.mjs",
+      "description": "testy niezmienników grafu",
+      "checks": [
+        {
+          "file": "scripts/graph.test.mjs",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "content-hash-cache-pattern",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "scripts/lib/graph-core.mjs"
+      ],
+      "pattern": "/inputHash/",
+      "artifact": "scripts/lib/graph-core.mjs",
+      "description": "klucz z danych i treści parsera",
+      "checks": [
+        {
+          "file": "scripts/lib/graph-core.mjs",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "html-diagram",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "scripts/lib/graph-diagram.mjs"
+      ],
+      "pattern": "/renderDiagram/",
+      "artifact": "scripts/lib/graph-diagram.mjs",
+      "description": "samodzielny diagram hierarchii",
+      "checks": [
+        {
+          "file": "scripts/lib/graph-diagram.mjs",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "dataviz",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/graph/hierarchy.html"
+      ],
+      "pattern": "/<table/",
+      "artifact": "docs/graph/hierarchy.html",
+      "description": "jedna barwa i liczby w komórkach",
+      "checks": [
+        {
+          "file": "docs/graph/hierarchy.html",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "react-performance",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "src/components/RelatedActs.tsx"
+      ],
+      "pattern": "/onToggle[\\s\\S]*|PAGE = 8/",
+      "artifact": "src/components/RelatedActs.tsx",
+      "description": "dane pobierane po rozwinięciu, 8 pozycji na start",
+      "checks": [
+        {
+          "file": "src/components/RelatedActs.tsx",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "frontend-patterns",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "src/components/RelatedActs.tsx"
+      ],
+      "pattern": "/GroupList[\\s\\S]*role=\"alert\"/",
+      "artifact": "src/components/RelatedActs.tsx",
+      "description": "komponent listy i stany wczytywania/błędu",
+      "checks": [
+        {
+          "file": "src/components/RelatedActs.tsx",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "accessibility",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "e2e/related.spec.ts"
+      ],
+      "pattern": "/AxeBuilder/",
+      "artifact": "e2e/related.spec.ts",
+      "description": "details z klawiatury, axe",
+      "checks": [
+        {
+          "file": "e2e/related.spec.ts",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "e2e-testing",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "e2e/related.spec.ts"
+      ],
+      "pattern": "/360, 768, 1440/",
+      "artifact": "e2e/related.spec.ts",
+      "description": "4 testy, trzy szerokości",
+      "checks": [
+        {
+          "file": "e2e/related.spec.ts",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "browser-qa",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/VERIFICATION.md"
+      ],
+      "pattern": "/browser-qa/",
+      "artifact": "docs/VERIFICATION.md",
+      "description": "kontrola konsoli i szerokości, wynik w weryfikacji",
+      "checks": [
+        {
+          "file": "docs/VERIFICATION.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "built-in-browser",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/VERIFICATION.md"
+      ],
+      "pattern": "/Sesja 5[\\s\\S]*Przeglądarka wbudowana/",
+      "artifact": "docs/VERIFICATION.md",
+      "description": "360/768/1440 bez akceptacji zastrzeżenia",
+      "checks": [
+        {
+          "file": "docs/VERIFICATION.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "security-review",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/THREAT_MODEL.md"
+      ],
+      "pattern": "/T15\\./",
+      "artifact": "docs/THREAT_MODEL.md",
+      "description": "usunięty HTML z CDN, T15",
+      "checks": [
+        {
+          "file": "docs/THREAT_MODEL.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "unslop-anything",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/UNSLOP.md"
+      ],
+      "pattern": "/Sesja 5[\\s\\S]*0 findings/",
+      "artifact": "docs/UNSLOP.md",
+      "description": "review panelu i diagramu",
+      "checks": [
+        {
+          "file": "docs/UNSLOP.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "verification-loop",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/VERIFICATION.md"
+      ],
+      "pattern": "/Sesja 5[\\s\\S]*Build: PASS/",
+      "artifact": "docs/VERIFICATION.md",
+      "description": "raport bramek i niestabilności E2E",
+      "checks": [
+        {
+          "file": "docs/VERIFICATION.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "docs-governance",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/ADR/README.md"
+      ],
+      "pattern": "/0005-graf-powiazan/",
+      "artifact": "docs/ADR/README.md",
+      "description": "indeks ADR i linki",
+      "checks": [
+        {
+          "file": "docs/ADR/README.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "documentation",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/REPORT.md"
+      ],
+      "pattern": "/Sesja 5 \\(2026-12-05\\)/",
+      "artifact": "docs/REPORT.md",
+      "description": "README i REPORT §9",
+      "checks": [
+        {
+          "file": "docs/REPORT.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "agent-self-evaluation",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/SELF_EVALUATION.md"
+      ],
+      "pattern": "/sesja 5[\\s\\S]*Ogółem: 3,6/",
+      "artifact": "docs/SELF_EVALUATION.md",
+      "description": "ocena 3,6",
+      "checks": [
+        {
+          "file": "docs/SELF_EVALUATION.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "growth-log",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/GROWTH_LOG.md"
+      ],
+      "pattern": "/Wpis 11[\\s\\S]*Wpis 12/",
+      "artifact": "docs/GROWTH_LOG.md",
+      "description": "wpisy 11–12",
+      "checks": [
+        {
+          "file": "docs/GROWTH_LOG.md",
+          "exists": true,
+          "patternFound": true,
+          "error": null
+        }
+      ],
+      "status": "applied"
+    },
+    {
+      "skill": "skill-comply",
+      "session": 5,
+      "uses": 1,
+      "evidence": [
+        "docs/SELF_EVALUATION.md"
+      ],
+      "pattern": "/Samokontrola skill-comply/",
+      "artifact": "docs/SELF_EVALUATION.md",
+      "description": "ta tabela (samokontrola zamiast pełnego przebiegu)",
+      "checks": [
+        {
+          "file": "docs/SELF_EVALUATION.md",
           "exists": true,
           "patternFound": true,
           "error": null

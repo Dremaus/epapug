@@ -6,8 +6,8 @@ Data: 2026-12-05. Ocena względem dostarczonego zakresu, nie pełnej specyfikacj
 
 | Oś | Ocena | Dowód | Luka |
 | --- | ---: | --- | --- |
-| **Accuracy** | 4 | 20 aktów z API Sejmu, 7907 artykułów, 71/71 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
-| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, 45 procedur, 137 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 137/4000 wzorów przy celu 200/akt, 45/80 procedur, 8/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
+| **Accuracy** | 4 | 20 aktów z API Sejmu, 7943 artykuły, 133/133 testów, audyt 98/100 artykułów względem PDF, 0 halucynacji w danych | Brak zewnętrznego audytu względem ISAP; artefakty OCR; brak wersji historycznych |
+| **Completeness** | 3 | Działa korpus, wyszukiwanie, czytelnia, 54 procedury, 151 wzorów (43 karne), terminy, sejf, źródła, E2E, axe | 151/4000 wzorów przy celu 200/akt, 54/80 procedur, 48/50 skilli, 42/1000 źródeł; brak orzecznictwa i RODO w korpusie |
 | **Clarity** | 4 | Spójny język, disclaimer blokujący, sekcje odpowiedzi, jawne źródła i daty | Długie strony aktu, brak onboardingu „problem → przepis”, brak słownika potocznego |
 | **Actionability** | 4 | Procedury z organem/terminem, wzory z polami i eksportem, kalkulator, checklisty | Wyszukiwanie wymaga języka ustawy; brak reprezentacji i auto-send (celowo) |
 | **Conciseness** | 4 | Zwięzły UI, brak marketingu, 0 unslop | `search.json` 7,5 MB; dokumentacja długa, ale potrzebna |
@@ -68,7 +68,57 @@ Skill `agent-self-evaluation`. Ocena wyniku wobec zadań 1–6 właściciela.
 
 **Najważniejsze poprawki (wg wpływu):**
 1. Sprawdzić nowelizacje KSH i Ordynacji datowane po dacie stanu dla artykułów cytowanych w partii 4 — to jedyna znana droga do błędnego cytatu w nowych wzorach.
-2. Naprawić parser `fetch-corpus.mjs` dla KRO art. 5–40 i usunąć limit 400 powiązań (po decyzji o odświeżeniu korpusu).
+2. ~~Naprawić parser `fetch-corpus.mjs` dla KRO art. 5–40~~ — naprawione; KRO ma 184 artykuły, art. 41 nie zawiera już tekstu 5–40. Pozostało usunąć limit 400 powiązań (po decyzji o odświeżeniu korpusu).
 3. Dodać `@vitest/coverage-v8` (za zgodą) i zmierzyć pokrycie.
 
 **Czy właściciel zgodziłby się z oceną?** Prawdopodobnie obniżyłby „Kompletność”, bo partia ma 25 wzorów zamiast górnej granicy 30 — to świadomy wybór Council #5, opisany w `docs/COUNCIL.md`.
+
+# Samoocena — sesja 5 (2026-12-05)
+
+Skill `agent-self-evaluation`.
+
+| Oś | Ocena | Dowód |
+| --- | ---: | --- |
+| Accuracy | 3 | Cytaty dosłowne testowane; poprawność celu i typu sprawdzona tylko próbkami przeze mnie, po ostatnich regułach bez nowej. |
+| Completeness | 4 | Graf, testy, panel, diagram, rady i skille są. Brak: zielonego równoległego E2E i sprawdzenia natury dziur w numeracji. |
+| Clarity | 4 | GRAPH.md ma liczby, luki i „nieustalona”. Plik JSON jest duży. |
+| Actionability | 4 | `npm run graph`; warunki bety w Council #8. |
+| Conciseness | 3 | Diagnoza E2E zajęła kilka rund A/B bez ustalenia przyczyny. |
+
+**Ogółem: 3,6.** Poprawki: (1) losowa próbka warstwowana względem PDF, (2) ustalić przyczynę zawieszeń E2E, (3) sprawdzić dziury w numeracji.
+
+## Samokontrola skill-comply (sesja 5)
+
+Równoważna samokontrola, nie pełny pomiar `skill-comply` (ten uruchamia osobne sesje). Każdy skill wywołany narzędziem Skill; dowody sprawdza `npm run audit:skills`. Uchybienie: audytu skilli nie uruchamiałem po każdej fazie, dopiero na końcu. Walidatora palet z `dataviz` nie uruchomiłem (macierz ma jedną barwę, bez kategorii).
+
+| Skill | Kiedy | Co zmienił | Dowód |
+| --- | --- | --- | --- |
+| graphify | analiza grafu | klastry i god nodes z gotowej ekstrakcji, bez LLM | `docs/graphify/GRAPH_REPORT.md` |
+| council | start i koniec | zakres i typowanie z fraz (#7); dopisek „eksperymentalna”, no-go bety (#8) | `docs/COUNCIL.md` |
+| search-first | przed parserem | własny parser po przeszukaniu repo i npm | `docs/ADR/0005-graf-powiazan.md` |
+| regex-vs-llm-structured-text | projekt parsera | sam regex i raport nierozstrzygniętych | `scripts/lib/graph-core.mjs` |
+| architecture-decision-records | przed i po wdrożeniu | ADR-0005 z modelem grafu | `docs/ADR/0005-graf-powiazan.md` |
+| change-impact | przed i po zmianie | lista wpływu i zgodność z diffem | `docs/ADR/0005-graf-powiazan.md` |
+| context-and-decisions | model | słownik pojęć w ADR | `docs/ADR/0005-graf-powiazan.md` |
+| iterative-retrieval | analiza nierozstrzygniętych | mapowanie sufiksów ze spacją, 168 → 13 | `docs/ADR/0005-graf-powiazan.md` |
+| coding-standards | implementacja | czyste funkcje parsera | `docs/ADR/0005-graf-powiazan.md` |
+| typescript-patterns | widok | typy danych panelu, Object.hasOwn | `src/lib/types.ts` |
+| tdd-workflow | parser i panel | testy niezmienników grafu | `scripts/graph.test.mjs` |
+| content-hash-cache-pattern | generator | klucz z danych i treści parsera | `scripts/lib/graph-core.mjs` |
+| html-diagram | wizualizacja | samodzielny diagram hierarchii | `scripts/lib/graph-diagram.mjs` |
+| dataviz | macierz | jedna barwa i liczby w komórkach | `docs/graph/hierarchy.html` |
+| react-performance | panel | dane pobierane po rozwinięciu, 8 pozycji na start | `src/components/RelatedActs.tsx` |
+| frontend-patterns | panel | komponent listy i stany wczytywania/błędu | `src/components/RelatedActs.tsx` |
+| accessibility | panel | details z klawiatury, axe | `e2e/related.spec.ts` |
+| e2e-testing | panel | 4 testy, trzy szerokości | `e2e/related.spec.ts` |
+| browser-qa | przeglądarka | kontrola konsoli i szerokości, wynik w weryfikacji | `docs/VERIFICATION.md` |
+| built-in-browser | przeglądarka | 360/768/1440 bez akceptacji zastrzeżenia | `docs/VERIFICATION.md` |
+| security-review | przed bramkami | usunięty HTML z CDN, T15 | `docs/THREAT_MODEL.md` |
+| unslop-anything | przed bramkami | review panelu i diagramu | `docs/UNSLOP.md` |
+| verification-loop | bramki | raport bramek i niestabilności E2E | `docs/VERIFICATION.md` |
+| docs-governance | dokumentacja | indeks ADR i linki | `docs/ADR/README.md` |
+| documentation | dokumentacja | README i REPORT §9 | `docs/REPORT.md` |
+| agent-self-evaluation | koniec | ocena 3,6 | `docs/SELF_EVALUATION.md` |
+| growth-log | koniec | wpisy 11–12 | `docs/GROWTH_LOG.md` |
+| skill-comply | koniec | ta tabela (samokontrola zamiast pełnego przebiegu) | `docs/SELF_EVALUATION.md` |
+

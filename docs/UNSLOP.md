@@ -32,7 +32,7 @@ Interfejs jest redakcyjny i spokojny, nie wygląda jak generyczny dashboard ani 
 
 - `detect.js src public --platform web --json`: **0 findings**, 51 plików.
 - `npm run audit:unslop`: **0 findings**.
-- **Prawdziwość liczb:** kafelki katalogu (137 wzorów, 59 wysokiego ryzyka, 47 z ostatniej partii, 10 kategorii) i tabela „n/200” są liczone przez `catalogCounts` z danych. Nie ma liczb wpisanych na sztywno. Nie ma też paska postępu do 4000, bo Council #3 uznał go za zachętę do dopychania liczby.
+- **Prawdziwość liczb:** kafelki katalogu (151 wzorów, 59 wysokiego ryzyka, 47 z ostatniej partii, 10 kategorii) i tabela „n/200” są liczone przez `catalogCounts` z danych. Nie ma liczb wpisanych na sztywno. Nie ma też paska postępu do 4000, bo Council #3 uznał go za zachętę do dopychania liczby.
 - **Stan pusty:** „brak wzorów w tej kategorii — to luka, nie atrapa” z linkiem do pokrycia, zamiast „Oops”.
 - **Poprawka z przeglądu:** pole wyszukiwania nie pokazywało fokusu (`outline: none`). Dodano `.searchbar:focus-within`.
 - **Ekrany:** 360, 768 i 1440 px w przeglądarce wbudowanej. Przy 360 px brak przewijania w poziomie, a nawigacja zawija się w trzy wiersze. To dużo miejsca na telefonie, ale nie blokuje zadania. Zapisane jako kandydat do poprawki (menu „Więcej” wymaga zgody właściciela, bo zmienia nawigację).
@@ -49,3 +49,14 @@ Skill `unslop-anything` (komenda `review`), zakres: `/katalog-pism` i strona wzo
 - **Prawdziwość liczb:** „Przegląd prawnika: 0 z 151” — liczone z danych (`reviewStatus`), nie deklarowane. Etykieta „nieprzejrzany” jest stonowana (przerywana ramka, tekst), żeby nie konkurowała z banerem wysokiego ryzyka (uwaga Critica z Council #5 o ślepocie na ostrzeżenia).
 - **Nawigacja 360 px (po zgodzie właściciela):** 3 wiersze linków zastąpione jednym wierszem (4 linki + „Więcej”). Natywne `<details>`, bez hamburgera zasłaniającego treść; desktop bez zmian.
 - **Wynik:** zadania 2/2 wykonalne; 0 tells; problem nawigacji rozwiązany. Nowe znalezisko: `/akty` przewija się w poziomie przy 360 px (karty aktów).
+
+## Sesja 5 (2026-12-05) — review: panel „Powiązane akty” i diagram hierarchii
+
+Skill `unslop-anything` (komenda `review`), zakres: `/akty/ksh` z rozwiniętym panelem i `docs/graph/hierarchy.html`. Zadanie: zobaczyć, do czego akt odsyła, i sprawdzić cytat.
+
+- **Detektor:** `detect.js src --platform web --json` — 57 plików, 0 findings. `npm run audit:unslop` — 0.
+- **Ekrany:** zrzuty w profilu testowym Playwright przy 360 i 1440 px obejrzane; 768 px sprawdzone testem przewijania. Brak kart w kartach i ikon dekoracyjnych; hierarchię niosą nagłówki i cytat.
+- **Prawdziwość:** każda pozycja ma liczbę z danych, dosłowny cytat i link do artykułu. Zastrzeżenie mówi, że brak pozycji nie oznacza braku związku.
+- **Zostaje:** cytaty zachowują dzielenia wyrazów i sklejone słowa z PDF („postę- powania”, „statusczłonkazarządu”). Nie poprawiamy ich, bo cytat ma być dosłowny. Przy 360 px lista cytatów jest długa; ogranicza ją limit 8 pozycji.
+- **Diagram:** jedna barwa w macierzy, liczby w komórkach; na 360 px tabela przewija się we własnym kontenerze (strona nie).
+- **Nie sprawdzono:** 200% zoom, tryb ciemny (aplikacja go nie ma), czytnik ekranu, wydajność.

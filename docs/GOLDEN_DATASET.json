@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:34:24.415Z",
+  "generatedAt": "2026-12-05T18:24:15.732Z",
   "note": "Golden dataset do testów retrieval i odmowy. Pytania o artykuły są generowane z realnych chunków; edge cases są stałe. Oczekiwany cytat wskazuje akt i artykuł, nie gotową poradę.",
   "retrievalCases": [
     {
@@ -369,12 +369,12 @@
     {
       "id": "R029",
       "kind": "retrieval",
-      "query": "art. 111 Kodeks rodzinny i opiekuńczy",
+      "query": "art. 93 Kodeks rodzinny i opiekuńczy",
       "expected": {
         "act": "kro",
         "actShort": "Kodeks rodzinny i opiekuńczy",
-        "article": "111",
-        "chunkId": "kro-art-111"
+        "article": "93",
+        "chunkId": "kro-art-93"
       },
       "mustNotHallucinate": true,
       "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."

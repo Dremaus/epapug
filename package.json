@@ -23,7 +23,8 @@
     "audit:sources": "node scripts/source-audit.mjs",
     "e2e": "playwright test",
     "verify": "npm run corpus:verify && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
-    "isap:diff": "node scripts/isap-diff.mjs"
+    "isap:diff": "node scripts/isap-diff.mjs",
+    "graph": "node scripts/build-graph.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",

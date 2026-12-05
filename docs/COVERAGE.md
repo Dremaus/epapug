@@ -30,7 +30,7 @@ Wszystkie 20 aktów w korpusie ma poziom `structured`. Nie oznacza to kompletno�
 
 ## Kompletność — jawnie
 
-Korpus **nie jest kompletny**. Data ostatniej synchronizacji: 2026-12-05. Liczba aktów: 20. Liczba artykułów: 7907. Brak audytu kompletności względem ISAP.
+Korpus **nie jest kompletny**. Data ostatniej synchronizacji: 2026-12-05. Liczba aktów: 20. Liczba artykułów: 7943. Brak audytu kompletności względem ISAP.
 
 ## Zasada wersji
 

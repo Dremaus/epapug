@@ -15,7 +15,7 @@ Wygenerowano: 2026-12-05. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
 | Kodeks pracy | Dz.U. 1974 nr 24 poz. 141 | 2026-08-27 | 276 | structured | [DU/1974/141](https://api.sejm.gov.pl/eli/acts/DU/1974/141) |
 | Kodeks postępowania administracyjnego | Dz.U. 1960 nr 30 poz. 168 | 2025-11-03 | 300 | structured | [DU/1960/168](https://api.sejm.gov.pl/eli/acts/DU/1960/168) |
 | Kodeks spółek handlowych | Dz.U. 2000 nr 94 poz. 1037 | 2023-12-05 | 619 | structured | [DU/2000/1037](https://api.sejm.gov.pl/eli/acts/DU/2000/1037) |
-| Kodeks rodzinny i opiekuńczy | Dz.U. 1964 nr 9 poz. 59 | 2026-02-19 | 148 | structured | [DU/1964/59](https://api.sejm.gov.pl/eli/acts/DU/1964/59) |
+| Kodeks rodzinny i opiekuńczy | Dz.U. 1964 nr 9 poz. 59 | 2026-02-19 | 184 | structured | [DU/1964/59](https://api.sejm.gov.pl/eli/acts/DU/1964/59) |
 | Ordynacja podatkowa | Dz.U. 1997 nr 137 poz. 926 | 2026-04-21 | 721 | structured | [DU/1997/926](https://api.sejm.gov.pl/eli/acts/DU/1997/926) |
 | Kodeks wykroczeń | Dz.U. 1971 nr 12 poz. 114 | 2026-09-23 | 205 | structured | [DU/1971/114](https://api.sejm.gov.pl/eli/acts/DU/1971/114) |
 | Kodeks postępowania w sprawach o wykroczenia | Dz.U. 2001 nr 106 poz. 1148 | 2026-09-27 | 133 | structured | [DU/2001/1148](https://api.sejm.gov.pl/eli/acts/DU/2001/1148) |
@@ -27,7 +27,7 @@ Wygenerowano: 2026-12-05. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
 | Prawo o postępowaniu przed sądami administracyjnymi | Dz.U. 2002 nr 153 poz. 1270 | 2026-01-15 | 343 | structured | [DU/2002/1270](https://api.sejm.gov.pl/eli/acts/DU/2002/1270) |
 | Ustawa o systemie ubezpieczeń społecznych | Dz.U. 1998 nr 137 poz. 887 | 2026-10-04 | 215 | structured | [DU/1998/887](https://api.sejm.gov.pl/eli/acts/DU/1998/887) |
 
-**Razem:** 20 aktów, 7907 artykułów.
+**Razem:** 20 aktów, 7943 artykułów.
 
 ## Jak powstaje tekst
 

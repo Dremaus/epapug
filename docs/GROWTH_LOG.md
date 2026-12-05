@@ -108,3 +108,17 @@
 **Signal:** Test przechodzi osobno i „za drugim razem”, a pada tylko w pierwszym przebiegu po buildzie lub w pierwszym teście workera.
 
 **Transfer:** Optymalizacje ładowania (lazy, code splitting, cache), które zmieniają kolejność żądań na pierwszym ekranie.
+
+## Sesja 5
+
+## Wpis 11 — dosłowny cytat dowodzi istnienia tekstu, nie relacji
+
+**Root cause:** Parser dawał krawędzie z poprawnym cytatem i złym znaczeniem: nazwa kodeksu wewnątrz tytułu ustawy zmieniającej, typ przypięty do aktu wspomnianego tylko opisowo. Test „cytat istnieje” był zielony.
+**Rule:** Przy ekstrakcji relacji obok niezmiennika dosłowności czytam losową próbkę i każdą klasę błędu zamieniam w test.
+**Signal:** Cytat zaczyna się od „o zmianie…” albo „o którym mowa w…”.
+
+## Wpis 12 — przed obwinieniem środowiska uruchom czystą bazę, i to naprzemiennie
+
+**Root cause:** Pierwsza próba kontrolna na `HEAD` przeszła 48/48 i wskazywała na moją zmianę; późniejsza na tym samym `HEAD` padła tak samo. Pojedyncze porównanie przy zmiennym obciążeniu nic nie rozstrzyga.
+**Rule:** A/B przy niestabilnych testach robię naprzemiennie i co najmniej dwa razy na wariant, a nierozstrzygnięty wynik zapisuję jako nierozstrzygnięty.
+**Signal:** Liczba porażek zmienia się między identycznymi przebiegami.

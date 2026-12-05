@@ -45,6 +45,21 @@ export interface ActRecord {
   articles: ActArticle[];
 }
 
+/** public/graph/related.json — generowane przez `npm run graph`. */
+export interface RelatedGroup {
+  id: string;
+  label: string;
+  outside: boolean;
+  count: number;
+  types: Record<string, number>;
+  sample: { type: string; from: string; article: string; quote: string };
+}
+
+export interface RelatedActsFile {
+  corpusDate: string;
+  acts: Record<string, { outgoing: RelatedGroup[]; incoming: RelatedGroup[]; gaps: string[] }>;
+}
+
 export interface ActIndexEntry {
   slug: string;
   eli: string;

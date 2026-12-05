@@ -36,6 +36,7 @@ npm test           # testy jednostkowe + integralność korpusu
 npm run build      # produkcyjny build
 npm run isap:diff  # raport: czy ISAP ma nowsze teksty lub nowelizacje (bez zmiany korpusu)
 npm run coverage   # docs/TEMPLATE_COVERAGE.md — liczby z danych, w tym n/200 na akt
+npm run graph      # docs/GRAPH.json, GRAPH.md, graph/hierarchy.html, public/graph/related.json
 ```
 
 `npm run corpus` wymaga dostępu do internetu. Jeśli `pdftotext` nie jest dostępny, instalacja korpusu zakończy się błędem — aplikacja nie publikuje niezweryfikowanych tekstów.
@@ -53,6 +54,8 @@ npm run coverage   # docs/TEMPLATE_COVERAGE.md — liczby z danych, w tym n/200 
 - **Przekierowania i pochodzenie**: `src/data/template-redirects.ts` (stare id → następca), `src/data/corpus-state.ts` (data stanu korpusu przy wzorze), status przeglądu w `reviewStatus` (`src/data/catalog.ts`).
 - **Bundle**: `vite.config.ts` wydziela `data-templates`, `data-guides`, `vendor-react` i `vendor-docx`; główny plik ma ok. 39 kB (wcześniej 769 kB).
 - **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (6 kolekcji).
+
+- **Graf powiązań**: `scripts/lib/graph-core.mjs` (regex na korpusie, bez LLM), panel „Powiązane akty” w `src/components/RelatedActs.tsx`. Po zmianie korpusu, wzorów, procedur lub parsera uruchom `npm run graph`; test pilnuje aktualności. Analiza skupień: `python scripts/graphify-export.py` (wymaga graphify).
 
 ## Zasady prawne
 
@@ -73,7 +76,9 @@ npm run coverage   # docs/TEMPLATE_COVERAGE.md — liczby z danych, w tym n/200 
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
-- [`docs/ADR/`](docs/ADR/) — decyzje architektoniczne
+- [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
+- [`docs/GRAPH.md`](docs/GRAPH.md) — graf powiązań, luki i relacje nieustalone
+- [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)
 
