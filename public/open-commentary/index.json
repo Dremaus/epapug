@@ -24,7 +24,7 @@
       "totalArticles": 1080,
       "withCommentary": 1080,
       "missing": 0,
-      "skippedHeadings": 0
+      "skippedHeadings": 216
     },
     "kpc": {
       "shortTitle": "Kodeks postępowania cywilnego",
@@ -32,7 +32,7 @@
       "totalArticles": 1169,
       "withCommentary": 1169,
       "missing": 0,
-      "skippedHeadings": 0
+      "skippedHeadings": 846
     },
     "kk": {
       "shortTitle": "Kodeks karny",
@@ -48,7 +48,7 @@
       "totalArticles": 953,
       "withCommentary": 953,
       "missing": 0,
-      "skippedHeadings": 9
+      "skippedHeadings": 10
     },
     "kkw": {
       "shortTitle": "Kodeks karny wykonawczy",
@@ -64,7 +64,7 @@
       "totalArticles": 276,
       "withCommentary": 276,
       "missing": 0,
-      "skippedHeadings": 4
+      "skippedHeadings": 239
     },
     "kpa": {
       "shortTitle": "Kodeks postępowania administracyjnego",
@@ -72,7 +72,7 @@
       "totalArticles": 300,
       "withCommentary": 300,
       "missing": 0,
-      "skippedHeadings": 2
+      "skippedHeadings": 7
     },
     "ksh": {
       "shortTitle": "Kodeks spółek handlowych",
@@ -80,7 +80,7 @@
       "totalArticles": 619,
       "withCommentary": 619,
       "missing": 0,
-      "skippedHeadings": 0
+      "skippedHeadings": 323
     },
     "kro": {
       "shortTitle": "Kodeks rodzinny i opiekuńczy",
@@ -88,7 +88,7 @@
       "totalArticles": 184,
       "withCommentary": 184,
       "missing": 0,
-      "skippedHeadings": 0
+      "skippedHeadings": 63
     },
     "ordynacja-podatkowa": {
       "shortTitle": "Ordynacja podatkowa",
@@ -96,7 +96,7 @@
       "totalArticles": 721,
       "withCommentary": 721,
       "missing": 0,
-      "skippedHeadings": 62
+      "skippedHeadings": 66
     },
     "kw": {
       "shortTitle": "Kodeks wykroczeń",
@@ -104,7 +104,7 @@
       "totalArticles": 205,
       "withCommentary": 202,
       "missing": 3,
-      "skippedHeadings": 0
+      "skippedHeadings": 3
     },
     "kpk-wykroczenia": {
       "shortTitle": "Kodeks postępowania w sprawach o wykroczenia",
@@ -120,7 +120,7 @@
       "totalArticles": 310,
       "withCommentary": 310,
       "missing": 0,
-      "skippedHeadings": 6
+      "skippedHeadings": 8
     },
     "prawa-konsumenta": {
       "shortTitle": "Ustawa o prawach konsumenta",
@@ -128,7 +128,7 @@
       "totalArticles": 73,
       "withCommentary": 73,
       "missing": 0,
-      "skippedHeadings": 1
+      "skippedHeadings": 2
     },
     "uodo": {
       "shortTitle": "Ustawa o ochronie danych osobowych",
@@ -136,7 +136,7 @@
       "totalArticles": 112,
       "withCommentary": 112,
       "missing": 0,
-      "skippedHeadings": 19
+      "skippedHeadings": 20
     },
     "prawo-przedsiebiorcow": {
       "shortTitle": "Prawo przedsiębiorców",
@@ -168,7 +168,7 @@
       "totalArticles": 215,
       "withCommentary": 213,
       "missing": 2,
-      "skippedHeadings": 0
+      "skippedHeadings": 2
     },
     "kks": {
       "shortTitle": "Kodeks karny skarbowy",
@@ -176,7 +176,7 @@
       "totalArticles": 263,
       "withCommentary": 263,
       "missing": 0,
-      "skippedHeadings": 1
+      "skippedHeadings": 2
     },
     "kodeks-morski": {
       "shortTitle": "Kodeks morski",
@@ -200,7 +200,7 @@
       "totalArticles": 498,
       "withCommentary": 490,
       "missing": 8,
-      "skippedHeadings": 3
+      "skippedHeadings": 13
     }
   },
   "totals": {

@@ -69,6 +69,25 @@ function ensureRepo(repo) {
   return dir;
 }
 
+function cleanCommentary(text) {
+  // W tekstach z Dz.U. przed komentarzem często stoją przypisy („Odnośnik w tekście
+  // jednolitym…”). To nie jest komentarz — usuwamy całe takie akapity.
+  return text
+    .replace(/\r\n/g, '\n')
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph.length > 0)
+    .filter(
+      (paragraph) =>
+        !/^(Odnośnik w tekście jednolitym|Przypis|Źródło:)/i.test(paragraph) &&
+        !/^(KSIĘGA|TYTUŁ|DZIAŁ|Rozdział|Oddział)(?=\s|$)/i.test(paragraph) &&
+        !/^Art\.\s*\d+[a-z]*[¹²³⁴⁵⁶⁷⁸⁹]*$/i.test(paragraph) &&
+        !/^\(\d+\)\s/.test(paragraph)
+    )
+    .join('\n\n')
+    .trim();
+}
+
 function stripMarkdown(text) {
   return text
     .replace(/^>\s?/gm, '')
@@ -94,31 +113,37 @@ function parseAct(slug, repo) {
 
   for (const file of files) {
     const text = readFileSync(path.join(dir, file), 'utf8');
-    const headingRe = /^###\s+Art\.\s*([0-9]+)\s*([a-z]{0,3})(?=[.\s]|$)[^\n]*$/gim;
-    const matches = [...text.matchAll(headingRe)];
-    for (let i = 0; i < matches.length; i++) {
-      const match = matches[i];
-      const key = `${Number(match[1])}${(match[2] || '').toLowerCase()}`;
-      if (!known.has(key)) {
-        skipped.push(`${file}:${match[0]}`);
+    // Granicą jest KAŻDY nagłówek „### Art.”, także z indeksem górnym.
+    // Inaczej treść art. 183¹ wchodziłaby do art. 183.
+    const allHeadings = [...text.matchAll(/^###\s+Art\..*$/gim)];
+    for (let i = 0; i < allHeadings.length; i++) {
+      const heading = allHeadings[i];
+      const plain = /^###\s+Art\.\s*([0-9]+)\s*([a-z]{0,3})(?=[.\s]|$)/i.exec(heading[0]);
+      if (!plain) {
+        skipped.push(`${file}:${heading[0]} (indeks górny)`);
         continue;
       }
-      const start = (match.index ?? 0) + match[0].length;
-      const end = i + 1 < matches.length ? matches[i + 1].index ?? text.length : text.length;
+      const key = `${Number(plain[1])}${(plain[2] || '').toLowerCase()}`;
+      if (!known.has(key)) {
+        skipped.push(`${file}:${heading[0]}`);
+        continue;
+      }
+      const start = (heading.index ?? 0) + heading[0].length;
+      const end = i + 1 < allHeadings.length ? allHeadings[i + 1].index ?? text.length : text.length;
       const raw = text.slice(start, end);
       const withoutStatute = raw
         .replace(/\*\*Brzmienie przepisu:\*\*/gi, '')
         .replace(/\*\*Komentarz:\*\*/gi, '')
         .replace(/^>\s?.*$/gm, '');
-      const commentary = stripMarkdown(withoutStatute);
+      const commentary = cleanCommentary(stripMarkdown(withoutStatute));
       if (commentary.length < 40) {
-        skipped.push(`${file}:${match[0]} (brak komentarza)`);
+        skipped.push(`${file}:${heading[0]} (brak komentarza)`);
         continue;
       }
       const existing = articles[key];
       if (!existing || commentary.length > existing.text.length) {
         articles[key] = {
-          heading: match[0].replace(/^###\s+/, '').trim(),
+          heading: heading[0].replace(/^###\s+/, '').trim(),
           chapter: file,
           text: commentary,
           url: `https://github.com/LexaurinTheDog/${repo}/blob/${branch}/${file}`
@@ -210,12 +235,15 @@ ${rows}
 
 Mapujemy tylko artykuły istniejące w korpusie. Nagłówki z indeksem górnym (np. \`Art. 22¹\`) są pomijane, bo korpus nie ma ich jako osobnych rekordów, a normalizacja \`22¹ → 221\` kolidowałaby z art. 221. Dzięki temu nie tworzymy fałszywych przypisań.
 
+Usuwamy akapity-przypisy („Odnośnik w tekście jednolitym…”, „Przypis…”). Jeśli po ich usunięciu nie zostaje komentarz, artykuł nie jest liczony. Dlatego pokrycie jest niższe niż liczba nagłówków w repozytoriach: wolimy jawną lukę niż przypis podany jako komentarz.
+
 ## Pliki
 
 - \`public/open-commentary/index.json\` — metadane i pokrycie,
 - \`public/open-commentary/{slug}.json\` — komentarze per artykuł,
 - \`scripts/fetch-open-commentary.mjs\` — pobieranie i parser,
-- \`src/components/ArticleCommentary.tsx\` — panel przy artykule.
+- \`src/components/ArticleCommentary.tsx\` — panel przy artykule,
+- \`docs/OPEN_COMMENTARY_AUDIT.md\` — audyt techniczny warstwy (nagłówki, przypisy, duplikaty).
 `;
 
   writeFileSync(path.join(ROOT, 'docs', 'OPEN_COMMENTARY.md'), md, 'utf8');

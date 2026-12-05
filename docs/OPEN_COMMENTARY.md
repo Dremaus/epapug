@@ -50,9 +50,12 @@ Komentarz jest opracowaniem adwokata z użyciem narzędzi AI, na podstawie urzę
 
 Mapujemy tylko artykuły istniejące w korpusie. Nagłówki z indeksem górnym (np. `Art. 22¹`) są pomijane, bo korpus nie ma ich jako osobnych rekordów, a normalizacja `22¹ → 221` kolidowałaby z art. 221. Dzięki temu nie tworzymy fałszywych przypisań.
 
+Usuwamy akapity-przypisy („Odnośnik w tekście jednolitym…”, „Przypis…”). Jeśli po ich usunięciu nie zostaje komentarz, artykuł nie jest liczony. Dlatego pokrycie jest niższe niż liczba nagłówków w repozytoriach: wolimy jawną lukę niż przypis podany jako komentarz.
+
 ## Pliki
 
 - `public/open-commentary/index.json` — metadane i pokrycie,
 - `public/open-commentary/{slug}.json` — komentarze per artykuł,
 - `scripts/fetch-open-commentary.mjs` — pobieranie i parser,
-- `src/components/ArticleCommentary.tsx` — panel przy artykule.
+- `src/components/ArticleCommentary.tsx` — panel przy artykule,
+- `docs/OPEN_COMMENTARY_AUDIT.md` — audyt techniczny warstwy (nagłówki, przypisy, duplikaty).
