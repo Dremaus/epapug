@@ -147,3 +147,7 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Nie zweryfikowano:** 0/506 po przeglądzie prawnika; część wzorów cytuje tylko akt macierzysty; relacje wzór–procedura są częściowe.
 
 **Werdykt (sesja 9):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 506/4 800 = 10,5% celu, nie 200/akt.
+
+## Kanał ZK/AS — scalony
+
+`master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

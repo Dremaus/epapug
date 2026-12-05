@@ -21,6 +21,7 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - kalkulator terminów,
 - zaszyfrowany lokalny notes spraw,
 - rejestr źródeł z notatkami analitycznymi,
+- **kanał telefoniczny ZK/AS** — osobny projekt usług IVR + billing, z kontraktem OpenAPI, dokumentacją, DPIA i 38 testami usług; nie jest częścią SPA i nie omija reżimu więziennego,
 - testy jednostkowe, integralności korpusu i (opcjonalnie) E2E.
 
 Pełny raport luk i ograniczeń: [`docs/REPORT.md`](docs/REPORT.md).
@@ -85,6 +86,14 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
 - [`docs/GRAPH.md`](docs/GRAPH.md) — graf powiązań, luki i relacje nieustalone
+- [`docs/ZK_TELEPHONY.md`](docs/ZK_TELEPHONY.md) — kanał telefoniczny dla ZK/AS: wymagania, macierz wdrożeń
+- [`docs/BILLING.md`](docs/BILLING.md) — billing provider-agnostic, ledger i reconciliation
+- [`docs/IVR_SCRIPT.md`](docs/IVR_SCRIPT.md) — skrypt IVR/DTMF, ceny i zgody
+- [`docs/PILOT_ZK.md`](docs/PILOT_ZK.md) — pilotaż ZK/AS, metryki i go/no-go
+- [`docs/PRIVACY_DPIA.md`](docs/PRIVACY_DPIA.md) — DPIA kanału telefonicznego
+- [`docs/THREAT_MODEL_ZK.md`](docs/THREAT_MODEL_ZK.md) — zagrożenia i mitygacje ZK/AS
+- [`docs/RUNBOOK_ZK.md`](docs/RUNBOOK_ZK.md) — incydent, awaria i reklamacja
+- [`docs/VERIFICATION_ZK.md`](docs/VERIFICATION_ZK.md) — bramki ZK/AS: 38/38 testów usług, 52/52 skille
 - [`docs/COMMENTARIES.md`](docs/COMMENTARIES.md) — pokrycie źródeł eksperckich i metodyka mapowania
 - [`docs/OPEN_COMMENTARY.md`](docs/OPEN_COMMENTARY.md) — otwarte komentarze Apache-2.0, pokrycie i atrybucja
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli

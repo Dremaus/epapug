@@ -227,3 +227,13 @@ Wymagany `pdftotext` (Poppler) w PATH. Katalog `docs/` zawiera rejestr, audyty, 
 - firecrawl nie był dostępny (brak klucza i MCP), więc nie pobrano nowych źródeł płatnych.
 
 **Bramki:** Vitest 169/169; E2E 57/57 domyślnie i z `--workers=1`; axe 0 na `/komentarze` i stronie aktu; unslop 0; `audit:skills` 48/48. Szczegóły: [VERIFICATION.md](VERIFICATION.md).
+
+## 13. Kanał ZK/AS — scalony z master
+
+**Dostarczono:** osobny projekt usług telekomunikacyjnych dla zakładów karnych i aresztów śledczych: `services/ivr-gateway`, `services/billing`, `packages/provider-contracts`, `openapi/ivr.yaml`, dokumentacja (`docs/ZK_TELEPHONY.md`, `BILLING.md`, `IVR_SCRIPT.md`, `PILOT_ZK.md`, `PRIVACY_DPIA.md`, `THREAT_MODEL_ZK.md`, `RUNBOOK_ZK.md`, `VERIFICATION_ZK.md`, `ADR/0007`).
+
+**Zasady:** brak omijania monitoringu i reżimu ZK/AS; brak obietnicy poufności; cena przed naliczeniem; brak danych kartowych; brak LLM w czasie połączenia; billing provider-agnostic (CDR plikowy i REST); 52/52 skille ZK.
+
+**Bramki ZK:** `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS, DPIA po stronie administratora i przeglądu prawnego.
+
+**Scalenie:** `master` zawiera 506 wzorów i kanał ZK/AS. Wcześniejsze commity ZK były na `zk-telephony`; merge przeniósł je do `master` bez utraty partii 5–7.
