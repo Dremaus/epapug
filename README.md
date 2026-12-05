@@ -11,8 +11,8 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - **20 aktów** pobranych z API Sejmu (Konstytucja, kodeksy i wybrane ustawy),
 - **ok. 8 000 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
-- 16 przewodników proceduralnych,
-- 12 wzorów pism z podstawą prawną,
+- 24 przewodniki proceduralne (w tym 8 karnych),
+- 90 wzorów pism z podstawą prawną (w tym 12 karnych),
 - kalkulator terminów,
 - zaszyfrowany lokalny notes spraw,
 - rejestr źródeł z notatkami analitycznymi,
@@ -56,7 +56,9 @@ npm run build      # produkcyjny build
 ## Dokumentacja
 
 - [`docs/CORPUS.md`](docs/CORPUS.md) — rejestr aktów i pipeline
-- [`docs/COVERAGE.md`](docs/COVERAGE.md) — macierz pokrycia
+- [`docs/COVERAGE.md`](docs/COVERAGE.md) — macierz pokrycia aktów
+- [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) — audyt treści i plan rozbudowy
+- [`docs/TEMPLATE_COVERAGE.md`](docs/TEMPLATE_COVERAGE.md) — pokrycie wzorów i procedur
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń

@@ -1,0 +1,94 @@
+# Audyt treści ePapug — analiza i plan naprawy
+
+Data: 2026-12-05. Zakres: cała aplikacja (korpus, wyszukiwanie, procedury, wzory, nawigacja, dokumentacja). Audyt wykonany na kodzie i danych, nie na wrażeniu.
+
+## 1. Punkt wyjścia
+
+| Element | Przed audytem |
+| --- | ---: |
+| Akty w korpusie | 20 |
+| Artykuły | 7 907 |
+| Procedury | 17 |
+| Wzory pism | 12 |
+| Kategorie wzorów | 5 (Administracja, Konsument, Praca, Najem, RODO, Podatki) |
+| Wzory karne | **0** |
+| Procedury karne | 1 (błędna: „sprzeciw od mandatu”) |
+| Wyszukiwanie obejmuje | tylko artykuły aktów |
+
+## 2. Znaleziska
+
+### Z1. Brak jakichkolwiek wzorów karnych — potwierdzony
+W `TEMPLATES` nie było ani jednego wpisu z kategorią „Karne”. Użytkownik szukający „wniosku w sprawie karnej” nie mógł go znaleźć, bo takiego dokumentu nie było. To luka treści, nie błąd wyszukiwania.
+
+### Z2. Wyszukiwanie nie obejmuje procedur ani wzorów
+`SearchPage` wywoływał wyłącznie `searchChunks` po artykułach. Nawet po dodaniu wzorów użytkownik wpisujący „sprawa karna” nie zobaczyłby ich, bo nie były indeksowane. To najważniejsza luka UX.
+
+### Z3. Brak kolekcji „Sprawy karne”
+Nawigacja prowadziła do list aktów, procedur i wzorów, ale nie do spójnego zestawu „sprawa karna”. Użytkownik musiał sam zgadywać, które akty i pisma są relevantne.
+
+### Z4. Błędna procedura „Sprzeciw od mandatu”
+Istniejąca procedura twierdziła, że od mandatu przysługuje „sprzeciw” w terminie 7 dni na podstawie art. 96 KPKW. To nieprawda. W polskim prawie:
+- od mandatu można **odmówić przyjęcia** (art. 99 KPKW); sprawa trafia do sądu,
+- „sprzeciw” przysługuje od **wyroku nakazowego** (art. 506 KPK w zw. z art. 94 KPKW), w terminie 7 dni.
+Procedura została poprawiona; to przykład, dlaczego treść prawna wymaga weryfikacji, a nie generowania.
+
+### Z5. Wzory nie mają powiązań z procedurami
+Strona wzoru nie prowadziła do procedury, a strona procedury miała ręczną mapę jednego wzoru. Użytkownik nie widział kontekstu.
+
+### Z6. Brak macierzy pokrycia
+Nie było strony ani dokumentu, który pokazuje, ile wzorów i procedur istnieje dla każdej dziedziny i jakiego aktu dotyczą. „Ubogość” była niewidoczna do momentu clicked.
+
+### Z7. Wymóg „200 wniosków na każdy akt” jest niewykonalny bez fałszowania
+20 aktów × 200 = **4 000 dokumentów**. Każdy wymaga:
+- podstawy prawnej z istniejącego artykułu,
+- właściwego organu, terminu, opłaty i trybu,
+- pól, załączników, checklisty i wersji,
+- przeglądu prawnego.
+
+Przy 30 minutach na dokument to ok. **2 000 godzin**. W jednej sesji, nawet z subagentami, oznaczałoby to generowanie setek podobnych lub fikcyjnych pism. To łamie zasadę „brak źródła = brak odpowiedzi” i jest gorsze niż luka.
+
+## 3. Naprawa — co zmieniono
+
+1. **Globalne wyszukiwanie** obejmuje teraz artykuły, procedury i wzory. Filtr „Wszystko / Przepisy / Procedury / Wzory”. Wynik pokazuje osobne sekcje i cytat.
+2. **Kolekcja „Sprawy karne”** (`/sprawy-karne`) zbiera procedury, wzory i akty: KPK, KK, KKW, KW, KPKW.
+3. **Nowe wzory karne** (m.in. zawiadomienie o przestępstwie, dostęp do akt, zażalenia, obrońca, zatrzymanie, odpis wyroku, sprzeciw od wyroku nakazowego, odmowa mandatu, przywrócenie terminu, zwolnienie z kosztów).
+4. **Nowe procedury karne** (zawiadomienie i pokrzywdzony, dostęp do akt, zażalenia, zatrzymanie, obrońca, sprzeciw od wyroku nakazowego, odmowa mandatu, uzasadnienie i apelacja).
+5. **Poprawiona procedura mandatowa** — rozdzielono odmowę przyjęcia mandatu od sprzeciwu od wyroku nakazowego.
+6. **Powiązania** — strona wzoru prowadzi do procedur, strona procedury do wzorów, obie do kolekcji.
+7. **Rozbudowa innych dziedzin** — administracja, cywilne/rodzinne, praca, gospodarcze/podatki/RODO (równoległe batche).
+8. **Testy** — integralność cytatów, wyszukiwanie treści, E2E kolekcji i wzorów karnych.
+
+## 4. Docelowy model pokrycia
+
+Zamiast deklarować „200 na akt”, wprowadzamy **model batchy weryfikowanych**:
+
+| Poziom | Znaczenie | Warunek |
+| --- | --- | --- |
+| `verified` | wzór sprawdzony przez prawnika, z podstawą i testem | może być eksportowany bez dodatkowego ostrzeżenia |
+| `reviewed` | wzór redakcyjny sprawdzony wewnętrznie, cytaty istnieją | watermark „sprawdź przed użyciem” |
+| `draft` | szkielet, brak pełnej weryfikacji | niewidoczny w wyszukiwaniu lub wyraźnie oznaczony |
+
+Cel „200 na akt” osiągamy partiami po 20–30 wzorów na akt, z review. Priorytet: KPK, KPA, KP, KC/KRO, KSH/Ordynacja. Każda partia przechodzi ten sam test i trafia do `docs/TEMPLATES.md`.
+
+## 5. Ryzyka pozostałe
+
+- Nowe wzory są redakcyjne, nie urzędowe; wymagają weryfikacji prawnika.
+- Część artykułów KPK ma artefakty OCR (np. sklejone wyrazy); cytaty są weryfikowane testem, ale treść nadal wymaga porównania z PDF.
+- Brak pełnego pokrycia 200/akt; to świadoma decyzja, nie przeoczenie.
+- Brak niezależnego audytu prawnego nowych treści.
+- Wyszukiwanie treści jest leksykalne; nie rozumie synonimów poza słownikiem.
+
+## 6. Stan po rozbudowie
+
+| Element | Po rozbudowie |
+| --- | ---: |
+| Wzory pism | **90** |
+| Procedury | **24** |
+| Wzory karne | **12** |
+| Procedury karne | **8** (w tym poprawiona procedura mandatowa) |
+| Kategorie wzorów | 8 |
+| Wyszukiwanie treści | przepisy + procedury + wzory |
+| Testy | 46/46 |
+| E2E | 17/17, axe 0 |
+
+To wciąż **nie** 200 na akt. 90 wzorów to ok. 2,25% celu 4 000 dokumentów. Dalsza rozbudowa wymaga partii z przeglądem prawnym; nie uzupełniamy liczby kopiami.

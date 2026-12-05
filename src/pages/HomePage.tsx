@@ -4,6 +4,10 @@ import SearchForm from '../components/SearchForm';
 import { formatDate, loadCorpusIndex } from '../lib/corpus';
 import type { CorpusIndex } from '../lib/types';
 import { DISCLAIMER_VERSION } from '../lib/disclaimer';
+import { COLLECTIONS } from '../data/collections';
+import { GUIDES } from '../data/guides';
+import { TEMPLATES } from '../data/templates';
+import RiskBadge from '../components/RiskBadge';
 
 export default function HomePage() {
   const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
@@ -46,6 +50,14 @@ export default function HomePage() {
         <div className="stat">
           <strong>{corpus ? articles.toLocaleString('pl-PL') : '—'}</strong>
           <span>artykułów z tekstem</span>
+        </div>
+        <div className="stat">
+          <strong>{GUIDES.length}</strong>
+          <span>procedur</span>
+        </div>
+        <div className="stat">
+          <strong>{TEMPLATES.length}</strong>
+          <span>wzorów pism</span>
         </div>
         <div className="stat">
           <strong>{corpus ? formatDate(corpus.generatedAt) : '—'}</strong>
@@ -97,6 +109,40 @@ export default function HomePage() {
               Deterministyczne wzory z polami, załącznikami i checklistą. Tylko eksport — bez automatycznego składania.
             </p>
           </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="kolekcje-title" style={{ marginTop: '2.8rem' }}>
+        <div className="rule" />
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
+          <div>
+            <p className="eyebrow">Kolekcje</p>
+            <h2 id="kolekcje-title">Sprawy, nie tylko artykuły</h2>
+          </div>
+          <Link to="/procedury">Wszystkie procedury →</Link>
+        </div>
+        <div className="grid grid-3" style={{ marginTop: '1rem' }}>
+          {COLLECTIONS.slice(0, 3).map((collection) => {
+            const guideCount = collection.guideDomain ? GUIDES.filter((g) => g.domain === collection.guideDomain).length : 0;
+            const templateCount = TEMPLATES.filter((t) => collection.templateCategories.includes(t.category)).length;
+            return (
+              <Link
+                key={collection.id}
+                to={collection.id === 'sprawy-karne' ? '/sprawy-karne' : `/kolekcje/${collection.id}`}
+                className="card card-link"
+              >
+                <div className="tag-row">
+                  <span className="tag tag-accent">{guideCount} procedur</span>
+                  <span className="tag">{templateCount} wzorów</span>
+                  <RiskBadge risk={collection.risk} />
+                </div>
+                <h3 style={{ marginTop: '0.6rem' }}>{collection.title}</h3>
+                <p className="small" style={{ color: 'var(--ink-soft)' }}>
+                  {collection.lead}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

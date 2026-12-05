@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel } from 'docx';
 import { TEMPLATES } from '../data/templates';
+import { GUIDES } from '../data/guides';
 import CitationBlock from '../components/CitationBlock';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
@@ -281,6 +282,44 @@ export default function TemplateDetailPage() {
                 {TEMPLATE_DISCLAIMER} Wersja wzoru: {template.version}; wersja zastrzeżenia: {DISCLAIMER_VERSION}.
               </div>
             </div>
+          </div>
+
+          <div className="card">
+            <h2>Powiązane procedury</h2>
+            <p className="small muted">
+              Zanim wypełnisz pismo, sprawdź procedurę, właściwy organ i termin. To skraca drogę do źródła.
+            </p>
+            {(() => {
+              const domainMap: Record<string, string> = {
+                Administracja: 'administracyjne',
+                Karne: 'karne',
+                Praca: 'praca',
+                Konsument: 'konsumenckie',
+                Cywilne: 'cywilne',
+                Rodzinne: 'rodzinne',
+                Podatki: 'podatkowe',
+                RODO: 'rodo',
+                Gospodarcze: 'gospodarcze'
+              };
+              const domain = domainMap[tpl.category];
+              const related = domain ? GUIDES.filter((g) => g.domain === domain).slice(0, 4) : [];
+              if (related.length === 0) return <p className="small muted">Brak powiązanych procedur w bibliotece.</p>;
+              return (
+                <ul>
+                  {related.map((g) => (
+                    <li key={g.id}>
+                      <Link to={`/procedury/${g.id}`}>{g.title}</Link>
+                      <span className="small muted"> — {g.authority}</span>
+                    </li>
+                  ))}
+                </ul>
+              );
+            })()}
+            {tpl.category === 'Karne' ? (
+              <Link className="btn btn-secondary" to="/sprawy-karne">
+                Otwórz kolekcję „Sprawy karne”
+              </Link>
+            ) : null}
           </div>
 
           <div className="card">

@@ -8,25 +8,26 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | --- | --- | ---: |
 | Akty z API Sejmu | teksty jednolite, struktura artykułów | 20 |
 | Artykuły w korpusie | wyszukiwanie + cytowanie | 7 907 |
-| Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 16 |
-| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send | 12 |
+| Przewodniki proceduralne | organ, termin, opłata, odwołanie, ryzyka | 24 |
+| Wzory pism | redakcyjne, DOCX/PDF, bez auto-send; w tym 12 karnych | 90 |
 | Źródła w rejestrze | 15 official_explanation, 10 case_law, 11 scientific, 6 specialist; 2 odrzucone | 42 |
 | Golden dataset | 100 retrieval + 30 edge cases | 130 |
-| Testy jednostkowe/integralności | Vitest | 36/36 |
-| Testy E2E | Playwright/Chromium | 12/12 |
-| Axe WCAG 2.2 AA | 6 stron | 0 violations |
+| Testy jednostkowe/integralności | Vitest | 46/46 |
+| Testy E2E | Playwright/Chromium | 17/17 |
+| Axe WCAG 2.2 AA | 7 stron | 0 violations |
 | npm audit | wszystkie zależności | 0 luk |
 | Unslop | własny + skill | 0 findings |
 | Skille zastosowane | przeczytane i użyte | 8 (10 zastosowań) |
 
-**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, wersje/nowelizacje (metadane), 16 procedur, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 12 wzorów, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
+**Funkcje:** blokujący disclaimer z audytem, wyszukiwanie deterministyczne z odmową, czytelnia aktów z TOC i źródłem, wersje/nowelizacje (metadane), 24 procedury, kalkulator KPA/KC, zaszyfrowany notes spraw, biblioteka źródeł, kreator 90 wzorów, kolekcja „Sprawy karne”, globalne wyszukiwanie przepisów/procedur/wzorów, macierz pokrycia, eksport JSON/DOCX/PDF, PWA, service worker, tryb print.
 
 ## 2. Czego NIE dostarczono (jawnie)
 
 - **1000 źródeł** — jest 42 (40 przyjętych, 2 odrzucone). Rejestr nie jest kompletny; audyt 10% objął 5 źródeł: 5/5 linków żywych, 1/5 cytatów potwierdzonych automatycznie, resztę oznaczono do ręcznej weryfikacji.
 - **250 publikacji naukowych, 350 oficjalnych, 250 orzeczeń, 150 specjalistycznych** — tylko częściowo: 11 scientific, 15 official_explanation, 10 case_law, 6 specialist.
-- **50 wzorów (w tym 20 oficjalnych)** — jest 12 redakcyjnych, 0 oficjalnych formularzy.
-- **80 procedur** — jest 16.
+- **50 wzorów (w tym 20 oficjalnych)** — jest 90 redakcyjnych, 0 oficjalnych formularzy. Próg 50 osiągnięty, próg 20 oficjalnych nie.
+- **200 wniosków na każdy akt** — 20 × 200 = 4 000; jest 90 wzorów łącznie. To świadoma luka, nie deklaracja.
+- **80 procedur** — jest 24.
 - **50 skilli** — zastosowano 8; 42 nie zaliczono, bo nie zostały użyte.
 - **Pełny rejestr wszystkich aktów „Kodeks”** — tylko 20 aktów; brak m.in. Kodeksu morskiego, lotniczego, wojskowego.
 - **Wersje historyczne i przepisy przejściowe na dowolną datę** — tylko tekst jednolity + metadane nowelizacji.
@@ -52,12 +53,13 @@ Data: 2026-12-05. Status: **działający zweryfikowany rdzeń / demo**. Nie peł
 | Brak LLM w ustalaniu przepisów | **SPEŁNIONE** |
 | Wersjonowanie aktów i przepisy przejściowe | **CZĘŚCIOWO** — `validFrom`, nowelizacje; brak historii |
 | Wysokie ryzyko: banner, 112, prawnik | **SPEŁNIONE** |
-| E2E Chromium | **SPEŁNIONE** — 12/12 |
+| E2E Chromium | **SPEŁNIONE** — 17/17 |
 | A11y WCAG 2.2 AA | **CZĘŚCIOWO** — axe 0; brak screen readera i 200% zoom |
 | Wydajność: search < 300 ms, akt < 1 s | **CZĘŚCIOWO** — wyszukiwanie ms; brak LCP/cold start |
 | Security: auth, CSRF, SSRF, rate limit, PII | **CZĘŚCIOWO** — brak backendu (CSRF/SSRF N/A), audit 0, szyfrowanie; brak CSP w repo |
-| 50 wzorów, min. 20 oficjalnych | **NIESPEŁNIONE** — 12 redakcyjnych |
-| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 12 wzorów; DOCX nie otwierany w Wordzie |
+| 50 wzorów, min. 20 oficjalnych | **CZĘŚCIOWO** — 90 redakcyjnych, 0 oficjalnych |
+| 200 wniosków na każdy akt | **NIESPEŁNIONE** — 90 łącznie |
+| Testy wzorów, disclaimer, watermark, brak auto-send | **SPEŁNIONE** dla 90 wzorów; DOCX nie otwierany w Wordzie |
 | 50 skilli | **NIESPEŁNIONE** — 8 |
 | Unslop 0 | **SPEŁNIONE** |
 | Council 2x | **SPEŁNIONE** |

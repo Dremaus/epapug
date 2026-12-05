@@ -18,6 +18,8 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 
 **Konsekwencje:** 20 aktów, 7907 artykułów, 16 procedur, 12 wzorów, 9 zastosowanych skilli, rejestr źródeł ~35–45. Raport luk jawny.
 
+**Po rozbudowie treści (ta sama sesja):** 24 procedury, 90 wzorów (w tym 12 karnych), kolekcja „Sprawy karne”, globalne wyszukiwanie treści. Cel 200/akt nadal nieosiągnięty — świadomie, bez atrap.
+
 ---
 
 ## Council #2 — ship/no-go
@@ -39,7 +41,7 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 - Watermark na wszystkich wzorach (nie tylko high-risk).
 - Sekcja „Kiedy nie używać tego wzoru”.
 - Obsługa `QuotaExceededError` i wersja formatu `v:1`.
-- E2E + axe: 12/12, 0 violations.
+- E2E + axe: 17/17, 0 violations.
 - Audyt 100 artykułów względem PDF: 98/100 (2 zbyt krótkie).
 - Jawny raport luk i cold startu.
 

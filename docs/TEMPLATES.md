@@ -1,41 +1,126 @@
 # Rejestr wzorów pism
 
-Wersja rejestru: 2026-12-05. Wzory są **redakcyjne** — oparte na tekstach ustaw z korpusu, nie kopiują formularzy urzędowych. Każdy ma pola, podstawę prawną, organ, termin, załączniki, checklistę i wersję.
+Wygenerowano: 2026-12-05. Liczba wzorów: **90**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+
+## Podsumowanie
+
+| Kategoria | Liczba |
+| --- | ---: |
+| Administracja | 30 |
+| Praca | 21 |
+| Karne | 12 |
+| Podatki | 8 |
+| Gospodarcze | 7 |
+| Konsument | 6 |
+| RODO | 5 |
+| Najem | 1 |
 
 ## Tabela
 
-| ID | Kategoria | Tytuł | Typ źródła | Organ | Termin | Ryzyko | Wersja |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| odwolanie-decyzja | Administracja | Odwołanie od decyzji administracyjnej | redakcyjny (KPA) | organ wyższego stopnia | 14 dni | wymaga weryfikacji | 1.0 |
-| zazalenie-postanowienie | Administracja | Zażalenie na postanowienie | redakcyjny (KPA) | organ wg pouczenia | 7 dni | wymaga weryfikacji | 1.0 |
-| przywrocenie-terminu | Administracja | Wniosek o przywrócenie terminu | redakcyjny (KPA) | organ prowadzący | 7 dni od ustania przyczyny | wymaga weryfikacji | 1.0 |
-| ponaglenie | Administracja | Ponaglenie organu | redakcyjny (KPA) | organ wyższego stopnia | po terminie załatwienia | standardowe | 1.0 |
-| wniosek-informacja-publiczna | Administracja | Wniosek o informację publiczną | redakcyjny (ustawa) | organ / instytucja | 14 dni | standardowe | 1.0 |
-| wniosek-zaswiadczenie | Administracja | Wniosek o zaświadczenie | redakcyjny (KPA) | organ właściwy | 7 dni | standardowe | 1.0 |
-| reklamacja-konsumencka | Konsument | Reklamacja konsumencka | redakcyjny (KC + ustawa) | sprzedawca | zależny od podstawy | wymaga weryfikacji | 1.0 |
-| odstapienie-umowy | Konsument | Odstąpienie od umowy na odległość | redakcyjny (ustawa) | sprzedawca | 14 dni | wymaga weryfikacji | 1.0 |
-| wypowiedzenie-praca | Praca | Wypowiedzenie umowy o pracę | redakcyjny (KP) | pracodawca | wg art. 36 KP | wysokie | 1.0 |
-| wypowiedzenie-najmu | Najem | Wypowiedzenie umowy najmu | redakcyjny (KC) | druga strona | wg umowy / KC | wymaga weryfikacji | 1.0 |
-| wniosek-rodo | RODO | Wniosek o dostęp do danych | redakcyjny (RODO, EUR-Lex) | administrator | miesiąc | standardowe | 1.0 |
-| wniosek-interpretacja | Podatki | Wniosek o interpretację indywidualną | redakcyjny (Ordynacja) | Dyrektor KIS | 3 miesiące | wymaga weryfikacji | 1.0 |
+| ID | Kategoria | Tytuł | Podstawa prawna | Pola | Ryzyko | Wersja | Status |
+| --- | --- | --- | --- | ---: | --- | --- | --- |
+| `odwolanie-decyzja` | Administracja | Odwołanie od decyzji administracyjnej | KPA art. 127; KPA art. 128; KPA art. 129 | 12 | elevated | 1.0 | current |
+| `adm-odwolanie-od-decyzji` | Administracja | Odwołanie od decyzji administracyjnej | KPA art. 127; KPA art. 128; KPA art. 129; KPA art. 130 | 14 | elevated | 1.0 | current |
+| `adm-odwolanie-odmowa-informacji` | Administracja | Odwołanie od odmowy udostępnienia informacji publicznej | Ustawa o dostępie do informacji publicznej art. 16; Ustawa o dostępie do informacji publicznej art. 17; KPA art. 127; KPA art. 129 | 12 | elevated | 1.0 | current |
+| `ponaglenie` | Administracja | Ponaglenie organu | KPA art. 35; KPA art. 37 | 10 | standard | 1.0 | current |
+| `adm-ponaglenie` | Administracja | Ponaglenie organu — bezczynność lub przewlekłość | KPA art. 35; KPA art. 36; KPA art. 37; KPA art. 38 | 12 | elevated | 1.0 | current |
+| `adm-skarga-do-wsa` | Administracja | Skarga do wojewódzkiego sądu administracyjnego | PPSA art. 3; PPSA art. 52; PPSA art. 53; PPSA art. 54; PPSA art. 57; PPSA art. 145 | 12 | high | 1.0 | current |
+| `adm-skarga-na-bezczynnosc` | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | PPSA art. 3; PPSA art. 53; PPSA art. 149; KPA art. 37 | 11 | high | 1.0 | current |
+| `adm-sprzeciw-od-decyzji` | Administracja | Sprzeciw od decyzji wydanej na podstawie art. 138 § 2 KPA | PPSA art. 3; PPSA art. 64a; PPSA art. 64b; PPSA art. 64c; PPSA art. 64e; KPA art. 138 | 11 | high | 1.0 | current |
+| `adm-wezwanie-usuniecie-naruszenia` | Administracja | Wezwanie do usunięcia naruszenia prawa (skarga w trybie KPA) | KPA art. 221; KPA art. 222; KPA art. 227; KPA art. 229; KPA art. 237 | 10 | elevated | 1.0 | current |
+| `adm-wniosek-dowodowy` | Administracja | Wniosek dowodowy | KPA art. 78; KPA art. 79; KPA art. 80 | 11 | standard | 1.0 | current |
+| `adm-dostep-do-akt` | Administracja | Wniosek o dostęp do akt sprawy | KPA art. 73; KPA art. 74 | 10 | standard | 1.0 | current |
+| `adm-wniosek-o-ponowne-rozpatrzenie` | Administracja | Wniosek o ponowne rozpatrzenie sprawy | KPA art. 127; KPA art. 129 | 11 | elevated | 1.0 | current |
+| `przywrocenie-terminu` | Administracja | Wniosek o przywrócenie terminu | KPA art. 58; KPA art. 59 | 9 | elevated | 1.0 | current |
+| `adm-przywrocenie-terminu` | Administracja | Wniosek o przywrócenie terminu | KPA art. 58; KPA art. 59 | 12 | elevated | 1.0 | current |
+| `adm-stwierdzenie-niewaznosci` | Administracja | Wniosek o stwierdzenie nieważności decyzji | KPA art. 156; KPA art. 157; KPA art. 158; KPA art. 159 | 12 | high | 1.0 | current |
+| `adm-uchylenie-zmiana-decyzji` | Administracja | Wniosek o uchylenie lub zmianę decyzji ostatecznej | KPA art. 154; KPA art. 155; KPA art. 155a | 11 | elevated | 1.0 | current |
+| `wniosek-informacja-publiczna` | Administracja | Wniosek o udostępnienie informacji publicznej | Ustawa o dostępie do informacji publicznej art. 2; Ustawa o dostępie do informacji publicznej art. 10 | 8 | standard | 1.0 | current |
+| `adm-wniosek-o-informacje-publiczna` | Administracja | Wniosek o udostępnienie informacji publicznej | Ustawa o dostępie do informacji publicznej art. 2; Ustawa o dostępie do informacji publicznej art. 3; Ustawa o dostępie do informacji publicznej art. 10; Ustawa o dostępie do informacji publicznej art. 13; Ustawa o dostępie do informacji publicznej art. 14 | 10 | standard | 1.0 | current |
+| `adm-wniosek-o-umorzenie-postepowania` | Administracja | Wniosek o umorzenie postępowania | KPA art. 105 | 10 | standard | 1.0 | current |
+| `adm-uzupelnienie-sprostowanie-decyzji` | Administracja | Wniosek o uzupełnienie lub sprostowanie decyzji | KPA art. 111; KPA art. 112; KPA art. 113 | 11 | standard | 1.0 | current |
+| `adm-wstrzymanie-wykonania` | Administracja | Wniosek o wstrzymanie wykonania decyzji | KPA art. 130; KPA art. 135; KPA art. 143; KPA art. 152; KPA art. 159; PPSA art. 61 | 11 | high | 1.0 | current |
+| `wniosek-zaswiadczenie` | Administracja | Wniosek o wydanie zaświadczenia | KPA art. 217 | 7 | standard | 1.0 | current |
+| `adm-wniosek-o-zaswiadczenie` | Administracja | Wniosek o wydanie zaświadczenia | KPA art. 217; KPA art. 220 | 9 | standard | 1.0 | current |
+| `adm-wylaczenie-pracownika` | Administracja | Wniosek o wyłączenie pracownika organu | KPA art. 24; KPA art. 26 | 10 | elevated | 1.0 | current |
+| `adm-wznowienie-postepowania` | Administracja | Wniosek o wznowienie postępowania | KPA art. 145; KPA art. 146; KPA art. 147; KPA art. 148; KPA art. 149; KPA art. 150; KPA art. 152 | 12 | high | 1.0 | current |
+| `adm-wniosek-o-zawieszenie-postepowania` | Administracja | Wniosek o zawieszenie postępowania | KPA art. 98 | 9 | standard | 1.0 | current |
+| `adm-zwrot-kosztow-blednego-wezwania` | Administracja | Wniosek o zwrot kosztów błędnego wezwania | KPA art. 56; KPA art. 266 | 11 | standard | 1.0 | current |
+| `adm-wniosek-o-zwrot-wpisu` | Administracja | Wniosek o zwrot wpisu sądowego | PPSA art. 230; PPSA art. 232 | 11 | standard | 1.0 | current |
+| `zazalenie-postanowienie` | Administracja | Zażalenie na postanowienie | KPA art. 141; KPA art. 142 | 10 | elevated | 1.0 | current |
+| `adm-zazalenie-na-postanowienie` | Administracja | Zażalenie na postanowienie | KPA art. 141; KPA art. 142; KPA art. 143; KPA art. 144 | 12 | elevated | 1.0 | current |
+| `biz-spolka-zoo-rejestracja` | Gospodarcze | Rejestracja spółki z o.o. — lista dokumentów i pismo przewodnie | KSH art. 157; KSH art. 163; KSH art. 164; KSH art. 166; KSH art. 167 | 12 | high | 1.0 | current |
+| `biz-interpretacja-pp` | Gospodarcze | Wniosek o interpretację indywidualną prawa przedsiębiorców | Prawo przedsiębiorców art. 34; Prawo przedsiębiorców art. 35 | 11 | elevated | 1.0 | current |
+| `biz-koncesja-wniosek` | Gospodarcze | Wniosek o udzielenie koncesji lub zezwolenia | Prawo przedsiębiorców art. 32; Prawo przedsiębiorców art. 37; Prawo przedsiębiorców art. 41 | 12 | high | 1.0 | current |
+| `biz-ceidg-wniosek` | Gospodarcze | Wniosek o wpis do CEIDG — pismo przewodnie | Prawo przedsiębiorców art. 3; Prawo przedsiębiorców art. 36 | 11 | elevated | 1.0 | current |
+| `biz-rejestr-dzialalnosci-regulowanej` | Gospodarcze | Wniosek o wpis do rejestru działalności regulowanej | Prawo przedsiębiorców art. 43; Prawo przedsiębiorców art. 44 | 11 | elevated | 1.0 | current |
+| `biz-przeksztalcenie-wniosek` | Gospodarcze | Zgłoszenie przekształcenia spółki — pismo przewodnie | KSH art. 551; KSH art. 552; KSH art. 556; KSH art. 557 | 12 | high | 1.0 | current |
+| `biz-krs-zmiana` | Gospodarcze | Zgłoszenie zmiany danych do KRS | KSH art. 168; KSH art. 255; KSH art. 256 | 11 | high | 1.0 | current |
+| `odmowa-przyjecia-mandatu` | Karne | Oświadczenie o odmowie przyjęcia mandatu karnego | KPKW art. 99; KPKW art. 98 | 5 | high | 1.0 | current |
+| `oswiadczenie-o-ustanowieniu-obroncy` | Karne | Oświadczenie o ustanowieniu obrońcy | KPK art. 83; KPK art. 82 | 4 | elevated | 1.0 | current |
+| `sprzeciw-od-wyroku-nakazowego` | Karne | Sprzeciw od wyroku nakazowego | KPK art. 506; KPKW art. 94 | 4 | high | 1.0 | current |
+| `wniosek-o-dostep-do-akt-karnych` | Karne | Wniosek o dostęp do akt sprawy karnej | KPK art. 156 | 5 | elevated | 1.0 | current |
+| `przywrocenie-terminu-karnego` | Karne | Wniosek o przywrócenie terminu w sprawie karnej | KPK art. 126 | 5 | high | 1.0 | current |
+| `wniosek-o-odpis-wyroku` | Karne | Wniosek o sporządzenie i doręczenie uzasadnienia wyroku | KPK art. 422 | 4 | high | 1.0 | current |
+| `wniosek-o-obronce-z-urzedu` | Karne | Wniosek o wyznaczenie obrońcy z urzędu | KPK art. 78; KPK art. 81; KPK art. 81a | 4 | high | 1.0 | current |
+| `zwolnienie-z-kosztow-karnych` | Karne | Wniosek o zwolnienie od kosztów sądowych | KPK art. 623 | 4 | elevated | 1.0 | current |
+| `zawiadomienie-o-przestepstwie` | Karne | Zawiadomienie o podejrzeniu popełnienia przestępstwa | KPK art. 304; KPK art. 305; KPK art. 49 | 5 | elevated | 1.0 | current |
+| `zazalenie-odmowa-wszczecia` | Karne | Zażalenie na odmowę wszczęcia śledztwa | KPK art. 306; KPK art. 460 | 5 | high | 1.0 | current |
+| `zazalenie-umorzenie` | Karne | Zażalenie na umorzenie postępowania | KPK art. 306; KPK art. 460 | 5 | high | 1.0 | current |
+| `zazalenie-na-zatrzymanie` | Karne | Zażalenie na zatrzymanie | KPK art. 246 | 4 | high | 1.0 | current |
+| `odstapienie-umowy` | Konsument | Odstąpienie od umowy zawartej na odległość | Ustawa o prawach konsumenta art. 27; Ustawa o prawach konsumenta art. 28; Ustawa o prawach konsumenta art. 38 | 8 | elevated | 1.0 | current |
+| `kons-odstapienie-27` | Konsument | Odstąpienie od umowy zawartej na odległość | Ustawa o prawach konsumenta art. 27; Ustawa o prawach konsumenta art. 28; Ustawa o prawach konsumenta art. 30; Ustawa o prawach konsumenta art. 38 | 10 | elevated | 1.0 | current |
+| `reklamacja-konsumencka` | Konsument | Reklamacja konsumencka | Kodeks cywilny art. 556; Kodeks cywilny art. 560; Ustawa o prawach konsumenta art. 43a | 10 | elevated | 1.0 | current |
+| `kons-reklamacja-7a` | Konsument | Reklamacja konsumencka — niezgodność towaru z umową | Ustawa o prawach konsumenta art. 7a; Ustawa o prawach konsumenta art. 43a; Ustawa o prawach konsumenta art. 43c; Ustawa o prawach konsumenta art. 43d | 11 | elevated | 1.0 | current |
+| `kons-naprawa-wymiana` | Konsument | Żądanie naprawy lub wymiany towaru | Ustawa o prawach konsumenta art. 43a; Ustawa o prawach konsumenta art. 43b; Ustawa o prawach konsumenta art. 43c; Ustawa o prawach konsumenta art. 43d | 11 | elevated | 1.0 | current |
+| `kons-obnizenie-ceny` | Konsument | Żądanie obniżenia ceny albo odstąpienia od umowy | Ustawa o prawach konsumenta art. 43a; Ustawa o prawach konsumenta art. 43e; Ustawa o prawach konsumenta art. 43f | 12 | elevated | 1.0 | current |
+| `wypowiedzenie-najmu` | Najem | Wypowiedzenie umowy najmu | Kodeks cywilny art. 673 | 9 | elevated | 1.0 | current |
+| `pod-korekta-81` | Podatki | Korekta deklaracji podatkowej — pismo przewodnie | Ordynacja podatkowa art. 81; Ordynacja podatkowa art. 81b | 11 | elevated | 1.0 | current |
+| `pod-odwolanie-220` | Podatki | Odwołanie od decyzji podatkowej | Ordynacja podatkowa art. 220; Ordynacja podatkowa art. 222; Ordynacja podatkowa art. 223 | 11 | high | 1.0 | current |
+| `wniosek-interpretacja` | Podatki | Wniosek o interpretację indywidualną | Ordynacja podatkowa art. 14b; Ordynacja podatkowa art. 14d | 8 | elevated | 1.0 | current |
+| `pod-interpretacja-14b` | Podatki | Wniosek o interpretację indywidualną (Ordynacja podatkowa) | Ordynacja podatkowa art. 14b; Ordynacja podatkowa art. 14d; Ordynacja podatkowa art. 14f | 11 | high | 1.0 | current |
+| `pod-raty-67a` | Podatki | Wniosek o rozłożenie zaległości podatkowej na raty | Ordynacja podatkowa art. 67a; Ordynacja podatkowa art. 67b | 10 | elevated | 1.0 | current |
+| `pod-zwrot-vat` | Podatki | Wniosek o stwierdzenie i zwrot nadpłaty VAT | Ordynacja podatkowa art. 72; Ordynacja podatkowa art. 75; Ordynacja podatkowa art. 77 | 11 | high | 1.0 | current |
+| `pod-umorzenie-67a` | Podatki | Wniosek o umorzenie zaległości podatkowej | Ordynacja podatkowa art. 67a; Ordynacja podatkowa art. 67b | 10 | high | 1.0 | current |
+| `pod-zaswiadczenie-306a` | Podatki | Wniosek o wydanie zaświadczenia podatkowego | Ordynacja podatkowa art. 306a | 10 | standard | 1.0 | current |
+| `praca-odwolanie-decyzja-zus` | Praca | Odwołanie od decyzji ZUS | Ustawa o systemie ubezpieczeń społecznych art. 83; Ustawa o systemie ubezpieczeń społecznych art. 83a | 12 | high | 1.0 | current |
+| `praca-odwolanie-wypowiedzenie` | Praca | Odwołanie od wypowiedzenia do sądu pracy | Kodeks pracy art. 44; Kodeks pracy art. 45; Kodeks pracy art. 264; Kodeks pracy art. 265 | 12 | high | 1.0 | current |
+| `praca-pozew-odszkodowanie` | Praca | Pozew o odszkodowanie za niezgodne rozwiązanie umowy bez wypowiedzenia | Kodeks pracy art. 56; Kodeks pracy art. 58; Kodeks pracy art. 264 | 12 | high | 1.0 | current |
+| `praca-rozwiazanie-bez-wypowiedzenia` | Praca | Rozwiązanie umowy o pracę bez wypowiedzenia przez pracownika | Kodeks pracy art. 55; Kodeks pracy art. 52; Kodeks pracy art. 97 | 12 | high | 1.0 | current |
+| `praca-skarga-pip` | Praca | Skarga do Państwowej Inspekcji Pracy | Kodeks pracy art. 94; Kodeks pracy art. 207; Kodeks pracy art. 281; Kodeks pracy art. 282 | 12 | elevated | 1.0 | current |
+| `praca-wniosek-emerytura` | Praca | Wniosek o emeryturę | Ustawa o systemie ubezpieczeń społecznych art. 54; Ustawa o systemie ubezpieczeń społecznych art. 68; Ustawa o systemie ubezpieczeń społecznych art. 83 | 11 | elevated | 1.0 | current |
+| `praca-wniosek-renta` | Praca | Wniosek o rentę | Ustawa o systemie ubezpieczeń społecznych art. 54; Ustawa o systemie ubezpieczeń społecznych art. 68; Ustawa o systemie ubezpieczeń społecznych art. 83 | 12 | elevated | 1.0 | current |
+| `praca-porozumienie-strony` | Praca | Wniosek o rozwiązanie umowy o pracę za porozumieniem stron | Kodeks pracy art. 30; Kodeks pracy art. 97 | 12 | standard | 1.0 | current |
+| `praca-wniosek-sprostowanie-swiadectwa` | Praca | Wniosek o sprostowanie świadectwa pracy | Kodeks pracy art. 97; Kodeks pracy art. 265 | 11 | elevated | 1.0 | current |
+| `praca-wniosek-urlop-bezplatny` | Praca | Wniosek o urlop bezpłatny | Kodeks pracy art. 174 | 12 | standard | 1.0 | current |
+| `praca-wniosek-urlop-wychowawczy` | Praca | Wniosek o urlop wychowawczy | Kodeks pracy art. 186 | 14 | elevated | 1.0 | current |
+| `praca-wniosek-urlop` | Praca | Wniosek o urlop wypoczynkowy | Kodeks pracy art. 152; Kodeks pracy art. 154; Kodeks pracy art. 161; Kodeks pracy art. 162; Kodeks pracy art. 163 | 11 | standard | 1.0 | current |
+| `praca-wniosek-swiadectwo` | Praca | Wniosek o wydanie świadectwa pracy | Kodeks pracy art. 97 | 11 | standard | 1.0 | current |
+| `praca-wniosek-ekwiwalent-urlop` | Praca | Wniosek o wypłatę ekwiwalentu za niewykorzystany urlop | Kodeks pracy art. 171; Kodeks pracy art. 85 | 12 | elevated | 1.0 | current |
+| `praca-wniosek-zalegle-wynagrodzenie` | Praca | Wniosek o wypłatę zaległego wynagrodzenia | Kodeks pracy art. 80; Kodeks pracy art. 84; Kodeks pracy art. 85; Kodeks pracy art. 86; Kodeks pracy art. 94; Kodeks pracy art. 291 | 12 | elevated | 1.0 | current |
+| `praca-wniosek-zasilek-chorobowy` | Praca | Wniosek o zasiłek chorobowy | Kodeks pracy art. 92; Ustawa o systemie ubezpieczeń społecznych art. 54; Ustawa o systemie ubezpieczeń społecznych art. 68; Ustawa o systemie ubezpieczeń społecznych art. 80; Ustawa o systemie ubezpieczeń społecznych art. 83 | 11 | elevated | 1.0 | current |
+| `praca-wniosek-zaswiadczenie-zus` | Praca | Wniosek o zaświadczenie ZUS i informację o stanie konta | Ustawa o systemie ubezpieczeń społecznych art. 50; Ustawa o systemie ubezpieczeń społecznych art. 68; Ustawa o systemie ubezpieczeń społecznych art. 83; Ustawa o systemie ubezpieczeń społecznych art. 83b | 11 | standard | 1.0 | current |
+| `praca-wniosek-zwolnienie-opieka` | Praca | Wniosek o zwolnienie od pracy na opiekę nad dzieckiem | Kodeks pracy art. 188 | 11 | standard | 1.0 | current |
+| `wypowiedzenie-praca` | Praca | Wypowiedzenie umowy o pracę przez pracownika | Kodeks pracy art. 30; Kodeks pracy art. 36 | 9 | high | 1.0 | current |
+| `praca-wypowiedzenie-pracownika` | Praca | Wypowiedzenie umowy o pracę przez pracownika | Kodeks pracy art. 30; Kodeks pracy art. 36; Kodeks pracy art. 97 | 12 | elevated | 1.0 | current |
+| `praca-zgloszenie-wypadku` | Praca | Zgłoszenie wypadku przy pracy | Kodeks pracy art. 211; Kodeks pracy art. 234; Kodeks pracy art. 236; Kodeks pracy art. 237 | 12 | high | 1.0 | current |
+| `rodo-sprzeciw-21` | RODO | RODO — sprzeciw wobec przetwarzania danych | RODO art. 21; RODO art. 12 | 9 | elevated | 1.0 | current |
+| `rodo-dostep-15` | RODO | RODO — wniosek o dostęp do danych osobowych | RODO art. 15; RODO art. 12 | 8 | elevated | 1.0 | current |
+| `rodo-usuniecie-17` | RODO | RODO — wniosek o usunięcie danych | RODO art. 17; RODO art. 12 | 9 | elevated | 1.0 | current |
+| `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | RODO art. 77; Ustawa o ochronie danych osobowych art. 60 | 10 | high | 1.0 | current |
+| `wniosek-rodo` | RODO | Wniosek o dostęp do danych osobowych | RODO art. 15; RODO art. 12 | 7 | standard | 1.0 | current |
 
 ## Zasady
 
-1. **Nie kopiujemy formularzy urzędowych.** Typ źródła `editorial_derived` oznacza szkielet na podstawie przepisu. Jeśli w przyszłości dodamy formularz urzędowy, otrzyma `official_form`, URL, licencję i wersję.
-2. **Każde pole ma objaśnienie.** Użytkownik sam potwierdza fakty; aplikacja nie tworzy oświadczeń.
-3. **Każda podstawa prawna jest w korpusie** (test `corpus-consistency`). RODO jest wyjątkiem — źródło zewnętrzne EUR-Lex, jawnie oznaczone.
-4. **Eksport bez składania.** DOCX/PDF; brak ePUAP, podpisu elektronicznego i wysyłki.
-5. **Watermark na wszystkich wzorach.** High-risk: „WZÓR — WYMAGA WERYFIKACJI PRAWNIKA”; pozostałe: „WZÓR — SPRAWDŹ PRZED UŻYCIEM”.
-6. **Status `outdated` blokuje eksport.** Gdy zmieni się prawo, wzór trzeba oznaczyć i zaktualizować.
-7. **Brak automatycznego podpisu i daty.** Użytkownik wpisuje dane i podpisuje osobiście.
-
-## Disclaimer przy każdym piśmie
-
-> To jest wyłącznie wzór dokumentu, a nie porada prawna. Twórca aplikacji ePapug nie ponosi odpowiedzialności za skutki wykorzystania, modyfikacji, złożenia lub zaniechania złożenia dokumentu. Przed użyciem zweryfikuj treść, podstawę prawną, właściwy organ, termin i załączniki z prawnikiem. Użytkownik ponosi pełną odpowiedzialność za treść i skutki użycia.
+1. Każdy wzór jest redakcyjny (`editorial_derived`) i ma źródło w ISAP, z wyjątkiem RODO (EUR-Lex).
+2. Każda podstawa prawna jest sprawdzana testem względem korpusu.
+3. Wszystkie wzory mają watermark; wysokie ryzyko ma dodatkowy banner.
+4. Eksport DOCX/PDF nie oznacza złożenia pisma. Aplikacja nie podpisuje i nie wysyła dokumentów.
+5. Wzory nie są formularzami urzędowymi. Przed użyciem zweryfikuj je z prawnikiem.
 
 ## Luki
 
-- 12 wzorów zamiast 50.
-- Brak oficjalnych formularzy (gov.pl, biznes.gov.pl, UODO, UOKiK).
-- Brak automatycznego testu DOCX (testowane ręcznie przez E2E, bez walidacji OOXML).
-- Brak wersjonowania treści wzoru poza `version` i `lastReviewed`.
+- Cel „200 na każdy akt” nie jest osiągnięty. 90 wzorów łącznie to nie 4 000.
+- Brak niezależnego audytu prawnego wszystkich wzorów.
+- Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
+- Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.

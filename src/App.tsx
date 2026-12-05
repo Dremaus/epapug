@@ -11,6 +11,8 @@ import DeadlinesPage from './pages/DeadlinesPage';
 import CasesPage from './pages/CasesPage';
 import TemplatesPage from './pages/TemplatesPage';
 import TemplateDetailPage from './pages/TemplateDetailPage';
+import CollectionPage from './pages/CollectionPage';
+import CoveragePage from './pages/CoveragePage';
 import SourcesPage from './pages/SourcesPage';
 import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -42,6 +44,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             <NavLink to="/szukaj">Szukaj</NavLink>
             <NavLink to="/akty">Akty</NavLink>
             <NavLink to="/procedury">Procedury</NavLink>
+            <NavLink to="/sprawy-karne">Sprawy karne</NavLink>
             <NavLink to="/terminy">Terminy</NavLink>
             <NavLink to="/wzory">Wzory</NavLink>
             <NavLink to="/zrodla">Źródła</NavLink>
@@ -105,6 +108,9 @@ function Layout({ children }: { children: React.ReactNode }) {
               <li>
                 <Link to="/zrodla">Biblioteka źródeł</Link>
               </li>
+              <li>
+                <Link to="/pokrycie">Pokrycie treści</Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -135,6 +141,9 @@ export default function App() {
               <Route path="/akty/:slug" element={<ActPage />} />
               <Route path="/procedury" element={<GuidesPage />} />
               <Route path="/procedury/:id" element={<GuidePage />} />
+              <Route path="/sprawy-karne" element={<CollectionPage collectionId="sprawy-karne" />} />
+              <Route path="/kolekcje/:id" element={<CollectionPage />} />
+              <Route path="/pokrycie" element={<CoveragePage />} />
               <Route path="/terminy" element={<DeadlinesPage />} />
               <Route path="/wzory" element={<TemplatesPage />} />
               <Route path="/wzory/:id" element={<TemplateDetailPage />} />

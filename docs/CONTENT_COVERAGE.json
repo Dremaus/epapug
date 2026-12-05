@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-05T12:59:32.317Z",
+  "templateCount": 90,
+  "guideCount": 24,
+  "categories": {
+    "Administracja": 30,
+    "Konsument": 6,
+    "Praca": 21,
+    "Najem": 1,
+    "RODO": 5,
+    "Podatki": 8,
+    "Gospodarcze": 7,
+    "Karne": 12
+  },
+  "domains": {
+    "administracyjne": 6,
+    "konsumenckie": 2,
+    "praca": 1,
+    "cywilne": 2,
+    "rodzinne": 1,
+    "karne": 8,
+    "podatkowe": 1,
+    "gospodarcze": 2,
+    "rodo": 1
+  },
+  "actCitations": {
+    "kpa": 70,
+    "dostep-do-informacji-publicznej": 9,
+    "kc": 3,
+    "prawa-konsumenta": 19,
+    "kp": 45,
+    "ordynacja-podatkowa": 18,
+    "ppsa": 17,
+    "ksh": 12,
+    "prawo-przedsiebiorcow": 9,
+    "uodo": 1,
+    "kpk": 18,
+    "kpk-wykroczenia": 3,
+    "system-ubezpieczen-spolecznych": 16
+  }
+}

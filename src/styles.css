@@ -456,7 +456,7 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 .citation blockquote { margin: 0.3rem 0; border: 0; padding: 0; font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); }
 
 .answer-section { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
-.answer-section h2 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: none; color: var(--muted); margin-bottom: 0.5rem; }
+.answer-section h2, .answer-heading { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: none; color: var(--muted); margin-bottom: 0.5rem; }
 .answer-section p, .answer-section li { font-size: 0.92rem; }
 
 .template-preview {

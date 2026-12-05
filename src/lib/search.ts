@@ -25,7 +25,23 @@ export const SYNONYMS: Record<string, string[]> = {
   areszt: ['zatrzymanie', 'karny', 'tymczasowe'],
   przemoc: ['rodzina', 'niebieska', 'ochrona'],
   dziecko: ['rodzic', 'opieka', 'alimenty'],
-  wypadek: ['ubezpieczenie', 'odszkodowanie', 'praca']
+  wypadek: ['ubezpieczenie', 'odszkodowanie', 'praca'],
+  karna: ['karne', 'karny', 'sprawa'],
+  karny: ['karne', 'karna', 'sprawa'],
+  karne: ['karny', 'karna', 'sprawa'],
+  wniosek: ['pismo', 'wzor', 'podanie'],
+  pismo: ['wniosek', 'wzor'],
+  wzor: ['wniosek', 'pismo'],
+  skarga: ['zazalenie', 'odwolanie'],
+  zazalenie: ['skarga', 'odwolanie'],
+  odwolanie: ['zazalenie', 'skarga'],
+  zatrzymanie: ['areszt', 'policja', 'prawa'],
+  obronca: ['adwokat', 'pelnomocnik', 'obrona'],
+  pokrzywdzony: ['ofiara', 'poszkodowany'],
+  prokurator: ['sledztwo', 'oskarzenie', 'postepowanie'],
+  akta: ['dokumenty', 'wglad', 'kopie'],
+  dowod: ['dowody', 'swiadek', 'biegly'],
+  swiadek: ['dowod', 'zeznania']
 };
 
 export function normalize(s: string): string {

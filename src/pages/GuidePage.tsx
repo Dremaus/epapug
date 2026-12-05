@@ -37,6 +37,18 @@ export default function GuidePage() {
 
   const templateId = TEMPLATE_MAP[guide.id];
   const template = TEMPLATES.find((t) => t.id === templateId);
+  const domainMap: Record<string, string[]> = {
+    administracyjne: ['Administracja'],
+    karne: ['Karne'],
+    praca: ['Praca'],
+    konsumenckie: ['Konsument'],
+    cywilne: ['Cywilne'],
+    rodzinne: ['Rodzinne'],
+    podatkowe: ['Podatki'],
+    rodo: ['RODO'],
+    gospodarcze: ['Gospodarcze']
+  };
+  const relatedTemplates = TEMPLATES.filter((t) => (domainMap[guide.domain] ?? []).includes(t.category)).slice(0, 5);
 
   return (
     <>
@@ -141,17 +153,37 @@ export default function GuidePage() {
           </ul>
         </div>
         <div className="card">
-          <h2>Powiązany wzór</h2>
+          <h2>Powiązane wzory</h2>
           {template ? (
             <>
-              <p>{template.title}</p>
+              <p>
+                <strong>{template.title}</strong>
+              </p>
               <Link className="btn btn-secondary" to={`/wzory/${template.id}`}>
                 Otwórz wzór
               </Link>
             </>
-          ) : (
+          ) : null}
+          {relatedTemplates.length > 0 ? (
+            <ul style={{ marginTop: template ? '1rem' : 0 }}>
+              {relatedTemplates
+                .filter((t) => t.id !== template?.id)
+                .map((t) => (
+                  <li key={t.id}>
+                    <Link to={`/wzory/${t.id}`}>{t.title}</Link>
+                    <span className="small muted"> — {t.category}</span>
+                  </li>
+                ))}
+            </ul>
+          ) : null}
+          {!template && relatedTemplates.length === 0 ? (
             <p className="small muted">Dla tej procedury nie ma jeszcze wzoru w bibliotece.</p>
-          )}
+          ) : null}
+          {guide.domain === 'karne' ? (
+            <Link className="btn btn-secondary" to="/sprawy-karne">
+              Kolekcja „Sprawy karne”
+            </Link>
+          ) : null}
         </div>
       </div>
 

@@ -26,6 +26,14 @@ export default function TemplatesPage() {
         Eksport tworzy plik — aplikacja nie składa pisma w urzędzie ani w sądzie.
       </p>
 
+      <div className="banner">
+        <h2>Pokrycie jest jawne</h2>
+        <p>
+          Biblioteka ma {TEMPLATES.length} wzorów. Cel „200 na każdy akt” nie jest osiągnięty — to luka, nie deklaracja.
+          Zobacz <Link to="/pokrycie">macierz pokrycia</Link>, żeby sprawdzić, czego brakuje.
+        </p>
+      </div>
+
       <div className="banner banner-warn">
         <h2>To są wzory, nie porada prawna</h2>
         <p>

@@ -45,6 +45,8 @@ for (const root of ROOTS) {
   const abs = path.join(ROOT, root);
   if (!existsSync(abs)) continue;
   for (const file of walk(abs)) {
+    // Rejestr źródeł zawiera tytuły i cytaty publikacji, nie copy interfejsu.
+    if (path.basename(file) === 'sources.json') continue;
     const text = readFileSync(file, 'utf8');
     const lines = text.split('\n');
     for (const pat of PATTERNS) {

@@ -1,4 +1,8 @@
 import type { LetterTemplate } from '../lib/types';
+import { CRIMINAL_TEMPLATES } from './templates/criminal';
+import { ADMINISTRATIVE_TEMPLATES } from './templates/administrative';
+import { BUSINESS_TEMPLATES } from './templates/business';
+import { LABOR_TEMPLATES } from './templates/labor';
 
 function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -19,7 +23,7 @@ ${v(values, 'miejscowosc', 'miejscowość')}, ${v(values, 'data', 'data')}
 
 ${v(values, 'podpis', 'podpis')}`;
 
-export const TEMPLATES: LetterTemplate[] = [
+const BASE_TEMPLATES: LetterTemplate[] = [
   {
     id: 'odwolanie-decyzja',
     category: 'Administracja',
@@ -682,6 +686,14 @@ Uwaga: sprawdź aktualną opłatę i sposób złożenia wniosku.${SIGN(values)}`
     lastReviewed: '2026-12-05',
     status: 'current'
   }
+];
+
+export const TEMPLATES: LetterTemplate[] = [
+  ...BASE_TEMPLATES,
+  ...CRIMINAL_TEMPLATES,
+  ...ADMINISTRATIVE_TEMPLATES,
+  ...BUSINESS_TEMPLATES,
+  ...LABOR_TEMPLATES
 ];
 
 export const TEMPLATE_CATEGORIES = [...new Set(TEMPLATES.map((t) => t.category))].sort();

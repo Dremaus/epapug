@@ -1,11 +1,12 @@
 import type { Guide } from '../lib/types';
+import { CRIMINAL_GUIDES } from './guides/criminal';
 
 /**
  * Przewodniki redakcyjne. Każdy krok wskazuje przepis; test verify-corpus
  * sprawdza, że cytowany akt i artykuł istnieją w pobranym korpusie.
  * Terminy i opłaty są wskazówką — użytkownik musi zweryfikować aktualny stan.
  */
-export const GUIDES: Guide[] = [
+const BASE_GUIDES: Guide[] = [
   {
     id: 'odwolanie-decyzja-administracyjna',
     audience: 'oba',
@@ -363,26 +364,27 @@ export const GUIDES: Guide[] = [
     id: 'sprzeciw-mandat',
     audience: 'obywatel',
     domain: 'karne',
-    title: 'Sprzeciw od mandatu karnego',
-    problem: 'Otrzymałeś mandat karny i uważasz, że został nałożony niesłusznie.',
-    authority: 'Sąd rejonowy — po wniesieniu sprzeciwu mandat traci moc.',
-    deadline: '7 dni od dnia doręczenia mandatu (art. 96 § 3 Kodeksu postępowania w sprawach o wykroczenia).',
-    fee: 'Brak opłaty za sprzeciw; sprawa trafia do sądu.',
-    form: 'Sprzeciw pisemny lub ustny do protokołu; nie trzeba uzasadniać.',
-    appeal: 'Sprawa trafia do sądu; dalszy tryb zależy od rozstrzygnięcia.',
+    title: 'Odmowa przyjęcia mandatu karnego',
+    problem: 'Otrzymałeś mandat karny i nie zgadzasz się z nim. Możesz odmówić jego przyjęcia — sprawa trafi do sądu.',
+    authority: 'Organ, którego funkcjonariusz nałożył mandat; po odmowie — sąd rejonowy.',
+    deadline: 'Brak ustawowego terminu 7 dni na „sprzeciw od mandatu”. Odmowę oświadczasz przy przyjęciu mandatu; przy mandacie zaocznym sprawdź pouczenie i działaj niezwłocznie.',
+    fee: 'Brak opłaty za odmowę; po odmowie sprawa trafia do sądu.',
+    form: 'Odmowa ustna przy przyjęciu mandatu albo pisemne oświadczenie do organu; zachowaj kopię i potwierdzenie.',
+    appeal: 'Po odmowie organ kieruje do sądu wniosek o ukaranie (art. 99 KPKW). W sprawie sądowej przysługują środki przewidziane w KPKW.',
     risks: [
-      'Sprzeciw powoduje skierowanie sprawy do sądu — nie zawsze kończy się korzystnie.',
-      'Termin 7 dni jest terminem zawitym; jego upływ może uniemożliwić sprzeciw.',
-      'Sprawa karna i wykroczeniowa jest wysokiego ryzyka — skonsultuj się z prawnikiem.'
+      'Odmowa nie oznacza uniewinnienia — sprawa trafi do sądu i może zakończyć się karą.',
+      'Nie ma ustawowego „sprzeciwu od mandatu” z 7-dniowym terminem. Nie myl go ze sprzeciwem od wyroku nakazowego (art. 506 KPK).',
+      'Sprawa wykroczeniowa jest wysokiego ryzyka — skonsultuj się z prawnikiem.'
     ],
     steps: [
-      { title: 'Sprawdź mandat', detail: 'Ustal datę doręczenia, rodzaj mandatu i pouczenie o sprzeciwie.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '96' } },
-      { title: 'Złóż sprzeciw', detail: 'Wnieś sprzeciw w terminie 7 dni. Nie musisz podawać przyczyny, ale warto opisać stan faktyczny.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '96' } },
-      { title: 'Przygotuj się do sądu', detail: 'Po skutecznym sprzeciwie sprawa trafia do sądu. Skorzystaj z pomocy prawnika.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '97' } }
+      { title: 'Sprawdź mandat', detail: 'Ustal rodzaj mandatu (gotówkowy, kredytowany, zaoczny), organ i pouczenie. Zachowaj dokument.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '98' } },
+      { title: 'Oświadcz odmowę', detail: 'Odmów przyjęcia mandatu albo złóż pisemne oświadczenie do organu. Wskaż przyczyny, jeśli je znasz.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '99' } },
+      { title: 'Przygotuj się do sądu', detail: 'Organ skieruje sprawę do sądu z wnioskiem o ukaranie. Skorzystaj z pomocy prawnika; to sprawa wysokiego ryzyka.', citation: { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '99' } }
     ],
     citations: [
-      { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '96' },
-      { actSlug: 'kw', actShort: 'Kodeks wykroczeń', article: '1' }
+      { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '98' },
+      { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '99' },
+      { actSlug: 'kpk-wykroczenia', actShort: 'KPKW', article: '94' }
     ],
     risk: 'high',
     updatedAt: '2026-12-05'
@@ -503,5 +505,7 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-12-05'
   }
 ];
+
+export const GUIDES: Guide[] = [...BASE_GUIDES, ...CRIMINAL_GUIDES];
 
 export const GUIDE_DOMAINS = [...new Set(GUIDES.map((g) => g.domain))].sort();

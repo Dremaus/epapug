@@ -4,7 +4,7 @@ Data: 2026-12-05. Zakres: `src/`, `public/`, `index.html`.
 
 ## Wynik
 
-- Własny detektor `scripts/unslop-detector.mjs`: **0 findings**.
+- Własny detektor `scripts/unslop-detector.mjs`: **0 findings**. Rejestr `public/sources.json` jest wyłączony z detektora, bo zawiera tytuły i cytaty publikacji (dane), a nie copy interfejsu.
 - Detektor skilla `unslop-anything` (`detect.js src public --platform web --json`): **0 findings**, 32 pliki przeskanowane.
 - E2E axe (WCAG 2.2 AA): 12/12 testów, **0 violations** na stronie głównej, wyszukiwaniu, akcie, procedurze, wzorze i terminach.
 

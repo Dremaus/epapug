@@ -29,6 +29,14 @@ export default function GuidesPage() {
         przepisu. To mapa procedury, nie porada w Twojej sprawie.
       </p>
 
+      <div className="banner">
+        <h2>Pokrycie jest jawne</h2>
+        <p>
+          Mamy {GUIDES.length} procedur. Nie wszystkie dziedziny są pokryte w tym samym stopniu. Zobacz{' '}
+          <Link to="/pokrycie">macierz pokrycia</Link>.
+        </p>
+      </div>
+
       <div className="banner banner-warn">
         <h2>Zakres</h2>
         <p>

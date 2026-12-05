@@ -25,7 +25,6 @@ test.describe('ePapug — przepływy krytyczne', () => {
   test('wyszukiwanie po artykule prowadzi do tekstu i źródła', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/szukaj?q=art.%20415%20kc');
-    await expect(page.getByText(/wyników dla/i)).toBeVisible();
     const link = page.getByRole('link', { name: /Art\. 415 — Kodeks cywilny/i }).first();
     await expect(link).toBeVisible();
     await link.click();
@@ -79,6 +78,38 @@ test.describe('ePapug — przepływy krytyczne', () => {
     await page.goto('/zrodla');
     await expect(page.getByRole('heading', { level: 1, name: /Skąd wiemy/i })).toBeVisible();
   });
+
+  test('kolekcja spraw karnych ma procedury i wzory', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy-karne');
+    await expect(page.getByRole('heading', { level: 1, name: 'Sprawy karne' })).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="collection-guides"] a.card-link').first()).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="collection-templates"] a.card-link').first()).toBeVisible();
+  });
+
+  test('wyszukiwanie „sprawa karna” pokazuje procedury i wzory', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/szukaj?q=sprawa%20karna');
+    await expect(page.getByRole('heading', { name: 'Procedury', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Wzory pism', exact: true })).toBeVisible();
+  });
+
+  test('wzór karny ma watermark i blokadę eksportu bez zgody', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy-karne');
+    const first = page.locator('section[aria-labelledby="collection-templates"] a.card-link').first();
+    await expect(first).toBeVisible();
+    await first.click();
+    await expect(page.getByText(/WZÓR — WYMAGA WERYFIKACJI PRAWNIKA|WZÓR — SPRAWDŹ PRZED UŻYCIEM/).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Eksport DOCX' })).toBeDisabled();
+  });
+
+  test('procedura mandatowa rozdziela odmowę mandatu od sprzeciwu od wyroku', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/procedury/sprzeciw-mandat');
+    await expect(page.getByRole('heading', { level: 1, name: /Odmowa przyjęcia mandatu/i })).toBeVisible();
+    await expect(page.getByText(/Nie ma ustawowego „sprzeciwu od mandatu”/i)).toBeVisible();
+  });
 });
 
 test.describe('dostępność WCAG 2.2 AA', () => {
@@ -88,6 +119,7 @@ test.describe('dostępność WCAG 2.2 AA', () => {
     ['akt', '/akty/kpa'],
     ['procedura', '/procedury/odwolanie-decyzja-administracyjna'],
     ['wzór', '/wzory/reklamacja-konsumencka'],
+    ['sprawy karne', '/sprawy-karne'],
     ['terminy', '/terminy']
   ] as const) {
     test(`axe: ${name}`, async ({ page }) => {

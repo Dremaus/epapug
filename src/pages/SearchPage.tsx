@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import HighRiskBanner from '../components/HighRiskBanner';
-import { articleAnchor } from '../components/CitationBlock';
+import CitationBlock, { articleAnchor } from '../components/CitationBlock';
+import RiskBadge from '../components/RiskBadge';
 import { formatDate, loadCorpusIndex, loadSearchIndex } from '../lib/corpus';
 import { highRiskCategories, searchChunks } from '../lib/search';
-import type { CorpusIndex, SearchHit, SearchIndex } from '../lib/types';
+import { searchGuides, searchTemplates, type ContentHit } from '../lib/contentSearch';
+import { GUIDES } from '../data/guides';
+import { TEMPLATES } from '../data/templates';
+import type { CorpusIndex, Guide, LetterTemplate, SearchHit, SearchIndex } from '../lib/types';
 
 function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -22,9 +26,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   const parts = text.split(re);
   return (
     <>
-      {parts.map((part, i) =>
-        testRe.test(part) ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>
-      )}
+      {parts.map((part, i) => (testRe.test(part) ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>))}
     </>
   );
 }
@@ -32,11 +34,15 @@ function Highlight({ text, query }: { text: string; query: string }) {
 function AnswerFrame({
   query,
   hits,
+  guideHits,
+  templateHits,
   corpus,
   elapsed
 }: {
   query: string;
   hits: SearchHit[];
+  guideHits: ContentHit<Guide>[];
+  templateHits: ContentHit<LetterTemplate>[];
   corpus: CorpusIndex | null;
   elapsed: number;
 }) {
@@ -47,6 +53,9 @@ function AnswerFrame({
     .filter((d): d is string => Boolean(d))
     .sort();
   const top = hits[0];
+  const topGuide = guideHits[0]?.item;
+  const topTemplate = templateHits[0]?.item;
+  const hasContent = guideHits.length + templateHits.length > 0;
 
   async function copy(hit: SearchHit) {
     const act = actMap.get(hit.chunk.act);
@@ -62,15 +71,32 @@ function AnswerFrame({
   return (
     <div className="card" style={{ marginTop: '1.4rem' }}>
       <section>
-        <h2 style={{ fontFamily: 'var(--sans)', fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-          Odpowiedź
-        </h2>
-        {hits.length === 0 ? (
+        <h2 className="answer-heading">Odpowiedź</h2>
+        {hits.length === 0 && !hasContent ? (
           <p>
             <strong>Nie mam wystarczającej podstawy w źródłach</strong>, aby odpowiedzieć na to pytanie. Korpus nie
-            zawiera artykułu, który wystarczająco odpowiada zapytaniu. Nie uzupełniam braków domysłem. Skonsultuj się z
-            prawnikiem.
+            zawiera artykułu ani procedury, które wystarczająco odpowiadają zapytaniu. Nie uzupełniam braków domysłem.
+            Skonsultuj się z prawnikiem.
           </p>
+        ) : hits.length === 0 && hasContent ? (
+          <>
+            <p>
+              W korpusie aktów nie ma bezpośredniego trafienia dla „{query}”. Są natomiast powiązane materiały
+              redakcyjne — to nie jest porada prawna, tylko punkt wyjścia. Najbliższe:
+            </p>
+            <ul>
+              {topGuide ? (
+                <li>
+                  Procedura: <Link to={`/procedury/${topGuide.id}`}>{topGuide.title}</Link>
+                </li>
+              ) : null}
+              {topTemplate ? (
+                <li>
+                  Wzór: <Link to={`/wzory/${topTemplate.id}`}>{topTemplate.title}</Link>
+                </li>
+              ) : null}
+            </ul>
+          </>
         ) : (
           <>
             <p>
@@ -86,7 +112,8 @@ function AnswerFrame({
               {top.chunk.text.length > 520 ? '…' : ''}
             </blockquote>
             <p className="small muted">
-              Wyszukiwanie deterministyczne: {elapsed} ms. Trafienie: {top.matchedBy === 'article' ? 'numer artykułu' : top.matchedBy === 'phrase' ? 'fraza' : 'tokeny'}.
+              Wyszukiwanie deterministyczne: {elapsed} ms. Trafienie:{' '}
+              {top.matchedBy === 'article' ? 'numer artykułu' : top.matchedBy === 'phrase' ? 'fraza' : 'tokeny'}.
             </p>
           </>
         )}
@@ -94,9 +121,7 @@ function AnswerFrame({
 
       <section className="answer-section">
         <h2>Podstawa prawna</h2>
-        {hits.length === 0 ? (
-          <p>Brak podstawy w korpusie. Nie wskazujemy przepisu, którego nie zweryfikowaliśmy.</p>
-        ) : (
+        {hits.length > 0 ? (
           <ol>
             {hits.slice(0, 8).map((hit) => {
               const act = actMap.get(hit.chunk.act);
@@ -119,6 +144,15 @@ function AnswerFrame({
               );
             })}
           </ol>
+        ) : hasContent ? (
+          <>
+            <p className="small muted">Brak bezpośredniej podstawy w aktach. Podstawy wskazane w materiałach:</p>
+            {[...(topGuide?.citations ?? []), ...(topTemplate?.legalBasis ?? [])].slice(0, 6).map((citation, i) => (
+              <CitationBlock key={`${citation.actSlug}-${citation.article}-${i}`} citation={citation} />
+            ))}
+          </>
+        ) : (
+          <p>Brak podstawy w korpusie. Nie wskazujemy przepisu, którego nie zweryfikowaliśmy.</p>
         )}
         {copied ? (
           <p className="small" role="status">
@@ -130,7 +164,9 @@ function AnswerFrame({
       <section className="answer-section">
         <h2>Stan prawny na</h2>
         <p>
-          {dates.length ? `${formatDate(dates[0])}${dates.length > 1 ? ` – ${formatDate(dates[dates.length - 1])}` : ''}` : 'brak daty w źródle'}
+          {dates.length
+            ? `${formatDate(dates[0])}${dates.length > 1 ? ` – ${formatDate(dates[dates.length - 1])}` : ''}`
+            : 'brak aktu w wynikach'}
         </p>
         <p className="small muted">
           Ostatnia synchronizacja korpusu: {corpus ? formatDate(corpus.generatedAt) : 'brak danych'}. Wyniki dotyczą
@@ -151,10 +187,21 @@ function AnswerFrame({
       <section className="answer-section">
         <h2>Co dalej</h2>
         <ul>
-          <li>
-            Przeczytaj pełny artykuł w <Link to={`/akty/${top?.chunk.act ?? ''}`}>czytelni aktu</Link> i sprawdź artykuły
-            powiązane.
-          </li>
+          {topGuide ? (
+            <li>
+              Przeczytaj procedurę: <Link to={`/procedury/${topGuide.id}`}>{topGuide.title}</Link>.
+            </li>
+          ) : null}
+          {topTemplate ? (
+            <li>
+              Otwórz wzór: <Link to={`/wzory/${topTemplate.id}`}>{topTemplate.title}</Link>.
+            </li>
+          ) : null}
+          {top ? (
+            <li>
+              Przeczytaj pełny artykuł w <Link to={`/akty/${top.chunk.act}`}>czytelni aktu</Link>.
+            </li>
+          ) : null}
           <li>
             Sprawdź <Link to="/procedury">procedury</Link> — organ, termin, opłatę i tryb odwoławczy.
           </li>
@@ -179,6 +226,8 @@ function AnswerFrame({
   );
 }
 
+type TypeFilter = 'all' | 'acts' | 'guides' | 'templates';
+
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const initial = params.get('q') ?? '';
@@ -188,6 +237,7 @@ export default function SearchPage() {
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [error, setError] = useState('');
   const [actFilter, setActFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
 
   useEffect(() => {
     Promise.all([loadCorpusIndex(), loadSearchIndex()])
@@ -213,35 +263,51 @@ export default function SearchPage() {
     return { hits: result, elapsed: Math.max(1, Math.round(performance.now() - t0)) };
   }, [index, query, actFilter]);
 
+  const guideHits = useMemo(() => (query ? searchGuides(GUIDES, query) : []), [query]);
+  const templateHits = useMemo(() => (query ? searchTemplates(TEMPLATES, query) : []), [query]);
   const risks = useMemo(() => highRiskCategories(query), [query]);
+  const actMap = useMemo(() => new Map((corpus?.acts ?? []).map((a) => [a.slug, a])), [corpus]);
+  const answerHits = typeFilter === 'all' || typeFilter === 'acts' ? hits : [];
+  const hasAny = hits.length + guideHits.length + templateHits.length > 0;
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const q = input.trim();
+    runSearch(input);
+  }
+
+  function runSearch(value: string) {
+    const q = value.trim();
+    setInput(value);
     setQuery(q);
     setParams(q ? { q } : {});
   }
 
-  const actMap = useMemo(() => new Map((corpus?.acts ?? []).map((a) => [a.slug, a])), [corpus]);
+  function clear() {
+    setInput('');
+    setQuery('');
+    setActFilter('all');
+    setTypeFilter('all');
+    setParams({});
+  }
 
   return (
     <>
       <p className="eyebrow">Wyszukiwanie</p>
       <h1>Szukaj w prawie</h1>
       <p className="lede">
-        Wpisz problem, cytat, numer artykułu lub nazwę aktu. Otrzymasz artykuły z korpusu, ich źródła i datę stanu
-        prawnego. Brak trafień to jawna odmowa, nie domysł.
+        Wpisz problem, cytat, numer artykułu lub nazwę aktu. Otrzymasz artykuły, procedury i wzory z korpusu — z
+        źródłem i datą stanu prawnego. Brak trafień to jawna odmowa, nie domysł.
       </p>
 
       <form onSubmit={submit} role="search" aria-label="Szukaj przepisów" style={{ marginTop: '1.2rem' }}>
         <div className="searchbar">
-          <label htmlFor="search-page-q">Szukaj przepisu, problemu lub sygnatury</label>
+          <label htmlFor="search-page-q">Szukaj przepisu, problemu, procedury lub wzoru</label>
           <input
             id="search-page-q"
             type="search"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="np. rozwiązanie umowy o pracę, art. 415 kc, reklamacja"
+            placeholder="np. sprawa karna, zawiadomienie o przestępstwie, art. 415 kc, reklamacja"
           />
           <button className="btn" type="submit">
             Szukaj
@@ -251,28 +317,33 @@ export default function SearchPage() {
 
       <div className="filters">
         <div className="field">
-          <label htmlFor="search-act">Ogranicz do aktu</label>
-          <select
-            id="search-act"
-            value={actFilter}
-            onChange={(e) => {
-              setActFilter(e.target.value);
-              setParams(query ? { q: query } : {});
-            }}
-          >
-            <option value="all">Wszystkie akty</option>
-            {(corpus?.acts ?? []).map((a) => (
-              <option key={a.slug} value={a.slug}>
-                {a.shortTitle}
-              </option>
-            ))}
+          <label htmlFor="search-type">Pokaż</label>
+          <select id="search-type" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value as TypeFilter)}>
+            <option value="all">Wszystko</option>
+            <option value="acts">Przepisy</option>
+            <option value="guides">Procedury</option>
+            <option value="templates">Wzory</option>
           </select>
         </div>
+        {typeFilter === 'all' || typeFilter === 'acts' ? (
+          <div className="field">
+            <label htmlFor="search-act">Ogranicz przepisy do aktu</label>
+            <select id="search-act" value={actFilter} onChange={(e) => setActFilter(e.target.value)}>
+              <option value="all">Wszystkie akty</option>
+              {(corpus?.acts ?? []).map((a) => (
+                <option key={a.slug} value={a.slug}>
+                  {a.shortTitle}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
         <p className="small muted" style={{ margin: 0 }}>
-          {index ? `${index.chunks.length.toLocaleString('pl-PL')} artykułów w indeksie` : 'Wczytywanie indeksu…'}
+          {index ? `${index.chunks.length.toLocaleString('pl-PL')} artykułów` : 'Wczytywanie indeksu…'} · {GUIDES.length} procedur ·{' '}
+          {TEMPLATES.length} wzorów
         </p>
         {query ? (
-          <button type="button" className="btn btn-quiet" onClick={() => { setInput(''); setQuery(''); setParams({}); }}>
+          <button type="button" className="btn btn-quiet" onClick={clear}>
             Wyczyść
           </button>
         ) : null}
@@ -291,54 +362,114 @@ export default function SearchPage() {
       {query && index ? (
         <>
           <p className="small muted" role="status" aria-live="polite">
-            {hits.length} wyników dla „{query}” · {elapsed} ms
+            {hits.length} przepisów · {guideHits.length} procedur · {templateHits.length} wzorów dla „{query}” · {elapsed} ms
           </p>
 
-          <AnswerFrame query={query} hits={hits} corpus={corpus} elapsed={elapsed} />
+          <AnswerFrame
+            query={query}
+            hits={answerHits}
+            guideHits={guideHits}
+            templateHits={templateHits}
+            corpus={corpus}
+            elapsed={elapsed}
+          />
 
-          {hits.length > 0 ? (
-            <section aria-labelledby="results-title" style={{ marginTop: '2rem' }}>
-              <div className="rule" />
-              <h2 id="results-title">Wszystkie trafienia</h2>
-              <div>
-                {hits.map((hit) => {
-                  const act = actMap.get(hit.chunk.act);
-                  return (
-                    <article className="result" key={hit.chunk.id}>
-                      <div className="tag-row">
-                        <span className="tag tag-accent">{hit.chunk.actShort}</span>
-                        <span className="tag">art. {hit.chunk.art}</span>
-                        {hit.matchedBy === 'article' ? <span className="tag">trafienie po numerze</span> : null}
-                      </div>
-                      <h2>
-                        <Link to={`/akty/${hit.chunk.act}#${articleAnchor(hit.chunk.art) ?? ''}`}>
-                          Art. {hit.chunk.art} — {hit.chunk.actShort}
-                        </Link>
-                      </h2>
-                      {hit.chunk.path.length ? <p className="article-path">{hit.chunk.path.join(' · ')}</p> : null}
-                      <p className="result-snippet">
-                        <Highlight text={hit.snippet} query={query} />
-                      </p>
-                      <div className="result-actions">
-                        <Link to={`/akty/${hit.chunk.act}#${articleAnchor(hit.chunk.art) ?? ''}`}>Otwórz artykuł</Link>
-                        <a href={act?.sourceTextUrl} target="_blank" rel="noreferrer">
-                          Pokaż źródło
-                        </a>
-                        <span className="muted">
-                          Stan prawny: {formatDate(act?.validFrom)} · {act?.displayAddress ?? hit.chunk.act}
-                        </span>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
+          {hasAny ? (
+            <>
+              {hits.length > 0 && (typeFilter === 'all' || typeFilter === 'acts') ? (
+                <section aria-labelledby="results-title" style={{ marginTop: '2rem' }}>
+                  <div className="rule" />
+                  <h2 id="results-title">Przepisy</h2>
+                  <div>
+                    {hits.map((hit) => {
+                      const act = actMap.get(hit.chunk.act);
+                      return (
+                        <article className="result" key={hit.chunk.id}>
+                          <div className="tag-row">
+                            <span className="tag tag-accent">{hit.chunk.actShort}</span>
+                            <span className="tag">art. {hit.chunk.art}</span>
+                            {hit.matchedBy === 'article' ? <span className="tag">trafienie po numerze</span> : null}
+                          </div>
+                          <h2>
+                            <Link to={`/akty/${hit.chunk.act}#${articleAnchor(hit.chunk.art) ?? ''}`}>
+                              Art. {hit.chunk.art} — {hit.chunk.actShort}
+                            </Link>
+                          </h2>
+                          {hit.chunk.path.length ? <p className="article-path">{hit.chunk.path.join(' · ')}</p> : null}
+                          <p className="result-snippet">
+                            <Highlight text={hit.snippet} query={query} />
+                          </p>
+                          <div className="result-actions">
+                            <Link to={`/akty/${hit.chunk.act}#${articleAnchor(hit.chunk.art) ?? ''}`}>Otwórz artykuł</Link>
+                            <a href={act?.sourceTextUrl} target="_blank" rel="noreferrer">
+                              Pokaż źródło
+                            </a>
+                            <span className="muted">
+                              Stan prawny: {formatDate(act?.validFrom)} · {act?.displayAddress ?? hit.chunk.act}
+                            </span>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              ) : null}
+
+              {guideHits.length > 0 && (typeFilter === 'all' || typeFilter === 'guides') ? (
+                <section aria-labelledby="guides-results" style={{ marginTop: '2rem' }}>
+                  <div className="rule" />
+                  <h2 id="guides-results">Procedury</h2>
+                  <div className="grid grid-2">
+                    {guideHits.slice(0, 8).map((hit) => (
+                      <Link key={hit.item.id} to={`/procedury/${hit.item.id}`} className="card card-link">
+                        <div className="tag-row">
+                          <span className="tag tag-accent">{hit.item.domain}</span>
+                          <RiskBadge risk={hit.item.risk} />
+                        </div>
+                        <h3 style={{ marginTop: '0.6rem' }}>{hit.item.title}</h3>
+                        <p className="small" style={{ color: 'var(--ink-soft)' }}>
+                          {hit.item.problem}
+                        </p>
+                        <p className="small muted" style={{ marginBottom: 0 }}>
+                          Organ: {hit.item.authority}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
+              {templateHits.length > 0 && (typeFilter === 'all' || typeFilter === 'templates') ? (
+                <section aria-labelledby="templates-results" style={{ marginTop: '2rem' }}>
+                  <div className="rule" />
+                  <h2 id="templates-results">Wzory pism</h2>
+                  <div className="grid grid-2">
+                    {templateHits.slice(0, 8).map((hit) => (
+                      <Link key={hit.item.id} to={`/wzory/${hit.item.id}`} className="card card-link">
+                        <div className="tag-row">
+                          <span className="tag tag-accent">{hit.item.category}</span>
+                          <RiskBadge risk={hit.item.risk} />
+                          <span className="tag">wersja {hit.item.version}</span>
+                        </div>
+                        <h3 style={{ marginTop: '0.6rem' }}>{hit.item.title}</h3>
+                        <p className="small" style={{ color: 'var(--ink-soft)' }}>
+                          {hit.item.description}
+                        </p>
+                        <p className="small muted" style={{ marginBottom: 0 }}>
+                          Organ: {hit.item.authority} · Termin: {hit.item.deadline}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </>
           ) : (
             <div className="empty-state" style={{ marginTop: '1.5rem' }}>
               <h2>Brak wystarczającej podstawy w korpusie</h2>
               <p>
-                Nie znaleziono artykułu, który wystarczająco odpowiada zapytaniu. ePapug nie uzupełnia tej luki wiedzą
-                ogólną. Zmień frazę, wskaż akt albo skonsultuj się z prawnikiem.
+                Nie znaleziono artykułu, procedury ani wzoru, który wystarczająco odpowiada zapytaniu. ePapug nie
+                uzupełnia tej luki wiedzą ogólną. Zmień frazę, wskaż akt albo skonsultuj się z prawnikiem.
               </p>
               <div className="btn-row" style={{ justifyContent: 'center' }}>
                 <Link className="btn btn-secondary" to="/akty">
@@ -347,6 +478,9 @@ export default function SearchPage() {
                 <Link className="btn btn-secondary" to="/procedury">
                   Przejdź do procedur
                 </Link>
+                <Link className="btn btn-secondary" to="/sprawy-karne">
+                  Sprawy karne
+                </Link>
               </div>
             </div>
           )}
@@ -354,44 +488,52 @@ export default function SearchPage() {
       ) : null}
 
       {!query ? (
-        <div className="grid grid-2" style={{ marginTop: '1.5rem' }}>
-          <div className="card">
-            <h2>Przykłady zapytań</h2>
-            <ul>
-              <li>
-                <button type="button" className="btn btn-quiet" onClick={() => { setInput('art. 415 kc'); }}>
-                  art. 415 kc
-                </button>
-              </li>
-              <li>
-                <button type="button" className="btn btn-quiet" onClick={() => { setInput('rozwiązanie umowy o pracę'); }}>
-                  rozwiązanie umowy o pracę
-                </button>
-              </li>
-              <li>
-                <button type="button" className="btn btn-quiet" onClick={() => { setInput('reklamacja konsument'); }}>
-                  reklamacja konsument
-                </button>
-              </li>
-              <li>
-                <button type="button" className="btn btn-quiet" onClick={() => { setInput('odwołanie od decyzji'); }}>
-                  odwołanie od decyzji
-                </button>
-              </li>
-            </ul>
+        <>
+          <div className="grid grid-2" style={{ marginTop: '1.5rem' }}>
+            <div className="card">
+              <h2>Przykłady zapytań</h2>
+              <ul>
+                {[
+                  'sprawa karna',
+                  'zawiadomienie o przestępstwie',
+                  'dostęp do akt karnych',
+                  'art. 415 kc',
+                  'rozwiązanie umowy o pracę',
+                  'reklamacja konsument',
+                  'odwołanie od decyzji'
+                ].map((example) => (
+                  <li key={example}>
+                    <button type="button" className="btn btn-quiet" onClick={() => runSearch(example)}>
+                      {example}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="card">
+              <h2>Jak czytać wynik</h2>
+              <p className="small">
+                Każde trafienie wskazuje akt i artykuł. „Pokaż źródło” prowadzi do oficjalnego pliku ISAP. Data stanu
+                prawnego pochodzi z tekstu jednolitego, a nie z chwili obecnej. Nie mieszamy wersji.
+              </p>
+              <p className="small">
+                Jeśli wyników nie ma, aplikacja odmawia odpowiedzi. To zachowanie zgodne z zasadą: brak źródła = brak
+                odpowiedzi.
+              </p>
+              <Link className="btn btn-secondary" to="/sprawy-karne">
+                Otwórz kolekcję „Sprawy karne”
+              </Link>
+            </div>
           </div>
-          <div className="card">
-            <h2>Jak czytać wynik</h2>
-            <p className="small">
-              Każde trafienie wskazuje akt i artykuł. „Pokaż źródło” prowadzi do oficjalnego pliku ISAP. Data stanu
-              prawnego pochodzi z tekstu jednolitego, a nie z chwili obecnej. Nie mieszamy wersji.
-            </p>
-            <p className="small">
-              Jeśli wyników nie ma, aplikacja odmawia odpowiedzi. To zachowanie zgodne z zasadą: brak źródła = brak
-              odpowiedzi.
+          <div className="banner" style={{ marginTop: '1rem' }}>
+            <h2>Szukasz wniosku do sprawy karnej?</h2>
+            <p>
+              Zawiadomienie o przestępstwie, dostęp do akt, zażalenia, obrońca, zatrzymanie i sprzeciw od wyroku
+              nakazowego są w kolekcji <Link to="/sprawy-karne">Sprawy karne</Link>. To wzory i procedury, nie porada
+              prawna.
             </p>
           </div>
-        </div>
+        </>
       ) : null}
     </>
   );
