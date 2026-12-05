@@ -53,6 +53,11 @@ test.describe('komentarze do artykułów', () => {
     await expect(page.getByText(/Dwie warstwy, nie jedna jakość/)).toBeVisible();
     await expect(page.getByText(/artykułów z komentarzem otwartym/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Kodeks cywilny' }).first()).toBeVisible();
+    await expect(page.locator('.missing-list li')).toHaveCount(29);
+    await expect(page.getByRole('link', { name: 'Kodeks karny, art. 178c' })).toHaveAttribute(
+      'href',
+      '/akty/kk#art-178c'
+    );
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
   });
