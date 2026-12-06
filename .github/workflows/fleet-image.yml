@@ -1,0 +1,90 @@
+# Obraz dla Fleet Home Server (Acer Aspire 7741, CPU bez AVX) w GHCR.
+# Pull request: build, healthcheck jak w compose i start aplikacji na emulowanym CPU bez AVX.
+# Push na master: to samo, potem publikacja tagow latest i sha-<krotki sha>.
+# Bez sekretow: do GHCR loguje automatyczny GITHUB_TOKEN (packages: write).
+# Ten plik nie zmienia ci.yml i dziala niezaleznie od niego.
+name: fleet-image
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: fleet-image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  image:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ghcr.io/dremaus/fleet-epapug
+            dockerfile: deploy/fleet/Dockerfile
+            context: .
+            probe: nginx
+            health: "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"
+            run_args: "--read-only --tmpfs /tmp:size=16m,noexec,nosuid --tmpfs /var/cache/nginx:size=32m,noexec,nosuid --tmpfs /var/run:size=8m,noexec,nosuid --cap-drop ALL --security-opt no-new-privileges:true"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build linux/amd64
+        run: |
+          docker build --pull --platform linux/amd64 \
+            -f "${{ matrix.dockerfile }}" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            -t fleet-ci:test "${{ matrix.context }}"
+
+      - name: Healthcheck jak w compose
+        env:
+          HEALTH_CMD: ${{ matrix.health }}
+          RUN_ARGS: ${{ matrix.run_args }}
+        run: |
+          # brak przygotowania
+          # shellcheck disable=SC2086
+          docker run -d --name fleet-ci --init $RUN_ARGS \
+            --health-cmd "$HEALTH_CMD" --health-interval 5s --health-timeout 5s \
+            --health-retries 3 --health-start-period 20s fleet-ci:test
+          for _ in $(seq 1 40); do
+            s=$(docker inspect -f '{{.State.Health.Status}}' fleet-ci)
+            echo "health: $s"
+            if [ "$s" = healthy ]; then exit 0; fi
+            if [ "$s" = unhealthy ]; then break; fi
+            sleep 3
+          done
+          docker logs fleet-ci
+          exit 1
+
+      - name: Start na CPU bez AVX (QEMU Westmere, jak Acer)
+        run: |
+          docker build -q -t fleet-cpu-probe - <<'DOCKERFILE'
+          FROM debian:trixie
+          RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq qemu-user gcc libc6-dev curl >/dev/null
+          DOCKERFILE
+          docker create --name fleet-probe fleet-ci:test >/dev/null
+          docker export fleet-probe | docker run -i --rm -v "$PWD/deploy/fleet:/p:ro" fleet-cpu-probe \
+            bash -c "mkdir /r && tar -x -C /r --exclude='dev/*' && bash /p/cpu-probe.sh /r ${{ matrix.probe }}"
+
+      - name: Publikacja w GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ${{ matrix.image }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          SHORT="${GITHUB_SHA::7}"
+          docker tag fleet-ci:test "$IMAGE:sha-$SHORT"
+          docker tag fleet-ci:test "$IMAGE:latest"
+          docker push "$IMAGE:sha-$SHORT"
+          docker push "$IMAGE:latest"
+          docker logout ghcr.io
