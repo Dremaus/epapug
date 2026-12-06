@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-06. Pokrycie: **11/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
@@ -14,12 +14,12 @@ Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publi
 | Kategoria | Wzory | Z opisem | Bez opisu |
 | --- | ---: | ---: | ---: |
 | Karne | 150 | 4 | 146 |
-| Cywilne | 95 | 0 | 95 |
-| Administracja | 80 | 0 | 80 |
+| Cywilne | 95 | 1 | 94 |
+| Administracja | 80 | 1 | 79 |
 | Podatki | 57 | 0 | 57 |
-| Praca | 56 | 0 | 56 |
+| Praca | 56 | 1 | 55 |
 | Gospodarcze | 49 | 0 | 49 |
-| Rodzinne | 46 | 0 | 46 |
+| Rodzinne | 46 | 1 | 45 |
 | Prawa człowieka | 17 | 3 | 14 |
 | RODO | 7 | 0 | 7 |
 | Konsument | 5 | 0 | 5 |
@@ -38,7 +38,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publi
 | `pub5-ppsa-przywrocenie-terminu` | Administracja | Przywrócenie terminu w postępowaniu przed sądem administracyjnym | 0 | brak |
 | `adm-skarga-do-wsa` | Administracja | Skarga do wojewódzkiego sądu administracyjnego | 0 | brak |
 | `pub6-ppsa-skarga-akt-miejscowy` | Administracja | Skarga do WSA na akt prawa miejscowego | 0 | brak |
-| `adm-skarga-na-bezczynnosc` | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | 0 | brak |
+| `adm-skarga-na-bezczynnosc` | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | 1 | opisany |
 | `pub6-dip-skarga-bezczynnosc` | Administracja | Skarga do WSA na bezczynność organu w udostępnieniu informacji publicznej | 0 | brak |
 | `pub5-ppsa-skarga-kasacyjna` | Administracja | Skarga kasacyjna do Naczelnego Sądu Administracyjnego | 0 | brak |
 | `pub7-konst-skarga-konstytucyjna` | Administracja | Skarga konstytucyjna do Trybunału Konstytucyjnego | 0 | brak |
@@ -137,7 +137,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publi
 | `cyw5-kc-pozew-czynsz-najmu` | Cywilne | Pozew o zapłatę czynszu najmu | 0 | brak |
 | `cyw6-kc-pozew-odsetki` | Cywilne | Pozew o zapłatę odsetek za opóźnienie | 0 | brak |
 | `cyw7-kc-pozew-wynagrodzenie-dzielo` | Cywilne | Pozew o zapłatę wynagrodzenia z umowy o dzieło | 0 | brak |
-| `cyw-pozew-zachowek` | Cywilne | Pozew o zapłatę zachowku | 0 | brak |
+| `cyw-pozew-zachowek` | Cywilne | Pozew o zapłatę zachowku | 1 | opisany |
 | `cyw5-kc-pozew-oswiadczenie-woli` | Cywilne | Pozew o zobowiązanie do złożenia oświadczenia woli | 0 | brak |
 | `cyw6-kc-pozew-bezpodstawne-wzbogacenie` | Cywilne | Pozew o zwrot bezpodstawnego wzbogacenia | 0 | brak |
 | `cyw5-kc-pozew-zwrot-pozyczki` | Cywilne | Pozew o zwrot pożyczki | 0 | brak |
@@ -473,7 +473,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publi
 | `praca6-pozew-rowne-wynagradzanie` | Praca | Pozew o odszkodowanie za naruszenie zasady równego wynagradzania | 0 | brak |
 | `praca5-pozew-swiadectwo-odszkodowanie` | Praca | Pozew o odszkodowanie za niewydanie lub niewłaściwe świadectwo pracy | 0 | brak |
 | `praca-pozew-odszkodowanie` | Praca | Pozew o odszkodowanie za niezgodne rozwiązanie umowy bez wypowiedzenia | 0 | brak |
-| `praca5-pozew-przywrocenie-do-pracy` | Praca | Pozew o przywrócenie do pracy po rozwiązaniu umowy bez wypowiedzenia | 0 | brak |
+| `praca5-pozew-przywrocenie-do-pracy` | Praca | Pozew o przywrócenie do pracy po rozwiązaniu umowy bez wypowiedzenia | 1 | opisany |
 | `praca7-pozew-uchylenie-kary` | Praca | Pozew o uchylenie kary porządkowej | 0 | brak |
 | `praca5-pozew-ustalenie-stosunku-pracy` | Praca | Pozew o ustalenie istnienia stosunku pracy | 0 | brak |
 | `praca6-pozew-ustalenie-wynagrodzenia` | Praca | Pozew o ustalenie wysokości wynagrodzenia za pracę | 0 | brak |
@@ -562,7 +562,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **7/563** wzorów ma co najmniej jedno publi
 | `rod6-ustalenie-nieistnienia-malzenstwa` | Rodzinne | Pozew o ustalenie nieistnienia małżeństwa | 0 | brak |
 | `rod-ustalenie-ojcostwa` | Rodzinne | Pozew o ustalenie ojcostwa | 0 | brak |
 | `rod-rozdzielnosc-majatkowa` | Rodzinne | Pozew o ustanowienie rozdzielności majątkowej | 0 | brak |
-| `rod-zmiana-alimentow` | Rodzinne | Pozew o zmianę wysokości alimentów (podwyższenie lub obniżenie) | 0 | brak |
+| `rod-zmiana-alimentow` | Rodzinne | Pozew o zmianę wysokości alimentów (podwyższenie lub obniżenie) | 1 | opisany |
 | `rod6-koszty-ciazy-porodu` | Rodzinne | Pozew o zwrot kosztów ciąży i porodu | 0 | brak |
 | `rod6-odebranie-dziecka-osobie-nieuprawnionej` | Rodzinne | Wniosek o odebranie dziecka od osoby nieuprawnionej | 0 | brak |
 | `rod5-ograniczenie-kontaktow` | Rodzinne | Wniosek o ograniczenie lub zakaz kontaktów z dzieckiem | 0 | brak |

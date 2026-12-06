@@ -8,15 +8,25 @@ const LINKED_IDS = [
   'karne9-kkw-skarga-traktowanie',
   'karne9-kkw-skarga-warunki-bytowe',
   'karne9-kkw-skarga-opieka-zdrowotna',
-  'karne-dozor-elektroniczny'
+  'karne-dozor-elektroniczny',
+  'praca5-pozew-przywrocenie-do-pracy',
+  'adm-skarga-na-bezczynnosc',
+  'cyw-pozew-zachowek',
+  'rod-zmiana-alimentow'
 ];
 
-const OFFICIAL_HOSTS = new Set(['hudoc.echr.coe.int', 'hfhr.pl']);
+const OFFICIAL_HOSTS = new Set([
+  'hudoc.echr.coe.int',
+  'hfhr.pl',
+  'repozytorium2.sn.pl',
+  'orzeczenia.nsa.gov.pl',
+  'orzeczenia.ms.gov.pl'
+]);
 
 describe('kontekst orzeczniczy — wszystkie wzory', () => {
-  it('co najmniej 7 wzorów ma publiczny opis sprawy', () => {
+  it('co najmniej 11 wzorów ma publiczny opis sprawy', () => {
     const linked = TEMPLATES.filter((t) => t.caseAnchors?.length);
-    expect(linked.length).toBeGreaterThanOrEqual(7);
+    expect(linked.length).toBeGreaterThanOrEqual(11);
     for (const id of LINKED_IDS) {
       const t = TEMPLATES.find((x) => x.id === id);
       expect(t, id).toBeTruthy();

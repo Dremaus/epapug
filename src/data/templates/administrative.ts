@@ -1,4 +1,5 @@
 import type { LetterTemplate } from '../../lib/types';
+import { NSA_III_OSK_2195_22 } from '../case-anchors';
 import { v, COMMON, SIGN } from '../template-helpers';
 
 const KPA_URL = 'https://api.sejm.gov.pl/eli/acts/DU/2025/1691/text.pdf?type=T';
@@ -1390,7 +1391,8 @@ Wnoszę o:
     ],
     version: '1.0',
     lastReviewed: '2026-12-05',
-    status: 'current'
+    status: 'current',
+    caseAnchors: [NSA_III_OSK_2195_22]
   },
   {
     id: 'adm-wniosek-o-ponowne-rozpatrzenie',

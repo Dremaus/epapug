@@ -117,7 +117,7 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/ETPC_PROCEDURES.md`](docs/ETPC_PROCEDURES.md) — mapa wszystkich procedur Europejskiego Trybunału Praw Człowieka
 - [`docs/HFHR.md`](docs/HFHR.md) — Helsińska Fundacja Praw Człowieka: programy, pomoc prawna i procedury
 - [`docs/UI_BENCHMARK_200.md`](docs/UI_BENCHMARK_200.md) — benchmark 200 stron: sygnały UI, treści i wdrożone wnioski
-- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 563 wzorów: 7 opisanych, 556 jawnie bez opisu (to nie jest przegląd prawny)
+- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 563 wzorów: 11 opisanych, 552 jawnie bez opisu (to nie jest przegląd prawny)
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)

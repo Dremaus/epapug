@@ -1,4 +1,5 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
+import { SN_I_CSK_2625_25, SR_III_RC_5_24 } from '../case-anchors';
 import { buildTemplate } from '../template-helpers';
 
 /**
@@ -107,7 +108,8 @@ export const FAMILY_CIVIL_TEMPLATES: LetterTemplate[] = [
     note: LAWYER,
     withSygnatura: false,
     addedIn: BATCH,
-    audience: 'obywatel'
+    audience: 'obywatel',
+    caseAnchors: [SR_III_RC_5_24]
   }),
   buildTemplate({
     id: 'rod-zabezpieczenie-alimentow',
@@ -555,6 +557,7 @@ export const FAMILY_CIVIL_TEMPLATES: LetterTemplate[] = [
     note: LAWYER,
     withSygnatura: false,
     addedIn: BATCH,
-    audience: 'obywatel'
+    audience: 'obywatel',
+    caseAnchors: [SN_I_CSK_2625_25]
   })
 ];

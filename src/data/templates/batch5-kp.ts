@@ -1,4 +1,5 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
+import { SN_II_PSK_79_24 } from '../case-anchors';
 import { buildTemplate } from '../template-helpers';
 
 /**
@@ -168,7 +169,8 @@ export const BATCH5_KP: LetterTemplate[] = [
       LAWYER,
     withSygnatura: false,
     addedIn: BATCH,
-    audience: 'obywatel'
+    audience: 'obywatel',
+    caseAnchors: [SN_II_PSK_79_24]
   }),
 
   // ——— Mobbing i równe traktowanie ———

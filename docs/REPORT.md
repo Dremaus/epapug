@@ -276,9 +276,9 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Zakres:** każdy z **563 wzorów** ma jawny stan kontekstu orzeczniczego: `opisany` (co najmniej jedno publiczne rozstrzygnięcie podobnego instrumentu) albo `brak` (nie opisano publicznej sprawy). To nie jest ocena skuteczności ani przegląd prawny.
 
-**Wynik:** **7/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`. Pozostałe **556** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
+**Wynik:** **11/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`. Pozostałe **552** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
 
-**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012) oraz publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020). Każdy wpis mówi, co pokazuje i czego nie dowodzi.
+**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012); publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020); Sąd Najwyższy (II PSK 79/24, 03.06.2025; I CSK 2625/25, 10.02.2026); NSA (III OSK 2195/22, 13.06.2024); Sąd Rejonowy w Lipsku (III RC 5/24, 08.11.2024, utrzymane w mocy co do wysokości). Każdy wpis mówi, co pokazuje i czego nie dowodzi.
 
 **UI:** strona wzoru pokazuje sekcję „Opisane rozstrzygnięcia” z ostrzeżeniem, że to nie jest przegląd wzoru; wzory bez wpisu pokazują jawny komunikat „Brak opisanych publicznych rozstrzygnięć”. Status przeglądu prawnego pozostaje **0/563**.
 

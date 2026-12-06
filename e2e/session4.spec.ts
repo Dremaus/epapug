@@ -33,6 +33,9 @@ test.describe('sesja 4 — scalenie, przegląd, stan korpusu, katalog', () => {
     await expect(page.getByText(/W\.W\. przeciwko Polsce/).first()).toBeVisible();
     await expect(page.getByText(/Nie są przeglądem tego wzoru/)).toBeVisible();
 
+    await page.goto('/wzory/rod-zmiana-alimentow');
+    await expect(page.getByText(/Sąd Rejonowy w Lipsku III RC 5\/24/)).toBeVisible();
+
     await page.goto('/wzory/rod-pozew-alimenty');
     await expect(page.getByText(/Brak opisanych publicznych rozstrzygnięć/)).toBeVisible();
   });

@@ -85,3 +85,71 @@ export const HFHR_SDE: CaseAnchor = {
     'Nie oznacza, że ten wzór jest poprawny ani że podobna sprawa zakończy się tak samo. Opis dotyczy jednej sprawy z 2020 r. i nie jest opinią prawną.',
   url: 'https://hfhr.pl/aktualnosci/skuteczna-interwencja-hfpc-sad-okregowy-udzielil-zgode-na-odbycie-kary-pozbawienia'
 };
+
+export const SN_II_PSK_79_24: CaseAnchor = {
+  id: 'sn-ii-psk-79-24',
+  label: 'Sąd Najwyższy II PSK 79/24',
+  court: 'Sąd Najwyższy',
+  caseRef: 'II PSK 79/24',
+  date: '2025-06-03',
+  outcome:
+    'sąd I instancji przywrócił do pracy; apelacja pracodawcy oddalona; SN odmówił przyjęcia skargi kasacyjnej',
+  summary:
+    'Pracownik zwolniony bez wypowiedzenia na podstawie art. 52 § 1 pkt 1 Kodeksu pracy wygrał sprawę o przywrócenie do pracy. Sąd Rejonowy uwzględnił powództwo, Sąd Okręgowy oddalił apelację pracodawcy, a Sąd Najwyższy odmówił przyjęcia skargi kasacyjnej pracodawcy do rozpoznania.',
+  proves:
+    'Pozew o przywrócenie do pracy po rozwiązaniu umowy bez wypowiedzenia może zakończyć się przywróceniem na poprzednich warunkach. Sąd bada, czy pracodawca wykazał ciężkie naruszenie obowiązków pracowniczych.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że każde rozwiązanie umowy bez wypowiedzenia zostanie uznane za bezskuteczne. Wynik zależy od faktów i dowodów; sprawa dotyczyła konkretnego stanu faktycznego.',
+  url: 'https://repozytorium2.sn.pl/api/v1/orzeczenia/qbO9pZ8BIwBcG5O94Pln/plik/html'
+};
+
+export const NSA_III_OSK_2195_22: CaseAnchor = {
+  id: 'nsa-iii-osk-2195-22',
+  label: 'NSA III OSK 2195/22',
+  court: 'Naczelny Sąd Administracyjny',
+  caseRef: 'III OSK 2195/22',
+  date: '2024-06-13',
+  outcome:
+    'stwierdzono bezczynność organu i zobowiązano go do rozpatrzenia wniosku; zwrot kosztów 677 zł',
+  summary:
+    'NSA uchylił wyrok WSA oddalający skargę na bezczynność Prezydenta Miasta w sprawie udostępnienia projektu budowlanego, stwierdził bezczynność i zobowiązał organ do rozpatrzenia wniosku w terminie 14 dni.',
+  proves:
+    'Skarga na bezczynność organu w sprawie dostępu do informacji publicznej może zakończyć się stwierdzeniem bezczynności i zobowiązaniem organu do rozpatrzenia wniosku. Sąd administracyjny kontroluje również kwalifikację dokumentu jako informacji publicznej.',
+  doesNotProve:
+    'Nie oznacza, że każdy wniosek o informację publiczną zostanie uwzględniony ani że organ zawsze dopuści się bezczynności. Nie rozstrzyga też, czy konkretny dokument zostanie ostatecznie udostępniony — organ może wydać decyzję o odmowie na podstawie art. 16 ustawy o dostępie do informacji publicznej.',
+  url: 'https://orzeczenia.nsa.gov.pl/doc/4C2990A5DA'
+};
+
+export const SR_III_RC_5_24: CaseAnchor = {
+  id: 'sr-iii-rc-5-24',
+  label: 'Sąd Rejonowy w Lipsku III RC 5/24',
+  court: 'Sąd Rejonowy w Lipsku',
+  caseRef: 'III RC 5/24',
+  date: '2024-11-08',
+  outcome:
+    'alimenty podwyższone z 700 do 850 zł na każde z dwojga dzieci; apelacja co do wysokości oddalona',
+  summary:
+    'Sąd Rejonowy w Lipsku podwyższył alimenty od ojca na rzecz dwojga małoletnich dzieci z 700 do 850 zł miesięcznie na każde. Sąd Okręgowy w Radomiu zmienił tylko datę początkową płatności i oddalił apelację w pozostałej części.',
+  proves:
+    'Pozew o zmianę alimentów przez podwyższenie może zakończyć się zwiększeniem świadczenia, jeżeli sąd ustali zmianę stosunków: wzrost usprawiedliwionych potrzeb dziecka i możliwości zarobkowe zobowiązanego.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że każde żądanie podwyższenia zostanie uwzględnione w całości. Sąd może podwyższyć alimenty tylko częściowo albo oddalić powództwo, jeśli brak zmiany stosunków lub możliwości zarobkowych.',
+  url: 'https://orzeczenia.ms.gov.pl/content/$N/153010300001512_III_RC_000005_2024_Uz_2024-11-08_001'
+};
+
+export const SN_I_CSK_2625_25: CaseAnchor = {
+  id: 'sn-i-csk-2625-25',
+  label: 'Sąd Najwyższy I CSK 2625/25',
+  court: 'Sąd Najwyższy',
+  caseRef: 'I CSK 2625/25',
+  date: '2026-02-10',
+  outcome:
+    'powództwo o zachowek uwzględnione do 63 379,17 zł; apelacja pozwanego oddalona; SN odmówił przyjęcia skargi kasacyjnej',
+  summary:
+    'Sąd Rejonowy zasądził na rzecz powódki 63 379,17 zł tytułem zachowku i zapisu zwykłego, Sąd Okręgowy oddalił apelację pozwanego, a Sąd Najwyższy odmówił przyjęcia jego skargi kasacyjnej do rozpoznania.',
+  proves:
+    'Pozew o zachowek może zakończyć się zasądzeniem wyliczonej kwoty. Sąd bada substrat zachowku, doliczenie darowizn i zarzut przedawnienia.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że każde roszczenie o zachowek zostanie uwzględnione. Wysokość i wynik zależą od składu spadku, darowizn, testamentu i terminów; sprawa dotyczyła konkretnego stanu faktycznego.',
+  url: 'https://repozytorium2.sn.pl/api/v1/orzeczenia/zrSIrZ8BIwBcG5O9aCwP/plik/html'
+};
