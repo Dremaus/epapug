@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const CURL = process.platform === 'win32' ? 'curl.exe' : 'curl';
 const file = JSON.parse(readFileSync(path.join(ROOT, 'public', 'sources.json'), 'utf8'));
 const all = file.sources;
 const target = all.filter((_, i) => i % 10 === 0).slice(0, 8);
@@ -27,7 +28,7 @@ async function open(url) {
     const tmp = path.join(os.tmpdir(), `epapug-source-${randomUUID()}.html`);
     try {
       const out = execFileSync(
-        'curl.exe',
+        CURL,
         ['-s', '-L', '--max-time', '30', '-A', 'Mozilla/5.0 ePapug/0.1 source-audit', '-o', tmp, '-w', '%{http_code}|%{content_type}', url],
         { encoding: 'utf8', timeout: 40000 }
       );

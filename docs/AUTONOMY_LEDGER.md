@@ -53,6 +53,7 @@
 - [x] **Z. Eksport nie zawiera jawnych danych.** Test pobiera plik eksportu i sprawdza: typ `encrypted-cases`, obecność `ciphertext`, brak tytułu sprawy. Eksport bez hasła jest bezużyteczny, zgodnie z opisem w UI. E2E: **71/71**.
 - [x] **AA. Karta do druku ma termin i notatkę, a na ekranie jest ukryta.** Test uzupełnia termin i notatkę, sprawdza, że karta nie jest widoczna na ekranie, a po `emulateMedia({ media: 'print' })` pokazuje tytuł, termin i notatkę. Formularz i przycisk druku pozostają ukryte. E2E bez zmian: **71/71**.
 - [x] **AB. Usuwanie czyści dane.** Test dodaje dwie sprawy, usuwa jedną (zostaje druga), potem „Usuń wszystko” z potwierdzeniem. Po usunięciu i przeładowaniu widoczny jest ekran tworzenia sejfu, więc dane zniknęły z pamięci przeglądarki. E2E: **72/72**.
+- [x] **AC. Audyt źródeł działa poza Windows.** Skrypt miał zaszyte `curl.exe`; teraz wybiera `curl.exe` tylko na Windows, a na Linux/macOS `curl`. Wynik na Windows bez zmian: linki 5/5, cytaty 2/5.
 
 ## Stan po sesji
 
