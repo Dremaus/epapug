@@ -37,7 +37,27 @@ test.describe(`${width} px: brak przewijania w poziomie`, () => {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      if (overflow > 1) offenders.push(`${path}: +${overflow}px`);
+      if (overflow > 1) {
+        const detail = await page.evaluate(() => {
+          const vw = document.documentElement.clientWidth;
+          return [...document.querySelectorAll('*')]
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                tag: el.tagName,
+                cls: typeof el.className === 'string' ? el.className : '',
+                text: (el.textContent ?? '').replace(/\s+/g, ' ').slice(0, 70),
+                right: Math.round(r.right),
+                width: Math.round(r.width),
+                scrollWidth: el.scrollWidth,
+                clientWidth: el.clientWidth
+              };
+            })
+            .filter((x) => x.right > vw + 1 || x.scrollWidth > x.clientWidth + 1)
+            .slice(0, 8);
+        });
+        offenders.push(`${path}: +${overflow}px ${JSON.stringify(detail)}`);
+      }
     }
     expect(offenders).toEqual([]);
   });
