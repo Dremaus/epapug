@@ -48,6 +48,7 @@
 - [x] **U. E2E fallbacku „wklej treść”.** Test obrazu bez OCR sprawdza teraz nie tylko komunikat o ograniczeniu, ale też ścieżkę ratunkową: użytkownik wkleja treść, klika „Analizuj tekst” i dostaje analizę „Wezwanie do zapłaty” oraz zastrzeżenie. To potwierdza, że brak OCR nie blokuje pracy.
 - [x] **V. Audyt źródeł odzyskuje treść przez curl.** Gdy `fetch` zawodzi dla UODO/UZP, skrypt zapisuje odpowiedź `curl` do pliku tymczasowego i sprawdza cytat w treści, zamiast poprzestawać na statusie HTTP. Wynik: linki 5/5, cytaty 2/5; cytat UZP nadal nieznaleziony i jawnie wymaga ręcznej weryfikacji. Plik tymczasowy jest usuwany.
 - [x] **W. Axe dla „Moich spraw”.** Dodano test `axe: Moje sprawy po utworzeniu sejfu` (WCAG 2.2 AA: wcag2a, wcag2aa, wcag21aa, wcag22aa). Ekran po utworzeniu sejfu, z formularzem, plikami i przyciskiem druku, przechodzi bez naruszeń. E2E: **67/67**.
+- [x] **X. Mobile 320/360 px dla „Moich spraw”.** Dodano test po utworzeniu sejfu: długa nazwa sprawy, wklejona treść z 80-cyfrowym numerem i analiza. Przy 320 i 360 px brak poziomego przewijania, więc nie trzeba było zmieniać CSS. E2E: **69/69**.
 
 ## Stan po sesji
 
@@ -55,7 +56,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 215/215, E2E 67/67, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 215/215, E2E 69/69, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

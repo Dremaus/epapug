@@ -396,6 +396,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 31):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 32 (2026-12-06) — mobile 320/360 px dla „Moich spraw”
+
+- **Test:** po utworzeniu sejfu sprawdzana jest długa nazwa sprawy, wklejona treść z 80-cyfrowym numerem i analiza. Przy 320 i 360 px `scrollWidth - clientWidth` wynosi 0.
+- **Wniosek:** istniejący CSS wystarcza; nie zmieniano stylów.
+- **Zakres E2E:** **69/69** (2 nowe testy mobilne).
+- **Bramki:** Vitest **215/215**, E2E **69/69**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 32):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

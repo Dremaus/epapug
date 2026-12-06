@@ -61,5 +61,25 @@ test.describe(`${width} px: brak przewijania w poziomie`, () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  test('Moje sprawy po utworzeniu sejfu nie wychodzą poza ekran', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Nazwa sprawy/).fill(
+      'Sprawa o zapłatę z bardzo długą nazwą, która powinna się zawijać na wąskim ekranie'
+    );
+    await page.getByLabel(/Wklej treść pisma/).fill(
+      `Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni. Nr dokumentu: ${'9'.repeat(80)}`
+    );
+    await page.getByRole('button', { name: 'Analizuj tekst' }).click();
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `overflow +${overflow}px`).toBeLessThanOrEqual(1);
+  });
 });
 }
