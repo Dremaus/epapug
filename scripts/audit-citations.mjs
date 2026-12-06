@@ -25,7 +25,7 @@ for (const meta of index.acts) {
   const act = JSON.parse(readFileSync(path.join(CORPUS, 'acts', `${meta.slug}.json`), 'utf8'));
   const pdf = path.join(PDF_DIR, meta.slug, `${meta.slug}.pdf`);
   if (!existsSync(pdf)) {
-    results.push({ act: meta.slug, checked: 0, found: 0, note: 'brak PDF w .tmp' });
+    results.push({ act: meta.slug, checked: 0, found: 0, misses: [], note: 'brak PDF w .tmp' });
     continue;
   }
   const raw = execFileSync('pdftotext', ['-enc', 'UTF-8', '-raw', '-nopgbrk', pdf, '-'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -54,7 +54,16 @@ for (const meta of index.acts) {
 
 const total = results.reduce((s, r) => s + r.checked, 0);
 const found = results.reduce((s, r) => s + r.found, 0);
+const articleTotal = index.acts.reduce((s, a) => s + (a.articleCount || 0), 0);
+const missingPdf = results.filter((r) => r.note).map((r) => r.act);
+const actsChecked = results.filter((r) => r.checked > 0).length;
 const misses = results.flatMap((r) => r.misses.map((m) => ({ act: r.act, ...m })));
+
+if (total === 0) {
+  console.error('Audyt cytatów pominięty: brak PDF-ów w .tmp/pdf. Nie zmieniono docs/CITATION_AUDIT.md.');
+  console.error(`Brak PDF dla ${missingPdf.length} aktów: ${missingPdf.join(', ')}`);
+  process.exit(1);
+}
 
 const md = `# Audyt ekstrakcji cytatów
 
@@ -68,7 +77,8 @@ Dla każdego z ${index.acts.length} aktów wybrano 5 artykułów (pierwszy, 25%,
 
 ## Wynik
 
-- Sprawdzono: **${total}** artykułów (5 na akt).
+- Akty z dostępnym PDF: **${actsChecked}** z ${index.acts.length}${missingPdf.length ? ` (brak PDF: ${missingPdf.join(', ')})` : ''}.
+- Sprawdzono: **${total}** artykułów (do 5 na akt).
 - Znaleziono w PDF: **${found}** (${total ? Math.round((found / total) * 100) : 0}%).
 - Nie znaleziono: **${misses.length}**.
 
@@ -76,7 +86,7 @@ ${misses.length ? `### Artykuły nieznalezione\n\n| Akt | Artykuł | Powód | Fr
 
 ## Ograniczenia
 
-- Próba 100 artykułów z 7907 to ok. 1,3%. Nie jest to pełny audyt.
+- Próba ${total} artykułów z ${articleTotal} to ok. ${articleTotal ? ((total / articleTotal) * 100).toFixed(1).replace('.', ',') : '0'}%. Nie jest to pełny audyt.
 - Normalizacja usuwa spacje, więc nie wykrywa błędów polegających wyłącznie na sklejeniu wyrazów.
 - PDF może mieć artefakty OCR, które trafiły do korpusu. Audyt tego nie naprawia.
 - Brak porównania z aktualnym tekstem ISAP w HTML (API udostępnia HTML tylko dla tekstów pierwotnych).

@@ -357,6 +357,17 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 27):** **READY do lokalnego demo** z poprawnym drukiem karty sprawy. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 28 (2026-12-06) — audyt cytatów fail-closed
+
+- **Błąd:** `npm run audit:citations` crashował przy braku PDF-ów w `.tmp` (`undefined.map`).
+- **Poprawka:** brak PDF daje `misses: []`; przy zerowej liczbie sprawdzonych artykułów skrypt kończy się kodem 1, wypisuje brakujące akty i **nie nadpisuje** `docs/CITATION_AUDIT.md`.
+- **Liczby:** raport liczy artykuły i procent z korpusu (9 685), zamiast zaszytych „7907” i „1,3%”.
+- **Weryfikacja:** uruchomienie bez PDF-ów kończy się czytelnym komunikatem, plik dowodowy bez zmian. `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` 15 anchorów / 0 twardych błędów.
+- **Bramki:** Vitest **215/215**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 28):** **READY do lokalnego demo**. Audyty dowodowe nie nadpisują wyników, gdy brakuje źródeł. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

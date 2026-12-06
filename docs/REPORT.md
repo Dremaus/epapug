@@ -302,6 +302,8 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Wynik:** 563 wzory, **1 560 cytacji**, **15 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189** wzorów, z czego **12** ma anchor, a **177** ma jawny brak opisu. To nie lista „przegranych” — brak opisu oznacza brak publicznie opisanego rozstrzygnięcia.
 
+**Audyty źródłowe:** `corpus:verify` potwierdza strukturę 24 aktów i 9 685 artykułów; `audit:anchors` sprawdza 15 linków; `audit:citations` porównuje próbkę artykułów z PDF-ami z `.tmp`. Gdy PDF-ów brak, `audit:citations` kończy się kodem 1 i **nie nadpisuje** `docs/CITATION_AUDIT.md` — brak źródła nie może wyglądać jak wynik 0/0.
+
 **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 15 wzorów z dowodem jest osiągalnych, a 548 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
 
 **Kolejka przeglądu:** `docs/REVIEW_QUEUE.md` ma pełny podział: 15 wzorów z anchorem, 12 wysokiego ryzyka z anchorem i 177 wysokiego ryzyka bez anchora. Pierwsza 30-tka zaczyna od wysokiego ryzyka bez anchora, posortowana po kategorii. To lista pracy, nie ocena jakości.
