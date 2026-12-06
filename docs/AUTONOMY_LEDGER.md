@@ -43,6 +43,7 @@
 - [x] **P. Aktualizacja dokumentacji stanu.** Dodano `Etap 11 — Moje sprawy, pliki i publiczne repo` w `docs/BUILD_STAGES.md`, zaktualizowano nagłówek i stan w ledgerze oraz wpis sesji w `docs/VERIFICATION.md`. Liczby bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 - [x] **Q. (opcjonalnie) OCR — tylko analiza.** Zapisano `docs/OCR_ANALYSIS.md`: OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Zmierzone rozmiary: `tesseract.js` 0,59 MB, rdzeń 16,15 MB (45,26 MB po rozpakowaniu), polski model 10,47 MB (8,37 MB gzip). Szacunek pierwszego OCR ~17 MB. **Nie dodano zależności i nie wdrożono OCR** — potrzebna decyzja właściciela.
 - [x] **R. Naprawa niestabilnego testu grafu.** Test „ten sam korpus daje ten sam graf” buduje pełny graf 9 685 artykułów drugi raz i przy równoległych workerach przekraczał domyślne 5 s. Dodano jawny limit 20 s i komentarz. Pozostałe asercje bez zmian; 5/5 przebiegów grafu i pełne 215/215 przechodzą.
+- [x] **S. Druk naprawdę ukrywa formularz.** Formularz „Dodaj sprawę” nie miał klasy `no-print`, więc drukował się razem z kartą sprawy. Dodano `no-print`; E2E przełącza `emulateMedia({ media: 'print' })` i sprawdza, że karta sprawy jest widoczna, a nagłówek formularza i przycisk „Drukuj sprawy” są ukryte.
 
 ## Stan po sesji
 

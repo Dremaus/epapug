@@ -38,6 +38,11 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Pliki: wezwanie.txt/).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeVisible();
     await expect(page.getByText(/Karta sprawy: Wezwanie od firmy/)).toBeAttached();
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByText(/Karta sprawy: Wezwanie od firmy/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeHidden();
   });
 
   test('ręczny wybór typu pisma działa, gdy automat się myli', async ({ page }) => {

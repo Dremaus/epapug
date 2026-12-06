@@ -403,7 +403,7 @@ export default function CasesPage() {
           ) : null}
 
           <div className="grid grid-2" style={{ alignItems: 'start' }}>
-            <form className="card" onSubmit={addCase}>
+            <form className="card no-print" onSubmit={addCase}>
               <h2>Dodaj sprawę</h2>
               <div className="field" style={{ marginBottom: '0.8rem' }}>
                 <label htmlFor="case-title">Nazwa sprawy *</label>

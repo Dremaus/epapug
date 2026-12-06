@@ -330,7 +330,7 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Testy plików:** E2E obejmuje plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR. Każdy test sprawdza analizę i zastrzeżenie.
 
-**Druk sprawy:** zapisana sprawa ma przycisk „Drukuj sprawy” i `print-only` kartę z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem. Druk ukrywa formularz, nawigację i przyciski.
+**Druk sprawy:** zapisana sprawa ma przycisk „Drukuj sprawy” i `print-only` kartę z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem. Druk ukrywa formularz, nawigację i przyciski. E2E sprawdza to w trybie `print`.
 
 **OCR:** `docs/OCR_ANALYSIS.md` opisuje wykonalność bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Szacowany pierwszy OCR ~17 MB. Nie dodano zależności — potrzebna decyzja właściciela.
 

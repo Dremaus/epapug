@@ -347,6 +347,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 26):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 27 (2026-12-06) — druk bez formularza
+
+- **Błąd:** formularz „Dodaj sprawę” nie miał klasy `no-print` i drukował się razem z kartą sprawy, mimo opisu w dokumentacji.
+- **Poprawka:** dodano `no-print` do formularza. E2E przełącza `emulateMedia({ media: 'print' })` i sprawdza: karta sprawy widoczna, nagłówek „Dodaj sprawę” ukryty, przycisk „Drukuj sprawy” ukryty.
+- **Testy:** `e2e/cases.spec.ts` 5/5; pełne E2E **66/66**.
+- **Bramki:** Vitest **215/215**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 27):** **READY do lokalnego demo** z poprawnym drukiem karty sprawy. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.
