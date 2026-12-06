@@ -4,6 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "description": "ePapug — Prawo. Źródła. Kontekst. Informacyjna aplikacja o polskim prawie z cytowaniem źródeł.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dremaus/epapug.git"
+  },
+  "homepage": "https://github.com/Dremaus/epapug#readme",
+  "bugs": {
+    "url": "https://github.com/Dremaus/epapug/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -35,6 +35,8 @@
 - [x] **J. Pliki w „Moich sprawach”.** Dodano lokalny odczyt TXT/MD/CSV/JSON/PDF/DOCX, analizę 14 typów dokumentów, daty/kwoty, neutralne kroki i stałe zastrzeżenie „to informacja, nie porada prawna”. Obrazy bez OCR — jawny komunikat. Bez wysyłania plików; sejf nadal AES-GCM. Testy: 7 jednostkowych + 2 E2E. Dokumentacja: `docs/CASES_FILES.md`.
 - [x] **K. Taksonomia 124 typów dokumentów.** Rozszerzono katalog z 14 do **124 typów w 13 obszarach** (karne, więziennictwo, cywilne, rodzinne, praca/ZUS, administracja, podatki, gospodarcze, egzekucja, konsument, RODO, ETPC, dokumenty użytkownika). Dodano poziom pewności, ręczny wybór typu w grupach i `docs/DOCUMENT_TAXONOMY.md`. To pokrycie głównych rodzin, nie „wszystkie pisma”. Testy: 215/215, E2E 64/64.
 
+- [x] **L. Publiczne repo GitHub.** Utworzono `https://github.com/Dremaus/epapug` jako repo publiczne. Dodano licencję MIT, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `THIRD_PARTY_NOTICES.md`, szablony issue/PR i CI (test + E2E). Włączono prywatne zgłaszanie podatności. Pełna historia i wszystkie dokumenty, zgodnie z decyzją właściciela.
+
 ## Stan po sesji
 
 - Wzory: 563. Nowe wzory: 0.
