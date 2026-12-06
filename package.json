@@ -24,6 +24,7 @@
     "audit:skills": "node scripts/skill-audit.mjs",
     "audit:unslop": "node scripts/unslop-detector.mjs",
     "audit:sources": "node scripts/source-audit.mjs",
+    "analysis:sites": "node scripts/analyze-sites.mjs",
     "e2e": "playwright test",
     "verify": "npm run corpus:verify && npm run audit:gaps && npm run commentaries && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
     "isap:diff": "node scripts/isap-diff.mjs",

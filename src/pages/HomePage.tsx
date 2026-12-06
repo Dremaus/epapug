@@ -12,6 +12,15 @@ import { collectionPath } from '../data/collections';
 import { catalogCounts, RECENT_BATCH } from '../data/catalog';
 
 /** Popularne sprawy: stałe wskazania na istniejące wzory (test e2e sprawdza, że linki działają). */
+const SITUATIONS: { label: string; to: string; hint: string }[] = [
+  { label: 'Zatrzymała mnie policja', to: '/procedury/zatrzymanie-prawa', hint: 'prawa, telefon, zażalenie' },
+  { label: 'Dostałem mandat', to: '/procedury/sprzeciw-mandat', hint: 'odmowa, sprzeciw, termin' },
+  { label: 'Mam sprawę karną', to: '/kolekcje/sprawy-karne', hint: 'procedury i wzory' },
+  { label: 'Dostałem pismo z urzędu', to: '/kolekcje/administracja', hint: 'odwołanie, skarga, termin' },
+  { label: 'Jestem osadzony', to: '/katalog-pism?kategoria=Karne', hint: 'skargi, wnioski, ETPC' },
+  { label: 'Szukam wzoru pisma', to: '/katalog-pism', hint: '563 wzory z podstawą' }
+];
+
 const POPULAR: { label: string; templateId: string; hint: string }[] = [
   { label: 'Zawiadomienie o przestępstwie', templateId: 'zawiadomienie-o-przestepstwie', hint: 'KPK art. 304' },
   { label: 'Dostęp do akt sprawy karnej', templateId: 'wniosek-o-dostep-do-akt-karnych', hint: 'KPK art. 156' },
@@ -90,6 +99,21 @@ export default function HomePage() {
           Nie udało się wczytać korpusu: {error}. Uruchom <code>npm run corpus</code>, aby pobrać teksty aktów.
         </div>
       ) : null}
+
+      <section aria-labelledby="sytuacje-title" className="situation-section">
+        <div className="situation-head">
+          <p className="eyebrow">Nie wiesz, od czego zacząć?</p>
+          <h2 id="sytuacje-title">Wybierz sytuację</h2>
+        </div>
+        <div className="situation-grid">
+          {SITUATIONS.map((s) => (
+            <Link key={s.to} to={s.to} className="situation-card">
+              <strong>{s.label}</strong>
+              <span>{s.hint}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="start-title" style={{ marginTop: '2.4rem' }}>
         <div className="rule-strong" style={{ paddingTop: '1.4rem' }}>

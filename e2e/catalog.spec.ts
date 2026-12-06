@@ -48,6 +48,14 @@ test.describe('sesja 3 — katalog pism i nawigacja', () => {
     await expect(page.getByText(/WZÓR — WYMAGA WERYFIKACJI PRAWNIKA/).first()).toBeVisible();
   });
 
+  test('strona główna prowadzi od sytuacji do procedury', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await expect(page.getByRole('heading', { name: 'Wybierz sytuację' })).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="sytuacje-title"] a')).toHaveCount(6);
+    await page.getByRole('link', { name: /Zatrzymała mnie policja/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: /Zatrzymanie/ })).toBeVisible();
+  });
+
   test('kolekcja „Rodzina” ma wzory, procedury, pytania do prawnika i „co dalej”', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/kolekcje/rodzina');

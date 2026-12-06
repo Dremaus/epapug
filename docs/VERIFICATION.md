@@ -213,6 +213,18 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 14):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 563/4 800 = 11,7% celu, nie 200/akt.
 
+## Sesja 15 (2026-12-06) — UI, wdrożenie statyczne i benchmark 200 stron
+
+- **UI: PASS**. Na stronie głównej dodano sekcję **„Wybierz sytuację”** z sześcioma wejściami: zatrzymanie, mandat, sprawa karna, pismo z urzędu, osadzony, wzór pisma. Sekcja jest przed „Cztery drogi”, ma semantyczne nagłówki, linki i responsywny układ 3/2/1 kolumny.
+- **Wdrożenie: przygotowane**. Dodano `netlify.toml`, `vercel.json`, `public/_redirects`, `public/_headers`, `public/robots.txt`. SPA fallback `/* → /index.html` zapobiega 404 na `/akty/...` i `/wzory/...`. Nagłówki: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- **Benchmark: wykonany**. `scripts/analyze-sites.mjs` pobrał 200 publicznych stron (read-only). Odpowiedziało **140** (70%); 140 HTML poddano analizie metadanych. Wynik: viewport 97%, `<nav>` 89%, wyszukiwarka 41%, dokładnie jeden `h1` 61%, JSON-LD 43%, skip link 36%, hreflang 25%. Raport: `docs/UI_BENCHMARK_200.md`, dane: `docs/UI_BENCHMARK_200.json`.
+- **Wnioski wdrożone:** sytuacyjne wejście, zachowanie skip linku i fokusu, brak redesignu hero, poprawka linku dla cytacji zewnętrznych.
+- **Tests: PASS**. Vitest **197/197**. E2E **58/58** (nowy test „strona główna prowadzi od sytuacji do procedury”; wcześniej 57).
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7.
+- **Nie zweryfikowano:** publicznego wdrożenia (brak konta/hosta i danych operatora); 60 stron odrzuciło request lub nie odpowiedziało; benchmark nie zawiera zrzutów ekranu ani testów wydajności; 0/563 wzorów po przeglądzie prawnika.
+
+**Werdykt (sesja 15):** **READY do lokalnego demo**. Wdrożenie statyczne jest przygotowane, ale **nie opublikowane**. **NOT READY do publicznej bety** bez operatora, polityki prywatności i przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

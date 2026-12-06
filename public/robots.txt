@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap nie jest generowany automatycznie: adres publiczny nie został jeszcze
+# ustalony. Po wdrożeniu dodaj sitemap.xml z właściwym hostem.

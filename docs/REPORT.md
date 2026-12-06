@@ -261,3 +261,13 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **Dane:** statystyki 2025/2026 (31 800 skarg allocated w 2025 r., 53 450 pending na koniec 2025 r.; 33 550 allocated i 59 800 pending na 31.10.2026), Polska 3 650 pending na 30.09.2026, 1 812 spraw rozstrzygniętych w 2025 r. i 162 orzeczenia pod nadzorem Komitetu Ministrów. Źródła: Regulamin 15.09.2025, Practical Guide 31.08.2026, raport roczny 2025, profil Polski 2026, dokumenty Komitetu Ministrów.
 
 **Zasada:** to dokument analityczny, nie formularz i nie porada prawna. Konwencja i Regulamin nie są w korpusie aktów, dlatego wzory ETPC mają cytacje zewnętrzne z allowlistą zamiast `actSlug` z korpusu. Istniejący `karne9-kkw-skarga-miedzynarodowa` opisuje krajową drogę z art. 103 KKW, a nie samą skargę do Trybunału.
+
+## 17. UI, wdrożenie statyczne i benchmark 200 stron
+
+**UI:** strona główna ma nową sekcję **„Wybierz sytuację”** z sześcioma wejściami zadaniowymi: zatrzymanie, mandat, sprawa karna, pismo z urzędu, osadzony, wzór pisma. To odpowiedź na benchmark: użytkownicy nie szukają „aktu”, tylko rozwiązania swojej sytuacji. Sekcja jest przed „Cztery drogi”, nie zastępuje wyszukiwarki i nie zmienia istniejącej hierarchii.
+
+**Wdrożenie:** dodano `netlify.toml`, `vercel.json`, `public/_redirects`, `public/_headers` i `public/robots.txt`. Build jest statyczny; fallback SPA `/* → /index.html` obsługuje deep linki. Nagłówki bezpieczeństwa są na poziomie hosta. Publiczny adres nie został uruchomiony, bo brak operatora, danych rejestrowych i konta hostingowego.
+
+**Benchmark:** `scripts/analyze-sites.mjs` próbuje 200 publicznych stron i zapisuje `docs/UI_BENCHMARK_200.json` oraz `docs/UI_BENCHMARK_200.md`. Odpowiedziało 140 (70%). Sygnały: viewport 97%, `<nav>` 89%, wyszukiwarka 41%, jeden `h1` 61%, JSON-LD 43%, skip link 36%. Raport zawiera 12 obserwacji jakościowych i wdrożone wnioski. To benchmark metadanych, nie zrzuty ekranu ani audyt wydajności.
+
+**Bramki:** Vitest **197/197**, E2E **58/58**, build PASS, unslop 0. Nowy test E2E sprawdza przejście „Zatrzymała mnie policja” → procedura zatrzymania.

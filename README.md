@@ -13,8 +13,8 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - deterministyczne wyszukiwanie z cytowaniem,
 - 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
 - panel „Komentarz i źródła” przy każdym artykule: **9 656 z 9 685 artykułów** ma otwarty komentarz z projektu Open Commentary (Apache-2.0), a **31** ma konkretne wskazanie źródła eksperckiego lub urzędowego; **163** mają tylko zakres publikacji, **29** nie ma żadnego komentarza — bez generowania odpowiedzi modelem w czasie rzeczywistym,
-- **506 wzorów pism** z podstawą prawną (110 karnych, 80 administracyjnych, 56 z prawa pracy, 95 cywilnych, 46 rodzinnych, 49 gospodarczych, 57 podatkowych, 5 konsumenckich, 7 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **10,5% celu 4 800** (24 akty × 200),
-- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 506** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
+- **563 wzory pism** z podstawą prawną (150 karnych, 80 administracyjnych, 56 z prawa pracy, 95 cywilnych, 46 rodzinnych, 49 gospodarczych, 57 podatkowych, 17 z praw człowieka, 5 konsumenckich, 7 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **11,7% celu 4 800** (24 akty × 200),
+- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 563** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
 - katalog pism `/katalog-pism` pogrupowany po kategorii, z filtrami (kategoria, ryzyko, odbiorca, przegląd prawnika, fraza) i licznikiem „wzory / 200” dla każdego aktu,
 - raport różnic korpus ↔ ISAP (`npm run isap:diff` → `docs/ISAP_DIFF.md`; tylko raport, korpus się nie zmienia),
 - 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
@@ -44,6 +44,23 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 ```
 
 `npm run corpus` wymaga dostępu do internetu. Jeśli `pdftotext` nie jest dostępny, instalacja korpusu zakończy się błędem — aplikacja nie publikuje niezweryfikowanych tekstów.
+
+## Wdrożenie (statyczny hosting)
+
+Aplikacja jest SPA bez backendu. Build trafia do `dist/`.
+
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+W repo są gotowe konfiguracje:
+
+- **Netlify** — `netlify.toml` (build, publish `dist`, SPA fallback, nagłówki bezpieczeństwa).
+- **Vercel** — `vercel.json` (rewrite do `index.html`, nagłówki bezpieczeństwa).
+- **Inny host statyczny** — `public/_redirects` i `public/_headers` kopiują się do `dist/`; ustaw fallback `/* → /index.html` z kodem 200. Bez tego odświeżenie `/akty/kk` lub `/wzory/...` zwróci 404.
+
+Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, regulamin i politykę prywatności. `public/robots.txt` nie zawiera sitemapy, bo adres publiczny nie został jeszcze ustalony.
 
 ## Architektura
 
@@ -99,6 +116,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/PRISON_COMPLAINTS.md`](docs/PRISON_COMPLAINTS.md) — skargi, wnioski i prośby osadzonych: dane, prawo i strategia
 - [`docs/ETPC_PROCEDURES.md`](docs/ETPC_PROCEDURES.md) — mapa wszystkich procedur Europejskiego Trybunału Praw Człowieka
 - [`docs/HFHR.md`](docs/HFHR.md) — Helsińska Fundacja Praw Człowieka: programy, pomoc prawna i procedury
+- [`docs/UI_BENCHMARK_200.md`](docs/UI_BENCHMARK_200.md) — benchmark 200 stron: sygnały UI, treści i wdrożone wnioski
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)
