@@ -36,6 +36,10 @@ test.describe('sesja 4 — scalenie, przegląd, stan korpusu, katalog', () => {
     await page.goto('/wzory/rod-zmiana-alimentow');
     await expect(page.getByText(/Sąd Rejonowy w Lipsku III RC 5\/24/)).toBeVisible();
 
+    await page.goto('/wzory/karne-warunkowe-zwolnienie');
+    await expect(page.getByText(/III Kow 543\/18/).first()).toBeVisible();
+    await expect(page.getByText(/III Kow 1984\/13/).first()).toBeVisible();
+
     await page.goto('/wzory/rod-pozew-alimenty');
     await expect(page.getByText(/Brak opisanych publicznych rozstrzygnięć/)).toBeVisible();
   });

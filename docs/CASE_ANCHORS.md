@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **11/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-06. Pokrycie: **12/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
@@ -13,7 +13,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **11/563** wzorów ma co najmniej jedno publ
 
 | Kategoria | Wzory | Z opisem | Bez opisu |
 | --- | ---: | ---: | ---: |
-| Karne | 150 | 4 | 146 |
+| Karne | 150 | 5 | 145 |
 | Cywilne | 95 | 1 | 94 |
 | Administracja | 80 | 1 | 79 |
 | Podatki | 57 | 0 | 57 |
@@ -360,7 +360,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **11/563** wzorów ma co najmniej jedno publ
 | `karne5-kk-uznanie-srodka-karnego-za-wykonany` | Karne | Wniosek o uznanie środka karnego za wykonany | 0 | brak |
 | `karne6-kpk-uzupelnienie-opinii-bieglego` | Karne | Wniosek o uzupełnienie opinii biegłego albo powołanie innego biegłego | 0 | brak |
 | `karne5-kpk-uzupelnienie-wyroku` | Karne | Wniosek o uzupełnienie wyroku karnego | 0 | brak |
-| `karne-warunkowe-zwolnienie` | Karne | Wniosek o warunkowe przedterminowe zwolnienie | 0 | brak |
+| `karne-warunkowe-zwolnienie` | Karne | Wniosek o warunkowe przedterminowe zwolnienie | 2 | opisany |
 | `karne5-kk-warunkowe-umorzenie` | Karne | Wniosek o warunkowe umorzenie postępowania karnego | 0 | brak |
 | `karne5-kw-warunkowe-zawieszenie-aresztu` | Karne | Wniosek o warunkowe zawieszenie wykonania kary aresztu | 0 | brak |
 | `karne6-kk-warunkowe-zawieszenie-wykonania-kary` | Karne | Wniosek o warunkowe zawieszenie wykonania kary pozbawienia wolności | 0 | brak |

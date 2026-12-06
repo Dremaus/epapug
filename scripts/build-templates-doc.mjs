@@ -28,7 +28,10 @@ for (const file of files) {
     const status = grab(/^ {4}status: '([^']+)'/m);
     const legal = [...body.matchAll(/actShort: '([^']+)', article: '([^']+)'/g)].map((x) => `${x[1]} art. ${x[2]}`);
     const fieldCount = (body.match(/\btype: '(text|textarea|date|select|checkbox)'/g) ?? []).length;
-    const anchorCount = (body.match(/caseAnchors:\s*\[/g) ?? []).length;
+    const anchorList = /caseAnchors:\s*\[([^\]]*)\]/.exec(body)?.[1] ?? '';
+    const anchorCount = anchorList.trim()
+      ? anchorList.split(',').filter((x) => x.trim().length > 0).length
+      : 0;
     rows.push({
       id: m[1],
       category,

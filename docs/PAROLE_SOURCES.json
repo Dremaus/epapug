@@ -1,0 +1,1011 @@
+{
+  "generatedAt": "2026-12-06",
+  "method": "Skrypt przeskanował każdy artykuł w public/corpus/acts/*.json pod kątem terminów związanych z warunkowym zwolnieniem. Liczba scannedArticles to rekordy artykułów ustaw, nie niezależne strony internetowe. External sources zostały otwarte i opisane osobno.",
+  "corpus": {
+    "acts": 24,
+    "articles": 9685,
+    "title": "Ustawa z dnia 10 maja 2018 r. o ochronie danych osobowych"
+  },
+  "scannedArticles": 9685,
+  "matchedArticles": 47,
+  "externalSources": 8,
+  "totalSourceRecords": 9693,
+  "legalReviewStatus": "0/563 — żaden wzór nie przeszedł przeglądu prawnika",
+  "terms": [
+    "warunkowe zwolnienie",
+    "warunkowego zwolnienia",
+    "warunkowym zwolnieniu",
+    "warunkowym zwolnieniem",
+    "warunkowemu zwolnieniu",
+    "warunkowych zwolnień",
+    "przedterminowe zwolnienie",
+    "przedterminowego zwolnienia",
+    "przedterminowym zwolnieniem",
+    "przedterminowemu zwolnieniu",
+    "odwołanie warunkowego zwolnienia",
+    "odwołania warunkowego zwolnienia",
+    "okres próby",
+    "dozór kuratora",
+    "kurator sądowy",
+    "prognoza kryminologiczno-społeczna"
+  ],
+  "topActs": [
+    {
+      "actSlug": "kkw",
+      "count": 18
+    },
+    {
+      "actSlug": "kk",
+      "count": 13
+    },
+    {
+      "actSlug": "kpk",
+      "count": 10
+    },
+    {
+      "actSlug": "kks",
+      "count": 4
+    },
+    {
+      "actSlug": "kpc",
+      "count": 1
+    },
+    {
+      "actSlug": "kw",
+      "count": 1
+    }
+  ],
+  "sources": [
+    {
+      "id": "kk-art-60",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "60",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…at pozbawienia wolności. § 5. W wypadkach określonych w § 3 i 4 sąd, wymierzając karę pozbawienia wolności do lat 5, może warunkowo za- wiesić jej wykonanie na okres próby wynoszący do 10 lat, jeżeli uzna, że pomimo niewykonania kary sprawca nie popełni ponownie przestępstwa; przepisu art. 69 § 1 nie stosuje się, a przepisy art. …",
+      "textHash": "2a67db02337aac3c",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-67",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "67",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby",
+        "dozór kuratora"
+      ],
+      "excerpt": "§ 1. Warunkowe umorzenie następuje na okres próby, który wynosi od roku do 3 lat i biegnie od uprawomoc- nienia się orzeczenia. § 2. Umarzając warunkowo postępowanie karne, sąd może w okresie próby oddać spraw…",
+      "textHash": "0669356890003963",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-70",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "70",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "§ 1. Zawieszenie wykonania kary następuje na okres próby, który wynosi od roku do 3 lat i biegnie od uprawo- mocnienia się wyroku. § 2. W wypadkuzawieszeniawykonaniakarywobecsprawcymłodocianegoorazsprawcy,którypopełn…",
+      "textHash": "8c47634e1be01c04",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-73",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "73",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "dozór kuratora"
+      ],
+      "excerpt": "§ 1. Zawieszając wykonanie kary, sąd może w okresie próby oddać skazanego pod dozór kuratora lub osoby godnej zaufania, stowarzyszenia, instytucji albo organizacji społecznej, do której działalności należy troska o wychowanie, zapobieganie demoralizacj…",
+      "textHash": "2a68d3b9c320716d",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-77",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "77",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "…gólnie uzasadnionych wypadkach sąd, wymierzając karę wymienioną w art. 32 pkt 3 lub 5, może wyzna- czyć surowsze ograniczenia do skorzystania przez skazanego z warunkowego zwolnienia niż przewidziane w art. 78. § 3. Wymierzając karę dożywotniego pozbawienia wolności sprawcy za czyn popełniony przez niego po prawomoc- nym skazaniu za przestę…",
+      "textHash": "090e1df42b76efea",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-78",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "78",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "art. 78"
+      ],
+      "excerpt": "§ 1. Skazanego można warunkowo zwolnić po odbyciu co najmniej połowy kary, a jeżeli wymierzono karę pozbawienia wolności na czas nie krótszy niż 25 lat – po odbyciu co najmniej 15 lat kary. § 2. Skazanego określonego w art. 64 § 1 można warunkowo zwolnić po odbyciu dwóch trzecich kary, natomiast skaza- nego określonego",
+      "textHash": "ea577f7a49af660f",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-79",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "79",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "art. 79"
+      ],
+      "excerpt": "§ 1. Przepisy art. 78 § 1 i 2 stosuje się odpowiednio do sumy dwóch lub więcej niepodlegających łączeniu kar pozbawienia wolności, które skazany ma odbyć kolejno. Przepis art. 78 § 2 stosuje się, jeżeli chociażby jedno z przestępstw popełniono w warunkach określonych w art. 64 lub art. 64a lub wobec skazanego wydano pr",
+      "textHash": "bad6358c520a7e13",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-80",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "80",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "okres próby"
+      ],
+      "excerpt": "§ 1. W razie warunkowego zwolnienia czas pozostały do odbycia kary stanowi okres próby, który jednak nie może być krótszy niż 2 lata ani dłuższy niż 5 lat. § 2. Jeżeli skazanym jest osoba określo…",
+      "textHash": "80c5a799170f4ba0",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-81",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "81",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowe zwolnienie",
+        "warunkowego zwolnienia",
+        "odwołania warunkowego zwolnienia"
+      ],
+      "excerpt": "W razie odwołania warunkowego zwolnienia ponowne warunkowe zwolnienie nie może nastąpić przed odby- ciem, po ponownym osadzeniu, przynajmniej roku kary pozbawienia wolności, a w wypadku kary dożywotniego pozbawie- nia wolności pr…",
+      "textHash": "0b1e7b6c07182b46",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-82",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "82",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "§ 1. Jeżeli w okresie próby i w ciągu 6 miesięcy od jej zakończenia nie odwołano warunkowego zwolnienia, karę uważa się za odbytą z chwilą warunkowego zwolnienia. § 2. W wypadku objęcia wyrokiem łącznym kary, z której odbywania skazany został warunkowo zwolniony,…",
+      "textHash": "0e1d9e54fb12c437",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-89 a",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "89 a",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…zec grzywnę określoną w art. 71 § 1, chociażby jej nie orzeczono za pozostające w zbiegu przestępstwa. § 3. W razie zbiegu orzeczeń o okresach próby sąd orzeka okres próby oraz związane z nim obowiązki na nowo. W razie zbiegu orzeczeń, o którym mowa w § 1, okres próby może wynosić do 10 lat.",
+      "textHash": "40cec3c27eba37a5",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-93 d",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "93 d",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowym zwolnieniu",
+        "warunkowym zwolnieniem"
+      ],
+      "excerpt": "…wolności bez warunkowego zawieszenia jej wykonania lub karę dożywotniego pozbawienia wolności, orzeczony środek zabezpieczający stosuje się po odbyciu kary lub warunkowym zwolnieniu, chyba że ustawa stanowi inaczej. § 6. Jeżeli zachowanie sprawcy po uchyleniu środka zabezpieczającego wskazuje, że zachodzi konieczność stosowania środków zab…",
+      "textHash": "0ffeb407d3fae10b",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kk-art-115",
+      "actSlug": "kk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+      "article": "115",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "…cjonariusz finansowego organu postępowania przygotowawczego lub organu nadrzęd- nego nad finansowym organem postępowania przygotowawczego, notariusz, komornik, kurator sądowy, syndyk, nad- zorca sądowy i zarządca, osoba orzekająca w organach dyscyplinarnych działających na podstawie ustawy; 4) osoba będąca pracownikiem administracji…",
+      "textHash": "be03d4c7df71a9fa",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+      "eli": "DU/1997/553",
+      "displayAddress": "Dz.U. 1997 nr 88 poz. 553",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kks-art-22",
+      "actSlug": "kks",
+      "actTitle": "Ustawa z dnia 10 września 1999 r. Kodeks karny skarbowy.",
+      "article": "22",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowe zwolnienie"
+      ],
+      "excerpt": "…ienie praw publicznych; 8) środki związane z poddaniem sprawcy próbie: a) warunkowe umorzenie postępowania karnego, b) warunkowe zawieszenie wykonania kary, c) warunkowe zwolnienie.Dziennik Ustaw – 10 – Poz. 633 § 3. Środkami zabezpieczającymi są: 1) elektroniczna kontrola miejsca pobytu; 2) terapia; 3) terapia uzależnień; 4) pobyt w zakł…",
+      "textHash": "c99ad69a0b7dacc4",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1999/930",
+      "eli": "DU/1999/930",
+      "displayAddress": "Dz.U. 1999 nr 83 poz. 930",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kks-art-41",
+      "actSlug": "kks",
+      "actTitle": "Ustawa z dnia 10 września 1999 r. Kodeks karny skarbowy.",
+      "article": "41",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "…eślonego obowiązku uiszczenia należności publicznoprawnej. § 4. Przepisy § 2 i 3 stosuje się odpowiednio w razie: 1) warunkowego zawieszenia wykonania kary; 2) warunkowego zwolnienia.",
+      "textHash": "fb55a032669147c7",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1999/930",
+      "eli": "DU/1999/930",
+      "displayAddress": "Dz.U. 1999 nr 83 poz. 930",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kks-art-41 a",
+      "actSlug": "kks",
+      "actTitle": "Ustawa z dnia 10 września 1999 r. Kodeks karny skarbowy.",
+      "article": "41 a",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…k, uzasadniony szczególnymi okolicznościami. § 2. W wypadkuwarunkowegozawieszeniawykonaniakarypozbawieniawolnościwobecsprawcyokreślonegow art. 37 § 1 pkt 2 i 5 okres próby wynosi od 3 do 5 lat, a dozór jest obowiązkowy.",
+      "textHash": "04933cc71f9ab7a8",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1999/930",
+      "eli": "DU/1999/930",
+      "displayAddress": "Dz.U. 1999 nr 83 poz. 930",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kks-art-42",
+      "actSlug": "kks",
+      "actTitle": "Ustawa z dnia 10 września 1999 r. Kodeks karny skarbowy.",
+      "article": "42",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…lejno; przepis § 1 stosuje się, jeżeli chociażby jedno z przestępstw popełniono w określo- nych tam warunkach. § 4. Jeżeli skazanym jest osoba określona w § 2, okres próby nie może być krótszy niż 3 lata.",
+      "textHash": "58c9caf8daa91c79",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1999/930",
+      "eli": "DU/1999/930",
+      "displayAddress": "Dz.U. 1999 nr 83 poz. 930",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-43 h",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "43 h",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "…towi dozorującemu przeprowadzanie czynności kontrolnych. § 4. W razie potrzeby, na zarządzenie sędziego penitencjarnego albo na żądanie komisji penitencjarnej, kurator sądowy ustala, w drodze zebrania informacji, czy skazany zamieszkuje wspólnie z inną osobą lub osobami pełnoletnimi, a jeżeli tak, to uzyskuje dane personalne tych os…",
+      "textHash": "1fded8ee235cb29b",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-43 k",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "43 k",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "przedterminowym zwolnieniem"
+      ],
+      "excerpt": "… karnym orzeczono dozór mobilny lub zbliżeniowy, można wyznaczyć termin założenia nadajnika w okresie do 7 dni przed zakończeniem odbywania kary lub warunkowym przedterminowym zwolnieniem; w takim wypadku o terminie powiadamia się podmiot dozorujący i dyrektora zakładu karnego, a przepisu § 1 pkt 1 nie stosuje się. § 3. (uchylony) § 4. Po ogłosz…",
+      "textHash": "9af545b90e59879e",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-43 ln",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "43 ln",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "przedterminowe zwolnienie",
+        "przedterminowego zwolnienia"
+      ],
+      "excerpt": "…ci w systemie dozoru elektronicznego orzeka na posiedzeniu sąd penitencjarny, w którego okręgu skazany posiada miejsce stałego pobytu. § 2. Wniosek o warunkowe przedterminowe zwolnienie może złożyć również sądowy kurator zawodowy. § 3. Udzielającwarunkowegoprzedterminowegozwolnienia,sąd uchylazezwolenienaodbyciekarypozbawieniawol- ności w syst…",
+      "textHash": "dd7dc032acdca698",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-52",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "52",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "przedterminowego zwolnienia"
+      ],
+      "excerpt": "Udzielając skazanemu warunkowego przedterminowego zwolnienia z odbycia reszty kary pozbawienia wol- ności, sąd penitencjarny może, jeżeli istnieją podstawy do przyjęcia, że skazany uiści grzywnę dobrowolnie, wstrzymać up…",
+      "textHash": "b7a29bb5cf49f280",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-84",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "84",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowe zwolnienie"
+      ],
+      "excerpt": "…odocianych;korzysta on wtedy z takich uprawnień jak młodociany. § 3. Młodocianego, któremu pozostało co najmniej 6 miesięcy do nabycia prawa do ubiegania się o warunkowe zwolnienie lub sprawiającego trudności wychowawcze, poddaje się badaniom psychologicznym; przepisy art. 83 stosuje się odpowiednio.",
+      "textHash": "1803b7cad96214fd",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-158 a",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "158 a",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "przedterminowe zwolnienie"
+      ],
+      "excerpt": "…403 i 1860), która weszła w życie z dniem 1 października 2023 r.; wszedł w życie z dniem 1 stycznia 2026 r.Dziennik Ustaw – 65 – Poz. 1307 Oddział 11 Warunkowe przedterminowe zwolnienie",
+      "textHash": "19c01c2b5ab2c902",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-159",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "159",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "dozór kuratora"
+      ],
+      "excerpt": "§ 1. Warunkowo zwolnionego sąd penitencjarny może w okresie próby oddać pod dozór kuratora sądowego, osoby godnej zaufania, stowarzyszenia, organizacji lub instytucji, do której działalności należy troska o wychowanie, zapo- bieganie demoralizacji lu…",
+      "textHash": "2451e42bd886b979",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-160",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "160",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowe zwolnienie",
+        "warunkowego zwolnienia",
+        "odwołanie warunkowego zwolnienia",
+        "odwołania warunkowego zwolnienia"
+      ],
+      "excerpt": "§ 1. Sąd penitencjarny odwołuje warunkowe zwolnienie, jeżeli zwolniony w okresie próby popełnił przestęp- stwo umyślne, za które orzeczono prawomocnie karę pozbawienia wolności bez warunkowego zawieszenia jej wyk…",
+      "textHash": "2909d87e3ce8e5be",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-161",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "161",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowe zwolnienie",
+        "warunkowego zwolnienia",
+        "warunkowym zwolnieniu"
+      ],
+      "excerpt": "…eniu bierze udział prokurator, a mają prawo wziąć udział w posiedzeniu skazany oraz obrońca, a także inne osoby, którym służy uprawnienie do złożenia wniosku o warunkowe zwolnienie, jeżeli wniosek taki złożyły. § 2. Wniosek o warunkowe zwolnienie może złożyć również dyrektor zakładu karnego lub sądowy kurator zawodowy. § 3. Jeżeli orzeczo…",
+      "textHash": "e0e994bd0baa5fe8",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-162",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "162",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowe zwolnienie",
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "§ 1. Sąd penitencjarny wysłuchuje przedstawiciela administracji zakładu karnego, a sądowego kuratora za- wodowego, jeżeli składał wniosek o warunkowe zwolnienie, oraz uwzględnia ugodę zawartą w wyniku mediacji. W wypadku skazanego za przestępstwo określone w art. 197–203 Kodeksu karnego, popełnione w związku z zaburzen…",
+      "textHash": "a4f1155baef90e0a",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-163",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "163",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "warunkowym zwolnieniu",
+        "okres próby"
+      ],
+      "excerpt": "§ 1. W sprawach związanych z wykonaniem orzeczenia o warunkowym zwolnieniu oraz w sprawie odwoła- nia warunkowego zwolnienia właściwy jest sąd penitencjarny, który udzielił zwolnienia, a jeżeli zwolniony pozostaje pod dozorem – sąd penitencjarny, w którego okręgu dozór jest wykonywan…",
+      "textHash": "8304a9092eca72a2",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-164",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "164",
+      "articleTitle": "",
+      "reason": "core-provision",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "warunkowym zwolnieniem"
+      ],
+      "excerpt": "…za zgodą skazanego, komisja penitencjarna. § 2. Okres, o którym mowa w § 1, może również wyznaczyć sąd penitencjarny w postanowieniu o udzieleniu lub od- mowie warunkowego zwolnienia, jeżeli uzna to za niezbędne.",
+      "textHash": "d0ea25ee8e1568c4",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-165",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "165",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "…ytu poza zakładem karnym będzie przestrzegał porządku prawnego. Zezwolenia udziela dyrektor zakładu karnego. Przepis art. 139 § 8 stosuje się odpowiednio. § 3. Kurator sądowy lub podmioty, o których mowa w art. 38 § 1, ustalają ze skazanym zakres niezbędnej pomocy w społecznej readaptacji i sposób jej udzielenia. § 4. Jeżeli skazany…",
+      "textHash": "5a6e1cb50a1d6f0b",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-169",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "169",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "§ 1. Skazany, na którego nałożono obowiązki, a także oddany pod dozór, obowiązany jest przestrzegać obo- wiązków ustanowionych przez sąd na okres próby lub związanych z dozorem. § 1a. Skazany, na którego nałożono obowiązki określone w art. 34 § 3 Kodeksu karnego, jest obowiązany przestrzegać obowiązków ustanow…",
+      "textHash": "02b52bfb55b562a3",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-169 b",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "169 b",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "…ktu telefonicznego co najmniej raz w miesiącu.Dziennik Ustaw – 70 – Poz. 1307 § 10. W stosunku do skazanego zakwalifikowanego do grupy podwyższonego ryzyka (C) kurator sądowy jest zobo- wiązany w szczególności do: 1) utrzymywania ścisłej współpracy z Policją w celu uzyskania i wymiany informacji w zakresie przestrzegania porządku pr…",
+      "textHash": "cfe510a89c4fa2b9",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-172",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "172",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "§ 1. Kurator sądowy, któremu powierzono dozór nad skazanym, powinien nawiązać z nim bezzwłocznie kontakt i poinformować go o jego obowiązkach i uprawnieniach. § 2. Kurator sądowy …",
+      "textHash": "70624b571259a804",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-173",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "173",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowe zwolnienie",
+        "warunkowego zwolnienia",
+        "warunkowym zwolnieniu",
+        "odwołanie warunkowego zwolnienia"
+      ],
+      "excerpt": "…od dozoru; 6) składanie wniosków o odroczenie lub o przerwę w wykonaniu kary lub o odwołanie odroczenia lub przerwy w wyko- naniu kary; 7) składanie wniosków o warunkowe zwolnienie i o odwołanie warunkowego zwolnienia; 8) składanie wniosków o zarządzenie wykonania kary, której wykonanie warunkowo zawieszono, oraz o wykonanie kary zastępcz…",
+      "textHash": "5dd086c581ce51ed",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kkw-art-202 b",
+      "actSlug": "kkw",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny wykonawczy.",
+      "article": "202 b",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby",
+        "dozór kuratora"
+      ],
+      "excerpt": "…ę uzależnień wobec skazanego określonego w art. 93c pkt 5 Kodeksu kar- nego, który zostaje zwolniony z zakładu psychiatrycznego lub zakładu karnego, sąd ustala okres próby na czas od 6 miesięcy do lat 2 i oddaje skazanego pod dozór kuratora lub osoby godnej zaufania, stowarzyszenia, instytucji albo organizacji spo- łecznej, do kt…",
+      "textHash": "1278eac04683e3e1",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/557",
+      "eli": "DU/1997/557",
+      "displayAddress": "Dz.U. 1997 nr 90 poz. 557",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpc-art-598",
+      "actSlug": "kpc",
+      "actTitle": "Ustawa z dnia 17 listopada 1964 r. - Kodeks postępowania cywilnego.",
+      "article": "598",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "kurator sądowy"
+      ],
+      "excerpt": "…j władzy rodzicielskiej lub pozostającej pod opieką przez kuratora sądowego działającego w sądzie, w którego okręgu osoba ta faktycznie przebywa. Art. 598[8] . Kurator sądowy jest uprawniony do odebrania osoby podlegającej władzy rodzicielskiej lub pozostającej pod opieką od każdej osoby, u której ona się znajduje. Art. 598[9] . Prz…",
+      "textHash": "b3709a9e8827f90d",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1964/296",
+      "eli": "DU/1964/296",
+      "displayAddress": "Dz.U. 1964 nr 43 poz. 296",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-336",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "336",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…h o tym, że wina oskarżonego nie budzi wątpliwości, a ponadto okoliczności przema- wiających za warunkowym umorzeniem. § 3. Prokurator może wskazać proponowany okres próby,obowiązki, które należy nałożyćna oskarżonego i, stosownie do okoliczności, wnioski co do dozoru. § 4. Do wniosku dołącza się, do wiadomości sądu, listę ujawni…",
+      "textHash": "a5eab3108542a2ba",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-342",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "342",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby",
+        "dozór kuratora"
+      ],
+      "excerpt": "§ 1. W wyroku warunkowo umarzającym postępowanie należy dokładnie określić czyn przypisany oskarżo- nemu, jego kwalifikację prawną oraz oznaczyć okres próby. § 2. W wyroku sąd określa także nałożone na oskarżonego obowiązki oraz sposób i termin ich wykonania albo zamiast tych obowiązków orzeka nawiązkę, a w razie u…",
+      "textHash": "c7c56fc61256e8a6",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-538",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "538",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…onania, w wypadku ponownego orzeczenia o warunkowym umorzeniu postępowania lub kary z warunkowym zawieszeniem jej wykonania, na poczet okresu próby zalicza się okres próby, który upłynął od uprawo- mocnienia się wyroku do daty jego uchylenia.",
+      "textHash": "48822a8dea7ca17e",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 tc",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 tc",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "…ąd może zwrócić się do właściwego sądu lub innego organu państwa wykonania orzeczenia o prze- kazanie informacji o treści prawa obcego mającego zastosowanie do warunkowego zwolnienia. Po uzyskaniu informacji o treści prawa obcego sąd może odstąpić od wystąpienia, o którym mowa w art. 611t § 1, lub je cofnąć albo zastrzec w po- rozumieniu z …",
+      "textHash": "cbc94bc7f43aea0e",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 tm",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 tm",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia"
+      ],
+      "excerpt": "…rt. 607e. § 2. Na wniosek właściwego sądu lub innego organu państwa wydania orzeczenia sąd udziela informacji o treści prawa polskiego mającego zastosowanie do warunkowego zwolnienia. Jeżeli sąd lub inny organ państwa wydania orzeczenia cof- nie wystąpienie do czasu rozpoczęcia wykonywania kary, orzeczenie nie podlega wykonaniu.",
+      "textHash": "f14bfd9c208a5434",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 ts",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 ts",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowym zwolnieniu"
+      ],
+      "excerpt": "…ącego na karę pozbawienia wolności z warunkowym zawieszeniem jej wykonania, karę ograniczenia wolności, samoistnie orzeczony środek karny, a także orzeczenia o warunkowym zwolnieniu oraz warunkowym umorzeniu postępowania karnego",
+      "textHash": "fbba4f88f5c94193",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 u",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 u",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "dozór kuratora"
+      ],
+      "excerpt": "…dzoziemca kary pozbawienia wolności z warunkowym zawieszeniem jej wykonania, kary ograniczenia wolności, samoistnie orzeczonego środka karnego, a także w razie warunkowego zwolnienia lub warunkowego umorzenia postępowania karnego, jeżeli orze- czenie nakłada na sprawcę obowiązki określone w art. 34 § 1a pkt 1, art. 39 pkt 2–2d, art. 46 § 1 …",
+      "textHash": "53f992be04db444a",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 ua",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 ua",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "odwołania warunkowego zwolnienia"
+      ],
+      "excerpt": "…kazane w § 2 zdanie drugie, a także o niemożności wydania przez to państwo orzeczenia w przedmiocie zarządzenia wykonania kary warunkowo zawieszonej, odwołania warunkowego zwolnienia albo innego orzeczenia związanego z wy- konaniem orzeczenia, o którym mowa w art. 611u § 1, sąd podejmuje zawieszone postępowanie w celu jego dalszego pro- wad…",
+      "textHash": "0027f9da57b1b936",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 ud",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 ud",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowym zwolnieniu"
+      ],
+      "excerpt": "…wolności z wa- runkowym zawieszeniem jej wykonania albo na samoistną karę lub środek niepolegający na pozbawieniu wolności lub na grzywnie, bądź orzekającego o warunkowym zwolnieniu, warunkowym umorzeniu postępowania karnego lub innym warun- kowym odroczeniu wykonania kary, orzeczenie to podlega wykonaniu przez sąd rejonowy, w którego okrę…",
+      "textHash": "579cb54685babdc8",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kpk-art-611 ug",
+      "actSlug": "kpk",
+      "actTitle": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+      "article": "611 ug",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "warunkowego zwolnienia",
+        "odwołania warunkowego zwolnienia"
+      ],
+      "excerpt": "… państwa wydania orzeczenia, może orzec o wykonaniu orzeczenia jedynie w zakresie nałożonych w nim obowiązków. W zakresie zarządzenia wykonania kary, odwołania warunkowego zwolnienia, orzeczenia kary zastępczej oraz ustanowienia, rozszerzenia, zmiany i zwolnienia od wykonania nałożonych obowiązków w okresie próby albo uznania kary lub środk…",
+      "textHash": "6269d8518c768172",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+      "eli": "DU/1997/555",
+      "displayAddress": "Dz.U. 1997 nr 89 poz. 555",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    },
+    {
+      "id": "kw-art-42",
+      "actSlug": "kw",
+      "actTitle": "Ustawa z dnia 20 maja 1971 r. Kodeks wykroczeń.",
+      "article": "42",
+      "articleTitle": "",
+      "reason": "term-match",
+      "matchedTerms": [
+        "okres próby"
+      ],
+      "excerpt": "…rzypusz- czać, że pomimo niewykonania kary nie popełni on nowego podobnego przestępstwa lub wykroczenia. § 2. Warunkowe zawieszenie wykonania kary następuje na okres próby, który nie może być krótszy niż 6 miesięcy i nie może przekroczyć roku. Okres próby biegnie od uprawomocnienia się orzeczenia. § 3. Jeżeli wykroczeniem została…",
+      "textHash": "48ce05958d8b030c",
+      "actUrl": "https://api.sejm.gov.pl/eli/acts/DU/1971/114",
+      "eli": "DU/1971/114",
+      "displayAddress": "Dz.U. 1971 nr 12 poz. 114",
+      "accessedAt": "2026-12-05",
+      "status": "indexed_local"
+    }
+  ],
+  "external": [
+    {
+      "id": "hfhr-amicus-ii-aka-210-23",
+      "type": "ngo_amicus_curiae",
+      "publisher": "Helsińska Fundacja Praw Człowieka",
+      "date": "2023-09-04",
+      "title": "Opinia amicus curiae w sprawie ograniczenia warunkowego zwolnienia przy karze dożywocia (II AKa 210/23)",
+      "url": "https://hfhr.pl/upload/2023/09/opinia-hfpc-ws-przedterminowego-zwolnienia-z-kary-dozywocia.pdf",
+      "status": "verified_read",
+      "note": "Omawia standard ETPC (Vinter, Bancsók i László Magyar, Bodein) i ograniczenie z art. 77 § 2 KK."
+    },
+    {
+      "id": "hfhr-news-ii-aka-210-23",
+      "type": "ngo_case_report",
+      "publisher": "Helsińska Fundacja Praw Człowieka",
+      "date": "2023-09-11",
+      "title": "Aktualizacja: opinia przyjaciela sądu w sprawie ograniczenia zwolnienia po 50 latach",
+      "url": "https://hfhr.pl/aktualnosci/przedterminowe-zwolnienie-z-kary-dozywocia-dopiero-po-50-latach-opinia-przyjaciela-sadu",
+      "status": "verified_read",
+      "note": "Aktualizacja 2023-12-18: Sąd Apelacyjny w Poznaniu uchylił ograniczenie 50 lat; zwolnienie na zasadach ogólnych."
+    },
+    {
+      "id": "hfhr-psorr-pl",
+      "type": "ngo_case_report",
+      "publisher": "Helsińska Fundacja Praw Człowieka",
+      "date": "2026-10-09",
+      "title": "Skarga na bezczynność Ministra Sprawiedliwości w sprawie PSORR-PL",
+      "url": "https://hfhr.pl/aktualnosci/bierzemy-psorr-pl-pod-lupe",
+      "status": "verified_read",
+      "note": "Narzędzie oceny ryzyka recydywy może wpływać na wniosek dyrektora zakładu karnego i decyzję sądu."
+    },
+    {
+      "id": "sn-iii-kk-95-25",
+      "type": "court_decision",
+      "publisher": "Sąd Najwyższy",
+      "date": "2026-02-12",
+      "title": "III KK 95/25 — kasacja obrońcy oddalona; utrzymane ograniczenie zwolnienia po 12 latach",
+      "url": "https://repozytorium2.sn.pl/api/v1/orzeczenia/SrQBrZ8BIwBcG5O95ymr/plik/html",
+      "status": "verified_read",
+      "note": "Sprawa dotyczy art. 77 § 2 KK i wymiaru kary; nie jest zgodą na zwolnienie."
+    },
+    {
+      "id": "so-sieradz-iii-kow-543-18",
+      "type": "court_decision",
+      "publisher": "Sąd Okręgowy w Sieradzu",
+      "date": "2018-07-11",
+      "title": "III Kow 543/18 — warunkowe zwolnienie udzielone",
+      "url": "https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001",
+      "status": "verified_read",
+      "note": "Sąd warunkowo zwolnił skazanego i wyznaczył okres próby oraz dozór kuratora. Dane osobowe pomijamy."
+    },
+    {
+      "id": "so-slupsk-iii-kow-1984-13",
+      "type": "court_decision",
+      "publisher": "Sąd Okręgowy w Słupsku",
+      "date": "2014-03-06",
+      "title": "III Kow 1984/13 — warunkowe zwolnienie udzielone",
+      "url": "https://orzeczenia.ms.gov.pl/content/$N/151020000001539_III_Kow_001984_2013_Uz_2014-03-06_001",
+      "status": "verified_read",
+      "note": "Sąd warunkowo zwolnił skazaną i wyznaczył okres próby oraz dozór kuratora. Dane osobowe pomijamy."
+    },
+    {
+      "id": "echr-vinter-2013",
+      "type": "ecthr_judgment",
+      "publisher": "Europejski Trybunał Praw Człowieka",
+      "date": "2013-07-09",
+      "title": "Vinter i inni przeciwko Zjednoczonemu Królestwu (Wielka Izba)",
+      "url": "https://hudoc.echr.coe.int/eng?i=001-122664",
+      "status": "verified_read",
+      "note": "Art. 3 EKPC wymaga realnej możliwości redukcji kary dożywotniej; nie gwarantuje zwolnienia."
+    },
+    {
+      "id": "hfhr-rywin-2016",
+      "type": "ngo_case_summary",
+      "publisher": "Helsińska Fundacja Praw Człowieka",
+      "date": "2016-02-18",
+      "title": "Rywin przeciwko Polsce — omówienie wyroku ETPC",
+      "url": "https://archiwum.hfhr.pl/wp-content/uploads/2016/05/Omowienie_orzeczenia_Rywin_przeciwko_Polsce.pdf",
+      "status": "verified_read",
+      "note": "Sprawa dotyczy zdrowia i warunków detencji; wątek zwolnienia jest tłem, nie rozstrzygnięciem ETPC."
+    }
+  ]
+}

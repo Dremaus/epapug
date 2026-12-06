@@ -228,15 +228,27 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 ## Sesja 16 (2026-12-06) — kontekst orzeczniczy wszystkich wzorów
 
 - **Zakres:** wszystkie **563** wzory mają jawny stan: `opisany` albo `brak`. Nie dodano fałszywego statusu „rozpatrzony pozytywnie” ani nie zmieniono statusu przeglądu prawnego (0/563).
-- **Wpisy:** 11 wzorów ma publiczne sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`.
+- **Wpisy:** 12 wzorów ma publiczne sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`.
 - **Źródła:** HUDOC: W.W. v. Poland (31842/20, 11.07.2024), Orchowski v. Poland (17885/04, 22.10.2009), Piechowicz v. Poland (20071/07, 17.04.2012); HFPC: opis interwencji w sprawie dozoru elektronicznego (28.05.2020); SN: II PSK 79/24 (03.06.2025), I CSK 2625/25 (10.02.2026); NSA: III OSK 2195/22 (13.06.2024); SR w Lipsku: III RC 5/24 (08.11.2024). Każdy wpis ma URL, datę, sygnaturę, wynik, „co pokazuje” i „czego nie dowodzi”.
 - **UI:** `CaseAnchors` na stronie wzoru; wzory bez wpisu pokazują jawny komunikat o braku opisanych spraw. To nie jest ocena skuteczności.
-- **Dokumentacja:** `docs/CASE_ANCHORS.md` — pokrycie 11/563 i tabela wszystkich wzorów; `docs/TEMPLATES.md` ma kolumnę „Kontekst orzeczniczy”.
+- **Dokumentacja:** `docs/CASE_ANCHORS.md` — pokrycie 12/563 i tabela wszystkich wzorów; `docs/TEMPLATES.md` ma kolumnę „Kontekst orzeczniczy”.
 - **Tests: PASS**. Vitest **201/201** (nowy `case-anchors.test.ts`, 4 testy). E2E **59/59** (nowy test kontekstu orzeczniczego).
 - **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7.
-- **Nie zweryfikowano:** 552 wzorów bez publicznego opisu; brak sprawy nie jest dowodem negatywnym. Nadal 0/563 po przeglądzie prawnika.
+- **Nie zweryfikowano:** 551 wzorów bez publicznego opisu; brak sprawy nie jest dowodem negatywnym. Nadal 0/563 po przeglądzie prawnika.
 
 **Werdykt (sesja 16):** **READY do lokalnego demo** z jawnym kontekstem orzeczniczym. **NOT READY do publikacji** bez przeglądu prawnego. 563/4 800 = 11,7% celu.
+
+## Sesja 17 (2026-12-06) — warunkowe zwolnienia i rejestr źródeł
+
+- **Zakres:** `docs/PAROLE.md` — mapa art. 77–82 KK i art. 159–164 KKW (przesłanki, progi, blokada po odmowie, posiedzenie, zażalenie, okres próby, dozór, obowiązki, odwołanie, art. 82 KK).
+- **Skan:** `scripts/research-parole.mjs` przeskanował **9 685 artykułów** z 24 aktów; **47 trafień** terminów lub przepisów rdzeniowych; **8 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`.
+- **Uczciwa miara:** 9 685 to rekordy artykułów ustaw, nie 9 685 niezależnych stron internetowych. Rejestr rozdziela „zaindeksowane lokalnie”, „otwarte zewnętrzne” i „potwierdzone rozstrzygnięcia”.
+- **Case anchors:** `karne-warunkowe-zwolnienie` — Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014). Oba to udzielone zwolnienia; dane osobowe pominięte.
+- **Council:** Skeptyk, Pragmatysta i Krytyk zgodnie odrzucili „5 000 źródeł” i „50 skills” jako miarę jakości; artefakt ma być audytowalny, a nie udawać lekturę tysięcy stron. Status przeglądu pozostaje **0/563**.
+- **Tests: PASS**. Vitest **201/201** (rozszerzony `case-anchors.test.ts`). E2E **59/59**. Build PASS. Unslop 0.
+- **Nie zweryfikowano:** brak reprezentatywnej próby odmów; brak danych o odsetku uwzględnień; 0/563 po przeglądzie prawnika.
+
+**Werdykt (sesja 17):** **READY do lokalnego demo** z jawną mapą warunkowego zwolnienia i rejestrem źródeł. **NOT READY do publikacji** bez przeglądu prawnego i bez danych o praktyce sądów.
 
 ## Kanał ZK/AS — scalony
 

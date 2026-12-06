@@ -1,6 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
-import { HFHR_SDE } from '../case-anchors';
+import { HFHR_SDE, SO_SIERADZ_III_KOW_543_18, SO_SLUPSK_III_KOW_1984_13 } from '../case-anchors';
 
 /**
  * Partia 1 sesji 3: wzory karne, wykonawcze i wykroczeniowe.
@@ -754,6 +754,7 @@ export const CRIMINAL_TEMPLATES_S3: LetterTemplate[] = [
     ],
     requests: ['warunkowe przedterminowe zwolnienie z odbycia reszty kary'],
     note: 'sprawa wysokiego ryzyka. ' + LAWYER,
+    caseAnchors: [SO_SIERADZ_III_KOW_543_18, SO_SLUPSK_III_KOW_1984_13],
     addedIn: BATCH
   }),
   buildTemplate({

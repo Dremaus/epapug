@@ -276,10 +276,22 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Zakres:** każdy z **563 wzorów** ma jawny stan kontekstu orzeczniczego: `opisany` (co najmniej jedno publiczne rozstrzygnięcie podobnego instrumentu) albo `brak` (nie opisano publicznej sprawy). To nie jest ocena skuteczności ani przegląd prawny.
 
-**Wynik:** **11/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`. Pozostałe **552** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
+**Wynik:** **12/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`. Pozostałe **551** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
 
-**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012); publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020); Sąd Najwyższy (II PSK 79/24, 03.06.2025; I CSK 2625/25, 10.02.2026); NSA (III OSK 2195/22, 13.06.2024); Sąd Rejonowy w Lipsku (III RC 5/24, 08.11.2024, utrzymane w mocy co do wysokości). Każdy wpis mówi, co pokazuje i czego nie dowodzi.
+**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012); publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020); Sąd Najwyższy (II PSK 79/24, 03.06.2025; I CSK 2625/25, 10.02.2026); NSA (III OSK 2195/22, 13.06.2024); Sąd Rejonowy w Lipsku (III RC 5/24, 08.11.2024, utrzymane w mocy co do wysokości); Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014) — udzielone warunkowe zwolnienia. Każdy wpis mówi, co pokazuje i czego nie dowodzi.
 
 **UI:** strona wzoru pokazuje sekcję „Opisane rozstrzygnięcia” z ostrzeżeniem, że to nie jest przegląd wzoru; wzory bez wpisu pokazują jawny komunikat „Brak opisanych publicznych rozstrzygnięć”. Status przeglądu prawnego pozostaje **0/563**.
 
 **Bramki:** Vitest **201/201** (nowy `case-anchors.test.ts`), E2E **59/59**, build PASS, unslop 0. Raport pokrycia: `docs/CASE_ANCHORS.md`.
+
+## 19. Warunkowe zwolnienia — mapa procedury i rejestr źródeł
+
+**Zakres:** osobny dokument `docs/PAROLE.md` porządkuje art. 77–82 KK i art. 159–164 KKW: przesłanki, minimalną część kary, blokadę po odmowie, posiedzenie, zażalenie, okres próby, dozór, obowiązki, odwołanie zwolnienia i skutki art. 82 KK. Każdy przepis pochodzi z korpusu (KK stan od 2026-09-27, KKW od 2026-09-02, pobrane 2026-12-05).
+
+**Rejestr źródeł:** `scripts/research-parole.mjs` skanuje **9 685 artykułów** z 24 aktów w `public/corpus/acts/*.json`. Wynik: **47 trafień** (w tym przepisy rdzeniowe) i **8 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`. **Ważne:** 9 685 to rekordy artykułów ustaw, a nie 9 685 niezależnych stron internetowych.
+
+**Case anchors:** wzór `karne-warunkowe-zwolnienie` ma dwa publiczne postanowienia o udzieleniu zwolnienia: Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014). Oba mówią, co pokazują i czego nie dowodzą. Dane osobowe skazanych są pominięte.
+
+**Council:** trzy głosy (Skeptyk, Pragmatysta, Krytyk) zgodziły się, że „5 000 źródeł” i „50 skills” nie są dowodem jakości. Artefakt ma być audytowalny, a nie udawać głębokie przeczytanie tysięcy stron. Dlatego liczymy osobno: przeskanowane rekordy korpusu, otwarte źródła zewnętrzne i potwierdzone rozstrzygnięcia. Status przeglądu prawnego pozostaje **0/563**.
+
+**Bramki:** Vitest **201/201**, E2E **59/59**, build PASS, unslop 0. Nowy generator: `node scripts/research-parole.mjs`.

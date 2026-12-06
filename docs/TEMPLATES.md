@@ -353,7 +353,7 @@ Wygenerowano: 2026-12-06. Liczba wzorów: **563**. Rejestr jest generowany z pli
 | `karne5-kk-uznanie-srodka-karnego-za-wykonany` | Karne | Wniosek o uznanie środka karnego za wykonany |  | 0 | elevated |  |  | brak |
 | `karne6-kpk-uzupelnienie-opinii-bieglego` | Karne | Wniosek o uzupełnienie opinii biegłego albo powołanie innego biegłego |  | 0 | elevated |  |  | brak |
 | `karne5-kpk-uzupelnienie-wyroku` | Karne | Wniosek o uzupełnienie wyroku karnego |  | 0 | elevated |  |  | brak |
-| `karne-warunkowe-zwolnienie` | Karne | Wniosek o warunkowe przedterminowe zwolnienie |  | 0 | high |  |  | brak |
+| `karne-warunkowe-zwolnienie` | Karne | Wniosek o warunkowe przedterminowe zwolnienie |  | 0 | high |  |  | opisany |
 | `karne5-kk-warunkowe-umorzenie` | Karne | Wniosek o warunkowe umorzenie postępowania karnego |  | 0 | high |  |  | brak |
 | `karne5-kw-warunkowe-zawieszenie-aresztu` | Karne | Wniosek o warunkowe zawieszenie wykonania kary aresztu |  | 0 | high |  |  | brak |
 | `karne6-kk-warunkowe-zawieszenie-wykonania-kary` | Karne | Wniosek o warunkowe zawieszenie wykonania kary pozbawienia wolności |  | 0 | high |  |  | brak |

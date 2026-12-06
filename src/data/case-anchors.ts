@@ -120,6 +120,40 @@ export const NSA_III_OSK_2195_22: CaseAnchor = {
   url: 'https://orzeczenia.nsa.gov.pl/doc/4C2990A5DA'
 };
 
+export const SO_SIERADZ_III_KOW_543_18: CaseAnchor = {
+  id: 'so-sieradz-iii-kow-543-18',
+  label: 'Sąd Okręgowy w Sieradzu III Kow 543/18',
+  court: 'Sąd Okręgowy w Sieradzu',
+  caseRef: 'III Kow 543/18',
+  date: '2018-07-11',
+  outcome:
+    'warunkowe zwolnienie udzielone; okres próby do 11.07.2020; dozór kuratora i obowiązki',
+  summary:
+    'Sąd penitencjarny warunkowo zwolnił skazanego z odbycia reszty kary, wyznaczył dwuletni okres próby, oddał go pod dozór kuratora i nałożył obowiązki: praca zarobkowa, abstynencja i przestrzeganie porządku prawnego. Prokurator sprzeciwiał się wnioskowi.',
+  proves:
+    'Wniosek o warunkowe zwolnienie może zostać uwzględniony mimo sprzeciwu prokuratora. Sąd bada postawę i zachowanie w izolacji, opinię zakładu karnego oraz warunki po zwolnieniu.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że podobny wniosek zostanie uwzględniony. Sprawa dotyczy konkretnego stanu faktycznego, a publikowane postanowienia są wybrane.',
+  url: 'https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001'
+};
+
+export const SO_SLUPSK_III_KOW_1984_13: CaseAnchor = {
+  id: 'so-slupsk-iii-kow-1984-13',
+  label: 'Sąd Okręgowy w Słupsku III Kow 1984/13',
+  court: 'Sąd Okręgowy w Słupsku',
+  caseRef: 'III Kow 1984/13',
+  date: '2014-03-06',
+  outcome:
+    'warunkowe zwolnienie udzielone; okres próby do 06.03.2016; dozór kuratora i obowiązki',
+  summary:
+    'Sąd penitencjarny warunkowo zwolnił skazaną, wyznaczył dwuletni okres próby, oddał ją pod dozór kuratora i nałożył obowiązki. Sąd oparł się na pozytywnej opinii zakładu karnego i wywiadzie środowiskowym.',
+  proves:
+    'Pozytywna opinia zakładu karnego, brak kar dyscyplinarnych i ustabilizowane warunki po zwolnieniu mogą wystarczyć do udzielenia warunkowego zwolnienia.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że sąd zawsze udzieli zwolnienia. Sprawa dotyczy konkretnego stanu faktycznego, a publikowane postanowienia nie są reprezentatywną próbą.',
+  url: 'https://orzeczenia.ms.gov.pl/content/$N/151020000001539_III_Kow_001984_2013_Uz_2014-03-06_001'
+};
+
 export const SR_III_RC_5_24: CaseAnchor = {
   id: 'sr-iii-rc-5-24',
   label: 'Sąd Rejonowy w Lipsku III RC 5/24',
