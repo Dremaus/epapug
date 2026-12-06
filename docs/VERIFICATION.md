@@ -262,6 +262,18 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 18):** **READY do lokalnego demo** z audytowalnym rejestrem dowodów. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 19 (2026-12-06) — pętla autonomiczna: dowody, kolejka, druk
+
+- **Nowe anchory:** SA Kraków II AKzw 979/23 (uchylenie odmowy dozoru elektronicznego; 05.09.2023), SR Radom I C 291/24 (konsument po odrzuconej reklamacji; 21.06.2024), NSA III OSK 1632/24 (bezczynność Prezesa UODO; 12.02.2025).
+- **Pokrycie:** 14/563 wzorów z anchorem; 549 bez opisu; 0/563 po przeglądzie prawnym.
+- **Kolejka:** `docs/REVIEW_QUEUE.md` — 11 high z anchorem, 178 high bez anchora; pierwsza 30-tka od high bez anchora.
+- **Druk:** `print-only` karta „Przed złożeniem — karta kontrolna” na stronie każdego wzoru.
+- **Audyt:** `audit:evidence` — 1 560 cytacji, 14 anchorów, 0 błędów.
+- **Tests: PASS**. Vitest **202/202**, E2E **61/61**, build PASS, unslop 0.
+- **Nie dodano:** żadnego nowego wzoru; żadnego statusu „przejrzany”; żadnego auto-send.
+
+**Werdykt (sesja 19):** **READY do lokalnego demo** z 14 jawnie opisanymi sprawami i kolejką 178 wysokiego ryzyka bez anchora. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

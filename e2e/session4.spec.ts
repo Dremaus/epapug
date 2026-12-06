@@ -23,7 +23,7 @@ test.describe('sesja 4 — scalenie, przegląd, stan korpusu, katalog', () => {
     await expect(prov.getByText('nieprzejrzany przez prawnika')).toBeVisible();
     await expect(prov.getByText(/Dz\.U\. 2026 poz\. 236, stan prawny z 2026-02-19/)).toBeVisible();
     await expect(page.getByRole('alert').filter({ hasText: '112' }).first()).toBeVisible();
-    await expect(page.getByText(/w ciągu roku od dnia, w którym dowiedział się/).first()).toBeVisible();
+    await expect(page.locator('.meta-table').getByText(/w ciągu roku od dnia, w którym dowiedział się/)).toBeVisible();
   });
 
   test('wzór pokazuje kontekst orzeczniczy albo jawny brak', async ({ page }) => {
