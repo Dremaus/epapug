@@ -10,6 +10,19 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 - CodeQL dla JavaScript/TypeScript.
 - `npm audit --omit=dev --audit-level=high` w CI.
 - `docs/OPEN_SOURCE.md` — zasady publicznego repo, release i utrzymania.
+- `docs/OCR_ANALYSIS.md` — analiza wykonalności OCR bez wdrożenia i bez nowej zależności.
+- E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu oraz axe dla „Moich spraw”.
+
+### Fixed
+
+- Formularz „Dodaj sprawę” nie drukuje się już razem z kartą sprawy.
+- `audit:citations` i `audit:gaps` kończą się kodem 1 i nie nadpisują raportów, gdy brak PDF-ów w `.tmp`.
+- `audit:sources` sprawdza cytat w treści pobranej przez `curl`, także poza Windows.
+- Test grafu ma jawny limit czasu 20 s zamiast sporadycznego przekroczenia domyślnych 5 s.
+
+### Tests
+
+- Vitest **215/215**, E2E **73/73**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

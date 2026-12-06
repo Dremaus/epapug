@@ -55,6 +55,7 @@
 - [x] **AB. Usuwanie czyści dane.** Test dodaje dwie sprawy, usuwa jedną (zostaje druga), potem „Usuń wszystko” z potwierdzeniem. Po usunięciu i przeładowaniu widoczny jest ekran tworzenia sejfu, więc dane zniknęły z pamięci przeglądarki. E2E: **72/72**.
 - [x] **AC. Audyt źródeł działa poza Windows.** Skrypt miał zaszyte `curl.exe`; teraz wybiera `curl.exe` tylko na Windows, a na Linux/macOS `curl`. Wynik na Windows bez zmian: linki 5/5, cytaty 2/5.
 - [x] **AD. „Zablokuj” ukrywa sprawy bez przeładowania.** Test tworzy sejf, zapisuje sprawę, klika „Zablokuj” i sprawdza: widoczny ekran „Odblokuj sejf”, brak tytułu sprawy w DOM, puste pole hasła. E2E: **73/73**.
+- [x] **AE. CHANGELOG domknięty.** Sekcja `Unreleased` zbiera nowe testy E2E, poprawki druku, fail-closed audytów, fallback `curl` i limit czasu grafu. Bez nowych twierdzeń prawnych.
 
 ## Stan po sesji
 
