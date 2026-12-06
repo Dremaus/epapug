@@ -51,6 +51,7 @@
 - [x] **X. Mobile 320/360 px dla „Moich spraw”.** Dodano test po utworzeniu sejfu: długa nazwa sprawy, wklejona treść z 80-cyfrowym numerem i analiza. Przy 320 i 360 px brak poziomego przewijania, więc nie trzeba było zmieniać CSS. E2E: **69/69**.
 - [x] **Y. Złe hasło nie odsłania sejfu.** Test zapisuje sprawę, przeładowuje stronę, próbuje złego hasła (komunikat „Sprawdź hasło”, brak treści) i dobrego hasła (sprawa wraca). Potwierdza szyfrowanie w obie strony i brak wycieku przy błędzie. E2E: **70/70**.
 - [x] **Z. Eksport nie zawiera jawnych danych.** Test pobiera plik eksportu i sprawdza: typ `encrypted-cases`, obecność `ciphertext`, brak tytułu sprawy. Eksport bez hasła jest bezużyteczny, zgodnie z opisem w UI. E2E: **71/71**.
+- [x] **AA. Karta do druku ma termin i notatkę, a na ekranie jest ukryta.** Test uzupełnia termin i notatkę, sprawdza, że karta nie jest widoczna na ekranie, a po `emulateMedia({ media: 'print' })` pokazuje tytuł, termin i notatkę. Formularz i przycisk druku pozostają ukryte. E2E bez zmian: **71/71**.
 
 ## Stan po sesji
 

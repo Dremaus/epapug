@@ -22,6 +22,8 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeVisible();
 
     await page.getByLabel(/Nazwa sprawy/).fill('Wezwanie od firmy');
+    await page.getByLabel(/Termin/).fill('2026-12-20');
+    await page.getByLabel(/^Notatka$/).fill('Zachować potwierdzenie nadania');
     await page.getByLabel(/Dodaj pliki/).setInputFiles({
       name: 'wezwanie.txt',
       mimeType: 'text/plain',
@@ -39,10 +41,13 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
     await expect(page.getByText(/Pliki: wezwanie.txt/).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeVisible();
-    await expect(page.getByText(/Karta sprawy: Wezwanie od firmy/)).toBeAttached();
+    const printCard = page.locator('.print-only').filter({ hasText: 'Karta sprawy: Wezwanie od firmy' });
+    await expect(printCard).toBeHidden();
 
     await page.emulateMedia({ media: 'print' });
-    await expect(page.getByText(/Karta sprawy: Wezwanie od firmy/)).toBeVisible();
+    await expect(printCard).toBeVisible();
+    await expect(printCard.getByText('Termin: 2026-12-20')).toBeVisible();
+    await expect(printCard.getByText('Notatka: Zachować potwierdzenie nadania')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeHidden();
     await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeHidden();
   });

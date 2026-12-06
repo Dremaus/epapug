@@ -426,6 +426,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 34):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 35 (2026-12-06) — karta do druku z terminem i notatką
+
+- **Test:** pierwszy test sprawy uzupełnia termin i notatkę, sprawdza, że karta `print-only` jest ukryta na ekranie, a w trybie `print` pokazuje tytuł, termin i notatkę. Formularz i przycisk druku pozostają ukryte.
+- **Zakres E2E:** **71/71** (bez nowego testu, rozszerzony istniejący).
+- **Bramki:** Vitest **215/215**, E2E **71/71**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 35):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.
