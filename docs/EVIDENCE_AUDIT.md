@@ -9,7 +9,7 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | Wzory | 563 |
 | Cytacje prawne | 1560 |
 | Wzory z co najmniej jednym case anchor | 12 |
-| Unikalne case anchors użyte w wzorach | 11 |
+| Unikalne case anchors użyte w wzorach | 12 |
 | Wzory wysokiego ryzyka | 189 |
 | Wysokie ryzyko z anchorem | 10 |
 | Wysokie ryzyko bez anchora | 179 |
@@ -19,13 +19,13 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 
 | ID | Kategoria | Ryzyko | Anchory |
 | --- | --- | --- | ---: |
+| `karne-dozor-elektroniczny` | Karne | high | 2 |
 | `karne-warunkowe-zwolnienie` | Karne | high | 2 |
 | `adm-skarga-na-bezczynnosc` | Administracja | high | 1 |
 | `cyw-pozew-zachowek` | Cywilne | high | 1 |
 | `etpc-szkic-skargi` | Prawa człowieka | high | 1 |
 | `etpc-wniosek-o-sluszne-zadoscuczynienie` | Prawa człowieka | elevated | 1 |
 | `etpc-wniosek-srodek-tymczasowy` | Prawa człowieka | high | 1 |
-| `karne-dozor-elektroniczny` | Karne | high | 1 |
 | `karne9-kkw-skarga-opieka-zdrowotna` | Karne | high | 1 |
 | `karne9-kkw-skarga-traktowanie` | Karne | high | 1 |
 | `karne9-kkw-skarga-warunki-bytowe` | Karne | elevated | 1 |

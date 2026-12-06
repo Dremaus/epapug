@@ -110,6 +110,8 @@ Dwa publiczne postanowienia o udzieleniu warunkowego zwolnienia są pokazane prz
 
 Każdy wpis mówi, co pokazuje i czego nie dowodzi. Publikowane postanowienia są wybrane. Brak sprawy w rejestrze nie oznacza braku orzecznictwa.
 
+**Czego brakuje w tym przebiegu:** nie znaleziono publicznego postanowienia odmownego z weryfikowalnym URL. Oba anchory to udzielenia, więc próba jest stronnicza. To luka rejestru, nie dowód, że odmowy nie istnieją. Osobno opisana jest sprawa dozoru elektronicznego (SA Kraków, II AKzw 979/23), w której sąd odwoławczy uchylił odmowę zezwolenia — to inny instrument niż warunkowe zwolnienie.
+
 ## 11. Źródła i metoda
 
 - `docs/PAROLE_SOURCES.json` — manifest: artykuły korpusu, które zawierają terminy związane z warunkowym zwolnieniem, oraz zewnętrzne źródła otwarte przy tej pracy.

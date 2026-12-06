@@ -241,7 +241,7 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 ## Sesja 17 (2026-12-06) — warunkowe zwolnienia i rejestr źródeł
 
 - **Zakres:** `docs/PAROLE.md` — mapa art. 77–82 KK i art. 159–164 KKW (przesłanki, progi, blokada po odmowie, posiedzenie, zażalenie, okres próby, dozór, obowiązki, odwołanie, art. 82 KK).
-- **Skan:** `scripts/research-parole.mjs` przeskanował **9 685 artykułów** z 24 aktów; **47 trafień** terminów lub przepisów rdzeniowych; **8 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`.
+- **Skan:** `scripts/research-parole.mjs` przeskanował **9 685 artykułów** z 24 aktów; **47 trafień** terminów lub przepisów rdzeniowych; **9 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`.
 - **Uczciwa miara:** 9 685 to rekordy artykułów ustaw, nie 9 685 niezależnych stron internetowych. Rejestr rozdziela „zaindeksowane lokalnie”, „otwarte zewnętrzne” i „potwierdzone rozstrzygnięcia”.
 - **Case anchors:** `karne-warunkowe-zwolnienie` — Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014). Oba to udzielone zwolnienia; dane osobowe pominięte.
 - **Council:** Skeptyk, Pragmatysta i Krytyk zgodnie odrzucili „5 000 źródeł” i „50 skills” jako miarę jakości; artefakt ma być audytowalny, a nie udawać lekturę tysięcy stron. Status przeglądu pozostaje **0/563**.

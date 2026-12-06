@@ -137,6 +137,23 @@ export const SO_SIERADZ_III_KOW_543_18: CaseAnchor = {
   url: 'https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001'
 };
 
+export const SA_II_AKZW_979_23: CaseAnchor = {
+  id: 'sa-krakow-ii-akzw-979-23',
+  label: 'Sąd Apelacyjny w Krakowie II AKzw 979/23',
+  court: 'Sąd Apelacyjny w Krakowie',
+  caseRef: 'II AKzw 979/23',
+  date: '2023-09-05',
+  outcome:
+    'uchylono odmowę zezwolenia na dozór elektroniczny i przekazano sprawę do ponownego rozpoznania',
+  summary:
+    'Sąd Apelacyjny uchylił postanowienie sądu penitencjarnego odmawiające zezwolenia na odbycie kary w systemie dozoru elektronicznego. Wskazał, że przy spełnieniu przesłanek z art. 43la KKW sąd musi dokładnie uzasadnić odmowę szczególnymi względami.',
+  proves:
+    'Odmowa zezwolenia na dozór elektroniczny może zostać uchylona w postępowaniu zażaleniowym. Sąd odwoławczy kontroluje, czy odmowa opiera się na ustawowych przesłankach.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że każda odmowa zostanie uchylona. Sprawa dotyczy konkretnego stanu faktycznego, a sąd po uchyleniu może ponownie odmówić.',
+  url: 'https://orzeczenia.ms.gov.pl/content/$N/152000000001006_II_AKzw_000979_2023_Uz_2023-09-05_001'
+};
+
 export const SO_SLUPSK_III_KOW_1984_13: CaseAnchor = {
   id: 'so-slupsk-iii-kow-1984-13',
   label: 'Sąd Okręgowy w Słupsku III Kow 1984/13',

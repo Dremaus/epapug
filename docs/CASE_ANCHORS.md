@@ -293,7 +293,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **12/563** wzorów ma co najmniej jedno publ
 | `karne5-kk-nadzwyczajne-zlagodzenie-kary` | Karne | Wniosek o nadzwyczajne złagodzenie kary | 0 | brak |
 | `karne6-kw-nadzwyczajne-zlagodzenie` | Karne | Wniosek o nadzwyczajne złagodzenie kary lub odstąpienie od wymierzenia kary (wykroczenie) | 0 | brak |
 | `karne8-kkw-system-programowany` | Karne | Wniosek o objęcie systemem programowanego oddziaływania | 0 | brak |
-| `karne-dozor-elektroniczny` | Karne | Wniosek o odbycie kary w systemie dozoru elektronicznego | 1 | opisany |
+| `karne-dozor-elektroniczny` | Karne | Wniosek o odbycie kary w systemie dozoru elektronicznego | 2 | opisany |
 | `karne6-kpk-odczytanie-zeznan` | Karne | Wniosek o odczytanie protokołu zeznań świadka na rozprawie | 0 | brak |
 | `karne5-kpk-odroczenie-rozprawy-termin` | Karne | Wniosek o odroczenie rozprawy z powodu niezachowania terminu 7 dni | 0 | brak |
 | `karne7-kkw-odroczenie-kow` | Karne | Wniosek o odroczenie wykonania kary ograniczenia wolności | 0 | brak |

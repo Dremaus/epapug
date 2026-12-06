@@ -288,9 +288,9 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Zakres:** osobny dokument `docs/PAROLE.md` porządkuje art. 77–82 KK i art. 159–164 KKW: przesłanki, minimalną część kary, blokadę po odmowie, posiedzenie, zażalenie, okres próby, dozór, obowiązki, odwołanie zwolnienia i skutki art. 82 KK. Każdy przepis pochodzi z korpusu (KK stan od 2026-09-27, KKW od 2026-09-02, pobrane 2026-12-05).
 
-**Rejestr źródeł:** `scripts/research-parole.mjs` skanuje **9 685 artykułów** z 24 aktów w `public/corpus/acts/*.json`. Wynik: **47 trafień** (w tym przepisy rdzeniowe) i **8 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`. **Ważne:** 9 685 to rekordy artykułów ustaw, a nie 9 685 niezależnych stron internetowych.
+**Rejestr źródeł:** `scripts/research-parole.mjs` skanuje **9 685 artykułów** z 24 aktów w `public/corpus/acts/*.json`. Wynik: **47 trafień** (w tym przepisy rdzeniowe) i **9 zewnętrznych źródeł** otwartych i opisanych. Manifest: `docs/PAROLE_SOURCES.json`; podsumowanie: `docs/PAROLE_SOURCES.md`. **Ważne:** 9 685 to rekordy artykułów ustaw, a nie 9 685 niezależnych stron internetowych.
 
-**Case anchors:** wzór `karne-warunkowe-zwolnienie` ma dwa publiczne postanowienia o udzieleniu zwolnienia: Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014). Oba mówią, co pokazują i czego nie dowodzą. Dane osobowe skazanych są pominięte.
+**Case anchors:** wzór `karne-warunkowe-zwolnienie` ma dwa publiczne postanowienia o udzieleniu zwolnienia: Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014). Oba mówią, co pokazują i czego nie dowodzą. Dane osobowe skazanych są pominięte. Wzór dozoru elektronicznego ma dodatkowo SA w Krakowie (II AKzw 979/23, 05.09.2023) — uchylenie odmowy zezwolenia na dozór; to inny instrument niż warunkowe zwolnienie.
 
 **Council:** trzy głosy (Skeptyk, Pragmatysta, Krytyk) zgodziły się, że „5 000 źródeł” i „50 skills” nie są dowodem jakości. Artefakt ma być audytowalny, a nie udawać głębokie przeczytanie tysięcy stron. Dlatego liczymy osobno: przeskanowane rekordy korpusu, otwarte źródła zewnętrzne i potwierdzone rozstrzygnięcia. Status przeglądu prawnego pozostaje **0/563**.
 

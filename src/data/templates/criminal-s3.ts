@@ -1,6 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
-import { HFHR_SDE, SO_SIERADZ_III_KOW_543_18, SO_SLUPSK_III_KOW_1984_13 } from '../case-anchors';
+import { HFHR_SDE, SA_II_AKZW_979_23, SO_SIERADZ_III_KOW_543_18, SO_SLUPSK_III_KOW_1984_13 } from '../case-anchors';
 
 /**
  * Partia 1 sesji 3: wzory karne, wykonawcze i wykroczeniowe.
@@ -785,7 +785,7 @@ export const CRIMINAL_TEMPLATES_S3: LetterTemplate[] = [
     ],
     requests: ['udzielenie zezwolenia na odbycie kary w systemie dozoru elektronicznego'],
     note: 'sąd ustala też, czy warunki techniczne pozwalają na dozór (art. 43h § 1 KKW). ' + LAWYER,
-    caseAnchors: [HFHR_SDE],
+    caseAnchors: [HFHR_SDE, SA_II_AKZW_979_23],
     addedIn: BATCH
   }),
   buildTemplate({

@@ -171,6 +171,16 @@ const external = [
     note: 'Sąd warunkowo zwolnił skazaną i wyznaczył okres próby oraz dozór kuratora. Dane osobowe pomijamy.'
   },
   {
+    id: 'sa-krakow-ii-akzw-979-23',
+    type: 'court_decision',
+    publisher: 'Sąd Apelacyjny w Krakowie',
+    date: '2023-09-05',
+    title: 'II AKzw 979/23 — uchylenie odmowy dozoru elektronicznego',
+    url: 'https://orzeczenia.ms.gov.pl/content/$N/152000000001006_II_AKzw_000979_2023_Uz_2023-09-05_001',
+    status: 'verified_read',
+    note: 'Sprawa dotyczy dozoru elektronicznego (art. 43la KKW), nie warunkowego zwolnienia; pokazuje kontrolę zażaleniową odmowy.'
+  },
+  {
     id: 'echr-vinter-2013',
     type: 'ecthr_judgment',
     publisher: 'Europejski Trybunał Praw Człowieka',
