@@ -675,8 +675,9 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .searchbar .btn { width: 100%; }
   .footer-inner { grid-template-columns: 1fr; }
   /* nowrap: w wieloliniowym flexie kolumnowym linia przyjmuje szerokość najszerszego pola (np. select z długą nazwą aktu) */
-  .filters { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .filters { flex-direction: column; flex-wrap: nowrap; align-items: stretch; min-width: 0; }
   .field, .field-wide { min-width: 0; }
+  .field input, .field select, .field textarea { width: 100%; }
   .stat-row { gap: 1rem; }
   .stat { min-width: 45%; }
   .article-text { font-size: 1rem; }
