@@ -403,7 +403,7 @@ Wygenerowano: 2026-12-06. Liczba wzorów: **563**. Rejestr jest generowany z pli
 | `kons-obnizenie-ceny` | Konsument | Żądanie obniżenia ceny albo odstąpienia od umowy | Ustawa o prawach konsumenta art. 43a; Ustawa o prawach konsumenta art. 43e; Ustawa o prawach konsumenta art. 43f | 12 | elevated | 1.0 | current | brak |
 | `wypowiedzenie-najmu` | Najem | Wypowiedzenie umowy najmu | Kodeks cywilny art. 673 | 9 | elevated | 1.0 | current | brak |
 | `pod-korekta-81` | Podatki | Korekta deklaracji podatkowej — pismo przewodnie | Ordynacja podatkowa art. 81; Ordynacja podatkowa art. 81b | 11 | elevated | 1.0 | current | brak |
-| `pod-odwolanie-220` | Podatki | Odwołanie od decyzji podatkowej | Ordynacja podatkowa art. 220; Ordynacja podatkowa art. 222; Ordynacja podatkowa art. 223 | 11 | high | 1.0 | current | brak |
+| `pod-odwolanie-220` | Podatki | Odwołanie od decyzji podatkowej | Ordynacja podatkowa art. 220; Ordynacja podatkowa art. 222; Ordynacja podatkowa art. 223 | 11 | high | 1.0 | current | opisany |
 | `pod7-rezygnacja-kontrola-285` | Podatki | Oświadczenie o rezygnacji z prawa uczestniczenia w czynnościach kontrolnych |  | 0 | standard |  |  | brak |
 | `biz5-pp-przyjecie-pisma-31` | Podatki | Pismo o przyjęcie niekompletnego wniosku i zaprzestanie żądania dokumentów |  | 0 | standard |  |  | brak |
 | `pod-ponaglenie` | Podatki | Ponaglenie organu podatkowego (niezałatwienie sprawy w terminie) |  | 0 | standard |  |  | brak |

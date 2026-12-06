@@ -8,11 +8,11 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | --- | ---: |
 | Wzory | 563 |
 | Cytacje prawne | 1560 |
-| Wzory z co najmniej jednym case anchor | 14 |
-| Unikalne case anchors użyte w wzorach | 14 |
+| Wzory z co najmniej jednym case anchor | 15 |
+| Unikalne case anchors użyte w wzorach | 15 |
 | Wzory wysokiego ryzyka | 189 |
-| Wysokie ryzyko z anchorem | 11 |
-| Wysokie ryzyko bez anchora | 178 |
+| Wysokie ryzyko z anchorem | 12 |
+| Wysokie ryzyko bez anchora | 177 |
 | Błędy audytu | 0 |
 
 ## Wzory z kontekstem orzeczniczym
@@ -30,6 +30,7 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | `karne9-kkw-skarga-traktowanie` | Karne | high | 1 |
 | `karne9-kkw-skarga-warunki-bytowe` | Karne | elevated | 1 |
 | `kons-reklamacja-7a` | Konsument | elevated | 1 |
+| `pod-odwolanie-220` | Podatki | high | 1 |
 | `praca5-pozew-przywrocenie-do-pracy` | Praca | high | 1 |
 | `rod-zmiana-alimentow` | Rodzinne | high | 1 |
 | `rodo-skarga-77` | RODO | high | 1 |

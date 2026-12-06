@@ -137,6 +137,22 @@ export const SO_SIERADZ_III_KOW_543_18: CaseAnchor = {
   url: 'https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001'
 };
 
+export const NSA_II_FSK_1897_23: CaseAnchor = {
+  id: 'nsa-ii-fsk-1897-23',
+  label: 'NSA II FSK 1897/23',
+  court: 'Naczelny Sąd Administracyjny',
+  caseRef: 'II FSK 1897/23',
+  date: '2024-07-05',
+  outcome: 'uchylono wyrok WSA i decyzję Szefa KAS; zwrot kosztów 25 191 zł',
+  summary:
+    'NSA uchylił decyzję Szefa Krajowej Administracji Skarbowej w sprawie CIT i wyrok WSA, który oddalił skargę. Sprawa dotyczyła zastosowania klauzuli przeciwko unikaniu opodatkowania do czynności sprzed jej wejścia w życie.',
+  proves:
+    'Decyzja podatkowa może zostać uchylona w postępowaniu odwoławczym i sądowym. Podatnik może skutecznie kwestionować zastosowanie klauzuli GAAR i wykładnię przepisów przejściowych.',
+  doesNotProve:
+    'Nie oznacza, że odwołanie do organu podatkowego zostanie uwzględnione. W tej sprawie organ utrzymał decyzję, a uchylił ją dopiero NSA; wynik zależy od wykładni przepisów przejściowych i konkretnego stanu faktycznego.',
+  url: 'https://orzeczenia.nsa.gov.pl/doc/91BDBA9B83'
+};
+
 export const NSA_III_OSK_1632_24: CaseAnchor = {
   id: 'nsa-iii-osk-1632-24',
   label: 'NSA III OSK 1632/24',

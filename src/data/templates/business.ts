@@ -1,5 +1,5 @@
 import type { LetterTemplate } from '../../lib/types';
-import { NSA_III_OSK_1632_24, SR_RADOM_I_C_291_24 } from '../case-anchors';
+import { NSA_II_FSK_1897_23, NSA_III_OSK_1632_24, SR_RADOM_I_C_291_24 } from '../case-anchors';
 import { v, COMMON, SIGN } from '../template-helpers';
 
 /**
@@ -924,7 +924,8 @@ Uwaga: odwołanie wnosi się do organu odwoławczego za pośrednictwem organu, k
     ],
     version: '1.0',
     lastReviewed: '2026-12-05',
-    status: 'current'
+    status: 'current',
+    caseAnchors: [NSA_II_FSK_1897_23]
   },
   {
     id: 'pod-raty-67a',

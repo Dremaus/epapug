@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **14/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-06. Pokrycie: **15/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
@@ -16,7 +16,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **14/563** wzorów ma co najmniej jedno publ
 | Karne | 150 | 5 | 145 |
 | Cywilne | 95 | 1 | 94 |
 | Administracja | 80 | 1 | 79 |
-| Podatki | 57 | 0 | 57 |
+| Podatki | 57 | 1 | 56 |
 | Praca | 56 | 1 | 55 |
 | Gospodarcze | 49 | 0 | 49 |
 | Rodzinne | 46 | 1 | 45 |
@@ -410,7 +410,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **14/563** wzorów ma co najmniej jedno publ
 | `kons-obnizenie-ceny` | Konsument | Żądanie obniżenia ceny albo odstąpienia od umowy | 0 | brak |
 | `wypowiedzenie-najmu` | Najem | Wypowiedzenie umowy najmu | 0 | brak |
 | `pod-korekta-81` | Podatki | Korekta deklaracji podatkowej — pismo przewodnie | 0 | brak |
-| `pod-odwolanie-220` | Podatki | Odwołanie od decyzji podatkowej | 0 | brak |
+| `pod-odwolanie-220` | Podatki | Odwołanie od decyzji podatkowej | 1 | opisany |
 | `pod7-rezygnacja-kontrola-285` | Podatki | Oświadczenie o rezygnacji z prawa uczestniczenia w czynnościach kontrolnych | 0 | brak |
 | `biz5-pp-przyjecie-pisma-31` | Podatki | Pismo o przyjęcie niekompletnego wniosku i zaprzestanie żądania dokumentów | 0 | brak |
 | `pod-ponaglenie` | Podatki | Ponaglenie organu podatkowego (niezałatwienie sprawy w terminie) | 0 | brak |

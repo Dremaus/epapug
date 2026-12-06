@@ -28,14 +28,16 @@
 - [x] **D. Jeden nowy anchor tylko po pełnej weryfikacji.** Dodano `kons-reklamacja-7a` → SR w Radomiu I C 291/24 (21.06.2024): konsument wygrał po odrzuconej reklamacji; zwrot 576 zł + 150 zł opinii. Anchor jawnie mówi, że sprawa opiera się na rękojmi z KC, a nie na art. 7a ustawy o prawach konsumenta, i że to wyrok pierwszej instancji. Nie sprawdzono prawomocności.
 - [x] **F. Anchor RODO.** Dodano `rodo-skarga-77` → NSA III OSK 1632/24 (12.02.2025): skarga kasacyjna Prezesa UODO oddalona, stwierdzona bezczynność w rozpoznaniu skargi. Anchor mówi, że sprawa dotyczy bezczynności, nie wyniku merytorycznego. Kategoria RODO ma pierwszy anchor.
 - [x] **E. Docs i finalna weryfikacja.** README/REPORT/VERIFICATION zaktualizowane. Bramki: Vitest 202/202, E2E 61/61, build PASS, unslop 0, audit:evidence 0 błędów. `git status` czysty poza `docs/ANALIZA_PODATKOWA_11_2026.md`.
-- [ ] **G. (opcjonalnie) Jedna kategoria wysokiego ryzyka bez anchora.** Wybrać kategorię z 178 high bez anchora (np. Podatki albo Gospodarcze), poszukać jednego publicznego rozstrzygnięcia z URL. Jeśli brak wiarygodnego źródła — wpisać wynik negatywny i nie dodawać anchora. Nie zgadywać sygnatur.
+- [x] **G. (opcjonalnie) Jedna kategoria wysokiego ryzyka bez anchora.** Dodano `pod-odwolanie-220` → NSA II FSK 1897/23 (05.07.2024): uchylenie decyzji Szefa KAS w sprawie CIT. Anchor mówi, że organ utrzymał decyzję, a uchylił ją dopiero NSA — to nie gwarancja sukcesu odwołania. Kategoria Podatki ma pierwszy anchor.
+
+- [ ] **H. (opcjonalnie) Trzy kandydatury bez dodawania anchorów.** Przejrzeć kategorie bez pokrycia (Gospodarcze, Najem) i zapisać do 3 kandydatów z publicznym orzeczeniem. Wymagany URL i sygnatura; jeśli brak — wynik negatywny. Nie dodawać anchorów bez pełnej weryfikacji.
 
 ## Stan po sesji
 
 - Wzory: 563. Nowe wzory: 0.
-- Z anchorem: 14/563.
+- Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
-- Wysokie ryzyko: 189; z anchorem 11; bez anchora 178.
+- Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
 - Bramki: Vitest 202/202, E2E 61/61, build PASS, unslop 0, audit:evidence 0 błędów.
 
 ## Checkpointy

@@ -10,9 +10,9 @@ Wygenerowano: 2026-12-06. Liczby z `src/data/templates.ts`.
 - Wysokie ryzyko: **189**
 - Podwyższone ryzyko: **246**
 - Standardowe: **128**
-- Z publicznym kontekstem orzeczniczym: **14**
-- Wysokie ryzyko z anchorem: **11**
-- Wysokie ryzyko bez anchora: **178**
+- Z publicznym kontekstem orzeczniczym: **15**
+- Wysokie ryzyko z anchorem: **12**
+- Wysokie ryzyko bez anchora: **177**
 
 ## Pierwsza kolejka (30)
 
@@ -53,7 +53,7 @@ Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kateg
 
 Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego rozstrzygnięcia podobnego instrumentu.
 
-## Wysokie ryzyko z anchorem (11)
+## Wysokie ryzyko z anchorem (12)
 
 | # | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- |
@@ -64,12 +64,13 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 5 | Karne | Skarga na nieludzkie lub poniżające traktowanie w zakładzie karnym | `karne9-kkw-skarga-traktowanie` | KKW art. 4, KKW art. 6, KKW art. 102 |
 | 6 | Cywilne | Pozew o zapłatę zachowku | `cyw-pozew-zachowek` | KC art. 991, KC art. 1007, KPC art. 187 |
 | 7 | Praca | Pozew o przywrócenie do pracy po rozwiązaniu umowy bez wypowiedzenia | `praca5-pozew-przywrocenie-do-pracy` | Kodeks pracy art. 45, Kodeks pracy art. 47, Kodeks pracy art. 51, Kodeks pracy art. 56, Kodeks pracy art. 264 |
-| 8 | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | `adm-skarga-na-bezczynnosc` | PPSA art. 3, PPSA art. 53, PPSA art. 149, KPA art. 37 |
-| 9 | RODO | Skarga do UODO na przetwarzanie danych | `rodo-skarga-77` | RODO art. 77, Ustawa o ochronie danych osobowych art. 60 |
-| 10 | Prawa człowieka | Szkic skargi indywidualnej do ETPC | `etpc-szkic-skargi` | EKPC art. 34, EKPC art. 35, EKPC art. 41, Regulamin ETPC art. 47 |
-| 11 | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 | `etpc-wniosek-srodek-tymczasowy` | EKPC art. 34, Regulamin ETPC art. 39 |
+| 8 | Podatki | Odwołanie od decyzji podatkowej | `pod-odwolanie-220` | Ordynacja podatkowa art. 220, Ordynacja podatkowa art. 222, Ordynacja podatkowa art. 223 |
+| 9 | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | `adm-skarga-na-bezczynnosc` | PPSA art. 3, PPSA art. 53, PPSA art. 149, KPA art. 37 |
+| 10 | RODO | Skarga do UODO na przetwarzanie danych | `rodo-skarga-77` | RODO art. 77, Ustawa o ochronie danych osobowych art. 60 |
+| 11 | Prawa człowieka | Szkic skargi indywidualnej do ETPC | `etpc-szkic-skargi` | EKPC art. 34, EKPC art. 35, EKPC art. 41, Regulamin ETPC art. 47 |
+| 12 | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 | `etpc-wniosek-srodek-tymczasowy` | EKPC art. 34, Regulamin ETPC art. 39 |
 
-## Wysokie ryzyko bez anchora (178)
+## Wysokie ryzyko bez anchora (177)
 
 | # | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- |
@@ -219,38 +220,37 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 144 | Praca | Pozew o zadośćuczynienie za naruszenie dóbr osobistych pracownika | `praca6-pozew-dobra-osobiste` | Kodeks pracy art. 11, Kodeks pracy art. 94, Kodeks pracy art. 291, Kodeks pracy art. 300 |
 | 145 | Praca | Pozew o odszkodowanie za naruszenie zasady równego wynagradzania | `praca6-pozew-rowne-wynagradzanie` | Kodeks pracy art. 11, Kodeks pracy art. 18, Kodeks pracy art. 94, Kodeks pracy art. 291 |
 | 146 | Podatki | Wniosek o interpretację indywidualną (Ordynacja podatkowa) | `pod-interpretacja-14b` | Ordynacja podatkowa art. 14b, Ordynacja podatkowa art. 14d, Ordynacja podatkowa art. 14f |
-| 147 | Podatki | Odwołanie od decyzji podatkowej | `pod-odwolanie-220` | Ordynacja podatkowa art. 220, Ordynacja podatkowa art. 222, Ordynacja podatkowa art. 223 |
-| 148 | Podatki | Wniosek o umorzenie zaległości podatkowej | `pod-umorzenie-67a` | Ordynacja podatkowa art. 67a, Ordynacja podatkowa art. 67b |
-| 149 | Podatki | Wniosek o stwierdzenie i zwrot nadpłaty VAT | `pod-zwrot-vat` | Ordynacja podatkowa art. 72, Ordynacja podatkowa art. 75, Ordynacja podatkowa art. 77 |
-| 150 | Podatki | Zawiadomienie o popełnieniu czynu zabronionego skarbowego i czynny żal | `pod5-kks-czynny-zal` | KKS art. 16 |
-| 151 | Podatki | Wniosek o dobrowolne poddanie się odpowiedzialności | `pod5-kks-dobrowolne-poddanie-sie-odpowiedzialnosci` | KKS art. 17, KKS art. 142, KKS art. 143, KKS art. 18 |
-| 152 | Podatki | Wniosek o odstąpienie od wymierzenia kary | `pod5-kks-odstapienie-od-wymierzenia-kary` | KKS art. 19 |
-| 153 | Podatki | Wniosek o nadzwyczajne złagodzenie kary w sprawie o przestępstwo skarbowe | `pod6-kks-nadzwyczajne-zlagodzenie` | KKS art. 36, KKS art. 20, KK art. 60 |
-| 154 | Podatki | Wniosek o orzeczenie kary ograniczenia wolności zamiast kary pozbawienia wolności (przestępstwo skarbowe) | `pod6-kks-ograniczenie-wolnosci` | KKS art. 26, KKS art. 22 |
-| 155 | Podatki | Wniosek o warunkowe umorzenie postępowania karnego skarbowego | `pod6-kks-warunkowe-umorzenie` | KKS art. 41, KKS art. 20, KK art. 66, KK art. 67, KK art. 68 |
-| 156 | Gospodarcze | Wniosek o udzielenie koncesji lub zezwolenia | `biz-koncesja-wniosek` | Prawo przedsiębiorców art. 32, Prawo przedsiębiorców art. 37, Prawo przedsiębiorców art. 41 |
-| 157 | Gospodarcze | Zgłoszenie zmiany danych do KRS | `biz-krs-zmiana` | KSH art. 168, KSH art. 255, KSH art. 256 |
-| 158 | Gospodarcze | Pozew o uchylenie uchwały wspólników sp. z o.o. | `biz-ksh-uchylenie-uchwaly` | KSH art. 249, KSH art. 250, KSH art. 251, KSH art. 252, KPC art. 187 |
-| 159 | Gospodarcze | Zgłoszenie przekształcenia spółki — pismo przewodnie | `biz-przeksztalcenie-wniosek` | KSH art. 551, KSH art. 552, KSH art. 556, KSH art. 557 |
-| 160 | Gospodarcze | Rejestracja spółki z o.o. — lista dokumentów i pismo przewodnie | `biz-spolka-zoo-rejestracja` | KSH art. 157, KSH art. 163, KSH art. 164, KSH art. 166, KSH art. 167 |
-| 161 | Gospodarcze | Zgłoszenie protestu morskiego | `pub5-km-protest-morski` | Kodeks morski art. 64, Kodeks morski art. 66 |
-| 162 | Gospodarcze | Wniosek o wpis statku do rejestru okrętowego | `pub6-km-rejestr-okretowy` | Kodeks morski art. 23, Kodeks morski art. 30, Kodeks morski art. 33, Kodeks morski art. 36 |
-| 163 | Gospodarcze | Wniosek o wpis hipoteki morskiej do rejestru okrętowego | `pub7-km-hipoteka-morska` | Kodeks morski art. 23, Kodeks morski art. 29, Kodeks morski art. 76, Kodeks morski art. 77 |
-| 164 | Administracja | Skarga do wojewódzkiego sądu administracyjnego | `adm-skarga-do-wsa` | PPSA art. 3, PPSA art. 52, PPSA art. 53, PPSA art. 54, PPSA art. 57, PPSA art. 145 |
-| 165 | Administracja | Sprzeciw od decyzji wydanej na podstawie art. 138 § 2 KPA | `adm-sprzeciw-od-decyzji` | PPSA art. 3, PPSA art. 64a, PPSA art. 64b, PPSA art. 64c, PPSA art. 64e, KPA art. 138 |
-| 166 | Administracja | Wniosek o stwierdzenie nieważności decyzji | `adm-stwierdzenie-niewaznosci` | KPA art. 156, KPA art. 157, KPA art. 158, KPA art. 159 |
-| 167 | Administracja | Wniosek o wstrzymanie wykonania decyzji | `adm-wstrzymanie-wykonania` | KPA art. 130, KPA art. 135, KPA art. 143, KPA art. 152, KPA art. 159, PPSA art. 61 |
-| 168 | Administracja | Wniosek o wznowienie postępowania | `adm-wznowienie-postepowania` | KPA art. 145, KPA art. 146, KPA art. 147, KPA art. 148, KPA art. 149, KPA art. 150, KPA art. 152 |
-| 169 | Administracja | Protest wyborczy do Sądu Najwyższego — wybory do Sejmu | `pub5-kw-protest-sejm` | Kodeks wyborczy art. 82, Kodeks wyborczy art. 241, Kodeks wyborczy art. 243 |
-| 170 | Administracja | Zgłoszenie zdarzenia lotniczego w systemie obowiązkowym | `pub5-pl-zgloszenie-zdarzenia` | Prawo lotnicze art. 135, Prawo lotnicze art. 135a, Prawo lotnicze art. 135e |
-| 171 | Administracja | Wniosek o wydanie zaświadczenia o prawie do głosowania | `pub6-kw-zaswiadczenie-glosowanie` | Kodeks wyborczy art. 32 |
-| 172 | Administracja | Zgłoszenie statku powietrznego do rejestru | `pub6-pl-rejestr-statku` | Prawo lotnicze art. 34, Prawo lotnicze art. 36, Prawo lotnicze art. 37 |
-| 173 | Administracja | Skarga konstytucyjna do Trybunału Konstytucyjnego | `pub7-konst-skarga-konstytucyjna` | Konstytucja RP art. 79 |
-| 174 | Administracja | Wniosek o sporządzenie aktu pełnomocnictwa do głosowania | `pub7-kw-pelnomocnictwo-glosowanie` | Kodeks wyborczy art. 54, Kodeks wyborczy art. 55, Kodeks wyborczy art. 56 |
-| 175 | Administracja | Wniosek o wydanie świadectwa zdatności do lotu | `pub7-pl-swiatectwo-zdatnosci` | Prawo lotnicze art. 45, Prawo lotnicze art. 49, Prawo lotnicze art. 50 |
-| 176 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
-| 177 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
-| 178 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
+| 147 | Podatki | Wniosek o umorzenie zaległości podatkowej | `pod-umorzenie-67a` | Ordynacja podatkowa art. 67a, Ordynacja podatkowa art. 67b |
+| 148 | Podatki | Wniosek o stwierdzenie i zwrot nadpłaty VAT | `pod-zwrot-vat` | Ordynacja podatkowa art. 72, Ordynacja podatkowa art. 75, Ordynacja podatkowa art. 77 |
+| 149 | Podatki | Zawiadomienie o popełnieniu czynu zabronionego skarbowego i czynny żal | `pod5-kks-czynny-zal` | KKS art. 16 |
+| 150 | Podatki | Wniosek o dobrowolne poddanie się odpowiedzialności | `pod5-kks-dobrowolne-poddanie-sie-odpowiedzialnosci` | KKS art. 17, KKS art. 142, KKS art. 143, KKS art. 18 |
+| 151 | Podatki | Wniosek o odstąpienie od wymierzenia kary | `pod5-kks-odstapienie-od-wymierzenia-kary` | KKS art. 19 |
+| 152 | Podatki | Wniosek o nadzwyczajne złagodzenie kary w sprawie o przestępstwo skarbowe | `pod6-kks-nadzwyczajne-zlagodzenie` | KKS art. 36, KKS art. 20, KK art. 60 |
+| 153 | Podatki | Wniosek o orzeczenie kary ograniczenia wolności zamiast kary pozbawienia wolności (przestępstwo skarbowe) | `pod6-kks-ograniczenie-wolnosci` | KKS art. 26, KKS art. 22 |
+| 154 | Podatki | Wniosek o warunkowe umorzenie postępowania karnego skarbowego | `pod6-kks-warunkowe-umorzenie` | KKS art. 41, KKS art. 20, KK art. 66, KK art. 67, KK art. 68 |
+| 155 | Gospodarcze | Wniosek o udzielenie koncesji lub zezwolenia | `biz-koncesja-wniosek` | Prawo przedsiębiorców art. 32, Prawo przedsiębiorców art. 37, Prawo przedsiębiorców art. 41 |
+| 156 | Gospodarcze | Zgłoszenie zmiany danych do KRS | `biz-krs-zmiana` | KSH art. 168, KSH art. 255, KSH art. 256 |
+| 157 | Gospodarcze | Pozew o uchylenie uchwały wspólników sp. z o.o. | `biz-ksh-uchylenie-uchwaly` | KSH art. 249, KSH art. 250, KSH art. 251, KSH art. 252, KPC art. 187 |
+| 158 | Gospodarcze | Zgłoszenie przekształcenia spółki — pismo przewodnie | `biz-przeksztalcenie-wniosek` | KSH art. 551, KSH art. 552, KSH art. 556, KSH art. 557 |
+| 159 | Gospodarcze | Rejestracja spółki z o.o. — lista dokumentów i pismo przewodnie | `biz-spolka-zoo-rejestracja` | KSH art. 157, KSH art. 163, KSH art. 164, KSH art. 166, KSH art. 167 |
+| 160 | Gospodarcze | Zgłoszenie protestu morskiego | `pub5-km-protest-morski` | Kodeks morski art. 64, Kodeks morski art. 66 |
+| 161 | Gospodarcze | Wniosek o wpis statku do rejestru okrętowego | `pub6-km-rejestr-okretowy` | Kodeks morski art. 23, Kodeks morski art. 30, Kodeks morski art. 33, Kodeks morski art. 36 |
+| 162 | Gospodarcze | Wniosek o wpis hipoteki morskiej do rejestru okrętowego | `pub7-km-hipoteka-morska` | Kodeks morski art. 23, Kodeks morski art. 29, Kodeks morski art. 76, Kodeks morski art. 77 |
+| 163 | Administracja | Skarga do wojewódzkiego sądu administracyjnego | `adm-skarga-do-wsa` | PPSA art. 3, PPSA art. 52, PPSA art. 53, PPSA art. 54, PPSA art. 57, PPSA art. 145 |
+| 164 | Administracja | Sprzeciw od decyzji wydanej na podstawie art. 138 § 2 KPA | `adm-sprzeciw-od-decyzji` | PPSA art. 3, PPSA art. 64a, PPSA art. 64b, PPSA art. 64c, PPSA art. 64e, KPA art. 138 |
+| 165 | Administracja | Wniosek o stwierdzenie nieważności decyzji | `adm-stwierdzenie-niewaznosci` | KPA art. 156, KPA art. 157, KPA art. 158, KPA art. 159 |
+| 166 | Administracja | Wniosek o wstrzymanie wykonania decyzji | `adm-wstrzymanie-wykonania` | KPA art. 130, KPA art. 135, KPA art. 143, KPA art. 152, KPA art. 159, PPSA art. 61 |
+| 167 | Administracja | Wniosek o wznowienie postępowania | `adm-wznowienie-postepowania` | KPA art. 145, KPA art. 146, KPA art. 147, KPA art. 148, KPA art. 149, KPA art. 150, KPA art. 152 |
+| 168 | Administracja | Protest wyborczy do Sądu Najwyższego — wybory do Sejmu | `pub5-kw-protest-sejm` | Kodeks wyborczy art. 82, Kodeks wyborczy art. 241, Kodeks wyborczy art. 243 |
+| 169 | Administracja | Zgłoszenie zdarzenia lotniczego w systemie obowiązkowym | `pub5-pl-zgloszenie-zdarzenia` | Prawo lotnicze art. 135, Prawo lotnicze art. 135a, Prawo lotnicze art. 135e |
+| 170 | Administracja | Wniosek o wydanie zaświadczenia o prawie do głosowania | `pub6-kw-zaswiadczenie-glosowanie` | Kodeks wyborczy art. 32 |
+| 171 | Administracja | Zgłoszenie statku powietrznego do rejestru | `pub6-pl-rejestr-statku` | Prawo lotnicze art. 34, Prawo lotnicze art. 36, Prawo lotnicze art. 37 |
+| 172 | Administracja | Skarga konstytucyjna do Trybunału Konstytucyjnego | `pub7-konst-skarga-konstytucyjna` | Konstytucja RP art. 79 |
+| 173 | Administracja | Wniosek o sporządzenie aktu pełnomocnictwa do głosowania | `pub7-kw-pelnomocnictwo-glosowanie` | Kodeks wyborczy art. 54, Kodeks wyborczy art. 55, Kodeks wyborczy art. 56 |
+| 174 | Administracja | Wniosek o wydanie świadectwa zdatności do lotu | `pub7-pl-swiatectwo-zdatnosci` | Prawo lotnicze art. 45, Prawo lotnicze art. 49, Prawo lotnicze art. 50 |
+| 175 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
+| 176 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
+| 177 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
 
 ## Kategorie
 
