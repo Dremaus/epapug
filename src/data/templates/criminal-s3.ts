@@ -1,5 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
+import { HFHR_SDE } from '../case-anchors';
 
 /**
  * Partia 1 sesji 3: wzory karne, wykonawcze i wykroczeniowe.
@@ -783,6 +784,7 @@ export const CRIMINAL_TEMPLATES_S3: LetterTemplate[] = [
     ],
     requests: ['udzielenie zezwolenia na odbycie kary w systemie dozoru elektronicznego'],
     note: 'sąd ustala też, czy warunki techniczne pozwalają na dozór (art. 43h § 1 KKW). ' + LAWYER,
+    caseAnchors: [HFHR_SDE],
     addedIn: BATCH
   }),
   buildTemplate({

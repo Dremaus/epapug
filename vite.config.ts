@@ -10,6 +10,7 @@ function chunkFor(id: string): string | undefined {
   if (p.includes('/node_modules/docx/')) return 'vendor-docx';
   if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(p)) return 'vendor-react';
   if (p.includes('/src/data/template-helpers')) return 'data-template-helpers';
+  if (p.includes('/src/data/case-anchors.ts')) return 'data-case-anchors';
   if (p.includes('/src/data/templates/batch5-')) return 'data-templates-batch5';
   if (p.includes('/src/data/templates/batch6-')) return 'data-templates-batch6';
   if (p.includes('/src/data/templates/batch7-')) return 'data-templates-batch7';

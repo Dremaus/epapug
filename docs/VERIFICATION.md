@@ -225,6 +225,19 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 15):** **READY do lokalnego demo**. Wdrożenie statyczne jest przygotowane, ale **nie opublikowane**. **NOT READY do publicznej bety** bez operatora, polityki prywatności i przeglądu prawnego.
 
+## Sesja 16 (2026-12-06) — kontekst orzeczniczy wszystkich wzorów
+
+- **Zakres:** wszystkie **563** wzory mają jawny stan: `opisany` albo `brak`. Nie dodano fałszywego statusu „rozpatrzony pozytywnie” ani nie zmieniono statusu przeglądu prawnego (0/563).
+- **Wpisy:** 7 wzorów ma publiczne sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`.
+- **Źródła:** HUDOC: W.W. v. Poland (31842/20, 11.07.2024), Orchowski v. Poland (17885/04, 22.10.2009), Piechowicz v. Poland (20071/07, 17.04.2012); HFPC: opis interwencji w sprawie dozoru elektronicznego (28.05.2020). Każdy wpis ma URL, datę, sygnaturę, wynik, „co pokazuje” i „czego nie dowodzi”.
+- **UI:** `CaseAnchors` na stronie wzoru; wzory bez wpisu pokazują jawny komunikat o braku opisanych spraw. To nie jest ocena skuteczności.
+- **Dokumentacja:** `docs/CASE_ANCHORS.md` — pokrycie 7/563 i tabela wszystkich wzorów; `docs/TEMPLATES.md` ma kolumnę „Kontekst orzeczniczy”.
+- **Tests: PASS**. Vitest **201/201** (nowy `case-anchors.test.ts`, 4 testy). E2E **59/59** (nowy test kontekstu orzeczniczego).
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7.
+- **Nie zweryfikowano:** 556 wzorów bez publicznego opisu; brak sprawy nie jest dowodem negatywnym. Nadal 0/563 po przeglądzie prawnika.
+
+**Werdykt (sesja 16):** **READY do lokalnego demo** z jawnym kontekstem orzeczniczym. **NOT READY do publikacji** bez przeglądu prawnego. 563/4 800 = 11,7% celu.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

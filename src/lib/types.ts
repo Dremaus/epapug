@@ -157,6 +157,20 @@ export interface TemplateField {
   example?: string;
 }
 
+/** Opisane publicznie rozstrzygnięcie, w którym użyto podobnego instrumentu. To nie jest przegląd wzoru. */
+export interface CaseAnchor {
+  id: string;
+  label: string;
+  court: string;
+  caseRef: string;
+  date: string;
+  outcome: string;
+  summary: string;
+  proves: string;
+  doesNotProve: string;
+  url: string;
+}
+
 export interface LetterTemplate {
   id: string;
   category: string;
@@ -183,6 +197,8 @@ export interface LetterTemplate {
   audience?: 'obywatel' | 'przedsiębiorca' | 'oba';
   /** Przegląd prawnika. Brak pola = „nieprzejrzany”. Status „przejrzany” wymaga recenzenta i daty. */
   review?: TemplateReview;
+  /** Publicznie opisane rozstrzygnięcia podobnego instrumentu. Nie zmieniają statusu przeglądu. */
+  caseAnchors?: CaseAnchor[];
 }
 
 export type ReviewStatus = 'przejrzany' | 'nieprzejrzany';

@@ -1,5 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
+import { W_W_POLAND } from '../case-anchors';
 
 /**
  * Partia 11 — dalsze pisma proceduralne ETPC: priorytet, rozprawa,
@@ -126,7 +127,8 @@ export const BATCH11_ETPC2: LetterTemplate[] = [
       { field: f('zadanie', 'Żądanie', 'Kwoty i odsetki; wskaż, co obejmuje każde żądanie.', 'textarea'), heading: 'Żądanie' }
     ],
     requests: ['zasądzenie słusznego zadośćuczynienia', 'zwrot uzasadnionych kosztów', 'odsetki za opóźnienie, jeżeli są należne'],
-    note: 'Bez konkretnego, udokumentowanego żądania Trybunał może je oddalić. To nie jest odszkodowanie cywilne ani kara dla państwa. ' + NO_FEE
+    note: 'Bez konkretnego, udokumentowanego żądania Trybunał może je oddalić. To nie jest odszkodowanie cywilne ani kara dla państwa. ' + NO_FEE,
+    caseAnchors: [W_W_POLAND]
   }),
   buildTemplate({
     id: 'etpc-wycofanie-skargi',

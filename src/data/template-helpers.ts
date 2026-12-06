@@ -1,4 +1,4 @@
-import type { Citation, LetterTemplate, RiskLevel, TemplateField } from '../lib/types';
+import type { CaseAnchor, Citation, LetterTemplate, RiskLevel, TemplateField } from '../lib/types';
 
 export function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -81,6 +81,7 @@ export interface TemplateSpec {
   withSygnatura?: boolean;
   addedIn: string;
   audience?: LetterTemplate['audience'];
+  caseAnchors?: CaseAnchor[];
 }
 
 /** Buduje wzór z jednolitą strukturą pisma. Treść merytoryczna pochodzi ze specyfikacji, nie z generatora. */
@@ -115,6 +116,7 @@ export function buildTemplate(spec: TemplateSpec): LetterTemplate {
     status: 'current',
     addedIn: spec.addedIn,
     audience: spec.audience,
+    caseAnchors: spec.caseAnchors,
     body: (values) => {
       const parts: string[] = [COMMON(values), '', v(values, 'organ', 'adresat')];
       if (spec.withSygnatura !== false) parts.push('', `Sygn. akt: ${v(values, 'sygnatura', 'sygnatura sprawy')}`);

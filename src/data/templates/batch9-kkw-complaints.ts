@@ -1,5 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
+import { ORCHOWSKI_POLAND, PIECHOWICZ_POLAND, W_W_POLAND } from '../case-anchors';
 
 /**
  * Partia 9 — ekosystem skarg, wniosków i próśb osób pozbawionych wolności.
@@ -72,7 +73,8 @@ export const BATCH9_KKW_COMPLAINTS: LetterTemplate[] = [
       { field: f('dokumentacja', 'Dokumentacja', 'Co dołączasz: notatki, zdjęcia, dokumentacja medyczna, wcześniejsze pisma.', 'textarea'), heading: 'Dokumentacja' }
     ],
     requests: ['zbadanie zdarzenia i ustalenie jego przebiegu', 'pisemne zawiadomienie o sposobie załatwienia skargi', 'podjęcie działań zapobiegawczych wobec osób odpowiedzialnych'],
-    note: 'To skarga o wysokim ryzyku. Opisuj fakty, nie oceny prawne. Jeśli obawiasz się odwetu, rozważ skargę przez przedstawiciela (art. 42 KKW) lub bezpośrednio do sędziego penitencjarnego. ' + NO_FEE
+    note: 'To skarga o wysokim ryzyku. Opisuj fakty, nie oceny prawne. Jeśli obawiasz się odwetu, rozważ skargę przez przedstawiciela (art. 42 KKW) lub bezpośrednio do sędziego penitencjarnego. ' + NO_FEE,
+    caseAnchors: [PIECHOWICZ_POLAND]
   }),
   buildTemplate({
     id: 'karne9-kkw-skarga-warunki-bytowe',
@@ -105,7 +107,8 @@ export const BATCH9_KKW_COMPLAINTS: LetterTemplate[] = [
       { field: f('zadanie', 'Oczekiwanie', 'Kontrola, usunięcie usterki, zmiana rozmieszczenia.', 'textarea'), heading: 'Oczekiwanie' }
     ],
     requests: ['przeprowadzenie kontroli warunków w celi', 'usunięcie stwierdzonych nieprawidłowości', 'pisemne zawiadomienie o sposobie załatwienia skargi'],
-    note: 'Skarga na warunki bytowe nie jest pozwem o odszkodowanie. Nie powtarzaj tych samych zarzutów bez nowych faktów — art. 6 § 3 pkt 1 KKW. ' + NO_FEE
+    note: 'Skarga na warunki bytowe nie jest pozwem o odszkodowanie. Nie powtarzaj tych samych zarzutów bez nowych faktów — art. 6 § 3 pkt 1 KKW. ' + NO_FEE,
+    caseAnchors: [ORCHOWSKI_POLAND]
   }),
   buildTemplate({
     id: 'karne9-kkw-skarga-opieka-zdrowotna',
@@ -138,7 +141,8 @@ export const BATCH9_KKW_COMPLAINTS: LetterTemplate[] = [
       { field: f('zadanie', 'Oczekiwanie', 'Badanie, lek, konsultacja, hospitalizacja, kontrola decyzji.', 'textarea'), heading: 'Oczekiwanie' }
     ],
     requests: ['zbadanie sposobu udzielenia świadczenia zdrowotnego', 'zapewnienie niezbędnej diagnostyki lub leczenia', 'pisemne zawiadomienie o sposobie załatwienia skargi'],
-    note: 'To skarga o wysokim ryzyku. Art. 115 KKW zapewnia bezpłatne świadczenia, leki i artykuły sanitarne, ale nie daje prawa wyboru dowolnego lekarza. W nagłym zagrożeniu życia działaj natychmiast. ' + NO_FEE
+    note: 'To skarga o wysokim ryzyku. Art. 115 KKW zapewnia bezpłatne świadczenia, leki i artykuły sanitarne, ale nie daje prawa wyboru dowolnego lekarza. W nagłym zagrożeniu życia działaj natychmiast. ' + NO_FEE,
+    caseAnchors: [W_W_POLAND]
   }),
 
   // ── Procedura: termin, bez rozpoznania, uzasadnienie, sposób załatwienia ──

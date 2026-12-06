@@ -11,6 +11,7 @@ import { relatedGuidesForTemplate, CATEGORY_DOMAIN } from '../data/relations';
 import { COLLECTIONS, collectionPath } from '../data/collections';
 import NextSteps from '../components/NextSteps';
 import CitationBlock from '../components/CitationBlock';
+import CaseAnchors from '../components/CaseAnchors';
 import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
 import { appendAudit, DISCLAIMER_VERSION } from '../lib/disclaimer';
@@ -215,6 +216,15 @@ export default function TemplateDetailPage() {
           Wersja zastrzeżenia: {DISCLAIMER_VERSION}. Zgoda i wersja wzoru zostaną zapisane w lokalnym dzienniku zdarzeń.
         </p>
       </div>
+
+      {template.caseAnchors?.length ? (
+        <CaseAnchors anchors={template.caseAnchors} />
+      ) : (
+        <p className="small muted case-anchor-empty">
+          Brak opisanych publicznych rozstrzygnięć dla tego instrumentu. To nie znaczy, że pismo nie działa:
+          publikowane są głównie sprawy wybrane. Status przeglądu prawnego pozostaje bez zmian.
+        </p>
+      )}
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <section aria-labelledby="form-title">

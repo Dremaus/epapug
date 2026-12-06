@@ -271,3 +271,15 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **Benchmark:** `scripts/analyze-sites.mjs` próbuje 200 publicznych stron i zapisuje `docs/UI_BENCHMARK_200.json` oraz `docs/UI_BENCHMARK_200.md`. Odpowiedziało 140 (70%). Sygnały: viewport 97%, `<nav>` 89%, wyszukiwarka 41%, jeden `h1` 61%, JSON-LD 43%, skip link 36%. Raport zawiera 12 obserwacji jakościowych i wdrożone wnioski. To benchmark metadanych, nie zrzuty ekranu ani audyt wydajności.
 
 **Bramki:** Vitest **197/197**, E2E **58/58**, build PASS, unslop 0. Nowy test E2E sprawdza przejście „Zatrzymała mnie policja” → procedura zatrzymania.
+
+## 18. Kontekst orzeczniczy wszystkich wzorów
+
+**Zakres:** każdy z **563 wzorów** ma jawny stan kontekstu orzeczniczego: `opisany` (co najmniej jedno publiczne rozstrzygnięcie podobnego instrumentu) albo `brak` (nie opisano publicznej sprawy). To nie jest ocena skuteczności ani przegląd prawny.
+
+**Wynik:** **7/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`. Pozostałe **556** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
+
+**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012) oraz publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020). Każdy wpis mówi, co pokazuje i czego nie dowodzi.
+
+**UI:** strona wzoru pokazuje sekcję „Opisane rozstrzygnięcia” z ostrzeżeniem, że to nie jest przegląd wzoru; wzory bez wpisu pokazują jawny komunikat „Brak opisanych publicznych rozstrzygnięć”. Status przeglądu prawnego pozostaje **0/563**.
+
+**Bramki:** Vitest **201/201** (nowy `case-anchors.test.ts`), E2E **59/59**, build PASS, unslop 0. Raport pokrycia: `docs/CASE_ANCHORS.md`.

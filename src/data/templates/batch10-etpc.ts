@@ -1,5 +1,6 @@
 import type { LetterTemplate, TemplateField } from '../../lib/types';
 import { buildTemplate } from '../template-helpers';
+import { W_W_POLAND, W_W_RULE39 } from '../case-anchors';
 
 /**
  * Partia 10 — pisma proceduralne do Europejskiego Trybunału Praw Człowieka.
@@ -69,7 +70,8 @@ export const BATCH10_ETPC: LetterTemplate[] = [
       { field: f('zadoscuczynienie', 'Słuszne zadośćuczynienie', 'Jakiej kwoty lub innego rozstrzygnięcia żądasz i na jakiej podstawie.', 'textarea'), heading: 'Żądanie' }
     ],
     requests: ['przyjęcie skargi do rozpatrzenia', 'stwierdzenie naruszenia wskazanych artykułów EKPC', 'słuszne zadośćuczynienie, jeżeli zostało wskazane'],
-    note: 'To szkic, nie formularz. Trybunał odrzuca większość skarg na etapie formalnym; najczęstsze błędy to brak dokumentów, przekroczenie 4 miesięcy i niewyczerpanie środków krajowych. ' + NO_FEE
+    note: 'To szkic, nie formularz. Trybunał odrzuca większość skarg na etapie formalnym; najczęstsze błędy to brak dokumentów, przekroczenie 4 miesięcy i niewyczerpanie środków krajowych. ' + NO_FEE,
+    caseAnchors: [W_W_POLAND]
   }),
   buildTemplate({
     id: 'etpc-wniosek-srodek-tymczasowy',
@@ -103,7 +105,8 @@ export const BATCH10_ETPC: LetterTemplate[] = [
       { field: f('zadanie', 'Żądany środek', 'Np. wstrzymanie wydalenia, przeniesienia, zabiegu lub wykonania kary.', 'textarea'), heading: 'Żądanie' }
     ],
     requests: ['wskazanie wskazanego środka tymczasowego', 'wstrzymanie działań do czasu rozpatrzenia sprawy', 'poinformowanie o dalszym trybie'],
-    note: 'Rule 39 jest wyjątkowy i wiążący. Niezastosowanie się państwa może być naruszeniem art. 34 EKPC. To nie jest wyrok co do meritum. ' + NO_FEE
+    note: 'Rule 39 jest wyjątkowy i wiążący. Niezastosowanie się państwa może być naruszeniem art. 34 EKPC. To nie jest wyrok co do meritum. ' + NO_FEE,
+    caseAnchors: [W_W_RULE39]
   }),
   buildTemplate({
     id: 'etpc-wniosek-pomoc-prawna',

@@ -244,6 +244,16 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+.case-anchors { margin: 1.8rem 0; border-top: 2px solid var(--warn); padding-top: 1rem; }
+.case-anchors h2 { font-size: 1.35rem; }
+.case-anchor-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.case-anchor { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.case-anchor:last-child { border-bottom: 0; }
+.case-anchor-meta { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.case-anchor-outcome { font-weight: 600; color: var(--warn); margin: 0.25rem 0 0.45rem; }
+.case-anchor p { max-width: 82ch; }
+.case-anchor-empty { margin: 1.2rem 0; border-left: 3px solid var(--line-strong); padding-left: 0.8rem; max-width: 82ch; }
+
 .situation-section { margin-top: 2.2rem; }
 .situation-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .situation-head h2 { margin: 0; }
