@@ -5,8 +5,21 @@
  * - plik jest czytany w przeglądarce; nic nie jest wysyłane na serwer,
  * - nie zapisujemy oryginalnego pliku, tylko wyciąg tekstu i wynik analizy,
  * - analiza opiera się na słowach kluczowych, nie na modelu i nie na ocenie prawnej,
- * - każdy wynik ma jawne zastrzeżenie: to informacja, nie porada prawna.
+ * - każdy wynik ma jawne zastrzeżenie: to informacja, nie porada prawna,
+ * - pokrycie jest ograniczone do katalogu rodzin pism; ręczny wybór jest zawsze dostępny.
  */
+import {
+  CASE_DOCUMENT_TYPES,
+  DOCUMENT_CATALOG,
+  PROCEEDINGS,
+  documentTypesForProceeding,
+  type CaseDocumentFamily,
+  type CaseDocumentType,
+  type ProceedingId
+} from '../data/document-taxonomy';
+
+export type { CaseDocumentFamily, CaseDocumentType, ProceedingId };
+export { CASE_DOCUMENT_TYPES, PROCEEDINGS, documentTypesForProceeding };
 
 export type CaseFileKind = 'text' | 'pdf' | 'docx' | 'image' | 'unsupported';
 
@@ -21,23 +34,6 @@ export interface CaseFile {
   addedAt: string;
 }
 
-export type CaseDocumentType =
-  | 'wezwanie-do-zaplaty'
-  | 'wypowiedzenie'
-  | 'mandat'
-  | 'alimenty'
-  | 'rozwod'
-  | 'decyzja-administracyjna'
-  | 'pozew'
-  | 'komornik'
-  | 'zus'
-  | 'najem'
-  | 'reklamacja'
-  | 'rodo'
-  | 'zatrzymanie'
-  | 'karne'
-  | 'nieznany';
-
 export interface CaseStep {
   title: string;
   detail: string;
@@ -45,13 +41,21 @@ export interface CaseStep {
   linkLabel?: string;
 }
 
+export type CaseConfidence = 'high' | 'medium' | 'low' | 'none';
+
 export interface CaseAnalysis {
   documentType: CaseDocumentType;
   label: string;
+  proceeding: ProceedingId;
+  proceedingLabel: string;
+  family: CaseDocumentFamily;
+  confidence: CaseConfidence;
   signals: string[];
   dates: string[];
   amounts: string[];
+  deadlineHints: string[];
   steps: CaseStep[];
+  prepare: string[];
   disclaimer: string;
 }
 
@@ -108,142 +112,24 @@ function extractAmounts(text: string): string[] {
   return unique(matches.map((m) => m.replace(/\u00a0/g, ' ')));
 }
 
-interface Rule {
-  type: CaseDocumentType;
-  label: string;
-  patterns: string[];
-  query: string;
+function extractDeadlineHints(text: string): string[] {
+  const matches =
+    text.match(
+      /\b(?:w terminie|w ciągu|w ciagu|do dnia|do)\s+\d{1,3}\s*(?:dni|dnia|tygodni|tygodnia|miesięcy|miesiecy|miesiąca|miesiaca|lat|roku)\b/gi
+    ) ?? [];
+  return unique(matches);
 }
 
-const RULES: Rule[] = [
-  {
-    type: 'wezwanie-do-zaplaty',
-    label: 'Wezwanie do zapłaty',
-    patterns: [
-      'wezwanie do zaplaty',
-      'wezwanie do zaplacenia',
-      'ostateczne wezwanie',
-      'wezwanie przedsadowe',
-      'do zaplaty kwoty'
-    ],
-    query: 'wezwanie'
-  },
-  {
-    type: 'wypowiedzenie',
-    label: 'Wypowiedzenie umowy',
-    patterns: ['wypowiedzenie umowy', 'wypowiedzenie najmu', 'rozwiazanie umowy', 'okres wypowiedzenia'],
-    query: 'wypowiedzenie'
-  },
-  {
-    type: 'mandat',
-    label: 'Mandat lub grzywna',
-    patterns: ['mandat karny', 'mandat', 'grzywna', 'pouczenie o prawie odmowy'],
-    query: 'mandat'
-  },
-  {
-    type: 'alimenty',
-    label: 'Alimenty',
-    patterns: ['alimenty', 'obowiazek alimentacyjny', 'zasadzenie alimentow', 'podwyzszenie alimentow'],
-    query: 'alimenty'
-  },
-  {
-    type: 'rozwod',
-    label: 'Rozwód lub separacja',
-    patterns: ['rozwod', 'pozew o rozwod', 'separacja'],
-    query: 'rozwód'
-  },
-  {
-    type: 'decyzja-administracyjna',
-    label: 'Decyzja administracyjna',
-    patterns: ['decyzja administracyjna', 'decyzja nr', 'organ administracji', 'odwolanie od decyzji', 'postanowienie'],
-    query: 'odwołanie'
-  },
-  {
-    type: 'pozew',
-    label: 'Pismo sądowe lub pozew',
-    patterns: ['pozew', 'nakaz zaplaty', 'sad rejonowy', 'sad okregowy', 'powodztwo'],
-    query: 'pozew'
-  },
-  {
-    type: 'komornik',
-    label: 'Postępowanie egzekucyjne',
-    patterns: ['komornik', 'egzekucja', 'zajecie', 'licytacja'],
-    query: 'komornik'
-  },
-  {
-    type: 'zus',
-    label: 'Sprawa ZUS',
-    patterns: ['zus', 'renta', 'emerytura', 'odwolanie od decyzji zus', 'niezdolnosc do pracy'],
-    query: 'ZUS'
-  },
-  {
-    type: 'najem',
-    label: 'Najem lub eksmisja',
-    patterns: ['najem', 'czynsz', 'eksmisja', 'lokal mieszkalny', 'wynajmujacy'],
-    query: 'najem'
-  },
-  {
-    type: 'reklamacja',
-    label: 'Reklamacja konsumencka',
-    patterns: ['reklamacja', 'konsument', 'niezgodnosc towaru', 'gwarancja', 'sprzedawca'],
-    query: 'reklamacja'
-  },
-  {
-    type: 'rodo',
-    label: 'Ochrona danych osobowych',
-    patterns: ['uodo', 'dane osobowe', 'rodo', 'administrator danych', 'naruszenie ochrony danych'],
-    query: 'UODO'
-  },
-  {
-    type: 'zatrzymanie',
-    label: 'Zatrzymanie lub sprawa karna',
-    patterns: ['zatrzymanie', 'policja', 'areszt', 'tymczasowe aresztowanie', 'prokurator'],
-    query: 'zatrzymanie'
-  },
-  {
-    type: 'karne',
-    label: 'Sprawa karna',
-    patterns: ['postepowanie karne', 'oskarzony', 'wyrok karny', 'apelacja karna', 'obronca'],
-    query: 'karna'
-  }
-];
+interface Guidance {
+  steps: CaseStep[];
+  prepare: string[];
+}
 
-const GENERIC_STEPS: CaseStep[] = [
-  {
-    title: 'Zapisz dokument i jego źródło',
-    detail: 'Zanotuj, kto wysłał pismo, kiedy je otrzymałeś i czego dotyczy. To podstawa do dalszych kroków.'
-  },
-  {
-    title: 'Sprawdź termin',
-    detail: 'Znajdź w piśmie termin odpowiedzi, zapłaty albo odwołania. Nie licz go samodzielnie, jeśli nie masz pewności.',
-    link: '/terminy',
-    linkLabel: 'Kalkulator terminów'
-  },
-  {
-    title: 'Nie ignoruj pisma',
-    detail: 'Brak reakcji może pogorszyć sytuację. Rozważ odpowiedź na piśmie i zachowaj potwierdzenie nadania.'
-  },
-  {
-    title: 'Skonsultuj się z prawnikiem',
-    detail: 'Jeżeli sprawa jest sporna, kwota jest duża albo chodzi o wolność, dziecko lub mieszkanie, skontaktuj się z adwokatem lub radcą prawnym.'
-  }
-];
-
-function stepsFor(rule: Rule): CaseStep[] {
-  const catalog: CaseStep = {
-    title: 'Zobacz powiązane wzory',
-    detail: 'W katalogu sprawdź wzory i procedury. To materiały informacyjne, nie gotowa porada dla Twojej sprawy.',
-    link: `/katalog-pism?q=${encodeURIComponent(rule.query)}`,
-    linkLabel: 'Zobacz powiązane wzory'
-  };
-  const common: CaseStep[] = [
+const GENERIC_GUIDANCE: Guidance = {
+  steps: [
     {
       title: 'Ustal, kto wysłał dokument',
       detail: 'Sprawdź nazwę, adres i pełnomocnika. To wpływa na to, gdzie i jak odpowiedzieć.'
-    },
-    {
-      title: 'Sprawdź kwotę i podstawę',
-      detail: 'Porównaj kwotę z umową, fakturą, decyzją lub innym dokumentem. Nie zakładaj, że roszczenie jest zasadne.'
     },
     {
       title: 'Sprawdź termin',
@@ -258,39 +144,218 @@ function stepsFor(rule: Rule): CaseStep[] {
     {
       title: 'Skonsultuj się z prawnikiem',
       detail: 'Jeżeli sprawa jest sporna albo kwota jest duża, skontaktuj się z adwokatem lub radcą prawnym.'
-    },
-    catalog
-  ];
-  return common;
+    }
+  ],
+  prepare: ['Pismo i koperta z datą doręczenia', 'Dokumenty, których pismo dotyczy', 'Dotychczasowa korespondencja', 'Dokument tożsamości']
+};
+
+const FAMILY_GUIDANCE: Record<CaseDocumentFamily, Guidance> = {
+  payment: {
+    steps: [
+      { title: 'Ustal nadawcę i podstawę', detail: 'Sprawdź, kto żąda zapłaty i na jakiej podstawie: umowa, faktura, decyzja czy wyrok.' },
+      { title: 'Porównaj kwotę z dokumentami', detail: 'Nie zakładaj, że kwota jest należna. Sprawdź, czy odpowiada umowie, fakturze lub naliczeniu.' },
+      { title: 'Sprawdź termin', detail: 'Znajdź termin zapłaty lub odpowiedzi. Nie licz go samodzielnie, jeśli nie masz pewności.', link: '/terminy', linkLabel: 'Kalkulator terminów' },
+      { title: 'Rozważ odpowiedź na piśmie', detail: 'Możesz zapłacić, zakwestionować roszczenie albo poprosić o wyjaśnienia. Zachowaj kopię.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Przy dużej kwocie lub sporze o zasadność roszczenia skontaktuj się z adwokatem lub radcą prawnym.' }
+    ],
+    prepare: ['Wezwanie do zapłaty', 'Umowa, faktura lub inne źródło roszczenia', 'Dowody zapłaty', 'Korespondencja', 'Potwierdzenie doręczenia']
+  },
+  contract: {
+    steps: [
+      { title: 'Ustal strony i przedmiot umowy', detail: 'Sprawdź, kto jest stroną, czego dotyczy umowa i jakie są jej postanowienia.' },
+      { title: 'Sprawdź klauzulę wypowiedzenia', detail: 'Znajdź sposób, przyczyny i okres wypowiedzenia. Sprawdź, czy pismo spełnia wymogi umowy i ustawy.' },
+      { title: 'Zachowaj oryginał i kopertę', detail: 'Data doręczenia może mieć znaczenie dla terminu. Nie wyrzucaj koperty.' },
+      { title: 'Rozważ odpowiedź', detail: 'Możesz zaakceptować, zakwestionować albo negocjować. Odpowiedź złóż na piśmie.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Przy najmie, pracy lub dużej umowie sprawdź skutki z prawnikiem.' }
+    ],
+    prepare: ['Umowa i aneksy', 'Pismo o wypowiedzeniu lub zmianie', 'Potwierdzenie doręczenia', 'Dowody płatności', 'Korespondencja']
+  },
+  labor: {
+    steps: [
+      { title: 'Ustal rodzaj rozwiązania', detail: 'Sprawdź, czy to wypowiedzenie, rozwiązanie bez wypowiedzenia, porozumienie czy wygaśnięcie.' },
+      { title: 'Sprawdź przyczynę i termin', detail: 'Pracodawca musi wskazać przyczynę. Sprawdź pouczenie o terminie odwołania do sądu pracy.' },
+      { title: 'Zbierz dokumenty', detail: 'Umowa, świadectwo pracy, wynagrodzenia, korespondencja i dokumenty potwierdzające zarzuty.' },
+      { title: 'Nie podpisuj bez zrozumienia', detail: 'Nie podpisuj dokumentów, których skutków nie rozumiesz. Możesz poprosić o czas na konsultację.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Terminy w sprawach pracowniczych są krótkie. Skontaktuj się z adwokatem lub radcą prawnym.' }
+    ],
+    prepare: ['Umowa o pracę', 'Pismo rozwiązujące', 'Świadectwo pracy', 'Wynagrodzenia i dodatki', 'Korespondencja', 'Dowody dotyczące przyczyny']
+  },
+  family: {
+    steps: [
+      { title: 'Ustal uczestników sprawy', detail: 'Sprawdź, kogo dotyczy pismo: małżonków, dzieci, spadkobierców lub innych uczestników.' },
+      { title: 'Zbierz dane o dochodach i wydatkach', detail: 'Przy alimentach i podziale majątku potrzebne są dokumenty finansowe.' },
+      { title: 'Sprawdź istniejące orzeczenia', detail: 'Sprawdź, czy jest już wyrok, ugoda lub postanowienie, którego pismo dotyczy.' },
+      { title: 'Rozważ mediację', detail: 'W sprawach rodzinnych mediacja może być szybsza i mniej konfliktowa.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Sprawy rodzinne wymagają oceny stanu faktycznego. Skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Akt małżeństwa lub urodzenia', 'Dokumenty dochodów i wydatków', 'Poprzednie orzeczenia lub ugody', 'Korespondencja', 'Dokumenty dotyczące dzieci']
+  },
+  admin: {
+    steps: [
+      { title: 'Przeczytaj decyzję i pouczenie', detail: 'Sprawdź organ, datę doręczenia, pouczenie o środku zaskarżenia i termin.' },
+      { title: 'Ustal termin', detail: 'Termin odwołania co do zasady wynosi 14 dni, ale sprawdź pouczenie i przepis szczególny.', link: '/terminy', linkLabel: 'Kalkulator terminów' },
+      { title: 'Przygotuj zarzuty i dowody', detail: 'Wskaż, co jest błędne: fakty, prawo, procedura. Dołącz dokumenty.' },
+      { title: 'Złóż pismo za pośrednictwem organu', detail: 'Odwołanie co do zasady wnosi się za pośrednictwem organu, który wydał decyzję.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Przy dużej sprawie lub terminie blisko granicy skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Decyzja lub postanowienie', 'Potwierdzenie doręczenia', 'Wniosek lub pismo, którego sprawa dotyczy', 'Dowody', 'Korespondencja']
+  },
+  court: {
+    steps: [
+      { title: 'Ustal sąd i sygnaturę', detail: 'Sprawdź, który sąd wydał pismo, jaki jest numer sprawy i czego dotyczy.' },
+      { title: 'Sprawdź termin odpowiedzi', detail: 'Pismo sądowe może wymagać odpowiedzi w krótkim terminie. Sprawdź pouczenie.' },
+      { title: 'Przygotuj stanowisko i dowody', detail: 'Opisz fakty, wskaż dowody i ustosunkuj się do twierdzeń przeciwnika.' },
+      { title: 'Nie ignoruj pisma', detail: 'Brak odpowiedzi może prowadzić do niekorzystnego rozstrzygnięcia.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Sprawy sądowe wymagają oceny prawnej i strategii. Skontaktuj się z pełnomocnikiem.' }
+    ],
+    prepare: ['Pismo sądowe', 'Sygnatura i sąd', 'Umowa lub dokument źródłowy', 'Dowody', 'Korespondencja', 'Pełnomocnictwo, jeżeli działa pełnomocnik']
+  },
+  enforcement: {
+    steps: [
+      { title: 'Ustal podstawę egzekucji', detail: 'Sprawdź tytuł wykonawczy, wierzyciela i kwotę objętą egzekucją.' },
+      { title: 'Sprawdź, co zostało zajęte', detail: 'Zidentyfikuj zajęte wynagrodzenie, rachunek lub mienie.' },
+      { title: 'Rozważ środki zaskarżenia', detail: 'Sprawdź, czy przysługuje skarga na czynność komornika lub powództwo opozycyjne.' },
+      { title: 'Nie ignoruj korespondencji', detail: 'Terminy w egzekucji są krótkie. Zachowaj wszystkie pisma.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Egzekucja może dotyczyć ważnych źródeł utrzymania. Skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Pismo komornika', 'Tytuł wykonawczy lub wyrok', 'Korespondencja', 'Dowody dochodów i majątku', 'Potwierdzenia przelewów']
+  },
+  social: {
+    steps: [
+      { title: 'Przeczytaj decyzję i pouczenie', detail: 'Sprawdź organ, datę doręczenia i termin odwołania.' },
+      { title: 'Zbierz dokumenty medyczne i zawodowe', detail: 'Przy rentach i emeryturach liczą się zaświadczenia, historia zatrudnienia i dokumentacja leczenia.' },
+      { title: 'Przygotuj zarzuty', detail: 'Wskaż, jakie ustalenia lub oceny są błędne i jakie dowody to potwierdzają.' },
+      { title: 'Złóż odwołanie', detail: 'Odwołanie składa się za pośrednictwem organu, który wydał decyzję. Sprawdź pouczenie.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Sprawy ZUS wymagają często opinii specjalisty. Skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Decyzja ZUS lub KRUS', 'Potwierdzenie doręczenia', 'Dokumentacja medyczna', 'Historia zatrudnienia', 'Korespondencja']
+  },
+  tax: {
+    steps: [
+      { title: 'Przeczytaj decyzję lub interpretację', detail: 'Sprawdź organ, okres, kwotę i pouczenie o środku zaskarżenia.' },
+      { title: 'Sprawdź termin', detail: 'Termin odwołania lub skargi zależy od rodzaju pisma. Sprawdź pouczenie.', link: '/terminy', linkLabel: 'Kalkulator terminów' },
+      { title: 'Przygotuj argumenty i dowody', detail: 'Wskaż błędy w ustaleniach, wykładni lub procedurze. Dołącz deklaracje i dokumenty.' },
+      { title: 'Złóż pismo w właściwym trybie', detail: 'Odwołanie, skarga do WSA lub wniosek o interpretację mają różne tryby.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Sprawy podatkowe są techniczne. Skonsultuj się z doradcą podatkowym lub prawnikiem.' }
+    ],
+    prepare: ['Decyzja lub interpretacja', 'Deklaracje podatkowe', 'Dokumenty księgowe', 'Korespondencja', 'Potwierdzenie doręczenia']
+  },
+  consumer: {
+    steps: [
+      { title: 'Przeczytaj reklamację i odpowiedź', detail: 'Sprawdź, czego dotyczy spór, jakie żądanie zgłoszono i co odpowiedział sprzedawca.' },
+      { title: 'Sprawdź termin odpowiedzi', detail: 'Przedsiębiorca ma co do zasady 14 dni na odpowiedź na reklamację. Sprawdź aktualny przepis.', link: '/terminy', linkLabel: 'Kalkulator terminów' },
+      { title: 'Zbierz dowody', detail: 'Dowód zakupu, zdjęcia wady, korespondencja i protokoły serwisowe.' },
+      { title: 'Rozważ pomoc konsumencką', detail: 'Możesz skorzystać z pomocy rzecznika konsumentów lub UOKiK. To nie zastępuje prawnika.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Przy dużej kwocie lub sporze o wadę skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Dowód zakupu', 'Reklamacja i odpowiedź', 'Zdjęcia lub opis wady', 'Korespondencja', 'Protokół serwisowy']
+  },
+  data: {
+    steps: [
+      { title: 'Ustal administratora i żądanie', detail: 'Sprawdź, kto przetwarza dane i czego dotyczy Twoje żądanie.' },
+      { title: 'Sprawdź odpowiedź i termin', detail: 'Administrator co do zasady odpowiada w ciągu miesiąca. Sprawdź aktualny przepis.' },
+      { title: 'Zbierz dowody', detail: 'Zachowaj żądanie, odpowiedź i dowody przetwarzania.' },
+      { title: 'Rozważ skargę do UODO', detail: 'Skarga do Prezesa UODO jest bezpłatna. To nie zastępuje pozwu o odszkodowanie.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Przy naruszeniu praw lub danych wrażliwych skontaktuj się z prawnikiem.' }
+    ],
+    prepare: ['Żądanie do administratora', 'Odpowiedź administratora', 'Korespondencja', 'Dowody przetwarzania', 'Dokument tożsamości']
+  },
+  criminal: {
+    steps: [
+      { title: 'Zadbaj o bezpieczeństwo', detail: 'W zagrożeniu życia lub bezpieczeństwa dzwoń pod 112.' },
+      { title: 'Ustal organ i sprawę', detail: 'Sprawdź, czy pismo pochodzi od policji, prokuratury, sądu lub zakładu karnego.' },
+      { title: 'Skontaktuj się z obrońcą', detail: 'W sprawie karnej możesz skorzystać z obrońcy. Nie składaj wyjaśnień bez zrozumienia pouczenia.' },
+      { title: 'Nie podpisuj bez zrozumienia', detail: 'Możesz poprosić o czas na zapoznanie się z dokumentem. Zachowaj kopię.' },
+      { title: 'Zbierz dokumenty', detail: 'Pismo, pouczenie, korespondencja i dowody. Zanotuj daty i godziny.' }
+    ],
+    prepare: ['Pismo i pouczenie', 'Dokument tożsamości', 'Korespondencja', 'Dowody', 'Kontakt do obrońcy']
+  },
+  'human-rights': {
+    steps: [
+      { title: 'Ustal etap sprawy', detail: 'Sprawdź, czy sprawa jest przed sądem krajowym, ETPC czy Komitetem Ministrów.' },
+      { title: 'Sprawdź terminy', detail: 'Termin na skargę do ETPC wynosi co do zasady 4 miesiące od ostatecznej decyzji. Sprawdź aktualny przepis.', link: '/terminy', linkLabel: 'Kalkulator terminów' },
+      { title: 'Zbierz decyzje krajowe', detail: 'Potrzebne są kopie decyzji i dowód wyczerpania środków krajowych.' },
+      { title: 'Przygotuj opis naruszenia', detail: 'Wskaż artykuł Konwencji, fakty i dowody. Nie kopiuj gotowych szablonów bez weryfikacji.' },
+      { title: 'Skonsultuj się z prawnikiem', detail: 'Skarga do ETPC wymaga oceny dopuszczalności. Skontaktuj się z prawnikiem lub organizacją.' }
+    ],
+    prepare: ['Decyzje krajowe', 'Potwierdzenie doręczenia', 'Opis faktów i chronologia', 'Dowody', 'Informacja o innych postępowaniach']
+  },
+  generic: GENERIC_GUIDANCE
+};
+
+function guidanceFor(family: CaseDocumentFamily, query: string): Guidance {
+  const base = FAMILY_GUIDANCE[family] ?? GENERIC_GUIDANCE;
+  return {
+    steps: [
+      ...base.steps,
+      {
+        title: 'Zobacz powiązane wzory',
+        detail: 'W katalogu sprawdź wzory i procedury. To materiały informacyjne, nie gotowa porada dla Twojej sprawy.',
+        link: `/katalog-pism?q=${encodeURIComponent(query)}`,
+        linkLabel: 'Zobacz powiązane wzory'
+      }
+    ],
+    prepare: base.prepare
+  };
 }
 
-export function analyzeCaseText(text: string): CaseAnalysis {
+function proceedingLabel(id: ProceedingId): string {
+  return PROCEEDINGS.find((proceeding) => proceeding.id === id)?.label ?? 'Inne dokumenty';
+}
+
+export function analyzeCaseText(text: string, forcedType?: CaseDocumentType): CaseAnalysis {
   const normalized = clean(text);
   const folded = fold(normalized);
-  let bestRule: Rule | null = null;
+  let bestRule: (typeof DOCUMENT_CATALOG)[number] | null = null;
   let bestSignals: string[] = [];
   let bestScore = 0;
 
-  for (const rule of RULES) {
-    const signals = rule.patterns.filter((pattern) => folded.includes(fold(pattern)));
-    if (signals.length > bestScore) {
-      bestRule = rule;
-      bestSignals = signals;
-      bestScore = signals.length;
+  if (forcedType && forcedType !== 'nieznany') {
+    bestRule = DOCUMENT_CATALOG.find((rule) => rule.type === forcedType) ?? null;
+    if (bestRule) {
+      bestSignals = bestRule.patterns.filter((pattern) => folded.includes(fold(pattern)));
+      bestScore = bestSignals.length;
+    }
+  } else if (!forcedType) {
+    for (const rule of DOCUMENT_CATALOG) {
+      const signals = rule.patterns.filter((pattern) => folded.includes(fold(pattern)));
+      if (signals.length > bestScore) {
+        bestRule = rule;
+        bestSignals = signals;
+        bestScore = signals.length;
+      }
     }
   }
 
-  const documentType = bestRule?.type ?? 'nieznany';
-  const label = bestRule?.label ?? 'Nieznany typ dokumentu';
-  const steps = bestRule ? stepsFor(bestRule) : GENERIC_STEPS;
+  const documentType: CaseDocumentType = bestRule?.type ?? 'nieznany';
+  const label = bestRule?.label ?? 'Nieznany / inne pismo';
+  const family: CaseDocumentFamily = bestRule?.family ?? 'generic';
+  const proceeding: ProceedingId = bestRule?.proceeding ?? 'dokumenty';
+  const guidance = guidanceFor(family, bestRule?.query ?? 'pismo');
+  const confidence: CaseConfidence =
+    forcedType && bestRule
+      ? 'high'
+      : bestScore >= 3
+        ? 'high'
+        : bestScore === 2
+          ? 'medium'
+          : bestScore === 1
+            ? 'low'
+            : 'none';
 
   return {
     documentType,
     label,
+    proceeding,
+    proceedingLabel: proceedingLabel(proceeding),
+    family,
+    confidence,
     signals: bestSignals,
     dates: extractDates(normalized),
     amounts: extractAmounts(normalized),
-    steps,
+    deadlineHints: extractDeadlineHints(normalized),
+    steps: guidance.steps,
+    prepare: guidance.prepare,
     disclaimer: CASE_ANALYSIS_DISCLAIMER
   };
 }

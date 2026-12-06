@@ -33,6 +33,7 @@
 - [x] **H. (opcjonalnie) Trzy kandydatury bez dodawania anchorów.** Zapisano `docs/ANCHOR_CANDIDATES.md`: (1) I AGa 42/24 — SA Kraków, uchylenie uchwały spółki akcyjnej, prawomocny, ale **brak pasującego wzoru**; (2) I C 1228/23 — SR Poznań, nieskuteczne wypowiedzenie najmu, wyrok I instancji, wymaga sprawdzenia prawomocności; (3) brak trzeciego kandydata — zapisane jawnie. **Nie dodano żadnego anchora.**
 - [x] **I. Audyt dostępności linków anchorów.** `scripts/audit-anchor-links.mjs` + `docs/ANCHOR_LINKS.md`: **15/15 anchorów reachable (HTTP 200), 0 twardych błędów**. Audyt nie zmienia anchorów ani statusu przeglądu.
 - [x] **J. Pliki w „Moich sprawach”.** Dodano lokalny odczyt TXT/MD/CSV/JSON/PDF/DOCX, analizę 14 typów dokumentów, daty/kwoty, neutralne kroki i stałe zastrzeżenie „to informacja, nie porada prawna”. Obrazy bez OCR — jawny komunikat. Bez wysyłania plików; sejf nadal AES-GCM. Testy: 7 jednostkowych + 2 E2E. Dokumentacja: `docs/CASES_FILES.md`.
+- [x] **K. Taksonomia 124 typów dokumentów.** Rozszerzono katalog z 14 do **124 typów w 13 obszarach** (karne, więziennictwo, cywilne, rodzinne, praca/ZUS, administracja, podatki, gospodarcze, egzekucja, konsument, RODO, ETPC, dokumenty użytkownika). Dodano poziom pewności, ręczny wybór typu w grupach i `docs/DOCUMENT_TAXONOMY.md`. To pokrycie głównych rodzin, nie „wszystkie pisma”. Testy: 215/215, E2E 64/64.
 
 ## Stan po sesji
 

@@ -288,14 +288,25 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 ## Sesja 21 (2026-12-06) — pliki w „Moich sprawach”
 
 - **Funkcja:** `/sprawy` przyjmuje pliki TXT, MD, CSV, JSON, PDF (20 stron) i DOCX; czyta je lokalnie i pokazuje wstępną analizę dokumentu.
-- **Analiza:** 14 typów dokumentów, sygnały, możliwe daty i kwoty, neutralne kroki, linki do katalogu i terminów. Stałe zastrzeżenie: to informacja, nie porada prawna.
+- **Analiza:** 124 typy dokumentów w 13 obszarach, sygnały, możliwe daty i kwoty, neutralne kroki, linki do katalogu i terminów. Stałe zastrzeżenie: to informacja, nie porada prawna.
 - **Obrazy:** przyjmowane jako załącznik, **bez OCR**; jawny komunikat i możliwość wklejenia treści ręcznie.
 - **Prywatność:** pliki nie są wysyłane; sejf AES-GCM; zapisujemy wyciąg tekstu i analizę, nie oryginał.
 - **Dokumentacja:** `docs/CASES_FILES.md`; aktualizacja `PrivacyPage` i `AboutPage`.
-- **Tests: PASS**. Vitest **209/209** (7 nowych testów analizy). E2E **63/63** (2 nowe testy plików). Build PASS. Unslop 0. `audit:evidence` 0 błędów.
+- **Tests: PASS**. Vitest **215/215** (13 nowych testów analizy). E2E **64/64** (3 nowe testy plików). Build PASS. Unslop 0. `audit:evidence` 0 błędów.
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie prawnym.
 
 **Werdykt (sesja 21):** **READY do lokalnego demo** z lokalnym czytaniem plików i jawną analizą informacyjną. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 22 (2026-12-06) — taksonomia 124 typów dokumentów
+
+- **Zakres:** rozszerzono katalog z 14 do **124 typów w 13 obszarach**: karne i wykonawcze, więziennictwo, cywilne, rodzinne, praca i ZUS, administracja, podatki, gospodarcze, egzekucja, konsument, RODO, ETPC, dokumenty użytkownika.
+- **UI:** lista typów jest pogrupowana po obszarach (`optgroup`). Automat pokazuje poziom pewności; przy niskiej pewności użytkownik wybiera typ ręcznie. Wybór ręczny nadpisuje klasyfikację i pokazuje właściwe kroki.
+- **Dokumentacja:** `docs/DOCUMENT_TAXONOMY.md` generowany z `src/data/document-taxonomy.ts` (`npm run docs:taxonomy`); zawiera 124 typy, ich rodziny, liczbę wzorców i granice pokrycia.
+- **Uczciwe ograniczenie:** to pokrycie głównych rodzin pism, **nie lista wszystkich możliwych dokumentów**. Klasyfikacja opiera się na słowach kluczowych, może się mylić, a brak OCR oznacza, że skany wymagają wklejenia treści.
+- **Tests: PASS**. Vitest **215/215** (13 testów analizy). E2E **64/64** (3 testy plików). Build PASS. Unslop 0. `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie prawnym.
+
+**Werdykt (sesja 22):** **READY do lokalnego demo** z szerokim, jawnie ograniczonym katalogiem dokumentów i ręcznym wyborem typu. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

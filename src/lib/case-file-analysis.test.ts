@@ -36,7 +36,45 @@ describe('lokalna analiza plików w „Moich sprawach”', () => {
 
   it('rozpoznaje skargę RODO', () => {
     const analysis = analyzeCaseText('Skarga do UODO na przetwarzanie danych osobowych przez administratora danych.');
-    expect(analysis.documentType).toBe('rodo');
+    expect(analysis.documentType).toBe('skarga-do-uodo');
+    expect(analysis.proceeding).toBe('rodo');
+  });
+
+  it('rozpoznaje pozew cywilny i sprawę gospodarczą', () => {
+    const analysis = analyzeCaseText('Pozew o zapłatę kwoty 5 000 zł. Sąd Rejonowy w Warszawie, sygn. I C 123/26.');
+    expect(analysis.documentType).toBe('pozew-o-zaplate');
+    expect(analysis.proceeding).toBe('cywilne');
+  });
+
+  it('rozpoznaje uchylenie uchwały spółki', () => {
+    const analysis = analyzeCaseText('Pozew o uchylenie uchwały walnego zgromadzenia wspólników spółki z o.o.');
+    expect(analysis.documentType).toBe('uchylenie-uchwaly');
+    expect(analysis.proceeding).toBe('gospodarcze');
+  });
+
+  it('rozpoznaje pismo wykonawcze o warunkowe zwolnienie', () => {
+    const analysis = analyzeCaseText('Wniosek o warunkowe zwolnienie z odbycia reszty kary. Podstawa: art. 77 i art. 78 KK.');
+    expect(analysis.documentType).toBe('wniosek-o-warunkowe-zwolnienie');
+    expect(analysis.proceeding).toBe('karne');
+  });
+
+  it('rozpoznaje dokument użytkownika: pełnomocnictwo', () => {
+    const analysis = analyzeCaseText('Pełnomocnictwo. Ja, niżej podpisany mocodawca, ustanawiam pełnomocnika.');
+    expect(analysis.documentType).toBe('pelnomocnictwo');
+    expect(analysis.proceeding).toBe('dokumenty');
+  });
+
+  it('rozpoznaje dokument finansowy: fakturę', () => {
+    const analysis = analyzeCaseText('Faktura VAT nr 123/2026. Sprzedawca: Sp. z o.o., NIP 1234567890. Kwota 2 400 zł.');
+    expect(analysis.documentType).toBe('faktura');
+    expect(analysis.proceeding).toBe('dokumenty');
+  });
+
+  it('pozwala ręcznie wymusić typ pisma, gdy automat się myli', () => {
+    const analysis = analyzeCaseText('Dowolny tekst bez słów kluczowych.', 'skarga-do-uodo');
+    expect(analysis.documentType).toBe('skarga-do-uodo');
+    expect(analysis.proceeding).toBe('rodo');
+    expect(analysis.confidence).toBe('high');
   });
 
   it('nie zgaduje przy nieznanym tekście', () => {

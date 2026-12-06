@@ -26,23 +26,27 @@ Limit: 10 MB na plik. W sejfie zapisujemy wyciąg tekstu (maks. 10 000 znaków n
 
 ## Jak działa analiza
 
-Analiza jest deterministyczna i opiera się na słowach kluczowych. Rozpoznaje m.in.:
+Analiza jest deterministyczna i opiera się na słowach kluczowych. Katalog obejmuje **125 typów dokumentów w 13 obszarach**:
 
-- wezwanie do zapłaty,
-- wypowiedzenie umowy,
-- mandat lub grzywnę,
-- alimenty,
-- rozwód lub separację,
-- decyzję administracyjną,
-- pismo sądowe lub pozew,
-- postępowanie egzekucyjne,
-- sprawę ZUS,
-- najem lub eksmisję,
-- reklamację konsumencką,
-- ochronę danych osobowych,
-- zatrzymanie lub sprawę karną.
+- sprawy karne i wykonawcze,
+- więziennictwo,
+- sprawy cywilne,
+- sprawy rodzinne,
+- prawo pracy i ZUS,
+- administracja,
+- podatki,
+- sprawy gospodarcze,
+- egzekucja,
+- konsument,
+- RODO,
+- ETPC,
+- dokumenty użytkownika (umowy, zaświadczenia, faktury, akty, korespondencja).
 
-Dla każdego typu pokazuje 4–6 neutralnych kroków. Przykład dla wezwania do zapłaty: ustal nadawcę, sprawdź kwotę i podstawę, sprawdź termin, nie ignoruj pisma, skonsultuj się z prawnikiem.
+Pełna lista jest w [`DOCUMENT_TAXONOMY.md`](DOCUMENT_TAXONOMY.md). Dla każdego typu pokazuje 4–6 neutralnych kroków i listę dokumentów do przygotowania.
+
+**Pewność i ręczny wybór:** wynik ma poziom pewności (wysoki, średni, niski, brak). Przy niskiej pewności użytkownik widzi prośbę o wybór typu z listy. Lista jest pogrupowana po obszarach; można wybrać typ ręcznie także wtedy, gdy automat się myli.
+
+**To nie jest lista wszystkich możliwych pism w polskim prawie.** To pokrycie głównych rodzin pism i dokumentów użytkownika. Brak typu jest jawną luką, nie udawanym rozpoznaniem.
 
 **Czego analiza nie robi:**
 
@@ -50,7 +54,8 @@ Dla każdego typu pokazuje 4–6 neutralnych kroków. Przykład dla wezwania do 
 - nie oblicza terminu za użytkownika,
 - nie wskazuje, czy sprawa jest wygrana,
 - nie zastępuje prawnika,
-- nie wysyła i nie podpisuje pisma.
+- nie wysyła i nie podpisuje pisma,
+- nie gwarantuje, że rozpozna każde pismo; przy niepewności wymaga ręcznego wyboru.
 
 ## Prywatność
 

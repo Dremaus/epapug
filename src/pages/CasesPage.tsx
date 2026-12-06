@@ -5,8 +5,11 @@ import { decryptJson, encryptJson, isEncryptedBlob, type EncryptedBlob } from '.
 import {
   analyzeCaseText,
   combineFileText,
+  documentTypesForProceeding,
   extractTextFromFile,
+  PROCEEDINGS,
   type CaseAnalysis,
+  type CaseDocumentType,
   type CaseFile
 } from '../lib/case-file-analysis';
 
@@ -39,9 +42,33 @@ function AnalysisView({ analysis }: { analysis: CaseAnalysis }) {
         <strong>To tylko informacja, nie porada prawna.</strong> Analiza opiera się na słowach kluczowych w dokumencie. Nie
         ocenia szans, nie przewiduje wyniku i nie zastępuje prawnika.
       </p>
+      <p className="small">
+        <strong>Obszar:</strong> {analysis.proceedingLabel}. To pokrycie głównych rodzin pism, nie wszystkich możliwych
+        dokumentów.
+      </p>
+      <p className="small">
+        <strong>Pewność rozpoznania:</strong>{' '}
+        {analysis.confidence === 'high'
+          ? 'wysoka'
+          : analysis.confidence === 'medium'
+            ? 'średnia'
+            : analysis.confidence === 'low'
+              ? 'niska'
+              : 'brak'}
+        .{' '}
+        {analysis.confidence === 'low' || analysis.confidence === 'none'
+          ? 'Automat nie jest pewien. Wybierz typ pisma z listy poniżej.'
+          : 'Sprawdź, czy typ pisma odpowiada dokumentowi.'}
+      </p>
       {analysis.signals.length ? (
         <p className="small">
           <strong>Sygnały w dokumencie:</strong> {analysis.signals.join(', ')}.
+        </p>
+      ) : null}
+      {analysis.deadlineHints.length ? (
+        <p className="small">
+          <strong>Możliwe terminy w tekście:</strong> {analysis.deadlineHints.join(', ')}. To wyciąg zwrotów, nie
+          obliczenie terminu — sprawdź pouczenie i datę doręczenia.
         </p>
       ) : null}
       {analysis.dates.length ? (
@@ -55,6 +82,18 @@ function AnalysisView({ analysis }: { analysis: CaseAnalysis }) {
           <strong>Możliwe kwoty:</strong> {analysis.amounts.join(', ')}. To wyciąg kwot, nie ocena, czy roszczenie jest
           zasadne.
         </p>
+      ) : null}
+      {analysis.prepare.length ? (
+        <>
+          <p className="small" style={{ marginBottom: '0.3rem' }}>
+            <strong>Co przygotować (informacja):</strong>
+          </p>
+          <ul className="small" style={{ marginTop: 0 }}>
+            {analysis.prepare.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </>
       ) : null}
       <p className="small" style={{ marginBottom: '0.3rem' }}>
         <strong>Możliwe kolejne kroki (informacja):</strong>
@@ -87,6 +126,7 @@ export default function CasesPage() {
   const [analysis, setAnalysis] = useState<CaseAnalysis | null>(null);
   const [fileMessage, setFileMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [forcedType, setForcedType] = useState<CaseDocumentType | 'auto'>('auto');
 
   async function createVault(e: FormEvent) {
     e.preventDefault();
@@ -162,7 +202,7 @@ export default function CasesPage() {
       setFiles(next);
       const text = combineFileText(next, manualText);
       if (text.trim().length >= 30) {
-        setAnalysis(analyzeCaseText(text));
+        setAnalysis(analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType));
         setFileMessage('Odczytano plik lokalnie. Sprawdź analizę i zastrzeżenie.');
       } else {
         setFileMessage('Nie udało się odczytać tekstu. Wklej treść pisma ręcznie.');
@@ -182,15 +222,24 @@ export default function CasesPage() {
       setFileMessage('Wklej co najmniej 30 znaków albo dodaj plik z tekstem.');
       return;
     }
-    setAnalysis(analyzeCaseText(text));
+    setAnalysis(analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType));
     appendAudit('case_text_analyzed', { manual: true });
+  }
+
+  function onTypeChange(value: CaseDocumentType | 'auto') {
+    setForcedType(value);
+    const text = combineFileText(files, manualText);
+    setAnalysis(text.trim().length >= 30 ? analyzeCaseText(text, value === 'auto' ? undefined : value) : null);
+    appendAudit('case_type_selected', { automatic: value === 'auto' });
   }
 
   function removeDraftFile(id: string) {
     const next = files.filter((file) => file.id !== id);
     setFiles(next);
     const text = combineFileText(next, manualText);
-    setAnalysis(text.trim().length >= 30 ? analyzeCaseText(text) : null);
+    setAnalysis(
+      text.trim().length >= 30 ? analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType) : null
+    );
   }
 
   async function addCase(e: FormEvent) {
@@ -202,7 +251,11 @@ export default function CasesPage() {
       return;
     }
     const text = combineFileText(files, manualText);
-    const analysisToSave = analysis ?? (text.trim().length >= 30 ? analyzeCaseText(text) : undefined);
+    const analysisToSave =
+      analysis ??
+      (text.trim().length >= 30
+        ? analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType)
+        : undefined);
     const storedFiles = files.map((file) => ({ ...file, text: file.text.slice(0, 10_000) }));
     const caseId =
       typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -225,6 +278,7 @@ export default function CasesPage() {
       setFiles([]);
       setManualText('');
       setAnalysis(null);
+      setForcedType('auto');
       setFileMessage('');
       setStatus('Dodano sprawę. Dane, wyciąg tekstu i analiza są zapisane zaszyfrowane.');
       appendAudit('case_add', { hasDeadline: Boolean(deadline), files: storedFiles.length, analyzed: Boolean(analysisToSave) });
@@ -390,6 +444,30 @@ export default function CasesPage() {
                 <label htmlFor="case-manual">Nie udało się odczytać? Wklej treść pisma</label>
                 <textarea id="case-manual" value={manualText} onChange={(e) => setManualText(e.target.value)} />
               </div>
+              <div className="field" style={{ marginBottom: '0.8rem' }}>
+                <label htmlFor="case-type">Typ pisma (jeśli rozpoznanie jest błędne)</label>
+                <select
+                  id="case-type"
+                  value={forcedType}
+                  onChange={(e) => onTypeChange(e.target.value as CaseDocumentType | 'auto')}
+                >
+                  <option value="auto">Automatyczne rozpoznanie</option>
+                  {PROCEEDINGS.map((proceeding) => (
+                    <optgroup key={proceeding.id} label={proceeding.label}>
+                      {documentTypesForProceeding(proceeding.id).map((item) => (
+                        <option key={item.type} value={item.type}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                  <option value="nieznany">Nieznany / inne pismo</option>
+                </select>
+                <span className="field-hint">
+                  Katalog obejmuje główne rodziny pism w 13 obszarach. To nie jest lista wszystkich możliwych dokumentów.
+                  Jeśli nie ma Twojego typu, wybierz najbliższy albo „Nieznany”.
+                </span>
+              </div>
               <div className="btn-row" style={{ marginBottom: '0.8rem' }}>
                 <button type="button" className="btn btn-secondary" onClick={analyzeManual} disabled={busy}>
                   Analizuj tekst
@@ -452,6 +530,7 @@ export default function CasesPage() {
           <li>Pliki są czytane lokalnie: TXT, MD, CSV, JSON, PDF i DOCX. Obrazy są przyjmowane, ale bez OCR.</li>
           <li>W sejfie zapisujemy wyciąg tekstu i analizę, nie oryginalny plik.</li>
           <li>Analiza opiera się na słowach kluczowych. To informacja, nie porada prawna.</li>
+          <li>Katalog obejmuje główne rodziny pism w 13 obszarach. Nie jest listą wszystkich możliwych dokumentów; ręczny wybór typu jest zawsze dostępny.</li>
           <li>Brak analityki, trackerów i wysyłania notatek lub plików na serwer.</li>
           <li>Eksport zawiera zaszyfrowany blob — bez hasła jest bezużyteczny.</li>
           <li>Usunięcie sejfu usuwa dane z tego urządzenia; nie można ich odzyskać.</li>

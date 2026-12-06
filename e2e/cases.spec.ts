@@ -36,6 +36,22 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Pliki: wezwanie.txt/)).toBeVisible();
   });
 
+  test('ręczny wybór typu pisma działa, gdy automat się myli', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Typ pisma/).selectOption('skarga-do-uodo');
+    await page.getByLabel(/Wklej treść pisma/).fill('Skarga na przetwarzanie danych osobowych przez administratora.');
+    await page.getByRole('button', { name: 'Analizuj tekst' }).click();
+
+    await expect(page.getByText(/Wstępna analiza: Skarga do UODO/)).toBeVisible();
+    await expect(page.getByText(/Obszar: RODO/)).toBeVisible();
+  });
+
   test('obraz bez OCR pokazuje jawne ograniczenie, nie udaje odczytu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
