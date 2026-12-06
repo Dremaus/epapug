@@ -274,6 +274,17 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 19):** **READY do lokalnego demo** z 14 jawnie opisanymi sprawami i kolejką 178 wysokiego ryzyka bez anchora. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 20 (2026-12-06) — etapy budowania i audyt linków
+
+- **Dokumentacja:** `docs/BUILD_STAGES.md` — 11 etapów budowy, od korpusu i modelu wzoru do pętli autonomicznej; każdy etap z celami, artefaktami, bramkami i ograniczeniami.
+- **Audyt linków:** `scripts/audit-anchor-links.mjs` + `docs/ANCHOR_LINKS.md/.json` — **15/15** anchorów reachable (HTTP 200), **0** twardych błędów (404/5xx).
+- **Zakres audytu:** dostępność URL, nie treść orzeczenia i nie poprawność wzoru. 403/429 byłyby blokadą bota, nie brakiem źródła.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie prawnym.
+- **Tests: PASS**. Vitest **202/202**, build PASS, unslop 0, audit:evidence 0 błędów. E2E bez zmian (brak zmian UI).
+- **Nowa komenda:** `npm run audit:anchors`.
+
+**Werdykt (sesja 20):** **READY do lokalnego demo** z pełną dokumentacją etapów i działającymi linkami anchorów. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

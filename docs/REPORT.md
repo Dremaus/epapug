@@ -309,3 +309,11 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **Druk:** strona wzoru ma `print-only` kartę „Przed złożeniem — karta kontrolna” z organem, terminem, załącznikami, checklistą i informacją, że ePapug nie składa, nie podpisuje i nie wysyła pisma. Karta nie dodaje nowych twierdzeń prawnych.
 
 **Bramki:** Vitest **202/202** (nowy test filtra), E2E **61/61** (nowy test karty), build PASS, unslop 0. Nowe komendy: `npm run audit:evidence`, `npm run review:queue`.
+
+## 21. Etapy budowania i audyt linków anchorów
+
+**Dokumentacja etapów:** `docs/BUILD_STAGES.md` opisuje 11 etapów: fundament, korpus 9 685 artykułów, model wzoru, partie 1–4, skalowanie do 563, więziennictwo/ETPC/HFPC, UI i wdrożenie, warstwa anchorów, audyt dowodów, pętla autonomiczna i jawny stan końcowy. Każdy etap ma cel, artefakty, bramki i ograniczenia.
+
+**Audyt linków:** `scripts/audit-anchor-links.mjs` sprawdził **15/15** URL-i anchorów. Wszystkie odpowiedziały **HTTP 200**; **0** twardych błędów (404/5xx). Raport: `docs/ANCHOR_LINKS.md` i `.json`. To audyt dostępności, nie audyt prawny; 403/429 byłyby blokadą bota, nie brakiem źródła.
+
+**Bez zmian w katalogu:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie prawnym. Nowa komenda: `npm run audit:anchors`.

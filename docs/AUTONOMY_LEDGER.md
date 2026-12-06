@@ -31,6 +31,7 @@
 - [x] **G. (opcjonalnie) Jedna kategoria wysokiego ryzyka bez anchora.** Dodano `pod-odwolanie-220` → NSA II FSK 1897/23 (05.07.2024): uchylenie decyzji Szefa KAS w sprawie CIT. Anchor mówi, że organ utrzymał decyzję, a uchylił ją dopiero NSA — to nie gwarancja sukcesu odwołania. Kategoria Podatki ma pierwszy anchor.
 
 - [x] **H. (opcjonalnie) Trzy kandydatury bez dodawania anchorów.** Zapisano `docs/ANCHOR_CANDIDATES.md`: (1) I AGa 42/24 — SA Kraków, uchylenie uchwały spółki akcyjnej, prawomocny, ale **brak pasującego wzoru**; (2) I C 1228/23 — SR Poznań, nieskuteczne wypowiedzenie najmu, wyrok I instancji, wymaga sprawdzenia prawomocności; (3) brak trzeciego kandydata — zapisane jawnie. **Nie dodano żadnego anchora.**
+- [x] **I. Audyt dostępności linków anchorów.** `scripts/audit-anchor-links.mjs` + `docs/ANCHOR_LINKS.md`: **15/15 anchorów reachable (HTTP 200), 0 twardych błędów**. Audyt nie zmienia anchorów ani statusu przeglądu.
 
 ## Stan po sesji
 
@@ -39,6 +40,7 @@
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
 - Bramki: Vitest 202/202, E2E 61/61, build PASS, unslop 0, audit:evidence 0 błędów.
+- Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 
 ## Checkpointy
 
