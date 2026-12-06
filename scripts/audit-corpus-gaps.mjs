@@ -32,6 +32,12 @@ for (const gap of graph.gaps) {
   rows.push({ ...gap, found, missing, note: undefined });
 }
 
+const checked = rows.filter((r) => !r.note);
+if (checked.length === 0) {
+  console.error('Audyt dziur pominięty: brak PDF-ów w .tmp/pdf. Nie zmieniono docs/CORPUS_GAPS.md.');
+  process.exit(1);
+}
+
 const md = `# Dziury w numeracji korpusu — audyt PDF
 
 Data: ${new Date().toISOString().slice(0, 10)}. Źródło: \`docs/GRAPH.json\` + pliki PDF w \`.tmp/pdf\`.

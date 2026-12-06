@@ -357,12 +357,12 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 27):** **READY do lokalnego demo** z poprawnym drukiem karty sprawy. **NOT READY do publikacji** bez przeglądu prawnego.
 
-## Sesja 28 (2026-12-06) — audyt cytatów fail-closed
+## Sesja 28 (2026-12-06) — audyty źródłowe fail-closed
 
-- **Błąd:** `npm run audit:citations` crashował przy braku PDF-ów w `.tmp` (`undefined.map`).
-- **Poprawka:** brak PDF daje `misses: []`; przy zerowej liczbie sprawdzonych artykułów skrypt kończy się kodem 1, wypisuje brakujące akty i **nie nadpisuje** `docs/CITATION_AUDIT.md`.
-- **Liczby:** raport liczy artykuły i procent z korpusu (9 685), zamiast zaszytych „7907” i „1,3%”.
-- **Weryfikacja:** uruchomienie bez PDF-ów kończy się czytelnym komunikatem, plik dowodowy bez zmian. `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` 15 anchorów / 0 twardych błędów.
+- **Błąd 1:** `npm run audit:citations` crashował przy braku PDF-ów w `.tmp` (`undefined.map`).
+- **Błąd 2:** `npm run audit:gaps` nadpisywał wcześniejsze wnioski o uchylonych artykułach jako „brak PDF w .tmp”, mimo braku źródeł.
+- **Poprawka:** przy zerze dostępnych PDF oba skrypty kończą się kodem 1, wypisują brakujące akty i **nie nadpisują** raportów dowodowych. Cytaty liczą artykuły i procent z korpusu (9 685), zamiast zaszytych „7907” i „1,3%”.
+- **Weryfikacja:** `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` 15/15 reachable, 0 twardych błędów (jeden przejściowy błąd sieci zniknął po ponowieniu).
 - **Bramki:** Vitest **215/215**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
