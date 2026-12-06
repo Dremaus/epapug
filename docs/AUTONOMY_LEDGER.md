@@ -41,7 +41,8 @@
 - [x] **N. Drukowalne podsumowanie sprawy.** Dodano przycisk „Drukuj sprawy” i `print-only` kartę każdej zapisanej sprawy: tytuł, termin, notatka, pliki, analiza i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku. Test E2E sprawdza przycisk i obecność karty w DOM.
 - [x] **O. Higiena publicznego repo.** Dodano Dependabot, CodeQL, `npm audit --omit=dev --audit-level=high` w CI, `docs/OPEN_SOURCE.md` i `CHANGELOG.md`. Bez sekretów i danych operatora.
 - [x] **P. Aktualizacja dokumentacji stanu.** Dodano `Etap 11 — Moje sprawy, pliki i publiczne repo` w `docs/BUILD_STAGES.md`, zaktualizowano nagłówek i stan w ledgerze oraz wpis sesji w `docs/VERIFICATION.md`. Liczby bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
-- [ ] **Q. (opcjonalnie) OCR — tylko analiza.** Sprawdzić, czy `tesseract.js` da się ładować lokalnie bez wysyłania obrazów; jeśli tak, opisać koszt i ograniczenia. Nie wdrażać bez decyzji właściciela.
+- [x] **Q. (opcjonalnie) OCR — tylko analiza.** Zapisano `docs/OCR_ANALYSIS.md`: OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Zmierzone rozmiary: `tesseract.js` 0,59 MB, rdzeń 16,15 MB (45,26 MB po rozpakowaniu), polski model 10,47 MB (8,37 MB gzip). Szacunek pierwszego OCR ~17 MB. **Nie dodano zależności i nie wdrożono OCR** — potrzebna decyzja właściciela.
+- [x] **R. Naprawa niestabilnego testu grafu.** Test „ten sam korpus daje ten sam graf” buduje pełny graf 9 685 artykułów drugi raz i przy równoległych workerach przekraczał domyślne 5 s. Dodano jawny limit 20 s i komentarz. Pozostałe asercje bez zmian; 5/5 przebiegów grafu i pełne 215/215 przechodzą.
 
 ## Stan po sesji
 

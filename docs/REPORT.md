@@ -332,4 +332,6 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Druk sprawy:** zapisana sprawa ma przycisk „Drukuj sprawy” i `print-only` kartę z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem. Druk ukrywa formularz, nawigację i przyciski.
 
+**OCR:** `docs/OCR_ANALYSIS.md` opisuje wykonalność bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Szacowany pierwszy OCR ~17 MB. Nie dodano zależności — potrzebna decyzja właściciela.
+
 **Bramki:** Vitest **215/215** (13 testów analizy), E2E **66/66** (5 testów plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.

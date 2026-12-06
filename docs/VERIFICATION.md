@@ -332,10 +332,20 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 - **Dokumentacja:** `docs/BUILD_STAGES.md` ma nowy `Etap 11 — Moje sprawy, pliki i publiczne repo` z zakresem, bramkami i ograniczeniami.
 - **Publiczne repo:** Dependabot (npm + GitHub Actions), CodeQL (JavaScript/TypeScript) i `npm audit --omit=dev --audit-level=high` w CI. `docs/OPEN_SOURCE.md` opisuje zasady, release i utrzymanie; `CHANGELOG.md` zbiera zmiany.
+- **OCR:** `docs/OCR_ANALYSIS.md` — analiza wykonalności bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Szacowany pierwszy OCR ~17 MB. **Nie dodano zależności.**
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie; brak nowych twierdzeń prawnych.
 - **Bramki:** Vitest **215/215**, E2E **66/66**, build PASS, unslop 0, `audit:evidence` 0 błędów, `npm audit` 0 podatności high.
 
 **Werdykt (sesja 25):** **READY do lokalnego demo** i publicznego przeglądu kodu. **NOT READY do publikacji jako usługa prawna** bez przeglądu prawnego, operatora i polityki prywatności.
+
+## Sesja 26 (2026-12-06) — OCR: analiza i stabilność testów
+
+- **OCR:** `docs/OCR_ANALYSIS.md` — analiza wykonalności bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Zmierzone rozmiary i szacunek ~17 MB pierwszego OCR. **Nie dodano zależności.**
+- **Stabilność:** test `scripts/graph.test.mjs` buduje pełny graf 9 685 artykułów drugi raz i czasem przekraczał domyślne 5 s przy równoległych workerach. Dodano jawny limit 20 s; asercje bez zmian. 5/5 przebiegów pliku i pełne 215/215 przechodzą.
+- **Bramki:** Vitest **215/215**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 26):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

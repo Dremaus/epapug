@@ -51,10 +51,12 @@ describe('graf: niezmienniki', () => {
     expect(bad).toEqual([]);
   });
 
+  // Pełny graf korpusu (9 685 artykułów) budowany drugi raz; przy równoległych
+  // workerach Vitest potrafi przekroczyć domyślne 5 s, więc limit jest jawny.
   it('ten sam korpus daje ten sam graf, niezależnie od kolejności wejścia', () => {
     const reversed = { ...input, acts: [...input.acts].reverse(), sources: [...input.sources].reverse(), templates: [...input.templates].reverse(), guides: [...input.guides].reverse() };
     expect(buildGraph(reversed).meta).toEqual(graph.meta);
-  });
+  }, 20_000);
 
   it('zapisany docs/GRAPH.json i related.json są aktualne', () => {
     const saved = JSON.parse(readFileSync('docs/GRAPH.json', 'utf8'));
