@@ -162,6 +162,23 @@ Dokument opisuje, jak projekt powstał i w jakiej kolejności. Nie jest marketin
 
 **Bramki:** `tsc`, Vitest **202/202**, build, unslop **0**, `audit:evidence` **0 błędów**, E2E **61/61**.
 
+## Etap 11 — Moje sprawy, pliki i publiczne repo
+
+**Cel:** dać użytkownikowi lokalne narzędzie do porządkowania własnych dokumentów i otworzyć projekt bez zmiany zasad dowodowych.
+
+**Co powstało:**
+- **„Moje sprawy”**: zaszyfrowany sejf (AES-GCM, PBKDF2), pliki TXT/MD/CSV/JSON/PDF/DOCX czytane lokalnie, bez wysyłania na serwer.
+- **124 typy dokumentów w 13 obszarach** z poziomem pewności, ręcznym wyborem typu i jawną opcją „Nieznany / inne pismo”.
+- **Wstępna analiza informacyjna**: sygnały, daty, kwoty, możliwe kroki i stałe zastrzeżenie „to informacja, nie porada prawna”.
+- **Drukowalna karta sprawy** z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem.
+- **Testy E2E plików**: prawdziwy TXT, DOCX (`docx`) i PDF (`pdf-lib`), ręczny wybór typu oraz obraz bez OCR.
+- **Publiczne repo** `https://github.com/Dremaus/epapug`: licencja MIT, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, THIRD_PARTY_NOTICES, szablony issue/PR, CI (test + E2E), Dependabot, CodeQL i `npm audit` w CI.
+- **Dokumentacja**: `docs/CASES_FILES.md`, `docs/DOCUMENT_TAXONOMY.md`, `docs/OPEN_SOURCE.md`, `CHANGELOG.md`.
+
+**Bramki:** `tsc`, Vitest **215/215**, build PASS, unslop **0**, `audit:evidence` **0 błędów**, E2E **66/66**, `npm audit --omit=dev --audit-level=high` **0 podatności**.
+
+**Ograniczenia:** brak OCR — obrazy i skany wymagają wklejenia treści; PDF wymaga warstwy tekstowej i jest czytany do 20 stron; rozpoznawanie opiera się na słowach kluczowych i może się mylić. Status przeglądu prawnego pozostaje **0/563**.
+
 ## Czego projekt świadomie nie robi
 
 1. Nie oznacza wzoru jako „przejrzany”, dopóki nie ma recenzenta i daty.

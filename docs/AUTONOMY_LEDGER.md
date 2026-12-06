@@ -1,7 +1,7 @@
-# Autonomia ePapug do 09:00
+# Autonomia ePapug — kolejka zadań
 
 **Start:** 2026-12-06 02:22 CET
-**Deadline:** 2026-12-06 09:00 CET
+**Kontynuacja:** 2026-12-06 23:00 → 2026-12-07 05:00 CET
 **Zasada:** każda partia kończy się zielonymi bramkami i osobnym commitem. Jeśli bramka nie przechodzi, następna partia nie zaczyna się, dopóki błąd nie zostanie naprawiony.
 
 ## Twarde zasady
@@ -40,7 +40,7 @@
 - [x] **M. Testy E2E dla PDF i DOCX.** Dodano `pdf-lib` jako dev dependency i dwa testy w `e2e/cases.spec.ts`: prawdziwy DOCX (`docx`) i prawdziwy PDF (`pdf-lib`). Oba przechodzą przez formularz „Moich spraw”, czytają tekst i pokazują analizę oraz zastrzeżenie. Razem 5 testów plików.
 - [x] **N. Drukowalne podsumowanie sprawy.** Dodano przycisk „Drukuj sprawy” i `print-only` kartę każdej zapisanej sprawy: tytuł, termin, notatka, pliki, analiza i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku. Test E2E sprawdza przycisk i obecność karty w DOM.
 - [x] **O. Higiena publicznego repo.** Dodano Dependabot, CodeQL, `npm audit --omit=dev --audit-level=high` w CI, `docs/OPEN_SOURCE.md` i `CHANGELOG.md`. Bez sekretów i danych operatora.
-- [ ] **P. Aktualizacja dokumentacji stanu.** Uzupełnić `docs/BUILD_STAGES.md` o etap open source, zaktualizować liczby w ledgerze i `docs/VERIFICATION.md`.
+- [x] **P. Aktualizacja dokumentacji stanu.** Dodano `Etap 11 — Moje sprawy, pliki i publiczne repo` w `docs/BUILD_STAGES.md`, zaktualizowano nagłówek i stan w ledgerze oraz wpis sesji w `docs/VERIFICATION.md`. Liczby bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 - [ ] **Q. (opcjonalnie) OCR — tylko analiza.** Sprawdzić, czy `tesseract.js` da się ładować lokalnie bez wysyłania obrazów; jeśli tak, opisać koszt i ograniczenia. Nie wdrażać bez decyzji właściciela.
 
 ## Stan po sesji
@@ -51,6 +51,8 @@
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
 - Bramki: Vitest 215/215, E2E 66/66, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
+- Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
+- Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).
 
 ## Checkpointy
 

@@ -328,6 +328,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 24):** **READY do lokalnego demo** z drukowalną kartą sprawy. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 25 (2026-12-06) — dokumentacja etapu i higiena repo
+
+- **Dokumentacja:** `docs/BUILD_STAGES.md` ma nowy `Etap 11 — Moje sprawy, pliki i publiczne repo` z zakresem, bramkami i ograniczeniami.
+- **Publiczne repo:** Dependabot (npm + GitHub Actions), CodeQL (JavaScript/TypeScript) i `npm audit --omit=dev --audit-level=high` w CI. `docs/OPEN_SOURCE.md` opisuje zasady, release i utrzymanie; `CHANGELOG.md` zbiera zmiany.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie; brak nowych twierdzeń prawnych.
+- **Bramki:** Vitest **215/215**, E2E **66/66**, build PASS, unslop 0, `audit:evidence` 0 błędów, `npm audit` 0 podatności high.
+
+**Werdykt (sesja 25):** **READY do lokalnego demo** i publicznego przeglądu kodu. **NOT READY do publikacji jako usługa prawna** bez przeglądu prawnego, operatora i polityki prywatności.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.
