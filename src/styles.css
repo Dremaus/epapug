@@ -759,8 +759,10 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 }
 .nav-more-panel a { padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 599px) {
-  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.5rem; }
-  .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.875rem; }
+  /* Na Linuxie fonty są szersze niż na Windows; mniejszy padding i odstęp zapobiegają 11 px overflow. */
+  .header-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.4rem; max-width: 100%; }
+  .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.84rem; }
   .main-nav > a.nav-secondary { display: none; }
   .nav-more { display: block; margin-left: auto; }
 }
@@ -777,8 +779,8 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 }
 /* Bardzo wąskie telefony (< 360 px): ten sam zestaw linków, mniejsza czcionka i odstęp, żeby pasek mieścił się w jednym wierszu. */
 @media (max-width: 359px) {
-  .main-nav { gap: 0.4rem; }
-  .main-nav > a, .nav-more summary { font-size: 0.78rem; }
+  .main-nav { gap: 0.25rem; }
+  .main-nav > a, .nav-more summary { font-size: 0.72rem; }
 }
 
 /* Powiązane akty (graf odesłań) */
