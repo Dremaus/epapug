@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 
@@ -171,6 +172,28 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await page.getByRole('button', { name: 'Odblokuj' }).click();
     await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
     await expect(page.getByText(/Sprawa poufna/).first()).toBeVisible();
+  });
+
+  test('eksport spraw jest zaszyfrowany i nie zawiera tytułu', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa poufna');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Eksport zaszyfrowany' }).click();
+    const download = await downloadPromise;
+    const filePath = await download.path();
+    expect(filePath).toBeTruthy();
+    const content = readFileSync(filePath as string, 'utf8');
+
+    expect(content).toContain('"type": "encrypted-cases"');
+    expect(content).toContain('"ciphertext"');
+    expect(content).not.toContain('Sprawa poufna');
   });
 
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
