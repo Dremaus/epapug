@@ -1,5 +1,8 @@
 # ePapug — Prawo. Źródła. Kontekst.
 
+[![CI](https://github.com/Dremaus/epapug/actions/workflows/ci.yml/badge.svg)](https://github.com/Dremaus/epapug/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Informacyjna i edukacyjna aplikacja przeglądarkowa o polskim prawie dla obywateli i przedsiębiorców. Pokazuje przepisy, procedury, terminy i wzory pism — zawsze z aktem, artykułem i źródłem.
 
 > **To nie jest porada prawna.** ePapug nie tworzy relacji klient–prawnik, nie obejmuje tajemnicą zawodową i nie zastępuje adwokata, radcy prawnego, notariusza, komornika, doradcy podatkowego ani rzecznika patentowego. W zagrożeniu życia dzwoń pod **112**.
@@ -25,6 +28,16 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - testy jednostkowe, integralności korpusu i (opcjonalnie) E2E.
 
 Pełny raport luk i ograniczeń: [`docs/REPORT.md`](docs/REPORT.md).
+
+## Open source
+
+- **Kod:** MIT — [`LICENSE`](LICENSE).
+- **Repo:** [github.com/Dremaus/epapug](https://github.com/Dremaus/epapug).
+- **Współtworzenie:** [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Bezpieczeństwo:** [`SECURITY.md`](SECURITY.md) — prywatne zgłoszenia przez GitHub Security Advisories.
+- **Kodeks postępowania:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- **Licencje składników:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **Status:** demonstrator, 0/563 wzorów po przeglądzie prawnika, bez auto-send. To nie jest porada prawna.
 
 ## Szybki start
 
@@ -131,6 +144,10 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 
 ## Licencja i operator
 
-Kod: do ustalenia przez właściciela projektu. Teksty aktów prawnych: Dz.U. — zgodnie z ustawą o prawie autorskim akty normatywne nie są objęte prawem autorskim w zakresie, w jakim stanowią przedmiot ochrony. Opisy, wzory redakcyjne i interfejs: prawa zastrzeżone przez operatora.
+- **Kod aplikacji:** MIT — [`LICENSE`](LICENSE). Copyright (c) 2026 Dremaus i współtwórcy ePapug.
+- **Teksty aktów prawnych:** Dz.U. — akty normatywne nie są objęte prawem autorskim w zakresie, w jakim stanowią przedmiot ochrony.
+- **Komentarze Open Commentary:** Apache-2.0; przypisania i zakres w [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) oraz [`docs/OPEN_COMMENTARY.md`](docs/OPEN_COMMENTARY.md).
+- **Opisy, wzory redakcyjne i interfejs:** treść redakcyjna ePapug na licencji MIT, o ile przy konkretnym pliku nie wskazano inaczej. Nie są oficjalnymi formularzami urzędowymi.
+- **Biblioteki stron trzecich:** ich własne licencje; lista w [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Operator, dane rejestrowe, kontakt, regulamin i polityka prywatności: **do uzupełnienia przed publikacją**. Projekt nie kupuje domeny ani nie zgłasza znaku towarowego.
+Operator, dane rejestrowe, kontakt, regulamin i polityka prywatności: **do uzupełnienia przed publiczną betą**. Repozytorium jest publiczne jako projekt open source; to nie oznacza, że aplikacja jest gotowa do produkcji. Projekt nie kupuje domeny ani nie zgłasza znaku towarowego.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bezpieczeństwo
+    url: https://github.com/Dremaus/epapug/security/advisories/new
+    about: Zgłoś wrażliwy problem prywatnie, nie w publicznym issue.
+  - name: Zasady współpracy
+    url: https://github.com/Dremaus/epapug/blob/master/CODE_OF_CONDUCT.md
+    about: Kodeks postępowania i zgłaszanie naruszeń.
