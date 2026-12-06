@@ -306,4 +306,6 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Kolejka przeglądu:** `docs/REVIEW_QUEUE.md` ma pełny podział: 13 wzorów z anchorem, 10 wysokiego ryzyka z anchorem i 179 wysokiego ryzyka bez anchora. Pierwsza 30-tka zaczyna od wysokiego ryzyka bez anchora, posortowana po kategorii. To lista pracy, nie ocena jakości.
 
-**Bramki:** Vitest **202/202** (nowy test filtra), E2E **60/60**, build PASS, unslop 0. Nowe komendy: `npm run audit:evidence`, `npm run review:queue`.
+**Druk:** strona wzoru ma `print-only` kartę „Przed złożeniem — karta kontrolna” z organem, terminem, załącznikami, checklistą i informacją, że ePapug nie składa, nie podpisuje i nie wysyła pisma. Karta nie dodaje nowych twierdzeń prawnych.
+
+**Bramki:** Vitest **202/202** (nowy test filtra), E2E **61/61** (nowy test karty), build PASS, unslop 0. Nowe komendy: `npm run audit:evidence`, `npm run review:queue`.

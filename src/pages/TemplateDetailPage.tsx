@@ -318,6 +318,36 @@ export default function TemplateDetailPage() {
               ))}
             </ul>
           </div>
+
+          <section className="print-only card" aria-labelledby="pre-submit-title">
+            <h2 id="pre-submit-title">Przed złożeniem — karta kontrolna</h2>
+            <p>
+              <strong>Organ:</strong> {template.authority}
+            </p>
+            <p>
+              <strong>Termin:</strong> {template.deadline}
+            </p>
+            <p>
+              <strong>Załączniki:</strong>
+            </p>
+            <ul>
+              {template.attachments.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>
+              <strong>Sprawdź:</strong>
+            </p>
+            <ul>
+              {template.checklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="small">
+              ePapug nie składa pisma, nie podpisuje go i nie wysyła. Sprawdź aktualny tekst przepisów. Jeżeli sprawa jest
+              sporna, skontaktuj się z prawnikiem.
+            </p>
+          </section>
         </section>
 
         <section aria-labelledby="preview-title">

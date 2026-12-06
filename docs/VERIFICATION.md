@@ -256,7 +256,8 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Co sprawdza:** cytacje → korpus lub HTTPS; anchory → HTTPS, data ISO, sygnatura, wynik, „proves”, „doesNotProve”, host z listy oficjalnej; jawne liczenie wysokiego ryzyka bez anchora.
 - **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
 - **Kolejka:** `docs/REVIEW_QUEUE.md` — 13 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka od high bez anchora.
-- **Tests: PASS**. Vitest **202/202** (nowy test filtra). E2E **60/60**. Build PASS. Unslop 0.
+- **Druk:** `print-only` karta „Przed złożeniem — karta kontrolna” (organ, termin, załączniki, checklista, zakaz auto-send) na stronie każdego wzoru.
+- **Tests: PASS**. Vitest **202/202** (nowy test filtra). E2E **61/61** (nowy test karty). Build PASS. Unslop 0.
 - **Nie zmieniono:** status przeglądu prawnego pozostaje **0/563**; audyt nie jest opinią prawną.
 
 **Werdykt (sesja 18):** **READY do lokalnego demo** z audytowalnym rejestrem dowodów. **NOT READY do publikacji** bez przeglądu prawnego.

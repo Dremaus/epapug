@@ -44,6 +44,15 @@ test.describe('sesja 4 — scalenie, przegląd, stan korpusu, katalog', () => {
     await expect(page.getByText(/Brak opisanych publicznych rozstrzygnięć/)).toBeVisible();
   });
 
+  test('wzór ma drukowaną kartę „Przed złożeniem”', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/wzory/karne-warunkowe-zwolnienie');
+    const card = page.locator('.print-only').filter({ hasText: 'Przed złożeniem — karta kontrolna' });
+    await expect(card).toBeAttached();
+    await expect(card).toContainText(/Sąd penitencjarny/);
+    await expect(card).toContainText(/ePapug nie składa pisma/);
+  });
+
   test('katalog jest pogrupowany po kategorii; filtr przeglądu działa', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/katalog-pism');
