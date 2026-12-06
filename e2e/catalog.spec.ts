@@ -31,6 +31,21 @@ test.describe('sesja 3 — katalog pism i nawigacja', () => {
     await expect(page.getByRole('link', { name: /uchylenie lub zmianę środka zapobiegawczego/i })).toBeVisible();
   });
 
+  test('filtr kontekstu orzeczniczego pokazuje tylko wzory z opisem', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/katalog-pism');
+    await page.getByLabel('Kontekst orzeczniczy').selectOption('z-opisem');
+    await expect(page).toHaveURL(/kontekst=z-opisem/);
+    const items = page.locator('.catalog-item');
+    await expect(items.first()).toBeVisible();
+    const count = await items.count();
+    expect(count).toBeGreaterThanOrEqual(12);
+    await expect(items.locator('.tag', { hasText: 'kontekst orzeczniczy' })).toHaveCount(count);
+    await page.getByLabel('Kontekst orzeczniczy').selectOption('bez-opisu');
+    await expect(page).toHaveURL(/kontekst=bez-opisu/);
+    await expect(page.locator('.catalog-item .tag', { hasText: 'kontekst orzeczniczy' })).toHaveCount(0);
+  });
+
   test('pusta kategoria pokazuje jawną lukę, nie atrapę', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/katalog-pism?kategoria=Najem&q=xyzbrakfrazy');

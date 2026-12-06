@@ -31,6 +31,7 @@ export interface CatalogFilter {
   risk?: RiskLevel | 'all';
   audience?: Audience | 'all';
   review?: ReviewStatus | 'all';
+  anchored?: 'all' | 'with' | 'without';
   q?: string;
 }
 
@@ -45,6 +46,10 @@ export function filterCatalog(templates: LetterTemplate[], f: CatalogFilter): Le
       if (a !== 'oba' && a !== f.audience) return false;
     }
     if (f.review && f.review !== 'all' && reviewStatus(t) !== f.review) return false;
+    if (f.anchored && f.anchored !== 'all') {
+      const hasAnchor = Boolean(t.caseAnchors?.length);
+      if (f.anchored === 'with' ? !hasAnchor : hasAnchor) return false;
+    }
     if (terms.length) {
       const hay = normalize(`${t.title} ${t.description} ${t.category} ${t.authority} ${t.legalBasis.map((c) => `${c.actShort} art ${c.article}`).join(' ')}`);
       if (!terms.every((term) => hay.includes(term))) return false;

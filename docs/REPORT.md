@@ -295,3 +295,13 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **Council:** trzy głosy (Skeptyk, Pragmatysta, Krytyk) zgodziły się, że „5 000 źródeł” i „50 skills” nie są dowodem jakości. Artefakt ma być audytowalny, a nie udawać głębokie przeczytanie tysięcy stron. Dlatego liczymy osobno: przeskanowane rekordy korpusu, otwarte źródła zewnętrzne i potwierdzone rozstrzygnięcia. Status przeglądu prawnego pozostaje **0/563**.
 
 **Bramki:** Vitest **201/201**, E2E **59/59**, build PASS, unslop 0. Nowy generator: `node scripts/research-parole.mjs`.
+
+## 20. Audyt dowodów i filtr kontekstu orzeczniczego
+
+**Audyt:** `scripts/audit-evidence.mjs` sprawdza bez sieci, czy każda cytacja rozwiązuje się do artykułu w korpusie albo do zewnętrznego źródła HTTPS, oraz czy każdy case anchor ma URL, datę ISO, sygnaturę, wynik, „co pokazuje” i „czego nie dowodzi”. Raport: `docs/EVIDENCE_AUDIT.md`.
+
+**Wynik:** 563 wzory, **1 560 cytacji**, **12 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189** wzorów, z czego **10** ma anchor, a **179** ma jawny brak opisu. To nie lista „przegranych” — brak opisu oznacza brak publicznie opisanego rozstrzygnięcia.
+
+**UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 12 wzorów z dowodem jest osiągalnych, a 551 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
+
+**Bramki:** Vitest **202/202** (nowy test filtra), E2E **60/60**, build PASS, unslop 0. Nowa komenda: `npm run audit:evidence`.

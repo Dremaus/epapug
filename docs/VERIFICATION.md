@@ -250,6 +250,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 17):** **READY do lokalnego demo** z jawną mapą warunkowego zwolnienia i rejestrem źródeł. **NOT READY do publikacji** bez przeglądu prawnego i bez danych o praktyce sądów.
 
+## Sesja 18 (2026-12-06) — audyt dowodów i filtr kontekstu
+
+- **Audyt:** `scripts/audit-evidence.mjs` + `docs/EVIDENCE_AUDIT.md`. Wynik: **563 wzory**, **1 560 cytacji**, **12 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189**, z czego **10** z anchorem, **179** bez opisu.
+- **Co sprawdza:** cytacje → korpus lub HTTPS; anchory → HTTPS, data ISO, sygnatura, wynik, „proves”, „doesNotProve”, host z listy oficjalnej; jawne liczenie wysokiego ryzyka bez anchora.
+- **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
+- **Tests: PASS**. Vitest **202/202** (nowy test filtra). E2E **60/60**. Build PASS. Unslop 0.
+- **Nie zmieniono:** status przeglądu prawnego pozostaje **0/563**; audyt nie jest opinią prawną.
+
+**Werdykt (sesja 18):** **READY do lokalnego demo** z audytowalnym rejestrem dowodów. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

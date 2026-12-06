@@ -1,0 +1,47 @@
+# Autonomia ePapug do 09:00
+
+**Start:** 2026-12-06 02:22 CET
+**Deadline:** 2026-12-06 09:00 CET
+**Zasada:** każda partia kończy się zielonymi bramkami i osobnym commitem. Jeśli bramka nie przechodzi, następna partia nie zaczyna się, dopóki błąd nie zostanie naprawiony.
+
+## Twarde zasady
+
+1. Nie oznaczamy wzoru jako „przejrzany przez prawnika”. Status pozostaje **0/563**.
+2. Nie dopisujemy case anchorów bez otwartego, publicznego źródła. Każdy wpis ma URL, datę, sygnaturę, wynik, „proves” i „doesNotProve”.
+3. Nie dodajemy nowych wzorów tylko po to, żeby zwiększyć licznik. Najpierw dowody, potem treść.
+4. Nie twierdzimy, że przeskanowano 5 000 stron internetowych. Liczymy osobno: rekordy korpusu, otwarte źródła zewnętrzne, potwierdzone rozstrzygnięcia.
+5. Każda partia: `npx tsc --noEmit`, `npm test`, `npm run build`, `npm run audit:unslop`, `npm run audit:evidence`. E2E przy większych zmianach UI.
+6. Commit conventional, bez `docs/ANALIZA_PODATKOWA_11_2026.md`.
+
+## Zrobione
+
+- [x] Council (Skeptyk, Pragmatysta, Krytyk) — odrzucenie „więcej wzorów” na rzecz dowodów i czytelności ryzyka.
+- [x] `scripts/audit-evidence.mjs` + `docs/EVIDENCE_AUDIT.md` — 563 wzory, 1 560 cytacji, 12 z anchorem, 0 błędów; 189 wysokiego ryzyka, 179 bez anchora.
+- [x] Filtr katalogu „Kontekst orzeczniczy” + etykieta przy wzorze + test jednostkowy i E2E.
+- [x] `npm run audit:evidence` w `package.json`.
+
+## Kolejka
+
+- [ ] **A. Bilans dowodów dla warunkowego zwolnienia.** Znaleźć jedno publiczne postanowienie odmowne i jedno rozstrzygnięcie sądu odwoławczego. Dodać do `docs/PAROLE.md` jako sekcję „także odmowy”, bez dodawania anchorów bez weryfikacji. Jeśli brak wiarygodnego URL — wpisać brak, nie zmyślać.
+- [ ] **B. Przegląd kolejki wysokiego ryzyka.** Wygenerować `docs/REVIEW_QUEUE.md` z podziałem: 10 wzorów z anchorem, 179 bez; posortować bez anchora po kategorii i ryzyku. To ma być lista pracy, nie ocena.
+- [ ] **C. Karta „co zrobić przed złożeniem” dla 12 wzorów z anchorem.** Sprawdzić, czy istnieje eksport/print. Jeśli nie, dodać krótką sekcję na stronie wzoru: dokumenty, terminy, gdzie złożyć, czego nie robić. Bez nowych twierdzeń prawnych.
+- [ ] **D. Jeden nowy anchor tylko po pełnej weryfikacji.** Kandydaci: `kons-reklamacja-7a` (wyrok SR w Radomiu I C 291/24 — konsument wygrał) albo `rodo-skarga-77` (NSA III OSK 1632/24 — bezczynność UODO). Wymagane: otwarty URL, data, sygnatura, wynik, proves/doesNotProve, host z listy. Jeśli choć jeden element niepewny — pominąć.
+- [ ] **E. Docs i finalna weryfikacja.** Zaktualizować README/REPORT/VERIFICATION, uruchomić pełne bramki, sprawdzić `git status`, commit.
+
+## Checkpointy
+
+- 02:22 — start, council, audyt, filtr.
+- 03:15 — bilans dowodów parolowych (A).
+- 04:30 — kolejka wysokiego ryzyka (B).
+- 06:00 — karta przed złożeniem (C).
+- 07:30 — opcjonalny anchor (D).
+- 08:30 — docs + pełne bramki + commit (E).
+- 08:45 — stop; nie zaczynać nowej partii.
+
+## Czego nie robić
+
+- Nie dodawać wzorów #564+.
+- Nie auto-generować anchorów z pamięci modelu.
+- Nie twierdzić, że audyt = przegląd prawny.
+- Nie usuwać flag wysokiego ryzyka.
+- Nie commitować, jeśli testy nie przechodzą.

@@ -216,6 +216,16 @@ describe('sesja 4 — status przeglądu prawnika', () => {
     expect(filterCatalog(TEMPLATES, { review: 'przejrzany' })).toEqual([]);
     expect(filterCatalog(TEMPLATES, { review: 'all' }).length).toBe(TEMPLATES.length);
   });
+
+  it('filtr katalogu po kontekście orzeczniczym', () => {
+    const withAnchors = filterCatalog(TEMPLATES, { anchored: 'with' });
+    const without = filterCatalog(TEMPLATES, { anchored: 'without' });
+    expect(withAnchors.length).toBeGreaterThanOrEqual(12);
+    expect(withAnchors.every((t) => Boolean(t.caseAnchors?.length))).toBe(true);
+    expect(without.every((t) => !t.caseAnchors?.length)).toBe(true);
+    expect(withAnchors.length + without.length).toBe(TEMPLATES.length);
+    expect(filterCatalog(TEMPLATES, { anchored: 'all' }).length).toBe(TEMPLATES.length);
+  });
 });
 
 describe('sesja 4 — data stanu korpusu przy wzorze', () => {

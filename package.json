@@ -20,6 +20,7 @@
     "templates:doc": "node scripts/build-templates-doc.mjs",
     "sources:fallback": "node scripts/build-sources.mjs",
     "audit:citations": "node scripts/audit-citations.mjs",
+    "audit:evidence": "node scripts/audit-evidence.mjs",
     "audit:gaps": "node scripts/audit-corpus-gaps.mjs",
     "audit:skills": "node scripts/skill-audit.mjs",
     "audit:unslop": "node scripts/unslop-detector.mjs",

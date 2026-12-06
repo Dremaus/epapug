@@ -27,6 +27,9 @@ export default function CatalogPage() {
   const reviewParam = params.get('przeglad');
   // biała lista: nieznana wartość parametru = brak filtra
   const review: ReviewStatus | 'all' = reviewParam === 'przejrzany' || reviewParam === 'nieprzejrzany' ? reviewParam : 'all';
+  const anchoredParam = params.get('kontekst');
+  const anchored: 'all' | 'with' | 'without' =
+    anchoredParam === 'z-opisem' ? 'with' : anchoredParam === 'bez-opisu' ? 'without' : 'all';
   const q = params.get('q') ?? '';
 
   function update(key: string, value: string) {
@@ -41,12 +44,17 @@ export default function CatalogPage() {
     () => new Map(TEMPLATES.flatMap((t) => t.legalBasis.filter((c) => c.actSlug).map((c) => [c.actSlug, c.actShort] as const))),
     []
   );
-  const results = useMemo(() => filterCatalog(TEMPLATES, { category, risk, audience, review, q }), [category, risk, audience, review, q]);
+  const results = useMemo(
+    () => filterCatalog(TEMPLATES, { category, risk, audience, review, anchored, q }),
+    [category, risk, audience, review, anchored, q]
+  );
   const groups = useMemo(() => groupCatalog(results), [results]);
   const reviewed = useMemo(() => TEMPLATES.filter((t) => reviewStatus(t) === 'przejrzany').length, []);
+  const anchoredCount = useMemo(() => TEMPLATES.filter((t) => Boolean(t.caseAnchors?.length)).length, []);
   const categories = useMemo(() => [...new Set([...KNOWN_CATEGORIES, ...Object.keys(counts.byCategory)])].sort(), [counts]);
   const collectionFor = (cat: string) => COLLECTIONS.find((c) => c.templateCategories.includes(cat));
-  const filtered = category !== 'all' || risk !== 'all' || audience !== 'all' || review !== 'all' || q.trim() !== '';
+  const filtered =
+    category !== 'all' || risk !== 'all' || audience !== 'all' || review !== 'all' || anchored !== 'all' || q.trim() !== '';
 
   return (
     <>
@@ -126,6 +134,14 @@ export default function CatalogPage() {
               <option value="nieprzejrzany">Nieprzejrzane ({counts.total - reviewed})</option>
             </select>
           </div>
+          <div className="field">
+            <label htmlFor="cat-anchored">Kontekst orzeczniczy</label>
+            <select id="cat-anchored" value={anchored} onChange={(e) => update('kontekst', e.target.value)}>
+              <option value="all">Każdy</option>
+              <option value="z-opisem">Z opisanym rozstrzygnięciem ({anchoredCount})</option>
+              <option value="bez-opisu">Bez opisanego rozstrzygnięcia ({counts.total - anchoredCount})</option>
+            </select>
+          </div>
           <div className="field field-wide">
             <label htmlFor="cat-q">Szukaj w katalogu</label>
             <input id="cat-q" type="search" value={q} onChange={(e) => update('q', e.target.value)} placeholder="np. zażalenie, alimenty, KPK 254" />
@@ -136,6 +152,9 @@ export default function CatalogPage() {
             </button>
           ) : null}
         </div>
+        <p className="small muted" style={{ margin: '0.6rem 0 0' }}>
+          Brak opisanego rozstrzygnięcia nie jest decyzją negatywną. Większość pism nie trafia do publikowanych orzeczeń.
+        </p>
         <p className="small" role="status" aria-live="polite" style={{ margin: '0.6rem 0 0' }}>
           Wyniki: <strong>{results.length}</strong> z {counts.total}
         </p>
@@ -231,6 +250,11 @@ function CatalogItem({ t }: { t: LetterTemplate }) {
           {review === 'przejrzany' ? 'przejrzany przez prawnika' : 'nieprzejrzany przez prawnika'}
         </span>
         <span className="tag">{AUDIENCE_LABEL[templateAudience(t)]}</span>
+        {t.caseAnchors?.length ? (
+          <span className="tag" title="Publicznie opisane rozstrzygnięcie. To nie jest przegląd prawny.">
+            kontekst orzeczniczy
+          </span>
+        ) : null}
         {t.addedIn === RECENT_BATCH ? <span className="tag">nowy</span> : null}
       </div>
       <h3 className="catalog-title">
