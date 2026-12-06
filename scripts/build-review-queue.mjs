@@ -25,6 +25,10 @@ const unreviewed = TEMPLATES.filter((t) => reviewStatus(t) !== 'przejrzany');
 const byRisk = { high: [], elevated: [], standard: [] };
 for (const t of unreviewed) byRisk[t.risk].push(t);
 
+const anchored = TEMPLATES.filter((t) => Boolean(t.caseAnchors?.length));
+const highAnchored = byRisk.high.filter((t) => Boolean(t.caseAnchors?.length));
+const highWithoutAnchor = byRisk.high.filter((t) => !t.caseAnchors?.length);
+
 const actLabels = {
   kc: 'Kodeks cywilny',
   kpc: 'Kodeks postępowania cywilnego',
@@ -61,14 +65,22 @@ function cite(t) {
 // Mieszamy kategorie w obrębie ryzyka: pierwsza kolejka nie może być wyłącznie karna.
 const CAT_ORDER = ['Rodzinne', 'Karne', 'Cywilne', 'Praca', 'Podatki', 'Gospodarcze', 'Administracja', 'RODO', 'Konsument', 'Najem'];
 const catRank = (c) => (CAT_ORDER.includes(c) ? CAT_ORDER.indexOf(c) : CAT_ORDER.length);
-const highSorted = [...byRisk.high].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
+const highSorted = [...highWithoutAnchor].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
+const highAnchoredSorted = [...highAnchored].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
 const elevatedSorted = [...byRisk.elevated].sort((a, b) => catRank(a.category) - catRank(b.category) || a.id.localeCompare(b.id));
-const first = [...highSorted, ...elevatedSorted].slice(0, 30);
+const first = [...highSorted, ...highAnchoredSorted, ...elevatedSorted].slice(0, 30);
 const rows = first
   .map(
     (t, i) =>
-      `| ${i + 1} | ${t.risk} | ${t.category} | ${t.title} | \`${t.id}\` | ${cite(t)} |`
+      `| ${i + 1} | ${t.risk} | ${t.category} | ${t.title} | \`${t.id}\` | ${t.caseAnchors?.length ? 'tak' : 'nie'} | ${cite(t)} |`
   )
+  .join('\n');
+
+const highAnchoredRows = highAnchoredSorted
+  .map((t, i) => `| ${i + 1} | ${t.category} | ${t.title} | \`${t.id}\` | ${cite(t)} |`)
+  .join('\n');
+const highWithoutRows = highSorted
+  .map((t, i) => `| ${i + 1} | ${t.category} | ${t.title} | \`${t.id}\` | ${cite(t)} |`)
   .join('\n');
 
 const perCategory = {};
@@ -90,14 +102,31 @@ Wygenerowano: ${new Date().toISOString().slice(0, 10)}. Liczby z \`src/data/temp
 - Wysokie ryzyko: **${byRisk.high.length}**
 - Podwyższone ryzyko: **${byRisk.elevated.length}**
 - Standardowe: **${byRisk.standard.length}**
+- Z publicznym kontekstem orzeczniczym: **${anchored.length}**
+- Wysokie ryzyko z anchorem: **${highAnchored.length}**
+- Wysokie ryzyko bez anchora: **${highWithoutAnchor.length}**
 
 ## Pierwsza kolejka (30)
 
 Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kategorie: rodzinne, karne, cywilne, praca, podatki, gospodarcze, administracja. To propozycja, nie kolejność prawna.
 
-| # | Ryzyko | Kategoria | Tytuł | ID | Podstawa |
-| ---: | --- | --- | --- | --- | --- |
+| # | Ryzyko | Kategoria | Tytuł | ID | Kontekst | Podstawa |
+| ---: | --- | --- | --- | --- | --- | --- |
 ${rows}
+
+Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego rozstrzygnięcia podobnego instrumentu.
+
+## Wysokie ryzyko z anchorem (${highAnchored.length})
+
+| # | Kategoria | Tytuł | ID | Podstawa |
+| ---: | --- | --- | --- | --- |
+${highAnchoredRows || '| — | — | — | — | — |'}
+
+## Wysokie ryzyko bez anchora (${highWithoutAnchor.length})
+
+| # | Kategoria | Tytuł | ID | Podstawa |
+| ---: | --- | --- | --- | --- |
+${highWithoutRows || '| — | — | — | — | — |'}
 
 ## Kategorie
 

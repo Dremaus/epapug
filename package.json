@@ -18,6 +18,7 @@
     "open-commentary": "node scripts/fetch-open-commentary.mjs",
     "coverage": "node scripts/content-coverage.mjs",
     "templates:doc": "node scripts/build-templates-doc.mjs",
+    "review:queue": "node scripts/build-review-queue.mjs",
     "sources:fallback": "node scripts/build-sources.mjs",
     "audit:citations": "node scripts/audit-citations.mjs",
     "audit:evidence": "node scripts/audit-evidence.mjs",

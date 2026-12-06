@@ -255,6 +255,7 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Audyt:** `scripts/audit-evidence.mjs` + `docs/EVIDENCE_AUDIT.md`. Wynik: **563 wzory**, **1 560 cytacji**, **12 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189**, z czego **10** z anchorem, **179** bez opisu.
 - **Co sprawdza:** cytacje → korpus lub HTTPS; anchory → HTTPS, data ISO, sygnatura, wynik, „proves”, „doesNotProve”, host z listy oficjalnej; jawne liczenie wysokiego ryzyka bez anchora.
 - **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
+- **Kolejka:** `docs/REVIEW_QUEUE.md` — 12 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka od high bez anchora.
 - **Tests: PASS**. Vitest **202/202** (nowy test filtra). E2E **60/60**. Build PASS. Unslop 0.
 - **Nie zmieniono:** status przeglądu prawnego pozostaje **0/563**; audyt nie jest opinią prawną.
 

@@ -304,4 +304,6 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 12 wzorów z dowodem jest osiągalnych, a 551 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
 
-**Bramki:** Vitest **202/202** (nowy test filtra), E2E **60/60**, build PASS, unslop 0. Nowa komenda: `npm run audit:evidence`.
+**Kolejka przeglądu:** `docs/REVIEW_QUEUE.md` ma pełny podział: 12 wzorów z anchorem, 10 wysokiego ryzyka z anchorem i 179 wysokiego ryzyka bez anchora. Pierwsza 30-tka zaczyna od wysokiego ryzyka bez anchora, posortowana po kategorii. To lista pracy, nie ocena jakości.
+
+**Bramki:** Vitest **202/202** (nowy test filtra), E2E **60/60**, build PASS, unslop 0. Nowe komendy: `npm run audit:evidence`, `npm run review:queue`.
