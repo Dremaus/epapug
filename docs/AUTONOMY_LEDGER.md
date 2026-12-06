@@ -26,6 +26,7 @@
 - [x] **B. Przegląd kolejki wysokiego ryzyka.** `docs/REVIEW_QUEUE.md`: 12 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka zaczyna od high bez anchora, posortowana po kategorii. To lista pracy, nie ocena.
 - [x] **C. Karta „co zrobić przed złożeniem”.** Strona wzoru ma teraz `print-only` kartę „Przed złożeniem — karta kontrolna”: organ, termin, załączniki, checklista i zakaz auto-send. Działa dla każdego wzoru, nie tylko 13 z anchorem. Bez nowych twierdzeń prawnych. Test E2E dodany.
 - [x] **D. Jeden nowy anchor tylko po pełnej weryfikacji.** Dodano `kons-reklamacja-7a` → SR w Radomiu I C 291/24 (21.06.2024): konsument wygrał po odrzuconej reklamacji; zwrot 576 zł + 150 zł opinii. Anchor jawnie mówi, że sprawa opiera się na rękojmi z KC, a nie na art. 7a ustawy o prawach konsumenta, i że to wyrok pierwszej instancji. Nie sprawdzono prawomocności.
+- [x] **F. Anchor RODO.** Dodano `rodo-skarga-77` → NSA III OSK 1632/24 (12.02.2025): skarga kasacyjna Prezesa UODO oddalona, stwierdzona bezczynność w rozpoznaniu skargi. Anchor mówi, że sprawa dotyczy bezczynności, nie wyniku merytorycznego. Kategoria RODO ma pierwszy anchor.
 - [ ] **E. Docs i finalna weryfikacja.** Zaktualizować README/REPORT/VERIFICATION, uruchomić pełne bramki, sprawdzić `git status`, commit.
 
 ## Checkpointy

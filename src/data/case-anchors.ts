@@ -137,6 +137,22 @@ export const SO_SIERADZ_III_KOW_543_18: CaseAnchor = {
   url: 'https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001'
 };
 
+export const NSA_III_OSK_1632_24: CaseAnchor = {
+  id: 'nsa-iii-osk-1632-24',
+  label: 'NSA III OSK 1632/24',
+  court: 'Naczelny Sąd Administracyjny',
+  caseRef: 'III OSK 1632/24',
+  date: '2025-02-12',
+  outcome: 'skarga kasacyjna Prezesa UODO oddalona; stwierdzona bezczynność w rozpoznaniu skargi',
+  summary:
+    'NSA oddalił skargę kasacyjną Prezesa UODO i utrzymał stwierdzenie bezczynności w rozpoznaniu skargi osoby, której dane dotyczą. Sprawa dotyczyła przekroczenia trzymiesięcznego terminu z art. 78 ust. 2 RODO.',
+  proves:
+    'Skarga do Prezesa UODO może być przedmiotem skargi na bezczynność. Sąd administracyjny kontroluje, czy organ rozpoznał skargę w terminie.',
+  doesNotProve:
+    'Nie oznacza, że każda skarga do UODO zostanie rozpoznana w terminie ani że zakończy się stwierdzeniem naruszenia. Sprawa dotyczy bezczynności, a nie wyniku merytorycznego.',
+  url: 'https://orzeczenia.nsa.gov.pl/doc/D590EA26A4'
+};
+
 export const SR_RADOM_I_C_291_24: CaseAnchor = {
   id: 'sr-radom-i-c-291-24',
   label: 'Sąd Rejonowy w Radomiu I C 291/24',

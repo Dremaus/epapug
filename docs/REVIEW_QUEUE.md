@@ -10,9 +10,9 @@ Wygenerowano: 2026-12-06. Liczby z `src/data/templates.ts`.
 - Wysokie ryzyko: **189**
 - Podwyższone ryzyko: **246**
 - Standardowe: **128**
-- Z publicznym kontekstem orzeczniczym: **13**
-- Wysokie ryzyko z anchorem: **10**
-- Wysokie ryzyko bez anchora: **179**
+- Z publicznym kontekstem orzeczniczym: **14**
+- Wysokie ryzyko z anchorem: **11**
+- Wysokie ryzyko bez anchora: **178**
 
 ## Pierwsza kolejka (30)
 
@@ -53,7 +53,7 @@ Kolejność: najpierw wysokie ryzyko, potem podwyższone; w obrębie grupy kateg
 
 Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego rozstrzygnięcia podobnego instrumentu.
 
-## Wysokie ryzyko z anchorem (10)
+## Wysokie ryzyko z anchorem (11)
 
 | # | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- |
@@ -65,10 +65,11 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 6 | Cywilne | Pozew o zapłatę zachowku | `cyw-pozew-zachowek` | KC art. 991, KC art. 1007, KPC art. 187 |
 | 7 | Praca | Pozew o przywrócenie do pracy po rozwiązaniu umowy bez wypowiedzenia | `praca5-pozew-przywrocenie-do-pracy` | Kodeks pracy art. 45, Kodeks pracy art. 47, Kodeks pracy art. 51, Kodeks pracy art. 56, Kodeks pracy art. 264 |
 | 8 | Administracja | Skarga do WSA na bezczynność lub przewlekłe prowadzenie postępowania | `adm-skarga-na-bezczynnosc` | PPSA art. 3, PPSA art. 53, PPSA art. 149, KPA art. 37 |
-| 9 | Prawa człowieka | Szkic skargi indywidualnej do ETPC | `etpc-szkic-skargi` | EKPC art. 34, EKPC art. 35, EKPC art. 41, Regulamin ETPC art. 47 |
-| 10 | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 | `etpc-wniosek-srodek-tymczasowy` | EKPC art. 34, Regulamin ETPC art. 39 |
+| 9 | RODO | Skarga do UODO na przetwarzanie danych | `rodo-skarga-77` | RODO art. 77, Ustawa o ochronie danych osobowych art. 60 |
+| 10 | Prawa człowieka | Szkic skargi indywidualnej do ETPC | `etpc-szkic-skargi` | EKPC art. 34, EKPC art. 35, EKPC art. 41, Regulamin ETPC art. 47 |
+| 11 | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 | `etpc-wniosek-srodek-tymczasowy` | EKPC art. 34, Regulamin ETPC art. 39 |
 
-## Wysokie ryzyko bez anchora (179)
+## Wysokie ryzyko bez anchora (178)
 
 | # | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- |
@@ -247,10 +248,9 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 173 | Administracja | Skarga konstytucyjna do Trybunału Konstytucyjnego | `pub7-konst-skarga-konstytucyjna` | Konstytucja RP art. 79 |
 | 174 | Administracja | Wniosek o sporządzenie aktu pełnomocnictwa do głosowania | `pub7-kw-pelnomocnictwo-glosowanie` | Kodeks wyborczy art. 54, Kodeks wyborczy art. 55, Kodeks wyborczy art. 56 |
 | 175 | Administracja | Wniosek o wydanie świadectwa zdatności do lotu | `pub7-pl-swiatectwo-zdatnosci` | Prawo lotnicze art. 45, Prawo lotnicze art. 49, Prawo lotnicze art. 50 |
-| 176 | RODO | Skarga do UODO na przetwarzanie danych | `rodo-skarga-77` | RODO art. 77, Ustawa o ochronie danych osobowych art. 60 |
-| 177 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
-| 178 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
-| 179 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
+| 176 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
+| 177 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
+| 178 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
 
 ## Kategorie
 

@@ -1,5 +1,5 @@
 import type { LetterTemplate } from '../../lib/types';
-import { SR_RADOM_I_C_291_24 } from '../case-anchors';
+import { NSA_III_OSK_1632_24, SR_RADOM_I_C_291_24 } from '../case-anchors';
 import { v, COMMON, SIGN } from '../template-helpers';
 
 /**
@@ -1632,6 +1632,7 @@ Uwaga: skarga do UODO nie jest pozwem o odszkodowanie i nie gwarantuje stwierdze
     ],
     version: '1.0',
     lastReviewed: '2026-12-05',
-    status: 'current'
+    status: 'current',
+    caseAnchors: [NSA_III_OSK_1632_24]
   }
 ];

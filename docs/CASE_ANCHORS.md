@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **13/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-06. Pokrycie: **14/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
@@ -21,7 +21,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **13/563** wzorów ma co najmniej jedno publ
 | Gospodarcze | 49 | 0 | 49 |
 | Rodzinne | 46 | 1 | 45 |
 | Prawa człowieka | 17 | 3 | 14 |
-| RODO | 7 | 0 | 7 |
+| RODO | 7 | 1 | 6 |
 | Konsument | 5 | 1 | 4 |
 | Najem | 1 | 0 | 1 |
 
@@ -542,7 +542,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **13/563** wzorów ma co najmniej jedno publ
 | `rodo-sprzeciw-21` | RODO | RODO — sprzeciw wobec przetwarzania danych | 0 | brak |
 | `rodo-dostep-15` | RODO | RODO — wniosek o dostęp do danych osobowych | 0 | brak |
 | `rodo-usuniecie-17` | RODO | RODO — wniosek o usunięcie danych | 0 | brak |
-| `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | 0 | brak |
+| `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | 1 | opisany |
 | `pub6-uodo-odroczenie-kary` | RODO | Wniosek o odroczenie lub rozłożenie na raty administracyjnej kary pieniężnej | 0 | brak |
 | `pub7-uodo-uprzednie-konsultacje` | RODO | Wniosek o przeprowadzenie uprzednich konsultacji z Prezesem UODO | 0 | brak |
 | `pub5-uodo-zgloszenie-iod` | RODO | Zawiadomienie do Prezesa UODO o wyznaczeniu inspektora ochrony danych | 0 | brak |

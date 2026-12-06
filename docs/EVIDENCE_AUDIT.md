@@ -8,11 +8,11 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | --- | ---: |
 | Wzory | 563 |
 | Cytacje prawne | 1560 |
-| Wzory z co najmniej jednym case anchor | 13 |
-| Unikalne case anchors użyte w wzorach | 13 |
+| Wzory z co najmniej jednym case anchor | 14 |
+| Unikalne case anchors użyte w wzorach | 14 |
 | Wzory wysokiego ryzyka | 189 |
-| Wysokie ryzyko z anchorem | 10 |
-| Wysokie ryzyko bez anchora | 179 |
+| Wysokie ryzyko z anchorem | 11 |
+| Wysokie ryzyko bez anchora | 178 |
 | Błędy audytu | 0 |
 
 ## Wzory z kontekstem orzeczniczym
@@ -32,6 +32,7 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | `kons-reklamacja-7a` | Konsument | elevated | 1 |
 | `praca5-pozew-przywrocenie-do-pracy` | Praca | high | 1 |
 | `rod-zmiana-alimentow` | Rodzinne | high | 1 |
+| `rodo-skarga-77` | RODO | high | 1 |
 
 ## Wysokie ryzyko bez publicznego rozstrzygnięcia
 

@@ -535,7 +535,7 @@ Wygenerowano: 2026-12-06. Liczba wzorów: **563**. Rejestr jest generowany z pli
 | `rodo-sprzeciw-21` | RODO | RODO — sprzeciw wobec przetwarzania danych | RODO art. 21; RODO art. 12 | 9 | elevated | 1.0 | current | brak |
 | `rodo-dostep-15` | RODO | RODO — wniosek o dostęp do danych osobowych | RODO art. 15; RODO art. 12 | 8 | elevated | 1.0 | current | brak |
 | `rodo-usuniecie-17` | RODO | RODO — wniosek o usunięcie danych | RODO art. 17; RODO art. 12 | 9 | elevated | 1.0 | current | brak |
-| `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | RODO art. 77; Ustawa o ochronie danych osobowych art. 60 | 10 | high | 1.0 | current | brak |
+| `rodo-skarga-77` | RODO | Skarga do UODO na przetwarzanie danych | RODO art. 77; Ustawa o ochronie danych osobowych art. 60 | 10 | high | 1.0 | current | opisany |
 | `pub6-uodo-odroczenie-kary` | RODO | Wniosek o odroczenie lub rozłożenie na raty administracyjnej kary pieniężnej |  | 0 | elevated |  |  | brak |
 | `pub7-uodo-uprzednie-konsultacje` | RODO | Wniosek o przeprowadzenie uprzednich konsultacji z Prezesem UODO |  | 0 | elevated |  |  | brak |
 | `pub5-uodo-zgloszenie-iod` | RODO | Zawiadomienie do Prezesa UODO o wyznaczeniu inspektora ochrony danych |  | 0 | elevated |  |  | brak |
