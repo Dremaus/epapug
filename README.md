@@ -19,7 +19,7 @@ Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani k
 - raport różnic korpus ↔ ISAP (`npm run isap:diff` → `docs/ISAP_DIFF.md`; tylko raport, korpus się nie zmienia),
 - 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
 - kalkulator terminów,
-- zaszyfrowany lokalny notes spraw,
+- zaszyfrowany lokalny notes spraw z dodawaniem plików (TXT/PDF/DOCX) i lokalną, wstępną analizą dokumentu — to informacja, nie porada prawna,
 - rejestr źródeł z notatkami analitycznymi,
 - **kanał telefoniczny ZK/AS** — osobny projekt usług IVR + billing, z kontraktem OpenAPI, dokumentacją, DPIA i 38 testami usług; nie jest częścią SPA i nie omija reżimu więziennego,
 - testy jednostkowe, integralności korpusu i (opcjonalnie) E2E.
@@ -123,6 +123,7 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/EVIDENCE_AUDIT.md`](docs/EVIDENCE_AUDIT.md) — audyt dowodów: 1 560 cytacji, 15 wzorów z anchorem, 0 błędów; katalog ma filtr „Kontekst orzeczniczy”
 - [`docs/ANCHOR_LINKS.md`](docs/ANCHOR_LINKS.md) — dostępność linków anchorów: 15/15 reachable, 0 twardych błędów (to nie audyt prawny)
 - [`docs/BUILD_STAGES.md`](docs/BUILD_STAGES.md) — etapy budowania ePapug: od korpusu i modelu wzoru do pętli autonomicznej
+- [`docs/CASES_FILES.md`](docs/CASES_FILES.md) — „Moje sprawy”: pliki TXT/PDF/DOCX, lokalny odczyt, wstępna analiza i jawne ograniczenia (bez OCR, bez porady prawnej)
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)

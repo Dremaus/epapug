@@ -1,6 +1,14 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { CASES_KEY, appendAudit } from '../lib/disclaimer';
 import { decryptJson, encryptJson, isEncryptedBlob, type EncryptedBlob } from '../lib/crypto';
+import {
+  analyzeCaseText,
+  combineFileText,
+  extractTextFromFile,
+  type CaseAnalysis,
+  type CaseFile
+} from '../lib/case-file-analysis';
 
 interface CaseItem {
   id: string;
@@ -8,6 +16,8 @@ interface CaseItem {
   note: string;
   deadline: string;
   createdAt: string;
+  files?: CaseFile[];
+  analysis?: CaseAnalysis;
 }
 
 function readBlob(): EncryptedBlob | null {
@@ -21,6 +31,47 @@ function readBlob(): EncryptedBlob | null {
   }
 }
 
+function AnalysisView({ analysis }: { analysis: CaseAnalysis }) {
+  return (
+    <div className="banner banner-warn" style={{ marginTop: '0.8rem' }}>
+      <h3 style={{ marginTop: 0 }}>Wstępna analiza: {analysis.label}</h3>
+      <p className="small">
+        <strong>To tylko informacja, nie porada prawna.</strong> Analiza opiera się na słowach kluczowych w dokumencie. Nie
+        ocenia szans, nie przewiduje wyniku i nie zastępuje prawnika.
+      </p>
+      {analysis.signals.length ? (
+        <p className="small">
+          <strong>Sygnały w dokumencie:</strong> {analysis.signals.join(', ')}.
+        </p>
+      ) : null}
+      {analysis.dates.length ? (
+        <p className="small">
+          <strong>Możliwe daty:</strong> {analysis.dates.join(', ')}. To wyciąg dat, nie obliczenie terminu — sprawdź, która
+          data jest terminem.
+        </p>
+      ) : null}
+      {analysis.amounts.length ? (
+        <p className="small">
+          <strong>Możliwe kwoty:</strong> {analysis.amounts.join(', ')}. To wyciąg kwot, nie ocena, czy roszczenie jest
+          zasadne.
+        </p>
+      ) : null}
+      <p className="small" style={{ marginBottom: '0.3rem' }}>
+        <strong>Możliwe kolejne kroki (informacja):</strong>
+      </p>
+      <ol className="small" style={{ marginTop: 0 }}>
+        {analysis.steps.map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}.</strong> {step.detail}{' '}
+            {step.link ? <Link to={step.link}>{step.linkLabel ?? 'Otwórz'}</Link> : null}
+          </li>
+        ))}
+      </ol>
+      <p className="small muted">{analysis.disclaimer}</p>
+    </div>
+  );
+}
+
 export default function CasesPage() {
   const [blob, setBlob] = useState<EncryptedBlob | null>(() => readBlob());
   const [password, setPassword] = useState('');
@@ -31,8 +82,13 @@ export default function CasesPage() {
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [deadline, setDeadline] = useState('');
+  const [files, setFiles] = useState<CaseFile[]>([]);
+  const [manualText, setManualText] = useState('');
+  const [analysis, setAnalysis] = useState<CaseAnalysis | null>(null);
+  const [fileMessage, setFileMessage] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  async function createVault(e: React.FormEvent) {
+  async function createVault(e: FormEvent) {
     e.preventDefault();
     setError('');
     if (password.length < 8) {
@@ -60,7 +116,7 @@ export default function CasesPage() {
     }
   }
 
-  async function unlock(e: React.FormEvent) {
+  async function unlock(e: FormEvent) {
     e.preventDefault();
     setError('');
     if (!blob) return;
@@ -90,7 +146,54 @@ export default function CasesPage() {
     setCases(next);
   }
 
-  async function addCase(e: React.FormEvent) {
+  async function handleFiles(e: ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(e.target.files ?? []);
+    e.target.value = '';
+    if (!selected.length) return;
+    setBusy(true);
+    setFileMessage('');
+    setError('');
+    try {
+      const parsed: CaseFile[] = [];
+      for (const file of selected) {
+        parsed.push(await extractTextFromFile(file));
+      }
+      const next = [...files, ...parsed];
+      setFiles(next);
+      const text = combineFileText(next, manualText);
+      if (text.trim().length >= 30) {
+        setAnalysis(analyzeCaseText(text));
+        setFileMessage('Odczytano plik lokalnie. Sprawdź analizę i zastrzeżenie.');
+      } else {
+        setFileMessage('Nie udało się odczytać tekstu. Wklej treść pisma ręcznie.');
+      }
+      appendAudit('case_files_read', { count: parsed.length, analyzed: text.trim().length >= 30 });
+    } catch (err) {
+      setFileMessage((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function analyzeManual() {
+    setFileMessage('');
+    const text = combineFileText(files, manualText);
+    if (text.trim().length < 30) {
+      setFileMessage('Wklej co najmniej 30 znaków albo dodaj plik z tekstem.');
+      return;
+    }
+    setAnalysis(analyzeCaseText(text));
+    appendAudit('case_text_analyzed', { manual: true });
+  }
+
+  function removeDraftFile(id: string) {
+    const next = files.filter((file) => file.id !== id);
+    setFiles(next);
+    const text = combineFileText(next, manualText);
+    setAnalysis(text.trim().length >= 30 ? analyzeCaseText(text) : null);
+  }
+
+  async function addCase(e: FormEvent) {
     e.preventDefault();
     setError('');
     if (!cases) return;
@@ -98,20 +201,33 @@ export default function CasesPage() {
       setError('Podaj nazwę sprawy.');
       return;
     }
+    const text = combineFileText(files, manualText);
+    const analysisToSave = analysis ?? (text.trim().length >= 30 ? analyzeCaseText(text) : undefined);
+    const storedFiles = files.map((file) => ({ ...file, text: file.text.slice(0, 10_000) }));
+    const caseId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `case-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const item: CaseItem = {
-      id: crypto.randomUUID(),
+      id: caseId,
       title: title.trim(),
       note: note.trim(),
       deadline,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      files: storedFiles.length ? storedFiles : undefined,
+      analysis: analysisToSave
     };
     try {
       await persist([item, ...cases]);
       setTitle('');
       setNote('');
       setDeadline('');
-      setStatus('Dodano sprawę. Dane zapisano zaszyfrowane.');
-      appendAudit('case_add', { hasDeadline: Boolean(deadline) });
+      setFiles([]);
+      setManualText('');
+      setAnalysis(null);
+      setFileMessage('');
+      setStatus('Dodano sprawę. Dane, wyciąg tekstu i analiza są zapisane zaszyfrowane.');
+      appendAudit('case_add', { hasDeadline: Boolean(deadline), files: storedFiles.length, analyzed: Boolean(analysisToSave) });
     } catch (err) {
       setError((err as Error).message);
     }
@@ -156,8 +272,8 @@ export default function CasesPage() {
       <p className="eyebrow">Prywatność</p>
       <h1>Moje sprawy</h1>
       <p className="lede">
-        Lokalny, zaszyfrowany notes spraw i terminów. Dane nie opuszczają przeglądarki. To nie jest kancelaria: pytania i
-        notatki nie są objęte tajemnicą zawodową.
+        Lokalny, zaszyfrowany notes spraw i terminów. Możesz dodać plik, a ePapug odczyta jego tekst i pokaże wstępną
+        analizę oraz możliwe kroki. To tylko informacja, nie porada prawna. Dane nie opuszczają przeglądarki.
       </p>
 
       <div className="banner banner-warn">
@@ -166,6 +282,11 @@ export default function CasesPage() {
           Sejf jest szyfrowany w przeglądarce (AES-GCM, klucz z hasła PBKDF2). Hasła nie można odzyskać. Dane są zapisane
           w localStorage tej przeglądarki — mogą zniknąć po wyczyszczeniu danych witryny. Nie wpisuj danych, których nie
           chcesz przechowywać lokalnie.
+        </p>
+        <p>
+          <strong>Pliki:</strong> czytamy je wyłącznie w Twojej przeglądarce. Nie wysyłamy ich na serwer. W sejfie
+          zapisujemy tylko wyciąg tekstu i analizę, nie oryginalny plik. Analiza opiera się na słowach kluczowych i nie
+          jest opinią prawną.
         </p>
         <p>
           ePapug nie tworzy relacji klient–prawnik i nie zapewnia tajemnicy zawodowej. W sprawach wrażliwych korzystaj z
@@ -239,10 +360,49 @@ export default function CasesPage() {
                 <input id="case-deadline" type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
               </div>
               <div className="field" style={{ marginBottom: '0.8rem' }}>
+                <label htmlFor="case-files">Dodaj pliki (TXT, PDF, DOCX, obraz)</label>
+                <input
+                  id="case-files"
+                  type="file"
+                  multiple
+                  accept=".txt,.md,.csv,.json,.pdf,.docx,image/*"
+                  onChange={handleFiles}
+                  disabled={busy}
+                />
+                <span className="field-hint">
+                  Pliki są czytane lokalnie. Zapisujemy tylko wyciąg tekstu i analizę w sejfie, nie oryginał.
+                </span>
+              </div>
+              {files.length ? (
+                <ul className="small" style={{ margin: '0 0 0.8rem', paddingLeft: '1.1rem' }}>
+                  {files.map((file) => (
+                    <li key={file.id}>
+                      {file.name} <span className="muted">({file.kind})</span>{' '}
+                      <button type="button" className="btn btn-quiet small" onClick={() => removeDraftFile(file.id)}>
+                        Usuń
+                      </button>
+                      {file.warning ? <div className="muted">{file.warning}</div> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="field" style={{ marginBottom: '0.8rem' }}>
+                <label htmlFor="case-manual">Nie udało się odczytać? Wklej treść pisma</label>
+                <textarea id="case-manual" value={manualText} onChange={(e) => setManualText(e.target.value)} />
+              </div>
+              <div className="btn-row" style={{ marginBottom: '0.8rem' }}>
+                <button type="button" className="btn btn-secondary" onClick={analyzeManual} disabled={busy}>
+                  Analizuj tekst
+                </button>
+              </div>
+              {busy ? <p className="small" role="status">Czytam plik lokalnie…</p> : null}
+              {fileMessage ? <p className="small" role="status">{fileMessage}</p> : null}
+              {analysis ? <AnalysisView analysis={analysis} /> : null}
+              <div className="field" style={{ margin: '0.8rem 0' }}>
                 <label htmlFor="case-note">Notatka</label>
                 <textarea id="case-note" value={note} onChange={(e) => setNote(e.target.value)} />
               </div>
-              <button className="btn" type="submit">
+              <button className="btn" type="submit" disabled={busy}>
                 Zapisz sprawę
               </button>
               {error ? <p className="field-error" role="alert">{error}</p> : null}
@@ -264,6 +424,17 @@ export default function CasesPage() {
                       </div>
                       {item.deadline ? <div className="small">Termin: {item.deadline}</div> : null}
                       {item.note ? <p className="small" style={{ margin: '0.3rem 0 0' }}>{item.note}</p> : null}
+                      {item.files?.length ? (
+                        <p className="small muted" style={{ margin: '0.3rem 0 0' }}>
+                          Pliki: {item.files.map((file) => file.name).join(', ')}
+                        </p>
+                      ) : null}
+                      {item.analysis ? (
+                        <details style={{ marginTop: '0.5rem' }}>
+                          <summary className="small">Wstępna analiza: {item.analysis.label}</summary>
+                          <AnalysisView analysis={item.analysis} />
+                        </details>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -278,7 +449,10 @@ export default function CasesPage() {
         <ul className="small">
           <li>Szyfrowanie: AES-256-GCM; klucz wyprowadzany z hasła przez PBKDF2-SHA256 (250 000 iteracji).</li>
           <li>Dane są przechowywane wyłącznie w localStorage tej przeglądarki.</li>
-          <li>Brak analityki, trackerów i wysyłania notatek na serwer.</li>
+          <li>Pliki są czytane lokalnie: TXT, MD, CSV, JSON, PDF i DOCX. Obrazy są przyjmowane, ale bez OCR.</li>
+          <li>W sejfie zapisujemy wyciąg tekstu i analizę, nie oryginalny plik.</li>
+          <li>Analiza opiera się na słowach kluczowych. To informacja, nie porada prawna.</li>
+          <li>Brak analityki, trackerów i wysyłania notatek lub plików na serwer.</li>
           <li>Eksport zawiera zaszyfrowany blob — bez hasła jest bezużyteczny.</li>
           <li>Usunięcie sejfu usuwa dane z tego urządzenia; nie można ich odzyskać.</li>
         </ul>

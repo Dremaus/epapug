@@ -32,6 +32,10 @@ export default function PrivacyPage() {
             Operator nie ma dostępu do hasła ani danych.
           </li>
           <li>
+            <strong>Pliki w Moich sprawach:</strong> czytane wyłącznie w przeglądarce (TXT, PDF, DOCX). Nie są wysyłane
+            na serwer. W sejfie zapisujemy wyciąg tekstu i analizę, nie oryginalny plik.
+          </li>
+          <li>
             <strong>Pytania w wyszukiwarce:</strong> przetwarzane w pamięci przeglądarki; nie są zapisywane na serwerze
             przez aplikację.
           </li>

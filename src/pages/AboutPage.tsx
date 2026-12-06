@@ -66,8 +66,8 @@ export default function AboutPage() {
         <h2>Prywatność</h2>
         <p>
           Aplikacja nie używa analityki stron trzecich ani trackerów. Zgoda na zastrzeżenie i notatki są przechowywane
-          lokalnie. „Moje sprawy” jest szyfrowane hasłem w przeglądarce. Szczegóły w <Link to="/prywatnosc">polityce
-          prywatności</Link>.
+          lokalnie. „Moje sprawy” jest szyfrowane hasłem w przeglądarce. Pliki dodane w „Moich sprawach” są czytane
+          lokalnie i nie są wysyłane na serwer. Szczegóły w <Link to="/prywatnosc">polityce prywatności</Link>.
         </p>
       </div>
     </>

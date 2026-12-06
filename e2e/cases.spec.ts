@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+
+async function acceptDisclaimer(page: import('@playwright/test').Page) {
+  await page.goto('/');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Kontynuuj' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+}
+
+test.describe('Moje sprawy — pliki i wstępna analiza', () => {
+  test('plik tekstowy daje analizę, możliwe kroki i zastrzeżenie', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeVisible();
+
+    await page.getByLabel(/Nazwa sprawy/).fill('Wezwanie od firmy');
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'wezwanie.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(
+        'Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni od doręczenia. Pismo z dnia 12.03.2026.'
+      )
+    });
+
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+    await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
+    await expect(page.getByText(/1 200 zł/).first()).toBeVisible();
+    await expect(page.getByText(/Możliwe kolejne kroki/)).toBeVisible();
+
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+    await expect(page.getByText(/Pliki: wezwanie.txt/)).toBeVisible();
+  });
+
+  test('obraz bez OCR pokazuje jawne ograniczenie, nie udaje odczytu', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'skan.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47])
+    });
+
+    await expect(page.getByText(/Nie odczytujemy tekstu z obrazów/)).toBeVisible();
+    await expect(page.getByText(/Wstępna analiza/)).toHaveCount(0);
+  });
+});

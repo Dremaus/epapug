@@ -317,3 +317,15 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **Audyt linków:** `scripts/audit-anchor-links.mjs` sprawdził **15/15** URL-i anchorów. Wszystkie odpowiedziały **HTTP 200**; **0** twardych błędów (404/5xx). Raport: `docs/ANCHOR_LINKS.md` i `.json`. To audyt dostępności, nie audyt prawny; 403/429 byłyby blokadą bota, nie brakiem źródła.
 
 **Bez zmian w katalogu:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie prawnym. Nowa komenda: `npm run audit:anchors`.
+
+## 22. Moje sprawy — pliki i lokalna analiza
+
+**Funkcja:** w `/sprawy` można dodać plik do sprawy. ePapug czyta tekst **lokalnie w przeglądarce** i pokazuje wstępną analizę: typ dokumentu, sygnały, możliwe daty i kwoty, neutralne kolejne kroki oraz linki do katalogu i kalkulatora terminów.
+
+**Formaty:** TXT, MD, CSV, JSON, PDF (pierwsze 20 stron) i DOCX. Obrazy są przyjmowane jako załącznik, ale **bez OCR** — użytkownik widzi jawne ograniczenie i może wkleić treść ręcznie. Limit 10 MB. W sejfie zapisujemy wyciąg tekstu i analizę, nie oryginalny plik.
+
+**Analiza:** deterministyczne reguły słów kluczowych dla 14 typów dokumentów (wezwanie do zapłaty, wypowiedzenie, mandat, alimenty, rozwód, decyzja administracyjna, pozew, komornik, ZUS, najem, reklamacja, RODO, zatrzymanie, sprawa karna). Każdy wynik ma stałe zastrzeżenie: **to tylko informacja, nie porada prawna**. Aplikacja nie ocenia szans, nie przewiduje wyniku i nie wysyła plików.
+
+**Prywatność:** brak żądania HTTP z treścią pliku; sejf AES-GCM; dziennik zdarzeń bez treści. Dokumentacja: `docs/CASES_FILES.md`.
+
+**Bramki:** Vitest **209/209** (7 nowych testów analizy), E2E **63/63** (2 nowe testy plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
