@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 
@@ -144,5 +145,18 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await page.getByRole('button', { name: 'Analizuj tekst' }).click();
     await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
     await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
+  });
+
+  test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeVisible();
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 });
