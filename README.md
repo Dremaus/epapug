@@ -36,6 +36,8 @@ Pełny raport luk i ograniczeń: [`docs/REPORT.md`](docs/REPORT.md).
 - **Współtworzenie:** [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Bezpieczeństwo:** [`SECURITY.md`](SECURITY.md) — prywatne zgłoszenia przez GitHub Security Advisories.
 - **Kodeks postępowania:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- **Zasady publicznego repo:** [`docs/OPEN_SOURCE.md`](docs/OPEN_SOURCE.md).
+- **Zmiany:** [`CHANGELOG.md`](CHANGELOG.md).
 - **Licencje składników:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - **Status:** demonstrator, 0/563 wzorów po przeglądzie prawnika, bez auto-send. To nie jest porada prawna.
 

@@ -39,7 +39,7 @@
 
 - [x] **M. Testy E2E dla PDF i DOCX.** Dodano `pdf-lib` jako dev dependency i dwa testy w `e2e/cases.spec.ts`: prawdziwy DOCX (`docx`) i prawdziwy PDF (`pdf-lib`). Oba przechodzą przez formularz „Moich spraw”, czytają tekst i pokazują analizę oraz zastrzeżenie. Razem 5 testów plików.
 - [x] **N. Drukowalne podsumowanie sprawy.** Dodano przycisk „Drukuj sprawy” i `print-only` kartę każdej zapisanej sprawy: tytuł, termin, notatka, pliki, analiza i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku. Test E2E sprawdza przycisk i obecność karty w DOM.
-- [ ] **O. Higiena publicznego repo.** Dodać Dependabot, CodeQL, `npm audit` w CI, `docs/OPEN_SOURCE.md` i `CHANGELOG.md`. Nie dodawać sekretów ani danych operatora.
+- [x] **O. Higiena publicznego repo.** Dodano Dependabot, CodeQL, `npm audit --omit=dev --audit-level=high` w CI, `docs/OPEN_SOURCE.md` i `CHANGELOG.md`. Bez sekretów i danych operatora.
 - [ ] **P. Aktualizacja dokumentacji stanu.** Uzupełnić `docs/BUILD_STAGES.md` o etap open source, zaktualizować liczby w ledgerze i `docs/VERIFICATION.md`.
 - [ ] **Q. (opcjonalnie) OCR — tylko analiza.** Sprawdzić, czy `tesseract.js` da się ładować lokalnie bez wysyłania obrazów; jeśli tak, opisać koszt i ograniczenia. Nie wdrażać bez decyzji właściciela.
 
