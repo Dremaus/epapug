@@ -201,6 +201,33 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     expect(content).not.toContain('Sprawa poufna');
   });
 
+  test('usunięcie sprawy i sejfu czyści dane', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa pierwsza');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa druga');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(2\)/)).toBeVisible();
+
+    await page.getByRole('button', { name: 'Usuń sprawę Sprawa pierwsza' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+    await expect(page.getByText(/Sprawa pierwsza/)).toHaveCount(0);
+    await expect(page.getByText(/Sprawa druga/).first()).toBeVisible();
+
+    page.on('dialog', (dialog) => dialog.accept());
+    await page.getByRole('button', { name: 'Usuń wszystko' }).click();
+    await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');

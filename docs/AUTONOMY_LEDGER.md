@@ -52,6 +52,7 @@
 - [x] **Y. Złe hasło nie odsłania sejfu.** Test zapisuje sprawę, przeładowuje stronę, próbuje złego hasła (komunikat „Sprawdź hasło”, brak treści) i dobrego hasła (sprawa wraca). Potwierdza szyfrowanie w obie strony i brak wycieku przy błędzie. E2E: **70/70**.
 - [x] **Z. Eksport nie zawiera jawnych danych.** Test pobiera plik eksportu i sprawdza: typ `encrypted-cases`, obecność `ciphertext`, brak tytułu sprawy. Eksport bez hasła jest bezużyteczny, zgodnie z opisem w UI. E2E: **71/71**.
 - [x] **AA. Karta do druku ma termin i notatkę, a na ekranie jest ukryta.** Test uzupełnia termin i notatkę, sprawdza, że karta nie jest widoczna na ekranie, a po `emulateMedia({ media: 'print' })` pokazuje tytuł, termin i notatkę. Formularz i przycisk druku pozostają ukryte. E2E bez zmian: **71/71**.
+- [x] **AB. Usuwanie czyści dane.** Test dodaje dwie sprawy, usuwa jedną (zostaje druga), potem „Usuń wszystko” z potwierdzeniem. Po usunięciu i przeładowaniu widoczny jest ekran tworzenia sejfu, więc dane zniknęły z pamięci przeglądarki. E2E: **72/72**.
 
 ## Stan po sesji
 
@@ -59,7 +60,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 215/215, E2E 71/71, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 215/215, E2E 72/72, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).
