@@ -54,6 +54,7 @@
 - [x] **AA. Karta do druku ma termin i notatkę, a na ekranie jest ukryta.** Test uzupełnia termin i notatkę, sprawdza, że karta nie jest widoczna na ekranie, a po `emulateMedia({ media: 'print' })` pokazuje tytuł, termin i notatkę. Formularz i przycisk druku pozostają ukryte. E2E bez zmian: **71/71**.
 - [x] **AB. Usuwanie czyści dane.** Test dodaje dwie sprawy, usuwa jedną (zostaje druga), potem „Usuń wszystko” z potwierdzeniem. Po usunięciu i przeładowaniu widoczny jest ekran tworzenia sejfu, więc dane zniknęły z pamięci przeglądarki. E2E: **72/72**.
 - [x] **AC. Audyt źródeł działa poza Windows.** Skrypt miał zaszyte `curl.exe`; teraz wybiera `curl.exe` tylko na Windows, a na Linux/macOS `curl`. Wynik na Windows bez zmian: linki 5/5, cytaty 2/5.
+- [x] **AD. „Zablokuj” ukrywa sprawy bez przeładowania.** Test tworzy sejf, zapisuje sprawę, klika „Zablokuj” i sprawdza: widoczny ekran „Odblokuj sejf”, brak tytułu sprawy w DOM, puste pole hasła. E2E: **73/73**.
 
 ## Stan po sesji
 
@@ -61,7 +62,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 215/215, E2E 72/72, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 215/215, E2E 73/73, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

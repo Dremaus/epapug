@@ -228,6 +228,23 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
   });
 
+  test('Zablokuj ukrywa sprawy bez przeładowania', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa widoczna');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Sprawa widoczna/).first()).toBeVisible();
+
+    await page.getByRole('button', { name: 'Zablokuj' }).click();
+    await expect(page.getByRole('heading', { name: 'Odblokuj sejf' })).toBeVisible();
+    await expect(page.getByText(/Sprawa widoczna/)).toHaveCount(0);
+    await expect(page.getByLabel(/^Hasło$/)).toHaveValue('');
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
