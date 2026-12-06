@@ -38,7 +38,7 @@
 - [x] **L. Publiczne repo GitHub.** Utworzono `https://github.com/Dremaus/epapug` jako repo publiczne. Dodano licencję MIT, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `THIRD_PARTY_NOTICES.md`, szablony issue/PR i CI (test + E2E). Włączono prywatne zgłaszanie podatności. Pełna historia i wszystkie dokumenty, zgodnie z decyzją właściciela.
 
 - [x] **M. Testy E2E dla PDF i DOCX.** Dodano `pdf-lib` jako dev dependency i dwa testy w `e2e/cases.spec.ts`: prawdziwy DOCX (`docx`) i prawdziwy PDF (`pdf-lib`). Oba przechodzą przez formularz „Moich spraw”, czytają tekst i pokazują analizę oraz zastrzeżenie. Razem 5 testów plików.
-- [ ] **N. Drukowalne podsumowanie sprawy.** Na stronie „Moje sprawy” dodać widok `print-only` dla zapisanej sprawy: tytuł, termin, pliki, analiza, zastrzeżenie. Bez nowych twierdzeń prawnych.
+- [x] **N. Drukowalne podsumowanie sprawy.** Dodano przycisk „Drukuj sprawy” i `print-only` kartę każdej zapisanej sprawy: tytuł, termin, notatka, pliki, analiza i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku. Test E2E sprawdza przycisk i obecność karty w DOM.
 - [ ] **O. Higiena publicznego repo.** Dodać Dependabot, CodeQL, `npm audit` w CI, `docs/OPEN_SOURCE.md` i `CHANGELOG.md`. Nie dodawać sekretów ani danych operatora.
 - [ ] **P. Aktualizacja dokumentacji stanu.** Uzupełnić `docs/BUILD_STAGES.md` o etap open source, zaktualizować liczby w ledgerze i `docs/VERIFICATION.md`.
 - [ ] **Q. (opcjonalnie) OCR — tylko analiza.** Sprawdzić, czy `tesseract.js` da się ładować lokalnie bez wysyłania obrazów; jeśli tak, opisać koszt i ograniczenia. Nie wdrażać bez decyzji właściciela.

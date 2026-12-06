@@ -12,6 +12,10 @@ W „Moich sprawach” możesz dodać plik do sprawy. ePapug odczyta tekst **lok
 
 Funkcja nie ocenia szans, nie przewiduje wyniku, nie wysyła plików i nie składa pism.
 
+## Druk sprawy
+
+Zapisana sprawa ma przycisk **„Drukuj sprawy”**. Wersja do druku zawiera kartę sprawy: tytuł, termin, notatkę, pliki, analizę i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku.
+
 ## Obsługiwane formaty
 
 | Format | Odczyt | Uwagi |
@@ -26,7 +30,7 @@ Limit: 10 MB na plik. W sejfie zapisujemy wyciąg tekstu (maks. 10 000 znaków n
 
 ## Jak działa analiza
 
-Analiza jest deterministyczna i opiera się na słowach kluczowych. Katalog obejmuje **125 typów dokumentów w 13 obszarach**:
+Analiza jest deterministyczna i opiera się na słowach kluczowych. Katalog obejmuje **124 typy dokumentów w 13 obszarach** oraz opcję „Nieznany / inne pismo” (łącznie 125 pozycji listy):
 
 - sprawy karne i wykonawcze,
 - więziennictwo,

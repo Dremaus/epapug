@@ -35,7 +35,9 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
 
     await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
     await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
-    await expect(page.getByText(/Pliki: wezwanie.txt/)).toBeVisible();
+    await expect(page.getByText(/Pliki: wezwanie.txt/).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeVisible();
+    await expect(page.getByText(/Karta sprawy: Wezwanie od firmy/)).toBeAttached();
   });
 
   test('ręczny wybór typu pisma działa, gdy automat się myli', async ({ page }) => {

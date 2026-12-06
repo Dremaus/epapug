@@ -330,4 +330,6 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Testy plików:** E2E obejmuje plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR. Każdy test sprawdza analizę i zastrzeżenie.
 
+**Druk sprawy:** zapisana sprawa ma przycisk „Drukuj sprawy” i `print-only` kartę z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem. Druk ukrywa formularz, nawigację i przyciski.
+
 **Bramki:** Vitest **215/215** (13 testów analizy), E2E **66/66** (5 testów plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.

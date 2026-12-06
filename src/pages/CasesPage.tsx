@@ -494,11 +494,16 @@ export default function CasesPage() {
                 <ul style={{ listStyle: 'none', padding: 0 }}>
                   {cases.map((item) => (
                     <li key={item.id} style={{ borderBottom: '1px solid var(--line)', padding: '0.8rem 0' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                         <strong>{item.title}</strong>
-                        <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`}>
-                          Usuń
-                        </button>
+                        <div className="no-print" style={{ display: 'flex', gap: '0.4rem' }}>
+                          <button type="button" className="btn btn-quiet small" onClick={() => window.print()}>
+                            Drukuj sprawy
+                          </button>
+                          <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`}>
+                            Usuń
+                          </button>
+                        </div>
                       </div>
                       {item.deadline ? <div className="small">Termin: {item.deadline}</div> : null}
                       {item.note ? <p className="small" style={{ margin: '0.3rem 0 0' }}>{item.note}</p> : null}
@@ -507,12 +512,38 @@ export default function CasesPage() {
                           Pliki: {item.files.map((file) => file.name).join(', ')}
                         </p>
                       ) : null}
-                      {item.analysis ? (
-                        <details style={{ marginTop: '0.5rem' }}>
-                          <summary className="small">Wstępna analiza: {item.analysis.label}</summary>
+                      <div className="no-print">
+                        {item.analysis ? (
+                          <details style={{ marginTop: '0.5rem' }}>
+                            <summary className="small">Wstępna analiza: {item.analysis.label}</summary>
+                            <AnalysisView analysis={item.analysis} />
+                          </details>
+                        ) : null}
+                      </div>
+                      <div className="print-only" style={{ marginTop: '0.8rem' }}>
+                        <h2>Karta sprawy: {item.title}</h2>
+                        <p>
+                          <strong>Termin:</strong> {item.deadline || 'brak'}
+                        </p>
+                        {item.note ? (
+                          <p>
+                            <strong>Notatka:</strong> {item.note}
+                          </p>
+                        ) : null}
+                        {item.files?.length ? (
+                          <p>
+                            <strong>Pliki:</strong> {item.files.map((file) => file.name).join(', ')}
+                          </p>
+                        ) : null}
+                        {item.analysis ? (
                           <AnalysisView analysis={item.analysis} />
-                        </details>
-                      ) : null}
+                        ) : (
+                          <p>Brak wstępnej analizy dokumentu.</p>
+                        )}
+                        <p className="small">
+                          ePapug nie składa pisma, nie podpisuje go i nie wysyła. To informacja, nie porada prawna.
+                        </p>
+                      </div>
                     </li>
                   ))}
                 </ul>
