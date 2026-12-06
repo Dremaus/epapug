@@ -45,6 +45,7 @@
 - [x] **R. Naprawa niestabilnego testu grafu.** Test „ten sam korpus daje ten sam graf” buduje pełny graf 9 685 artykułów drugi raz i przy równoległych workerach przekraczał domyślne 5 s. Dodano jawny limit 20 s i komentarz. Pozostałe asercje bez zmian; 5/5 przebiegów grafu i pełne 215/215 przechodzą.
 - [x] **S. Druk naprawdę ukrywa formularz.** Formularz „Dodaj sprawę” nie miał klasy `no-print`, więc drukował się razem z kartą sprawy. Dodano `no-print`; E2E przełącza `emulateMedia({ media: 'print' })` i sprawdza, że karta sprawy jest widoczna, a nagłówek formularza i przycisk „Drukuj sprawy” są ukryte.
 - [x] **T. Audyty cytatów i dziur nie wywracają się i nie nadpisują dowodów.** `npm run audit:citations` crashował, gdy brakowało PDF-ów w `.tmp` (`r.misses` było `undefined`); `audit:gaps` nadpisywał wtedy wcześniejsze wnioski jako „brak PDF”. Teraz oba audyty przy zerze dostępnych PDF kończą się kodem 1, jawnie mówią o braku źródeł i **nie nadpisują** `docs/CITATION_AUDIT.md` ani `docs/CORPUS_GAPS.md`. Liczby w raporcie cytatów są liczone z korpusu (9 685 artykułów), nie zaszyte. `audit:anchors` po ponownym uruchomieniu: 15/15 reachable, 0 twardych błędów.
+- [x] **U. E2E fallbacku „wklej treść”.** Test obrazu bez OCR sprawdza teraz nie tylko komunikat o ograniczeniu, ale też ścieżkę ratunkową: użytkownik wkleja treść, klika „Analizuj tekst” i dostaje analizę „Wezwanie do zapłaty” oraz zastrzeżenie. To potwierdza, że brak OCR nie blokuje pracy.
 
 ## Stan po sesji
 

@@ -121,7 +121,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 
-  test('obraz bez OCR pokazuje jawne ograniczenie, nie udaje odczytu', async ({ page }) => {
+  test('obraz bez OCR pokazuje ograniczenie, a wklejona treść daje analizę', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
 
@@ -137,5 +137,12 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
 
     await expect(page.getByText(/Nie odczytujemy tekstu z obrazów/)).toBeVisible();
     await expect(page.getByText(/Wstępna analiza/)).toHaveCount(0);
+
+    await page.getByLabel(/Wklej treść pisma/).fill(
+      'Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni od doręczenia.'
+    );
+    await page.getByRole('button', { name: 'Analizuj tekst' }).click();
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+    await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 });

@@ -330,7 +330,7 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Prywatność:** brak żądania HTTP z treścią pliku; sejf AES-GCM; dziennik zdarzeń bez treści. Dokumentacja: `docs/CASES_FILES.md` i `docs/DOCUMENT_TAXONOMY.md`.
 
-**Testy plików:** E2E obejmuje plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR. Każdy test sprawdza analizę i zastrzeżenie.
+**Testy plików:** E2E obejmuje plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR z wklejoną treścią. Każdy test sprawdza analizę i zastrzeżenie; obraz potwierdza też fallback „wklej treść”.
 
 **Druk sprawy:** zapisana sprawa ma przycisk „Drukuj sprawy” i `print-only` kartę z tytułem, terminem, notatką, plikami, analizą i zastrzeżeniem. Druk ukrywa formularz, nawigację i przyciski. E2E sprawdza to w trybie `print`.
 
