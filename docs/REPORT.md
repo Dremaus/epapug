@@ -328,4 +328,6 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Prywatność:** brak żądania HTTP z treścią pliku; sejf AES-GCM; dziennik zdarzeń bez treści. Dokumentacja: `docs/CASES_FILES.md` i `docs/DOCUMENT_TAXONOMY.md`.
 
-**Bramki:** Vitest **215/215** (13 nowych testów analizy), E2E **64/64** (3 nowe testy plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+**Testy plików:** E2E obejmuje plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR. Każdy test sprawdza analizę i zastrzeżenie.
+
+**Bramki:** Vitest **215/215** (13 testów analizy), E2E **66/66** (5 testów plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.

@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { Document, Packer, Paragraph, TextRun } from 'docx';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 
 async function acceptDisclaimer(page: import('@playwright/test').Page) {
   await page.goto('/');
@@ -50,6 +52,66 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
 
     await expect(page.getByText(/Wstępna analiza: Skarga do UODO/)).toBeVisible();
     await expect(page.getByText(/Obszar: RODO/)).toBeVisible();
+  });
+
+  test('plik DOCX jest czytany lokalnie i analizowany', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    const doc = new Document({
+      sections: [
+        {
+          children: [
+            new Paragraph({
+              children: [new TextRun('Wezwanie do zaplaty kwoty 1200 zl w terminie 7 dni.')]
+            })
+          ]
+        }
+      ]
+    });
+    const buffer = await Packer.toBuffer(doc);
+
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'wezwanie.docx',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      buffer
+    });
+
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+    await expect(page.getByText(/\(docx\)/)).toBeVisible();
+    await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
+  });
+
+  test('plik PDF jest czytany lokalnie i analizowany', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    const pdf = await PDFDocument.create();
+    const pdfPage = pdf.addPage([595, 842]);
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    pdfPage.drawText('Wezwanie do zaplaty kwoty 1200 zl w terminie 7 dni.', {
+      x: 50,
+      y: 780,
+      size: 12,
+      font
+    });
+    const bytes = await pdf.save();
+
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'wezwanie.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from(bytes)
+    });
+
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+    await expect(page.getByText(/\(pdf\)/)).toBeVisible();
+    await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 
   test('obraz bez OCR pokazuje jawne ograniczenie, nie udaje odczytu', async ({ page }) => {

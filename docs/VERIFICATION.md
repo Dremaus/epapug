@@ -308,6 +308,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 22):** **READY do lokalnego demo** z szerokim, jawnie ograniczonym katalogiem dokumentów i ręcznym wyborem typu. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 23 (2026-12-06) — testy PDF i DOCX
+
+- **E2E:** dodano prawdziwy DOCX generowany przez `docx` i prawdziwy PDF generowany przez `pdf-lib`. Oba przechodzą przez formularz „Moich spraw”, są czytane lokalnie i dają analizę „Wezwanie do zapłaty” oraz zastrzeżenie.
+- **Zakres testów plików:** 5 testów E2E (TXT, DOCX, PDF, ręczny wybór typu, obraz bez OCR).
+- **Nowa zależność:** `pdf-lib` tylko w `devDependencies`; nie trafia do bundla aplikacji.
+- **Bramki:** Vitest **215/215**, E2E **66/66**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie. PDF nadal wymaga warstwy tekstowej; skany i obrazy bez OCR wymagają wklejenia treści.
+
+**Werdykt (sesja 23):** **READY do lokalnego demo** z potwierdzonym czytaniem TXT, DOCX i PDF. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.
