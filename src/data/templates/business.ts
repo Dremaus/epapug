@@ -1,4 +1,5 @@
 import type { LetterTemplate } from '../../lib/types';
+import { SR_RADOM_I_C_291_24 } from '../case-anchors';
 import { v, COMMON, SIGN } from '../template-helpers';
 
 /**
@@ -1143,7 +1144,8 @@ Uwaga: reklamacja nie jest gwarancją. Sprawdź, czy żądanie odpowiada przesł
     ],
     version: '1.0',
     lastReviewed: '2026-12-05',
-    status: 'current'
+    status: 'current',
+    caseAnchors: [SR_RADOM_I_C_291_24]
   },
   {
     id: 'kons-odstapienie-27',

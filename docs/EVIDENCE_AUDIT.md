@@ -8,8 +8,8 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | --- | ---: |
 | Wzory | 563 |
 | Cytacje prawne | 1560 |
-| Wzory z co najmniej jednym case anchor | 12 |
-| Unikalne case anchors użyte w wzorach | 12 |
+| Wzory z co najmniej jednym case anchor | 13 |
+| Unikalne case anchors użyte w wzorach | 13 |
 | Wzory wysokiego ryzyka | 189 |
 | Wysokie ryzyko z anchorem | 10 |
 | Wysokie ryzyko bez anchora | 179 |
@@ -29,6 +29,7 @@ Wygenerowano: 2026-12-06. **Status: PASS.** To audyt kompletności danych, nie p
 | `karne9-kkw-skarga-opieka-zdrowotna` | Karne | high | 1 |
 | `karne9-kkw-skarga-traktowanie` | Karne | high | 1 |
 | `karne9-kkw-skarga-warunki-bytowe` | Karne | elevated | 1 |
+| `kons-reklamacja-7a` | Konsument | elevated | 1 |
 | `praca5-pozew-przywrocenie-do-pracy` | Praca | high | 1 |
 | `rod-zmiana-alimentow` | Rodzinne | high | 1 |
 

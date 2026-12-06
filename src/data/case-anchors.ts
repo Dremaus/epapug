@@ -137,6 +137,22 @@ export const SO_SIERADZ_III_KOW_543_18: CaseAnchor = {
   url: 'https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001'
 };
 
+export const SR_RADOM_I_C_291_24: CaseAnchor = {
+  id: 'sr-radom-i-c-291-24',
+  label: 'Sąd Rejonowy w Radomiu I C 291/24',
+  court: 'Sąd Rejonowy w Radomiu',
+  caseRef: 'I C 291/24',
+  date: '2024-06-21',
+  outcome: 'powództwo uwzględnione w znacznej części; zwrot ceny 576 zł i kosztów opinii 150 zł',
+  summary:
+    'Konsument kupił buty, reklamacja została odrzucona, a sąd uznał wadę za niezgodność z umową i zasądził zwrot ceny oraz koszt prywatnej opinii. Wyrok pierwszej instancji.',
+  proves:
+    'Odrzucona reklamacja nie zamyka drogi sądowej. Konsument może dochodzić zwrotu ceny, a sąd bada domniemanie z art. 556² Kodeksu cywilnego.',
+  doesNotProve:
+    'Nie oznacza, że ten wzór jest poprawny ani że każda reklamacja zakończy się zwrotem ceny. Sprawa opiera się na rękojmi z Kodeksu cywilnego, a nie na art. 7a ustawy o prawach konsumenta; to wyrok pierwszej instancji i nie sprawdzono, czy stał się prawomocny.',
+  url: 'https://orzeczenia.ms.gov.pl/content/$N/153010200000503_I_C_000291_2024_Uz_2025-02-07_001'
+};
+
 export const SA_II_AKZW_979_23: CaseAnchor = {
   id: 'sa-krakow-ii-akzw-979-23',
   label: 'Sąd Apelacyjny w Krakowie II AKzw 979/23',

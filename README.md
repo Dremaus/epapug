@@ -117,10 +117,10 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/ETPC_PROCEDURES.md`](docs/ETPC_PROCEDURES.md) — mapa wszystkich procedur Europejskiego Trybunału Praw Człowieka
 - [`docs/HFHR.md`](docs/HFHR.md) — Helsińska Fundacja Praw Człowieka: programy, pomoc prawna i procedury
 - [`docs/UI_BENCHMARK_200.md`](docs/UI_BENCHMARK_200.md) — benchmark 200 stron: sygnały UI, treści i wdrożone wnioski
-- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 563 wzorów: 12 opisanych, 551 jawnie bez opisu (to nie jest przegląd prawny)
+- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 563 wzorów: 13 opisanych, 550 jawnie bez opisu (to nie jest przegląd prawny)
 - [`docs/PAROLE.md`](docs/PAROLE.md) — warunkowe zwolnienie: mapa procedury z art. 77–78 KK i art. 161–163 KKW (to nie jest opinia prawna)
 - [`docs/PAROLE_SOURCES.md`](docs/PAROLE_SOURCES.md) — rejestr źródeł: 9 685 artykułów korpusu przeskanowanych, 47 trafień, 9 źródeł zewnętrznych
-- [`docs/EVIDENCE_AUDIT.md`](docs/EVIDENCE_AUDIT.md) — audyt dowodów: 1 560 cytacji, 12 wzorów z anchorem, 0 błędów; katalog ma filtr „Kontekst orzeczniczy”
+- [`docs/EVIDENCE_AUDIT.md`](docs/EVIDENCE_AUDIT.md) — audyt dowodów: 1 560 cytacji, 13 wzorów z anchorem, 0 błędów; katalog ma filtr „Kontekst orzeczniczy”
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/SELF_EVALUATION.md`](docs/SELF_EVALUATION.md), [`docs/UNSLOP.md`](docs/UNSLOP.md), [`docs/CITATION_AUDIT.md`](docs/CITATION_AUDIT.md), [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md) — dowody kontroli
 - [`docs/REPORT.md`](docs/REPORT.md) — raport końcowy i luki
 - [`docs/ISAP_DIFF.md`](docs/ISAP_DIFF.md) — różnice korpus ↔ ISAP (generowany)

@@ -276,9 +276,9 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Zakres:** każdy z **563 wzorów** ma jawny stan kontekstu orzeczniczego: `opisany` (co najmniej jedno publiczne rozstrzygnięcie podobnego instrumentu) albo `brak` (nie opisano publicznej sprawy). To nie jest ocena skuteczności ani przegląd prawny.
 
-**Wynik:** **12/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`. Pozostałe **551** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
+**Wynik:** **13/563** wzorów ma opisane sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`, `kons-reklamacja-7a`. Pozostałe **550** mają jawny brak opisu, nie „negatywne rozstrzygnięcie”.
 
-**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012); publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020); Sąd Najwyższy (II PSK 79/24, 03.06.2025; I CSK 2625/25, 10.02.2026); NSA (III OSK 2195/22, 13.06.2024); Sąd Rejonowy w Lipsku (III RC 5/24, 08.11.2024, utrzymane w mocy co do wysokości); Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014) — udzielone warunkowe zwolnienia. Każdy wpis mówi, co pokazuje i czego nie dowodzi.
+**Źródła:** HUDOC (W.W. przeciwko Polsce, 31842/20, 11.07.2024; Orchowski przeciwko Polsce, 17885/04, 22.10.2009; Piechowicz przeciwko Polsce, 20071/07, 17.04.2012); publiczny opis interwencji HFPC w sprawie dozoru elektronicznego (28.05.2020); Sąd Najwyższy (II PSK 79/24, 03.06.2025; I CSK 2625/25, 10.02.2026); NSA (III OSK 2195/22, 13.06.2024); Sąd Rejonowy w Lipsku (III RC 5/24, 08.11.2024, utrzymane w mocy co do wysokości); Sąd Okręgowy w Sieradzu (III Kow 543/18, 11.07.2018) i Sąd Okręgowy w Słupsku (III Kow 1984/13, 06.03.2014) — udzielone warunkowe zwolnienia; Sąd Rejonowy w Radomiu (I C 291/24, 21.06.2024) — konsument wygrał po odrzuconej reklamacji. Każdy wpis mówi, co pokazuje i czego nie dowodzi.
 
 **UI:** strona wzoru pokazuje sekcję „Opisane rozstrzygnięcia” z ostrzeżeniem, że to nie jest przegląd wzoru; wzory bez wpisu pokazują jawny komunikat „Brak opisanych publicznych rozstrzygnięć”. Status przeglądu prawnego pozostaje **0/563**.
 
@@ -300,10 +300,10 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Audyt:** `scripts/audit-evidence.mjs` sprawdza bez sieci, czy każda cytacja rozwiązuje się do artykułu w korpusie albo do zewnętrznego źródła HTTPS, oraz czy każdy case anchor ma URL, datę ISO, sygnaturę, wynik, „co pokazuje” i „czego nie dowodzi”. Raport: `docs/EVIDENCE_AUDIT.md`.
 
-**Wynik:** 563 wzory, **1 560 cytacji**, **12 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189** wzorów, z czego **10** ma anchor, a **179** ma jawny brak opisu. To nie lista „przegranych” — brak opisu oznacza brak publicznie opisanego rozstrzygnięcia.
+**Wynik:** 563 wzory, **1 560 cytacji**, **13 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189** wzorów, z czego **10** ma anchor, a **179** ma jawny brak opisu. To nie lista „przegranych” — brak opisu oznacza brak publicznie opisanego rozstrzygnięcia.
 
-**UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 12 wzorów z dowodem jest osiągalnych, a 551 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
+**UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 13 wzorów z dowodem jest osiągalnych, a 550 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
 
-**Kolejka przeglądu:** `docs/REVIEW_QUEUE.md` ma pełny podział: 12 wzorów z anchorem, 10 wysokiego ryzyka z anchorem i 179 wysokiego ryzyka bez anchora. Pierwsza 30-tka zaczyna od wysokiego ryzyka bez anchora, posortowana po kategorii. To lista pracy, nie ocena jakości.
+**Kolejka przeglądu:** `docs/REVIEW_QUEUE.md` ma pełny podział: 13 wzorów z anchorem, 10 wysokiego ryzyka z anchorem i 179 wysokiego ryzyka bez anchora. Pierwsza 30-tka zaczyna od wysokiego ryzyka bez anchora, posortowana po kategorii. To lista pracy, nie ocena jakości.
 
 **Bramki:** Vitest **202/202** (nowy test filtra), E2E **60/60**, build PASS, unslop 0. Nowe komendy: `npm run audit:evidence`, `npm run review:queue`.

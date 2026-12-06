@@ -228,13 +228,13 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 ## Sesja 16 (2026-12-06) — kontekst orzeczniczy wszystkich wzorów
 
 - **Zakres:** wszystkie **563** wzory mają jawny stan: `opisany` albo `brak`. Nie dodano fałszywego statusu „rozpatrzony pozytywnie” ani nie zmieniono statusu przeglądu prawnego (0/563).
-- **Wpisy:** 12 wzorów ma publiczne sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`.
+- **Wpisy:** 13 wzorów ma publiczne sprawy: `etpc-szkic-skargi`, `etpc-wniosek-srodek-tymczasowy`, `etpc-wniosek-o-sluszne-zadoscuczynienie`, `karne9-kkw-skarga-traktowanie`, `karne9-kkw-skarga-warunki-bytowe`, `karne9-kkw-skarga-opieka-zdrowotna`, `karne-dozor-elektroniczny`, `praca5-pozew-przywrocenie-do-pracy`, `adm-skarga-na-bezczynnosc`, `cyw-pozew-zachowek`, `rod-zmiana-alimentow`, `karne-warunkowe-zwolnienie`, `kons-reklamacja-7a`.
 - **Źródła:** HUDOC: W.W. v. Poland (31842/20, 11.07.2024), Orchowski v. Poland (17885/04, 22.10.2009), Piechowicz v. Poland (20071/07, 17.04.2012); HFPC: opis interwencji w sprawie dozoru elektronicznego (28.05.2020); SN: II PSK 79/24 (03.06.2025), I CSK 2625/25 (10.02.2026); NSA: III OSK 2195/22 (13.06.2024); SR w Lipsku: III RC 5/24 (08.11.2024). Każdy wpis ma URL, datę, sygnaturę, wynik, „co pokazuje” i „czego nie dowodzi”.
 - **UI:** `CaseAnchors` na stronie wzoru; wzory bez wpisu pokazują jawny komunikat o braku opisanych spraw. To nie jest ocena skuteczności.
-- **Dokumentacja:** `docs/CASE_ANCHORS.md` — pokrycie 12/563 i tabela wszystkich wzorów; `docs/TEMPLATES.md` ma kolumnę „Kontekst orzeczniczy”.
+- **Dokumentacja:** `docs/CASE_ANCHORS.md` — pokrycie 13/563 i tabela wszystkich wzorów; `docs/TEMPLATES.md` ma kolumnę „Kontekst orzeczniczy”.
 - **Tests: PASS**. Vitest **201/201** (nowy `case-anchors.test.ts`, 4 testy). E2E **59/59** (nowy test kontekstu orzeczniczego).
 - **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7.
-- **Nie zweryfikowano:** 551 wzorów bez publicznego opisu; brak sprawy nie jest dowodem negatywnym. Nadal 0/563 po przeglądzie prawnika.
+- **Nie zweryfikowano:** 550 wzorów bez publicznego opisu; brak sprawy nie jest dowodem negatywnym. Nadal 0/563 po przeglądzie prawnika.
 
 **Werdykt (sesja 16):** **READY do lokalnego demo** z jawnym kontekstem orzeczniczym. **NOT READY do publikacji** bez przeglądu prawnego. 563/4 800 = 11,7% celu.
 
@@ -252,10 +252,10 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 ## Sesja 18 (2026-12-06) — audyt dowodów i filtr kontekstu
 
-- **Audyt:** `scripts/audit-evidence.mjs` + `docs/EVIDENCE_AUDIT.md`. Wynik: **563 wzory**, **1 560 cytacji**, **12 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189**, z czego **10** z anchorem, **179** bez opisu.
+- **Audyt:** `scripts/audit-evidence.mjs` + `docs/EVIDENCE_AUDIT.md`. Wynik: **563 wzory**, **1 560 cytacji**, **13 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189**, z czego **10** z anchorem, **179** bez opisu.
 - **Co sprawdza:** cytacje → korpus lub HTTPS; anchory → HTTPS, data ISO, sygnatura, wynik, „proves”, „doesNotProve”, host z listy oficjalnej; jawne liczenie wysokiego ryzyka bez anchora.
 - **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
-- **Kolejka:** `docs/REVIEW_QUEUE.md` — 12 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka od high bez anchora.
+- **Kolejka:** `docs/REVIEW_QUEUE.md` — 13 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka od high bez anchora.
 - **Tests: PASS**. Vitest **202/202** (nowy test filtra). E2E **60/60**. Build PASS. Unslop 0.
 - **Nie zmieniono:** status przeglądu prawnego pozostaje **0/563**; audyt nie jest opinią prawną.
 

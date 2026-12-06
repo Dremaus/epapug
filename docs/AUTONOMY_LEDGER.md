@@ -25,7 +25,7 @@
 - [x] **A. Bilans dowodów dla warunkowego zwolnienia.** Nie znaleziono publicznego postanowienia odmownego z weryfikowalnym URL; wpisano jawną lukę w `docs/PAROLE.md`. Dodano zweryfikowany anchor SDE: SA Kraków II AKzw 979/23 (uchylenie odmowy dozoru elektronicznego) do wzoru `karne-dozor-elektroniczny`. To inny instrument niż warunkowe zwolnienie, opisane bez overclaimu.
 - [x] **B. Przegląd kolejki wysokiego ryzyka.** `docs/REVIEW_QUEUE.md`: 12 z anchorem, 10 high z anchorem, 179 high bez anchora; pierwsza 30-tka zaczyna od high bez anchora, posortowana po kategorii. To lista pracy, nie ocena.
 - [ ] **C. Karta „co zrobić przed złożeniem” dla 12 wzorów z anchorem.** Sprawdzić, czy istnieje eksport/print. Jeśli nie, dodać krótką sekcję na stronie wzoru: dokumenty, terminy, gdzie złożyć, czego nie robić. Bez nowych twierdzeń prawnych.
-- [ ] **D. Jeden nowy anchor tylko po pełnej weryfikacji.** Kandydaci: `kons-reklamacja-7a` (wyrok SR w Radomiu I C 291/24 — konsument wygrał) albo `rodo-skarga-77` (NSA III OSK 1632/24 — bezczynność UODO). Wymagane: otwarty URL, data, sygnatura, wynik, proves/doesNotProve, host z listy. Jeśli choć jeden element niepewny — pominąć.
+- [x] **D. Jeden nowy anchor tylko po pełnej weryfikacji.** Dodano `kons-reklamacja-7a` → SR w Radomiu I C 291/24 (21.06.2024): konsument wygrał po odrzuconej reklamacji; zwrot 576 zł + 150 zł opinii. Anchor jawnie mówi, że sprawa opiera się na rękojmi z KC, a nie na art. 7a ustawy o prawach konsumenta, i że to wyrok pierwszej instancji. Nie sprawdzono prawomocności.
 - [ ] **E. Docs i finalna weryfikacja.** Zaktualizować README/REPORT/VERIFICATION, uruchomić pełne bramki, sprawdzić `git status`, commit.
 
 ## Checkpointy

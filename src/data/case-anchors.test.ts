@@ -13,7 +13,8 @@ const LINKED_IDS = [
   'adm-skarga-na-bezczynnosc',
   'cyw-pozew-zachowek',
   'rod-zmiana-alimentow',
-  'karne-warunkowe-zwolnienie'
+  'karne-warunkowe-zwolnienie',
+  'kons-reklamacja-7a'
 ];
 
 const OFFICIAL_HOSTS = new Set([
@@ -25,9 +26,9 @@ const OFFICIAL_HOSTS = new Set([
 ]);
 
 describe('kontekst orzeczniczy — wszystkie wzory', () => {
-  it('co najmniej 12 wzorów ma publiczny opis sprawy', () => {
+  it('co najmniej 13 wzorów ma publiczny opis sprawy', () => {
     const linked = TEMPLATES.filter((t) => t.caseAnchors?.length);
-    expect(linked.length).toBeGreaterThanOrEqual(12);
+    expect(linked.length).toBeGreaterThanOrEqual(13);
     for (const id of LINKED_IDS) {
       const t = TEMPLATES.find((x) => x.id === id);
       expect(t, id).toBeTruthy();

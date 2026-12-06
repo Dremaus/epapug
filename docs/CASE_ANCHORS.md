@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **12/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-06. Pokrycie: **13/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
@@ -22,7 +22,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **12/563** wzorów ma co najmniej jedno publ
 | Rodzinne | 46 | 1 | 45 |
 | Prawa człowieka | 17 | 3 | 14 |
 | RODO | 7 | 0 | 7 |
-| Konsument | 5 | 0 | 5 |
+| Konsument | 5 | 1 | 4 |
 | Najem | 1 | 0 | 1 |
 
 ## Wszystkie wzory
@@ -404,7 +404,7 @@ Wygenerowano: 2026-12-06. Pokrycie: **12/563** wzorów ma co najmniej jedno publ
 | `zazalenie-na-zatrzymanie` | Karne | Zażalenie na zatrzymanie | 0 | brak |
 | `karne7-kpk-organizacja-spoleczna` | Karne | Zgłoszenie organizacji społecznej o dopuszczenie do udziału w postępowaniu sądowym | 0 | brak |
 | `kons-odstapienie-27` | Konsument | Odstąpienie od umowy zawartej na odległość | 0 | brak |
-| `kons-reklamacja-7a` | Konsument | Reklamacja konsumencka — niezgodność towaru z umową | 0 | brak |
+| `kons-reklamacja-7a` | Konsument | Reklamacja konsumencka — niezgodność towaru z umową | 1 | opisany |
 | `pub7-pk-tresci-cyfrowe-zgodnosc` | Konsument | Żądanie doprowadzenia treści cyfrowej lub usługi cyfrowej do zgodności z umową | 0 | brak |
 | `kons-naprawa-wymiana` | Konsument | Żądanie naprawy lub wymiany towaru | 0 | brak |
 | `kons-obnizenie-ceny` | Konsument | Żądanie obniżenia ceny albo odstąpienia od umowy | 0 | brak |

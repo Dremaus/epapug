@@ -10,7 +10,7 @@ Wygenerowano: 2026-12-06. Liczby z `src/data/templates.ts`.
 - Wysokie ryzyko: **189**
 - Podwyższone ryzyko: **246**
 - Standardowe: **128**
-- Z publicznym kontekstem orzeczniczym: **12**
+- Z publicznym kontekstem orzeczniczym: **13**
 - Wysokie ryzyko z anchorem: **10**
 - Wysokie ryzyko bez anchora: **179**
 
