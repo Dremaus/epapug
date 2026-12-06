@@ -3,8 +3,10 @@
  * Audyt 10% źródeł: ponowne otwarcie URL, status HTTP i próba potwierdzenia cytatu.
  * PDF-y i strony blokujące klienta HTTP są jawnie oznaczane jako „wymaga ręcznej weryfikacji”.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -22,11 +24,20 @@ async function open(url) {
     const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 ePapug/0.1 source-audit' } });
     return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text(), via: 'fetch' };
   } catch {
+    const tmp = path.join(os.tmpdir(), `epapug-source-${randomUUID()}.html`);
     try {
-      const out = execFileSync('curl.exe', ['-s', '-L', '-o', 'NUL', '-w', '%{http_code}', url], { encoding: 'utf8', timeout: 30000 });
-      return { status: Number(out.trim()) || 0, type: '', text: '', via: 'curl' };
+      const out = execFileSync(
+        'curl.exe',
+        ['-s', '-L', '--max-time', '30', '-A', 'Mozilla/5.0 ePapug/0.1 source-audit', '-o', tmp, '-w', '%{http_code}|%{content_type}', url],
+        { encoding: 'utf8', timeout: 40000 }
+      );
+      const [status, type] = out.trim().split('|');
+      const text = existsSync(tmp) ? readFileSync(tmp, 'utf8') : '';
+      return { status: Number(status) || 0, type: type ?? '', text, via: 'curl' };
     } catch {
       return { status: 0, type: '', text: '', via: 'none' };
+    } finally {
+      if (existsSync(tmp)) unlinkSync(tmp);
     }
   }
 }

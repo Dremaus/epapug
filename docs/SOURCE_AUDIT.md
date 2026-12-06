@@ -1,6 +1,6 @@
 # Audyt źródeł (10%)
 
-Data: 2026-12-05.
+Data: 2026-12-06.
 
 ## Metoda
 
@@ -16,8 +16,8 @@ Z 42 źródeł wybrano co dziesiąte (5 pozycji). Dla każdego ponownie otwarto 
 
 | ID | HTTP | Klient | Status | Cytat | Uwaga |
 | --- | ---: | --- | --- | --- | --- |
-| uodo-poradnik-naruszenia-2025 | 200 | fetch | przyjęte | tak | cytat znaleziony |
-| uzp-ekomentarz-art-16 | 200 | fetch | przyjęte | nie | cytat nieznaleziony — wymaga ręcznej weryfikacji |
+| uodo-poradnik-naruszenia-2025 | 200 | curl | przyjęte | tak | cytat znaleziony |
+| uzp-ekomentarz-art-16 | 200 | curl | przyjęte | nie | cytat nieznaleziony — wymaga ręcznej weryfikacji |
 | nsa-iii-osk-2184-22 | 200 | fetch | przyjęte | tak | cytat znaleziony |
 | kolasa-2024-ai-rodo | 200 | fetch | przyjęte | — | PDF — cytatu nie sprawdzono automatycznie |
 | pip-stosunek-pracy-html | 200 | fetch | odrzucone | — | cytat zbyt krótki do automatycznego testu |

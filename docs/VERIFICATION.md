@@ -377,6 +377,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 29):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 30 (2026-12-06) — audyt źródeł przez curl
+
+- **Problem:** dla UODO i UZP `fetch` zawodził, a fallback `curl` sprawdzał tylko status HTTP, więc raport zaniżał potwierdzone cytaty do 1/5 i tracił informację o treści.
+- **Poprawka:** fallback `curl` zapisuje odpowiedź do pliku tymczasowego, czyta treść i sprawdza pierwsze 7 słów cytatu; plik jest usuwany w `finally`.
+- **Wynik:** linki **5/5**, cytaty **2/5**. Cytat UZP nadal nieznaleziony — jawnie „wymaga ręcznej weryfikacji”, bez udawania potwierdzenia.
+- **Bramki:** Vitest **215/215**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 30):** **READY do lokalnego demo**. Audyt źródeł nie traci treści przy fallbacku. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

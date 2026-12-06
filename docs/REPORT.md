@@ -302,7 +302,7 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **Wynik:** 563 wzory, **1 560 cytacji**, **15 wzorów z anchorem**, **0 błędów**. Wysokie ryzyko: **189** wzorów, z czego **12** ma anchor, a **177** ma jawny brak opisu. To nie lista „przegranych” — brak opisu oznacza brak publicznie opisanego rozstrzygnięcia.
 
-**Audyty źródłowe:** `corpus:verify` potwierdza strukturę 24 aktów i 9 685 artykułów; `audit:anchors` sprawdza 15 linków; `audit:citations` porównuje próbkę artykułów z PDF-ami z `.tmp`, a `audit:gaps` sprawdza dziury numeracji. Gdy PDF-ów brak, oba audyty kończą się kodem 1 i **nie nadpisują** swoich raportów — brak źródła nie może wyglądać jak wynik 0/0 ani jak „brak w PDF”.
+**Audyty źródłowe:** `corpus:verify` potwierdza strukturę 24 aktów i 9 685 artykułów; `audit:anchors` sprawdza 15 linków; `audit:citations` porównuje próbkę artykułów z PDF-ami z `.tmp`, a `audit:gaps` sprawdza dziury numeracji. `audit:sources` ponownie otwiera próbkę źródeł i sprawdza cytaty (5/5 linków, 2/5 cytatów automatycznie; reszta jawnie ręczna). Gdy PDF-ów brak, oba audyty PDF kończą się kodem 1 i **nie nadpisują** swoich raportów — brak źródła nie może wyglądać jak wynik 0/0 ani jak „brak w PDF”.
 
 **UI:** katalog ma filtr „Kontekst orzeczniczy” (`z-opisem` / `bez-opisu`) i etykietę przy wzorze. Dzięki temu 15 wzorów z dowodem jest osiągalnych, a 548 bez dowodu pozostaje jawnie oznaczonych. Pod filtrem jest komunikat, że brak opisu nie jest decyzją negatywną.
 
