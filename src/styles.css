@@ -220,7 +220,8 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
   letter-spacing: 0.04em;
   padding: 0.16rem 0.45rem;
   border-radius: 2px;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .tag-accent { border-color: #a9c6ba; background: var(--accent-soft); color: var(--accent-dark); }
 .tag-danger { border-color: #dcb3aa; background: var(--danger-soft); color: var(--danger); }
