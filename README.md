@@ -81,7 +81,7 @@ npm run open-commentary # public/open-commentary/*.json + docs/OPEN_COMMENTARY.m
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
-- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 558 wzorów, 188 wysokiego ryzyka
+- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 563 wzory, 189 wysokiego ryzyka
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne

@@ -102,8 +102,8 @@ describe('sesja 4 — scalenie duplikatów', () => {
 });
 
 describe('sesja 4 — partia 4 wzorów', () => {
-  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 10', () => {
-    expect(RECENT_BATCH).toBe('2026-12-06-s10');
+  it('partia 4 liczy 20–30 wzorów; najnowsza partia to 11', () => {
+    expect(RECENT_BATCH).toBe('2026-12-06-s11');
     expect(NEW.length).toBeGreaterThanOrEqual(20);
     expect(NEW.length).toBeLessThanOrEqual(30);
   });

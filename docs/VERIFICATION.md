@@ -201,6 +201,18 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 13):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. Wzory ETPC są proceduralne, nie są oficjalnym formularzem Trybunału. 558/4 800 = 11,6% celu, nie 200/akt.
 
+## Sesja 14 (2026-12-06) — partia 11: +5 pism ETPC
+
+- **Wzory: 558 → 563**. `batch11-etpc2.ts` dodaje wniosek o priorytet, wniosek o rozprawę, wniosek o słuszne zadośćuczynienie, wycofanie skargi i uchylenie Rule 39.
+- **Tests: PASS**. Vitest **26 plików, 197/197**. `batch11.test.ts` sprawdza allowlistę źródeł ETPC, unikalność, jakość pól, brak kwot, ryzyko i brak udawania oficjalnego formularza.
+- **E2E: PASS**. Playwright/Chromium **57/57** (po ponownym przebiegu; wcześniejsze 43/57 i 53/57 były timeoutami startu, nie regresją funkcjonalną).
+- **Build: PASS**. `tsc --noEmit` 0 błędów; Vite 7. Chunk `data-templates-batch11` 10,87 kB.
+- **Graf: PASS**. **2 518 węzłów, 6 660 krawędzi**, 13 nierozstrzygniętych.
+- **Dokumentacja:** `TEMPLATES.md` 563, `TEMPLATE_COVERAGE.md` 563, `REVIEW_QUEUE.md` 563 (0 przejrzanych, **189 high**).
+- **Nie zweryfikowano:** 0/563 po przeglądzie prawnika; poprawności merytorycznej nowych pism w konkretnej sprawie; tego, czy Trybunał uzna dany dokument za wystarczający.
+
+**Werdykt (sesja 14):** **READY do lokalnego demo i dalszych partii**. **NOT READY do publikacji** bez przeglądu prawnego. 563/4 800 = 11,7% celu, nie 200/akt.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

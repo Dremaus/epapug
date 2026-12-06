@@ -4,11 +4,11 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
-- Wzory pism: **558**
+- Wzory pism: **563**
 - Procedury: **54**
 - Kategorie wzorów: **11**
 - Dziedziny procedur: **9**
-- Wzory przejrzane przez prawnika: **0 z 558**
+- Wzory przejrzane przez prawnika: **0 z 563**
 
 ## Wzory według kategorii
 
@@ -21,7 +21,7 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 | Praca | 56 |
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
-| Prawa człowieka | 12 |
+| Prawa człowieka | 17 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |
@@ -42,7 +42,7 @@ Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Wzory na akt (n/200)
 
-Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cytować kilka aktów, więc suma jest większa od liczby wzorów. Wzory oparte wyłącznie na źródłach spoza korpusu (RODO z EUR-Lex): **15**.
+Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cytować kilka aktów, więc suma jest większa od liczby wzorów. Wzory oparte wyłącznie na źródłach spoza korpusu (RODO z EUR-Lex): **20**.
 
 | Akt | Slug | Wzory | Cel 200 |
 | --- | --- | ---: | ---: |
@@ -73,7 +73,7 @@ Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cyto
 
 ## Wymóg 200 na akt — stan jawny
 
-Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **558**. Nie deklarujemy osiągnięcia celu.
+Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **563**. Nie deklarujemy osiągnięcia celu.
 
 Powody:
 - każdy wzór wymaga podstawy prawnej z istniejącego artykułu, organu, terminu, załączników i checklisty;

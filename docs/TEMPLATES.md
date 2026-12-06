@@ -1,6 +1,6 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-05. Liczba wzorów: **558**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-05. Liczba wzorów: **563**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 
@@ -13,7 +13,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **558**. Rejestr jest generowany z pli
 | Praca | 56 |
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
-| Prawa człowieka | 12 |
+| Prawa człowieka | 17 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |
@@ -522,11 +522,16 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **558**. Rejestr jest generowany z pli
 | `etpc-uwagi-komitet-ministrow` | Prawa człowieka | Uwagi do Komitetu Ministrów w sprawie wykonania wyroku |  | 0 | standard |  |  |
 | `etpc-wniosek-anonimizacja` | Prawa człowieka | Wniosek o anonimizację w postępowaniu przed ETPC |  | 0 | standard |  |  |
 | `etpc-wniosek-pomoc-prawna` | Prawa człowieka | Wniosek o pomoc prawną przed ETPC |  | 0 | elevated |  |  |
+| `etpc-wniosek-o-priorytet` | Prawa człowieka | Wniosek o priorytet rozpatrzenia sprawy w ETPC |  | 0 | elevated |  |  |
+| `etpc-wniosek-o-rozprawe` | Prawa człowieka | Wniosek o przeprowadzenie rozprawy w ETPC |  | 0 | elevated |  |  |
 | `etpc-wniosek-przywrocenie` | Prawa człowieka | Wniosek o przywrócenie sprawy na listę ETPC |  | 0 | elevated |  |  |
+| `etpc-wniosek-o-sluszne-zadoscuczynienie` | Prawa człowieka | Wniosek o słuszne zadośćuczynienie przed ETPC |  | 0 | elevated |  |  |
 | `etpc-wniosek-sprostowanie` | Prawa człowieka | Wniosek o sprostowanie oczywistej omyłki w orzeczeniu ETPC |  | 0 | standard |  |  |
 | `etpc-wniosek-srodek-tymczasowy` | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 |  | 0 | high |  |  |
+| `etpc-wniosek-o-uchylenie-rule-39` | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 |  | 0 | high |  |  |
 | `etpc-wniosek-wykladnia` | Prawa człowieka | Wniosek o wykładnię wyroku ETPC |  | 0 | elevated |  |  |
 | `etpc-wniosek-wznowienie` | Prawa człowieka | Wniosek o wznowienie wyroku ETPC |  | 0 | high |  |  |
+| `etpc-wycofanie-skargi` | Prawa człowieka | Wycofanie skargi z ETPC |  | 0 | elevated |  |  |
 | `rodo-sprzeciw-21` | RODO | RODO — sprzeciw wobec przetwarzania danych | RODO art. 21; RODO art. 12 | 9 | elevated | 1.0 | current |
 | `rodo-dostep-15` | RODO | RODO — wniosek o dostęp do danych osobowych | RODO art. 15; RODO art. 12 | 8 | elevated | 1.0 | current |
 | `rodo-usuniecie-17` | RODO | RODO — wniosek o usunięcie danych | RODO art. 17; RODO art. 12 | 9 | elevated | 1.0 | current |
@@ -591,7 +596,7 @@ Wygenerowano: 2026-12-05. Liczba wzorów: **558**. Rejestr jest generowany z pli
 
 ## Luki
 
-- Cel "200 na każdy akt" nie jest osiągnięty. 558 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
+- Cel "200 na każdy akt" nie jest osiągnięty. 563 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.
