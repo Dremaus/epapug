@@ -406,6 +406,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 32):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 33 (2026-12-06) — złe hasło nie odsłania sejfu
+
+- **Test:** sprawa zostaje zapisana, strona przeładowana, wpisane złe hasło. Komunikat „Sprawdź hasło”, brak tytułu sprawy w DOM. Po dobrym haśle sprawa wraca.
+- **Znaczenie:** potwierdzone szyfrowanie w obie strony i brak wycieku danych przy błędzie.
+- **Zakres E2E:** **70/70** (7 testów w `cases.spec.ts`).
+- **Bramki:** Vitest **215/215**, E2E **70/70**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 33):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

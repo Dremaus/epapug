@@ -147,6 +147,32 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 
+  test('złe hasło nie odsłania spraw, dobre odblokowuje sejf', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa poufna');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Odblokuj sejf' })).toBeVisible();
+    await expect(page.getByText(/Sprawa poufna/)).toHaveCount(0);
+
+    await page.getByLabel(/^Hasło$/).fill('zle-haslo-123');
+    await page.getByRole('button', { name: 'Odblokuj' }).click();
+    await expect(page.getByRole('alert')).toContainText(/Sprawdź hasło/);
+    await expect(page.getByText(/Sprawa poufna/)).toHaveCount(0);
+
+    await page.getByLabel(/^Hasło$/).fill('testpass123');
+    await page.getByRole('button', { name: 'Odblokuj' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+    await expect(page.getByText(/Sprawa poufna/).first()).toBeVisible();
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');

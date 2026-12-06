@@ -175,7 +175,7 @@ Dokument opisuje, jak projekt powstał i w jakiej kolejności. Nie jest marketin
 - **Publiczne repo** `https://github.com/Dremaus/epapug`: licencja MIT, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, THIRD_PARTY_NOTICES, szablony issue/PR, CI (test + E2E), Dependabot, CodeQL i `npm audit` w CI.
 - **Dokumentacja**: `docs/CASES_FILES.md`, `docs/DOCUMENT_TAXONOMY.md`, `docs/OPEN_SOURCE.md`, `CHANGELOG.md`.
 
-**Bramki:** `tsc`, Vitest **215/215**, build PASS, unslop **0**, `audit:evidence` **0 błędów**, E2E **69/69**, `npm audit --omit=dev --audit-level=high` **0 podatności**.
+**Bramki:** `tsc`, Vitest **215/215**, build PASS, unslop **0**, `audit:evidence` **0 błędów**, E2E **70/70**, `npm audit --omit=dev --audit-level=high` **0 podatności**.
 
 **Ograniczenia:** brak OCR — obrazy i skany wymagają wklejenia treści; PDF wymaga warstwy tekstowej i jest czytany do 20 stron; rozpoznawanie opiera się na słowach kluczowych i może się mylić. Status przeglądu prawnego pozostaje **0/563**.
 
