@@ -22,6 +22,7 @@ ePapug korzysta z oprogramowania i danych stron trzecich. Poniżej jest lista g�
 | TypeScript | Apache-2.0 | typy |
 | jsdom | MIT | środowisko testów |
 | Testing Library | MIT | testy komponentów |
+| `pdf-lib` | MIT | generowanie PDF w testach E2E |
 | axe-core / @axe-core/playwright | MPL-2.0 | audyt dostępności |
 
 ## Dane i treści

@@ -72,6 +72,7 @@
 - [x] **AS. Axe dla prywatności i regulaminu.** Dodano testy dostępności WCAG 2.2 AA dla `/prywatnosc` i `/regulamin`; oba przechodzą bez naruszeń. E2E: **79/79**.
 - [x] **AT. Axe dla strony głównej.** Dodano test dostępności WCAG 2.2 AA dla `/`; przechodzi bez naruszeń. E2E: **80/80**.
 - [x] **AU. Brak cookies i obcych kluczy.** Test po utworzeniu sejfu i zapisaniu sprawy sprawdza, że przeglądarka nie ma cookies, a `localStorage` zawiera tylko `epapug.audit`, `epapug.cases.v1` i `epapug.disclaimer.consent`. E2E: **81/81**.
+- [x] **AV. Drobne poprawki dokumentacji.** Nagłówek `docs/VERIFICATION.md` wskazuje sesję 55; `THIRD_PARTY_NOTICES.md` wymienia `pdf-lib` (MIT) jako narzędzie testowe.
 
 ## Stan po sesji
 
