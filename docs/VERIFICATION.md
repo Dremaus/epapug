@@ -1,6 +1,6 @@
 # Weryfikacja
 
-Data: 2026-12-07 (sesja 61). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
+Data: 2026-12-07 (sesja 62). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
 ## Stan bieżący
 
@@ -13,7 +13,8 @@ Data: 2026-12-07 (sesja 61). Poniżej bieżący stan, a dalej historia wcześnie
 - **Katalog:** **563 wzory**, **15/563** z anchorem, **0/563** po przeglądzie prawnym, **189** wysokiego ryzyka (12 z anchorem, 177 bez).
 - **Audyty:** `audit:evidence` 0 błędów (1 560 cytacji); `audit:docs-links` 0 martwych (72 pliki); `audit:anchors` 15/15 reachable, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5 (resztę trzeba sprawdzić ręcznie).
 - **Bezpieczeństwo:** `npm audit --omit=dev --audit-level=high` 0 podatności; test E2E potwierdza brak żądań poza aplikacją podczas analizy pliku; sejf AES-GCM 256 z PBKDF2-SHA256 (250 000).
-- **Ograniczenia:** brak OCR (obrazy i skany wymagają wklejenia treści); PDF wymaga warstwy tekstowej i jest czytany do 20 stron; rozpoznawanie dokumentów opiera się na słowach kluczowych; brak operatora, domeny i polityki prywatności usługi; **to nie jest porada prawna**.
+- **Wdrożenie:** `https://epapug.dremauslab.pl/` na Fleet Home Server; obraz `ghcr.io/dremaus/fleet-epapug:latest` (digest `sha256:02690ddb…`), kontener `epapug` healthy, trasy SPA 200, smoke Playwright bez błędów konsoli.
+- **Ograniczenia:** brak OCR (obrazy i skany wymagają wklejenia treści); PDF wymaga warstwy tekstowej i jest czytany do 20 stron; rozpoznawanie dokumentów opiera się na słowach kluczowych; brak operatora i polityki prywatności usługi; **to nie jest porada prawna**.
 
 ## Wynik (sesja 3, 2026-12-05)
 
@@ -693,6 +694,18 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 61):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 62 (2026-12-07) — wdrożenie na Fleet Home Server
+
+- **Scalenie:** `master` jest aktualny; `zk-telephony` ma 0 commitów przed master (już scalony). Gałąź `zk-telephony-clean` jest stara i nie była scalana, żeby nie cofnąć 34 tys. linii nowszych zmian.
+- **Obraz:** `ghcr.io/dremaus/fleet-epapug:latest`, digest `sha256:02690ddbe19f848179a81bca06f7444a5c42c790a57f5b7c0203220fcae750b6`.
+- **Kontener:** `epapug` odtworzony przez compose, stan `running healthy`.
+- **Publiczny adres:** `https://epapug.dremauslab.pl/` → 200; `/sprawy`, `/katalog-pism`, `/prywatnosc` → 200.
+- **Zgodność:** asset `index-abBYhsoP.js` identyczny z lokalnym `dist/`; smoke Playwright bez błędów konsoli.
+- **Bramki:** Vitest **231/231**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 62):** **WDROŻONE** na Fleet Home Server. Nadal **NOT READY do publikacji jako usługa prawna** bez przeglądu prawnego, operatora i polityki prywatności.
 
 ## Kanał ZK/AS — scalony
 
