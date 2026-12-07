@@ -15,18 +15,45 @@ const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const records = data.records ?? [];
 const MIN = 1000;
 
+const NAMED_ENTITIES = {
+  nbsp: ' ',
+  oacute: 'ó',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'"
+};
+
+/** Jednoprzebiegowe dekodowanie encji; bez łańcuchowego „double unescape”. */
+function decodeEntities(s) {
+  return String(s ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+    if (code[0] === '#') {
+      const hex = code[1].toLowerCase() === 'x';
+      const cp = hex ? Number.parseInt(code.slice(2), 16) : Number.parseInt(code.slice(1), 10);
+      if (!Number.isFinite(cp) || cp < 1 || cp > 0x10ffff) return match;
+      try {
+        return String.fromCodePoint(cp);
+      } catch {
+        return match;
+      }
+    }
+    return NAMED_ENTITIES[code.toLowerCase()] ?? match;
+  });
+}
+
 function norm(s) {
-  return String(s ?? '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&oacute;/gi, 'ó')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  return decodeEntities(String(s ?? '').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Bezpieczna komórka tabeli Markdown: backslash, pipe i nowa linia. */
+function mdCell(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ');
 }
 const hash = (s) => createHash('sha256').update(s).digest('hex');
 
@@ -96,7 +123,7 @@ Rejestr: **${records.length}** źródeł. Próba losowa, powtarzalna: **${result
 - Niezgodne: **${bad.length}**.
 - **Status: ${records.length >= MIN && bad.length === 0 ? 'PASS' : 'FAIL'}**.
 
-${bad.length ? `## Niezgodne\n\n| ID | HTTP | Hash | Cytat | Błąd |\n| --- | ---: | --- | --- | --- |\n${bad.map((r) => `| ${r.record.id} | ${r.status} | ${r.hashOk ? 'tak' : 'nie'} | ${r.quoteOk ? 'tak' : 'nie'} | ${(r.error ?? '').replace(/\|/g, '\\|')} |`).join('\n')}` : 'Wszystkie sprawdzone źródła przeszły kontrolę.'}
+${bad.length ? `## Niezgodne\n\n| ID | HTTP | Hash | Cytat | Błąd |\n| --- | ---: | --- | --- | --- |\n${bad.map((r) => `| ${mdCell(r.record.id)} | ${r.status} | ${r.hashOk ? 'tak' : 'nie'} | ${r.quoteOk ? 'tak' : 'nie'} | ${mdCell(r.error ?? '')} |`).join('\n')}` : 'Wszystkie sprawdzone źródła przeszły kontrolę.'}
 
 ## Ograniczenia
 

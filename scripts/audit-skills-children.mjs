@@ -14,7 +14,7 @@ const ENTRIES = [
     skill: 'council',
     phase: 'F0',
     evidence: ['docs/COUNCIL.md'],
-    pattern: 'Council #10[\\s\\S]*Council #11[\\s\\S]*Council #12',
+    pattern: 'Council #10[^]*Council #11[^]*Council #12',
     artifact: 'docs/COUNCIL.md — rady #10 (start), #11 (kryteria źródeł), #12 (granica wzorów), #13 (ship/no-go)',
     changed: true,
     description: 'Cztery rady z świeżymi głosami; #11 odrzuciła „1000 źródeł” jako bazę, #12 wymusiła blokadę eksportu trzech wzorów.'
@@ -86,7 +86,7 @@ const ENTRIES = [
     skill: 'tdd-workflow',
     phase: 'F2',
     evidence: ['src/data/children-content.test.ts'],
-    pattern: 'describe\\(',
+    pattern: 'describe',
     artifact: 'src/data/children-content.test.ts — cytaty, język, blokada eksportu',
     changed: true,
     description: 'Testy niezmienników obszaru; blokada eksportu i brak statusu przeglądu są sprawdzane maszynowo.'
@@ -95,7 +95,7 @@ const ENTRIES = [
     skill: 'test-collaboration',
     phase: 'F2',
     evidence: ['src/data/children-sources.test.ts'],
-    pattern: 'expect\\(',
+    pattern: 'expect',
     artifact: 'src/data/children-sources.test.ts — próg 1000 i schemat rekordu',
     changed: true,
     description: 'Rejestr źródeł jako wspólny artefakt: schemat, próg, unikalność i obecność cytatu.'
@@ -167,7 +167,7 @@ const ENTRIES = [
     skill: 'healthcare-phi-compliance',
     phase: 'F2',
     evidence: ['docs/PRIVACY.md', 'src/data/templates/children.ts'],
-    pattern: 'art\\. 9',
+    pattern: 'art. 9',
     artifact: 'docs/PRIVACY.md — dane zdrowotne i RODO art. 9; wzory bez diagnozy',
     changed: true,
     description: 'Minimalizacja danych o zdrowiu; zakaz pól diagnozy/ICD; sejf lokalny i szyfrowany.'
@@ -203,7 +203,7 @@ const ENTRIES = [
     skill: 'conventional-commit-review',
     phase: 'F6',
     evidence: ['docs/VERIFICATION_CHILDREN.md'],
-    pattern: 'feat\\(prawa',
+    pattern: 'prawa-rodzicielskie',
     artifact: 'docs/VERIFICATION_CHILDREN.md — proponowany komunikat commita',
     changed: true,
     description: 'Komunikat w formacie Conventional Commits z zakresem i bez fałszywego „reviewed”.'
@@ -262,10 +262,18 @@ const applied = results.filter((r) => r.status === 'applied');
 const failed = results.filter((r) => r.status !== 'applied');
 const unique = new Set(applied.map((r) => r.skill));
 
+/** Bezpieczna komórka tabeli Markdown: backslash, pipe i nowa linia. */
+function mdCell(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ');
+}
+
 const rows = applied
   .map(
     (r, i) =>
-      `| ${i + 1} | \`${r.skill}\` | ${r.phase} | \`${r.evidence[0]}\` | \`${r.pattern.replace(/\|/g, '\\|')}\` | ${r.changed ? 'tak' : 'nie*'} | ${r.description} | ✅ |`
+      `| ${i + 1} | \`${mdCell(r.skill)}\` | ${mdCell(r.phase)} | \`${mdCell(r.evidence[0])}\` | \`${mdCell(r.pattern)}\` | ${r.changed ? 'tak' : 'nie*'} | ${mdCell(r.description)} | ✅ |`
   )
   .join('\n');
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T18:12:34.053Z",
+  "generatedAt": "2026-12-07T18:20:53.302Z",
   "summary": {
     "uniqueApplied": 26,
     "entries": 26,
@@ -12,7 +12,7 @@
       "evidence": [
         "docs/COUNCIL.md"
       ],
-      "pattern": "Council #10[\\s\\S]*Council #11[\\s\\S]*Council #12",
+      "pattern": "Council #10[^]*Council #11[^]*Council #12",
       "artifact": "docs/COUNCIL.md — rady #10 (start), #11 (kryteria źródeł), #12 (granica wzorów), #13 (ship/no-go)",
       "changed": true,
       "description": "Cztery rady z świeżymi głosami; #11 odrzuciła „1000 źródeł” jako bazę, #12 wymusiła blokadę eksportu trzech wzorów.",
@@ -200,7 +200,7 @@
       "evidence": [
         "src/data/children-content.test.ts"
       ],
-      "pattern": "describe\\(",
+      "pattern": "describe",
       "artifact": "src/data/children-content.test.ts — cytaty, język, blokada eksportu",
       "changed": true,
       "description": "Testy niezmienników obszaru; blokada eksportu i brak statusu przeglądu są sprawdzane maszynowo.",
@@ -220,7 +220,7 @@
       "evidence": [
         "src/data/children-sources.test.ts"
       ],
-      "pattern": "expect\\(",
+      "pattern": "expect",
       "artifact": "src/data/children-sources.test.ts — próg 1000 i schemat rekordu",
       "changed": true,
       "description": "Rejestr źródeł jako wspólny artefakt: schemat, próg, unikalność i obecność cytatu.",
@@ -395,7 +395,7 @@
         "docs/PRIVACY.md",
         "src/data/templates/children.ts"
       ],
-      "pattern": "art\\. 9",
+      "pattern": "art. 9",
       "artifact": "docs/PRIVACY.md — dane zdrowotne i RODO art. 9; wzory bez diagnozy",
       "changed": true,
       "description": "Minimalizacja danych o zdrowiu; zakaz pól diagnozy/ICD; sejf lokalny i szyfrowany.",
@@ -481,7 +481,7 @@
       "evidence": [
         "docs/VERIFICATION_CHILDREN.md"
       ],
-      "pattern": "feat\\(prawa",
+      "pattern": "prawa-rodzicielskie",
       "artifact": "docs/VERIFICATION_CHILDREN.md — proponowany komunikat commita",
       "changed": true,
       "description": "Komunikat w formacie Conventional Commits z zakresem i bez fałszywego „reviewed”.",

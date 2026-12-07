@@ -75,18 +75,45 @@ const TERMS = [
   { id: 'zakaz-kontaktow', label: 'zakaz kontaktów', query: '"zakaz kontaktów"', stems: ['zakaz', 'kontakt'] }
 ];
 
+const NAMED_ENTITIES = {
+  nbsp: ' ',
+  oacute: 'ó',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'"
+};
+
+/** Jednoprzebiegowe dekodowanie encji; bez łańcuchowego „double unescape”. */
+function decodeEntities(s) {
+  return String(s ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+    if (code[0] === '#') {
+      const hex = code[1].toLowerCase() === 'x';
+      const cp = hex ? Number.parseInt(code.slice(2), 16) : Number.parseInt(code.slice(1), 10);
+      if (!Number.isFinite(cp) || cp < 1 || cp > 0x10ffff) return match;
+      try {
+        return String.fromCodePoint(cp);
+      } catch {
+        return match;
+      }
+    }
+    return NAMED_ENTITIES[code.toLowerCase()] ?? match;
+  });
+}
+
 function norm(s) {
-  return String(s ?? '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&oacute;/gi, 'ó')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  return decodeEntities(String(s ?? '').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Bezpieczna komórka tabeli Markdown: backslash, pipe i nowa linia. */
+function mdCell(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ');
 }
 
 const lower = (s) => norm(s).toLowerCase();
@@ -262,7 +289,7 @@ ${TERMS.map((t) => `| ${t.label} | ${byTerm.get(t.id) ?? 0} |`).join('\n')}
 
 | Sąd | Liczba |
 | --- | ---: |
-${top.map(([court, n]) => `| ${court.replace(/\|/g, '\\|')} | ${n} |`).join('\n')}
+${top.map(([court, n]) => `| ${mdCell(court)} | ${n} |`).join('\n')}
 
 ## Metoda
 
@@ -274,7 +301,7 @@ Dla każdego terminu zapytano publiczne API SAOS (\`api.saos.org.pl\`), otwarto 
 
 | ID | Sygnatura | Sąd | Data | HTTP | SHA-256 | Termin | Cytat | Uwaga | URL |
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- | --- |
-${records.map((r) => `| ${r.id} | ${r.caseNumber.replace(/\|/g, '\\|')} | ${r.publisher.replace(/\|/g, '\\|')} | ${r.documentDate} | ${r.httpStatus} | ${r.sha256} | ${r.termLabel.replace(/\|/g, '\\|')} | ${r.quote.replace(/\|/g, '\\|')} | ${r.note.replace(/\|/g, '\\|')} | ${r.url} |`).join('\n')}
+${records.map((r) => `| ${mdCell(r.id)} | ${mdCell(r.caseNumber)} | ${mdCell(r.publisher)} | ${mdCell(r.documentDate)} | ${r.httpStatus} | ${mdCell(r.sha256)} | ${mdCell(r.termLabel)} | ${mdCell(r.quote)} | ${mdCell(r.note)} | ${mdCell(r.url)} |`).join('\n')}
 
 ## Czego rejestr nie twierdzi
 
