@@ -1,6 +1,6 @@
 # Dostępność linków case anchorów
 
-Wygenerowano: 2026-12-06. **To nie jest audyt prawny.** Status przeglądu wzorów pozostaje **0/563**.
+Wygenerowano: 2026-12-07. **To nie jest audyt prawny.** Status przeglądu wzorów pozostaje **0/563**.
 
 ## Podsumowanie
 
@@ -18,21 +18,21 @@ Wygenerowano: 2026-12-06. **To nie jest audyt prawny.** Status przeglądu wzoró
 
 | ID | Label | Stan | HTTP | Bajty | Czas | URL / błąd |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `ww-poland-31842-20` | W.W. przeciwko Polsce | reachable | 200 | 17193 | 4836 ms | https://hudoc.echr.coe.int/eng?i=001-234807 |
-| `ww-poland-rule39` | W.W. przeciwko Polsce — środek tymczasowy | reachable | 200 | 17193 | 507 ms | https://hudoc.echr.coe.int/eng?i=001-234807 |
-| `orchowski-poland-17885-04` | Orchowski przeciwko Polsce | reachable | 200 | 17193 | 410 ms | https://hudoc.echr.coe.int/eng?i=001-95314 |
-| `piechowicz-poland-20071-07` | Piechowicz przeciwko Polsce | reachable | 200 | 17193 | 275 ms | https://hudoc.echr.coe.int/eng?i=001-110499 |
-| `hfhr-sde-2020` | Interwencja HFPC — pani M. | reachable | 200 | 55834 | 894 ms | https://hfhr.pl/aktualnosci/skuteczna-interwencja-hfpc-sad-okregowy-udzielil-zgode-na-odbycie-kary-pozbawienia |
-| `sn-ii-psk-79-24` | Sąd Najwyższy II PSK 79/24 | reachable | 200 | 58844 | 1432 ms | https://repozytorium2.sn.pl/api/v1/orzeczenia/qbO9pZ8BIwBcG5O94Pln/plik/html |
-| `nsa-iii-osk-2195-22` | NSA III OSK 2195/22 | reachable | 200 | 36380 | 1201 ms | https://orzeczenia.nsa.gov.pl/doc/4C2990A5DA |
-| `so-sieradz-iii-kow-543-18` | Sąd Okręgowy w Sieradzu III Kow 543/18 | reachable | 200 | 21403 | 447 ms | https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001 |
-| `nsa-ii-fsk-1897-23` | NSA II FSK 1897/23 | reachable | 200 | 86698 | 341 ms | https://orzeczenia.nsa.gov.pl/doc/91BDBA9B83 |
-| `nsa-iii-osk-1632-24` | NSA III OSK 1632/24 | reachable | 200 | 37173 | 310 ms | https://orzeczenia.nsa.gov.pl/doc/D590EA26A4 |
-| `sr-radom-i-c-291-24` | Sąd Rejonowy w Radomiu I C 291/24 | reachable | 200 | 29954 | 244 ms | https://orzeczenia.ms.gov.pl/content/$N/153010200000503_I_C_000291_2024_Uz_2025-02-07_001 |
-| `sa-krakow-ii-akzw-979-23` | Sąd Apelacyjny w Krakowie II AKzw 979/23 | reachable | 200 | 21376 | 260 ms | https://orzeczenia.ms.gov.pl/content/$N/152000000001006_II_AKzw_000979_2023_Uz_2023-09-05_001 |
-| `so-slupsk-iii-kow-1984-13` | Sąd Okręgowy w Słupsku III Kow 1984/13 | reachable | 200 | 21052 | 276 ms | https://orzeczenia.ms.gov.pl/content/$N/151020000001539_III_Kow_001984_2013_Uz_2014-03-06_001 |
-| `sr-iii-rc-5-24` | Sąd Rejonowy w Lipsku III RC 5/24 | reachable | 200 | 12664 | 278 ms | https://orzeczenia.ms.gov.pl/content/$N/153010300001512_III_RC_000005_2024_Uz_2024-11-08_001 |
-| `sn-i-csk-2625-25` | Sąd Najwyższy I CSK 2625/25 | reachable | 200 | 82455 | 610 ms | https://repozytorium2.sn.pl/api/v1/orzeczenia/zrSIrZ8BIwBcG5O9aCwP/plik/html |
+| `ww-poland-31842-20` | W.W. przeciwko Polsce | reachable | 200 | 17193 | 228 ms | https://hudoc.echr.coe.int/eng?i=001-234807 |
+| `ww-poland-rule39` | W.W. przeciwko Polsce — środek tymczasowy | reachable | 200 | 17193 | 121 ms | https://hudoc.echr.coe.int/eng?i=001-234807 |
+| `orchowski-poland-17885-04` | Orchowski przeciwko Polsce | reachable | 200 | 17193 | 104 ms | https://hudoc.echr.coe.int/eng?i=001-95314 |
+| `piechowicz-poland-20071-07` | Piechowicz przeciwko Polsce | reachable | 200 | 17193 | 98 ms | https://hudoc.echr.coe.int/eng?i=001-110499 |
+| `hfhr-sde-2020` | Interwencja HFPC — pani M. | reachable | 200 | 55830 | 420 ms | https://hfhr.pl/aktualnosci/skuteczna-interwencja-hfpc-sad-okregowy-udzielil-zgode-na-odbycie-kary-pozbawienia |
+| `sn-ii-psk-79-24` | Sąd Najwyższy II PSK 79/24 | reachable | 200 | 58844 | 276 ms | https://repozytorium2.sn.pl/api/v1/orzeczenia/qbO9pZ8BIwBcG5O94Pln/plik/html |
+| `nsa-iii-osk-2195-22` | NSA III OSK 2195/22 | reachable | 200 | 36380 | 427 ms | https://orzeczenia.nsa.gov.pl/doc/4C2990A5DA |
+| `so-sieradz-iii-kow-543-18` | Sąd Okręgowy w Sieradzu III Kow 543/18 | reachable | 200 | 20996 | 363 ms | https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001 |
+| `nsa-ii-fsk-1897-23` | NSA II FSK 1897/23 | reachable | 200 | 86698 | 437 ms | https://orzeczenia.nsa.gov.pl/doc/91BDBA9B83 |
+| `nsa-iii-osk-1632-24` | NSA III OSK 1632/24 | reachable | 200 | 37173 | 781 ms | https://orzeczenia.nsa.gov.pl/doc/D590EA26A4 |
+| `sr-radom-i-c-291-24` | Sąd Rejonowy w Radomiu I C 291/24 | reachable | 200 | 29548 | 181 ms | https://orzeczenia.ms.gov.pl/content/$N/153010200000503_I_C_000291_2024_Uz_2025-02-07_001 |
+| `sa-krakow-ii-akzw-979-23` | Sąd Apelacyjny w Krakowie II AKzw 979/23 | reachable | 200 | 20972 | 248 ms | https://orzeczenia.ms.gov.pl/content/$N/152000000001006_II_AKzw_000979_2023_Uz_2023-09-05_001 |
+| `so-slupsk-iii-kow-1984-13` | Sąd Okręgowy w Słupsku III Kow 1984/13 | reachable | 200 | 20645 | 190 ms | https://orzeczenia.ms.gov.pl/content/$N/151020000001539_III_Kow_001984_2013_Uz_2014-03-06_001 |
+| `sr-iii-rc-5-24` | Sąd Rejonowy w Lipsku III RC 5/24 | reachable | 200 | 12256 | 221 ms | https://orzeczenia.ms.gov.pl/content/$N/153010300001512_III_RC_000005_2024_Uz_2024-11-08_001 |
+| `sn-i-csk-2625-25` | Sąd Najwyższy I CSK 2625/25 | reachable | 200 | 82455 | 438 ms | https://repozytorium2.sn.pl/api/v1/orzeczenia/zrSIrZ8BIwBcG5O9aCwP/plik/html |
 
 ## Jak czytać wynik
 

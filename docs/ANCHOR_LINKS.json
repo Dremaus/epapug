@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "method": "GET z limitem 15 s i podążaniem za przekierowaniem. 403/429 to blokada bota, nie brak źródła. Audyt nie zmienia anchorów.",
   "total": 15,
   "counts": {
@@ -16,7 +16,7 @@
       "finalUrl": "https://hudoc.echr.coe.int/eng?i=001-234807",
       "contentType": "text/html; charset=utf-8",
       "bytes": 17193,
-      "ms": 4836,
+      "ms": 228,
       "error": ""
     },
     {
@@ -29,7 +29,7 @@
       "finalUrl": "https://hudoc.echr.coe.int/eng?i=001-234807",
       "contentType": "text/html; charset=utf-8",
       "bytes": 17193,
-      "ms": 507,
+      "ms": 121,
       "error": ""
     },
     {
@@ -42,7 +42,7 @@
       "finalUrl": "https://hudoc.echr.coe.int/eng?i=001-95314",
       "contentType": "text/html; charset=utf-8",
       "bytes": 17193,
-      "ms": 410,
+      "ms": 104,
       "error": ""
     },
     {
@@ -55,7 +55,7 @@
       "finalUrl": "https://hudoc.echr.coe.int/eng?i=001-110499",
       "contentType": "text/html; charset=utf-8",
       "bytes": 17193,
-      "ms": 275,
+      "ms": 98,
       "error": ""
     },
     {
@@ -67,8 +67,8 @@
       "status": 200,
       "finalUrl": "https://hfhr.pl/aktualnosci/skuteczna-interwencja-hfpc-sad-okregowy-udzielil-zgode-na-odbycie-kary-pozbawienia",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 55834,
-      "ms": 894,
+      "bytes": 55830,
+      "ms": 420,
       "error": ""
     },
     {
@@ -81,7 +81,7 @@
       "finalUrl": "https://repozytorium2.sn.pl/api/v1/orzeczenia/qbO9pZ8BIwBcG5O94Pln/plik/html",
       "contentType": "text/html; x-version=1",
       "bytes": 58844,
-      "ms": 1432,
+      "ms": 276,
       "error": ""
     },
     {
@@ -94,7 +94,7 @@
       "finalUrl": "https://orzeczenia.nsa.gov.pl/doc/4C2990A5DA",
       "contentType": "text/html; charset=UTF-8",
       "bytes": 36380,
-      "ms": 1201,
+      "ms": 427,
       "error": ""
     },
     {
@@ -106,8 +106,8 @@
       "status": 200,
       "finalUrl": "https://orzeczenia.ms.gov.pl/content/$N/152520000001539_III_Kow_000543_2018_Uz_2018-07-11_001",
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 21403,
-      "ms": 447,
+      "bytes": 20996,
+      "ms": 363,
       "error": ""
     },
     {
@@ -120,7 +120,7 @@
       "finalUrl": "https://orzeczenia.nsa.gov.pl/doc/91BDBA9B83",
       "contentType": "text/html; charset=UTF-8",
       "bytes": 86698,
-      "ms": 341,
+      "ms": 437,
       "error": ""
     },
     {
@@ -133,7 +133,7 @@
       "finalUrl": "https://orzeczenia.nsa.gov.pl/doc/D590EA26A4",
       "contentType": "text/html; charset=UTF-8",
       "bytes": 37173,
-      "ms": 310,
+      "ms": 781,
       "error": ""
     },
     {
@@ -145,8 +145,8 @@
       "status": 200,
       "finalUrl": "https://orzeczenia.ms.gov.pl/content/$N/153010200000503_I_C_000291_2024_Uz_2025-02-07_001",
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 29954,
-      "ms": 244,
+      "bytes": 29548,
+      "ms": 181,
       "error": ""
     },
     {
@@ -158,8 +158,8 @@
       "status": 200,
       "finalUrl": "https://orzeczenia.ms.gov.pl/content/$N/152000000001006_II_AKzw_000979_2023_Uz_2023-09-05_001",
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 21376,
-      "ms": 260,
+      "bytes": 20972,
+      "ms": 248,
       "error": ""
     },
     {
@@ -171,8 +171,8 @@
       "status": 200,
       "finalUrl": "https://orzeczenia.ms.gov.pl/content/$N/151020000001539_III_Kow_001984_2013_Uz_2014-03-06_001",
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 21052,
-      "ms": 276,
+      "bytes": 20645,
+      "ms": 190,
       "error": ""
     },
     {
@@ -184,8 +184,8 @@
       "status": 200,
       "finalUrl": "https://orzeczenia.ms.gov.pl/content/$N/153010300001512_III_RC_000005_2024_Uz_2024-11-08_001",
       "contentType": "text/html;charset=UTF-8",
-      "bytes": 12664,
-      "ms": 278,
+      "bytes": 12256,
+      "ms": 221,
       "error": ""
     },
     {
@@ -198,7 +198,7 @@
       "finalUrl": "https://repozytorium2.sn.pl/api/v1/orzeczenia/zrSIrZ8BIwBcG5O9aCwP/plik/html",
       "contentType": "text/html; x-version=1",
       "bytes": 82455,
-      "ms": 610,
+      "ms": 438,
       "error": ""
     }
   ]

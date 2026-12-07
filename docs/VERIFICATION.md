@@ -518,6 +518,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 44):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 45 (2026-12-06) — odświeżone audyty zewnętrzne
+
+- **Korpus:** `corpus:verify` — 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
+- **Anchory:** `audit:anchors` — **15/15 reachable**, 0 twardych błędów. Kilka przebiegów miało przejściowe błędy sieci (Radom, Lipsk); finalny przebieg 15/15.
+- **Źródła:** `audit:sources` — linki **5/5**, cytaty **2/5**; UZP nadal wymaga ręcznej weryfikacji.
+- **Bramki:** Vitest **218/218**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 0/563 po przeglądzie.
+
+**Werdykt (sesja 45):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

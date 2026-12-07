@@ -61,6 +61,7 @@
 - [x] **AH. Dokument prywatności.** Dodano `docs/PRIVACY.md`: klucze `localStorage`, AES-GCM 256, PBKDF2 250 000, co zawiera dziennik zdarzeń, eksport, blokada, usuwanie i granice ochrony. Poprawiono dokumentację limitu tekstu z 10 000 na **20 000** znaków, zgodnie z `MAX_TEXT_TO_STORE`.
 - [x] **AI. Cache service workera opisany.** `docs/PRIVACY.md` wyjaśnia, że `public/sw.js` cache'uje tylko statyczne zasoby tej samej domeny i korpus, nie ma dostępu do `localStorage` i nie cache'uje danych sejfu ani `POST`.
 - [x] **AJ. Test zgodności dokumentu prywatności z kodem.** `src/lib/privacy-doc.test.ts` sprawdza, że `docs/PRIVACY.md` wymienia rzeczywiste klucze `localStorage`, limit 20 000 znaków zgadza się z `MAX_TEXT_TO_STORE` i dokument nie twierdzi, że dane są wysyłane. Vitest: **218/218**.
+- [x] **AK. Odświeżone audyty zewnętrzne.** `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` po ponowieniach **15/15 reachable**, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5. Kilka przebiegów miało przejściowe błędy sieci po stronie serwerów sądowych.
 
 ## Stan po sesji
 
