@@ -56,6 +56,7 @@
 - [x] **AC. Audyt źródeł działa poza Windows.** Skrypt miał zaszyte `curl.exe`; teraz wybiera `curl.exe` tylko na Windows, a na Linux/macOS `curl`. Wynik na Windows bez zmian: linki 5/5, cytaty 2/5.
 - [x] **AD. „Zablokuj” ukrywa sprawy bez przeładowania.** Test tworzy sejf, zapisuje sprawę, klika „Zablokuj” i sprawdza: widoczny ekran „Odblokuj sejf”, brak tytułu sprawy w DOM, puste pole hasła. E2E: **73/73**.
 - [x] **AE. CHANGELOG domknięty.** Sekcja `Unreleased` zbiera nowe testy E2E, poprawki druku, fail-closed audytów, fallback `curl` i limit czasu grafu. Bez nowych twierdzeń prawnych.
+- [x] **AF. Analiza pliku nie wysyła danych na zewnątrz.** Test nasłuchuje żądań HTTP i sprawdza, że podczas wgrywania i analizy TXT nie ma żadnego żądania poza `127.0.0.1`/`localhost`. Potwierdza lokalność przetwarzania. E2E: **74/74**.
 
 ## Stan po sesji
 
@@ -63,7 +64,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 215/215, E2E 73/73, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 215/215, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

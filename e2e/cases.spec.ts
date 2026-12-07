@@ -245,6 +245,30 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByLabel(/^Hasło$/)).toHaveValue('');
   });
 
+  test('analiza pliku nie wysyła żądań poza aplikację', async ({ page }) => {
+    const external: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (url.protocol.startsWith('http') && url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') {
+        external.push(request.url());
+      }
+    });
+
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'wezwanie.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni.')
+    });
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+
+    expect(external).toEqual([]);
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');

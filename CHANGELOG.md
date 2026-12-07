@@ -11,7 +11,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 - `npm audit --omit=dev --audit-level=high` w CI.
 - `docs/OPEN_SOURCE.md` — zasady publicznego repo, release i utrzymania.
 - `docs/OCR_ANALYSIS.md` — analiza wykonalności OCR bez wdrożenia i bez nowej zależności.
-- E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu oraz axe dla „Moich spraw”.
+- E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu, braku ruchu zewnętrznego podczas analizy oraz axe dla „Moich spraw”.
 
 ### Fixed
 
@@ -22,7 +22,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **215/215**, E2E **73/73**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

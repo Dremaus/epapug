@@ -472,6 +472,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 39):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 40 (2026-12-06) — analiza pliku bez ruchu zewnętrznego
+
+- **Test:** nasłuch żądań HTTP podczas wgrywania i analizy TXT; żadne żądanie nie wychodzi poza `127.0.0.1`/`localhost`.
+- **Znaczenie:** potwierdza lokalne przetwarzanie plików i brak telemetrii przy analizie.
+- **Zakres E2E:** **74/74** (11 testów w `cases.spec.ts`).
+- **Bramki:** Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 40):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.
