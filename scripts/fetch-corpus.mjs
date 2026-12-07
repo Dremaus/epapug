@@ -13,6 +13,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { decodeEntities, stripTags } from './lib/html-text.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'public', 'corpus');
@@ -45,86 +46,6 @@ const ACTS = [
   { eli: 'DU/2011/112', slug: 'kodeks-wyborczy', short: 'Kodeks wyborczy', domain: 'ustrojowe' },
   { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' }
 ];
-
-function decodeEntities(s) {
-  const named = {
-    nbsp: ' ',
-    amp: '&',
-    lt: '<',
-    gt: '>',
-    quot: '"',
-    apos: "'",
-    oacute: 'ó',
-    lstrok: 'ł',
-    sacute: 'ś',
-    zacute: 'ź',
-    zdot: 'ż',
-    cacute: 'ć',
-    nacute: 'ń',
-    eogon: 'ę',
-    aogon: 'ą',
-    Oacute: 'Ó',
-    Lstrok: 'Ł',
-    Sacute: 'Ś',
-    Zacute: 'Ź',
-    Zdot: 'Ż',
-    Cacute: 'Ć',
-    Nacute: 'Ń',
-    Eogon: 'Ę',
-    Aogon: 'Ą'
-  };
-  return String(s ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-zA-Z]+);/gi, (match, code) => {
-    if (code[0] === '#') {
-      const hex = code[1].toLowerCase() === 'x';
-      const cp = hex ? Number.parseInt(code.slice(2), 16) : Number.parseInt(code.slice(1), 10);
-      if (!Number.isFinite(cp) || cp < 1 || cp > 0x10ffff) return match;
-      try {
-        return String.fromCodePoint(cp);
-      } catch {
-        return match;
-      }
-    }
-    return named[code] ?? named[code.toLowerCase()] ?? match;
-  });
-}
-
-/** Bezpieczne wycinanie tagów bez regexu: stan, cytaty w atrybutach, komentarze. */
-function stripTags(input) {
-  const s = String(input ?? '');
-  let out = '';
-  let inTag = false;
-  let quote = '';
-  for (let i = 0; i < s.length; i++) {
-    const ch = s[i];
-    if (inTag) {
-      if (quote) {
-        if (ch === quote) quote = '';
-        continue;
-      }
-      if (ch === '"' || ch === "'") {
-        quote = ch;
-        continue;
-      }
-      if (ch === '>') {
-        inTag = false;
-        out += ' ';
-      }
-      continue;
-    }
-    if (ch === '<') {
-      if (s.startsWith('<!--', i)) {
-        const end = s.indexOf('-->', i + 4);
-        if (end === -1) return out;
-        i = end + 2;
-        continue;
-      }
-      inTag = true;
-      continue;
-    }
-    out += ch;
-  }
-  return out;
-}
 
 function htmlToText(html) {
   let s = html;
