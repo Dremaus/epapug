@@ -63,7 +63,7 @@ test.describe('nawigacja na 360 px — menu „Więcej”', () => {
   test('axe: strona główna i menu otwarte na 360 px', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.getByRole('navigation', { name: 'Nawigacja główna' }).getByText('Więcej', { exact: true }).click();
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 });

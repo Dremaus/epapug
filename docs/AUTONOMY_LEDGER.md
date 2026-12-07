@@ -78,6 +78,7 @@
 - [x] **AY. Mobile test z prawdziwym overflow.** Test 320/360 px zapisuje sprawę z 90-znakową nazwą bez spacji i otwiera 80-cyfrową wklejoną treść, więc sprawdza realne zawijanie, nie pusty formularz. E2E bez zmian: **83/83**.
 - [x] **AZ. Wyścig zapisu i blokady.** Przyciski „Zablokuj”, „Eksport zaszyfrowany”, „Usuń wszystko”, „Zapisz sprawę” i „Usuń” przy sprawie są nieaktywne podczas zapisu (`busy`), więc szybkie kliknięcie blokady nie może wyprzedzić `persist` i zostawić odblokowanego widoku. Test dodatkowo czeka na „Zapisane sprawy (1)” przed blokadą. Pełne E2E **83/83**.
 - [x] **BA. Druga runda przeglądu.** Jeden globalny przycisk „Drukuj sprawy” w pasku (nieaktywny przy zerze spraw) zamiast przycisków przy każdej sprawie; nazwa dostępna zgodna z widoczną (WCAG 2.5.3); usunięto `aria-label` logo, które nie zawierało widocznego tekstu; `removeCase` ustawia `busy` i nie startuje w trakcie zapisu; edycja tekstu czyści starą analizę; `excerpt` dostaje wielokropek przy 20 000; audyt linków obsługuje `<plik> "tytuł"`, nazwy nie-ASCII (`git ls-files -z`) i ma test. Vitest: **231/231**, E2E: **83/83**.
+- [x] **BB. WCAG 2.1 A w axe.** Wszystkie testy axe mają teraz tag `wcag21a` (m.in. 2.5.3 Label in Name). Po poprawce logo i globalnego druku pełne E2E **83/83** bez naruszeń.
 
 ## Stan po sesji
 

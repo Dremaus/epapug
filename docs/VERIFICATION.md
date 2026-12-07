@@ -1,6 +1,6 @@
 # Weryfikacja
 
-Data: 2026-12-07 (sesja 60). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
+Data: 2026-12-07 (sesja 61). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
 ## Stan bieżący
 
@@ -684,6 +684,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 60):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 61 (2026-12-06) — WCAG 2.1 A w axe
+
+- **Testy:** wszystkie `AxeBuilder` mają tag `wcag21a` obok `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`; obejmuje to m.in. 2.5.3 Label in Name.
+- **Wynik:** po poprawce logo i globalnego przycisku druku pełne E2E **83/83** bez naruszeń.
+- **Bramki:** Vitest **231/231**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 61):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 
