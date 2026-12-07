@@ -35,6 +35,7 @@ Każdy push i PR uruchamia:
 - `npm run build`,
 - `npm run audit:unslop`,
 - `npm run audit:evidence`,
+- `npm run audit:docs-links`,
 - E2E Playwright (TXT, PDF, DOCX, analiza, dostępność, mobile 320/360 px).
 
 Dodatkowo:

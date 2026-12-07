@@ -11,6 +11,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 - `npm audit --omit=dev --audit-level=high` w CI.
 - `docs/OPEN_SOURCE.md` — zasady publicznego repo, release i utrzymania.
 - `docs/OCR_ANALYSIS.md` — analiza wykonalności OCR bez wdrożenia i bez nowej zależności.
+- `npm run audit:docs-links` — audyt względnych linków w 70 plikach Markdown; uruchamiany w CI.
 - E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu, braku ruchu zewnętrznego podczas analizy oraz axe dla „Moich spraw”.
 
 ### Fixed

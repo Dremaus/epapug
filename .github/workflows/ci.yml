@@ -24,6 +24,7 @@ jobs:
       - run: npm run build
       - run: npm run audit:unslop
       - run: npm run audit:evidence
+      - run: npm run audit:docs-links
 
   e2e:
     runs-on: ubuntu-latest

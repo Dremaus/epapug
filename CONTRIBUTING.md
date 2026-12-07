@@ -27,6 +27,7 @@ npm test
 npm run build
 npm run audit:unslop
 npm run audit:evidence
+npm run audit:docs-links
 ```
 
 E2E (opcjonalnie, ale wymagane przy zmianach UI):

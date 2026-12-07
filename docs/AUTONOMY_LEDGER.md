@@ -57,6 +57,7 @@
 - [x] **AD. „Zablokuj” ukrywa sprawy bez przeładowania.** Test tworzy sejf, zapisuje sprawę, klika „Zablokuj” i sprawdza: widoczny ekran „Odblokuj sejf”, brak tytułu sprawy w DOM, puste pole hasła. E2E: **73/73**.
 - [x] **AE. CHANGELOG domknięty.** Sekcja `Unreleased` zbiera nowe testy E2E, poprawki druku, fail-closed audytów, fallback `curl` i limit czasu grafu. Bez nowych twierdzeń prawnych.
 - [x] **AF. Analiza pliku nie wysyła danych na zewnątrz.** Test nasłuchuje żądań HTTP i sprawdza, że podczas wgrywania i analizy TXT nie ma żadnego żądania poza `127.0.0.1`/`localhost`. Potwierdza lokalność przetwarzania. E2E: **74/74**.
+- [x] **AG. Audyt linków w dokumentacji.** Dodano `npm run audit:docs-links`: skanuje 70 plików Markdown i zgłasza martwe linki względne (bez URL-i zewnętrznych i kotwic). Wynik: 0 martwych. Komenda dodana do CI, `CONTRIBUTING.md` i `docs/OPEN_SOURCE.md`.
 
 ## Stan po sesji
 
