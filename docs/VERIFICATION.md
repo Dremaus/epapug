@@ -1,6 +1,6 @@
 # Weryfikacja
 
-Data: 2026-12-07 (sesja 57). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
+Data: 2026-12-07 (sesja 59). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
 ## Stan bieżący
 
@@ -663,6 +663,16 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 58):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 59 (2026-12-06) — wyścig zapisu i blokady
+
+- **Błąd:** szybkie kliknięcie „Zablokuj” po „Zapisz sprawę” mogło wyprzedzić asynchroniczny `persist` i pozostawić odblokowany widok; w pełnym E2E dawało to timeout 45 s.
+- **Poprawka:** `addCase` ustawia `busy` na czas zapisu; „Zablokuj”, „Eksport zaszyfrowany”, „Usuń wszystko” i „Zapisz sprawę” są wtedy nieaktywne.
+- **Weryfikacja:** pełne E2E **83/83**, w tym test zapisu po zmianie treści.
+- **Bramki:** Vitest **230/230**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 59):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

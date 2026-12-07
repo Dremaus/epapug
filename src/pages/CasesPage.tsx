@@ -291,12 +291,15 @@ export default function CasesPage() {
       analysis: analysisToSave
     };
     try {
+      setBusy(true);
       await persist([item, ...cases]);
       resetDraft();
       setStatus('Dodano sprawę. Dane, wyciąg tekstu i analiza są zapisane zaszyfrowane.');
       appendAudit('case_add', { hasDeadline: Boolean(deadline), files: storedFiles.length, analyzed: Boolean(analysisToSave) });
     } catch (err) {
       setError((err as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -414,13 +417,13 @@ export default function CasesPage() {
       ) : (
         <>
           <div className="btn-row no-print" style={{ marginBottom: '1rem' }}>
-            <button className="btn btn-secondary" type="button" onClick={lock}>
+            <button className="btn btn-secondary" type="button" onClick={lock} disabled={busy}>
               Zablokuj
             </button>
-            <button className="btn btn-secondary" type="button" onClick={exportEncrypted}>
+            <button className="btn btn-secondary" type="button" onClick={exportEncrypted} disabled={busy}>
               Eksport zaszyfrowany
             </button>
-            <button className="btn btn-secondary" type="button" onClick={deleteAll}>
+            <button className="btn btn-secondary" type="button" onClick={deleteAll} disabled={busy}>
               Usuń wszystko
             </button>
           </div>

@@ -76,6 +76,7 @@
 - [x] **AW. Walidacja haseł sejfu.** Test sprawdza komunikat dla hasła krótszego niż 8 znaków i dla niezgodnych haseł; formularz pozostaje otwarty, sejf nie powstaje. E2E: **82/82**.
 - [x] **AX. Przegląd kodu i poprawki.** Naprawiono: podwójne cięcie tekstu do 10 000 znaków (teraz pełne 20 000), zapis wklejonej treści jako `excerpt`, analizę liczoną od aktualnej treści przy zapisie, czyszczenie szkicu przy blokadzie/usunięciu, wyświetlanie statusu poza widokiem odblokowanym, obsługę błędów usuwania, duplikację treści w druku, nazwy plików wpływające na klasyfikację oraz audyt linków (brakujący plik, tytuły linków, bloki kodu). Test druku sprawdza też, że ekranowy blok sprawy jest ukryty w `print`. Vitest: **230/230**, E2E: **83/83**.
 - [x] **AY. Mobile test z prawdziwym overflow.** Test 320/360 px zapisuje sprawę z 90-znakową nazwą bez spacji i otwiera 80-cyfrową wklejoną treść, więc sprawdza realne zawijanie, nie pusty formularz. E2E bez zmian: **83/83**.
+- [x] **AZ. Wyścig zapisu i blokady.** Przyciski „Zablokuj”, „Eksport zaszyfrowany”, „Usuń wszystko” i „Zapisz sprawę” są nieaktywne podczas zapisu (`busy`), więc szybkie kliknięcie blokady nie może wyprzedzić `persist` i zostawić odblokowanego widoku. Test E2E, który wcześniej wpadał w 45 s timeout w pełnym przebiegu, przechodzi; pełne E2E **83/83**.
 
 ## Stan po sesji
 
