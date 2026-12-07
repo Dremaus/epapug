@@ -69,14 +69,15 @@ test.describe(`${width} px: brak przewijania w poziomie`, () => {
     await page.getByLabel('Powtórz hasło').fill('testpass123');
     await page.getByRole('button', { name: 'Utwórz sejf' }).click();
 
-    await page.getByLabel(/Nazwa sprawy/).fill(
-      'Sprawa o zapłatę z bardzo długą nazwą, która powinna się zawijać na wąskim ekranie'
-    );
+    await page.getByLabel(/Nazwa sprawy/).fill(`Sprawa${'9'.repeat(90)}`);
     await page.getByLabel(/Wklej treść pisma/).fill(
       `Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni. Nr dokumentu: ${'9'.repeat(80)}`
     );
     await page.getByRole('button', { name: 'Analizuj tekst' }).click();
     await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/)).toBeVisible();
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+    await page.getByText('Zapisana wklejona treść').click();
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `overflow +${overflow}px`).toBeLessThanOrEqual(1);
