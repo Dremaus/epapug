@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+/**
+ * Audyt rejestru CHILDREN_SOURCES.json.
+ * Losowa, powtarzalna próba 10% (min. 20): otwiera API, sprawdza HTTP, hash
+ * znormalizowanego tekstu i obecność dosłownego cytatu. Nie zmienia rejestru.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const FILE = path.join(ROOT, 'docs', 'CHILDREN_SOURCES.json');
+const MD = path.join(ROOT, 'docs', 'CHILDREN_SOURCES_AUDIT.md');
+const data = JSON.parse(readFileSync(FILE, 'utf8'));
+const records = data.records ?? [];
+const MIN = 1000;
+
+function norm(s) {
+  return String(s ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&oacute;/gi, 'ó')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+const hash = (s) => createHash('sha256').update(s).digest('hex');
+
+function sample(list, fraction = 0.1, min = 20) {
+  const sorted = [...list].sort((a, b) => a.id.localeCompare(b.id));
+  const n = Math.min(sorted.length, Math.max(min, Math.ceil(sorted.length * fraction)));
+  let seed = 20261207;
+  const out = [];
+  const used = new Set();
+  while (out.length < n) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const i = seed % sorted.length;
+    if (used.has(i)) continue;
+    used.add(i);
+    out.push(sorted[i]);
+  }
+  return out;
+}
+
+async function fetchJson(url, attempts = 3) {
+  let last;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'ePapug/0.1 (children-audit; local)' } });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      return { status: res.status, json: await res.json() };
+    } catch (e) {
+      last = e;
+      await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+    }
+  }
+  throw last;
+}
+
+async function check(record) {
+  try {
+    const { status, json } = await fetchJson(record.apiUrl);
+    const text = norm(json.data?.textContent);
+    const h = hash(text);
+    const quoteOk = text.includes(norm(record.quote));
+    const hashOk = h === record.sha256;
+    return { record, status, hashOk, quoteOk, textLength: text.length, ok: status === 200 && hashOk && quoteOk };
+  } catch (e) {
+    return { record, status: 0, hashOk: false, quoteOk: false, textLength: 0, ok: false, error: e.message };
+  }
+}
+
+async function main() {
+  const picked = sample(records);
+  const results = [];
+  for (const r of picked) results.push(await check(r));
+  const ok = results.filter((r) => r.ok).length;
+  const bad = results.filter((r) => !r.ok);
+  const md = `# Audyt rejestru źródeł — dzieci i niepełnosprawność
+
+Data: ${new Date().toISOString().slice(0, 10)}.
+
+## Metoda
+
+Rejestr: **${records.length}** źródeł. Próba losowa, powtarzalna: **${results.length}** (10%, min. 20). Dla każdego źródła ponownie otwarto \`apiUrl\`, sprawdzono HTTP, SHA-256 znormalizowanego tekstu i obecność dosłownego cytatu.
+
+## Wynik
+
+- Rekordów w rejestrze: **${records.length}** (próg: ${MIN}).
+- Sprawdzono: **${results.length}**.
+- Zgodne: **${ok}**.
+- Niezgodne: **${bad.length}**.
+- **Status: ${records.length >= MIN && bad.length === 0 ? 'PASS' : 'FAIL'}**.
+
+${bad.length ? `## Niezgodne\n\n| ID | HTTP | Hash | Cytat | Błąd |\n| --- | ---: | --- | --- | --- |\n${bad.map((r) => `| ${r.record.id} | ${r.status} | ${r.hashOk ? 'tak' : 'nie'} | ${r.quoteOk ? 'tak' : 'nie'} | ${(r.error ?? '').replace(/\|/g, '\\|')} |`).join('\n')}` : 'Wszystkie sprawdzone źródła przeszły kontrolę.'}
+
+## Ograniczenia
+
+- Próba 10% nie jest audytem pełnym.
+- Hash zależy od dokładnej treści API w dniu audytu; zmiana tekstu w SAOS może dać niezgodność.
+- Audyt nie sprawdza prawomocności, aktualności ani trafności prawnej orzeczenia.
+- To nie jest przegląd prawny.
+`;
+  writeFileSync(MD, md);
+  console.log(`CHILDREN_SOURCES_AUDIT: ${records.length} rekordów, próba ${results.length}, zgodne ${ok}, niezgodne ${bad.length}.`);
+  if (records.length < MIN) {
+    console.error(`FAIL: ${records.length} < ${MIN} zweryfikowanych źródeł.`);
+    process.exit(1);
+  }
+  if (bad.length) {
+    for (const r of bad) console.error(`FAIL ${r.record.id} status=${r.status} hash=${r.hashOk} quote=${r.quoteOk} ${r.error ?? ''}`);
+    process.exit(1);
+  }
+}
+
+await main();

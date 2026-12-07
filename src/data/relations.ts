@@ -12,7 +12,8 @@ export const DOMAIN_CATEGORIES: Record<string, string[]> = {
   rodzinne: ['Rodzinne'],
   podatkowe: ['Podatki'],
   rodo: ['RODO'],
-  gospodarcze: ['Gospodarcze']
+  gospodarcze: ['Gospodarcze'],
+  'dziecko-niepelnosprawnosc': ['Dziecko i niepełnosprawność']
 };
 
 export const CATEGORY_DOMAIN: Record<string, string> = Object.fromEntries(

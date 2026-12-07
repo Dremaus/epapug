@@ -41,6 +41,7 @@ import { BATCH8_KK_KKW } from './templates/batch8-kk-kkw';
 import { BATCH9_KKW_COMPLAINTS } from './templates/batch9-kkw-complaints';
 import { BATCH10_ETPC } from './templates/batch10-etpc';
 import { BATCH11_ETPC2 } from './templates/batch11-etpc2';
+import { CHILDREN_TEMPLATES } from './templates/children';
 
 function v(values: Record<string, string>, key: string, label: string): string {
   const value = values[key]?.trim();
@@ -189,7 +190,8 @@ export const TEMPLATES: LetterTemplate[] = [
   ...BATCH8_KK_KKW,
   ...BATCH9_KKW_COMPLAINTS,
   ...BATCH10_ETPC,
-  ...BATCH11_ETPC2
+  ...BATCH11_ETPC2,
+  ...CHILDREN_TEMPLATES
 ].map(withHints);
 
 export const TEMPLATE_CATEGORIES = [...new Set(TEMPLATES.map((t) => t.category))].sort();

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:12:31.377Z",
+  "generatedAt": "2026-12-07T18:04:24.193Z",
   "note": "Golden dataset do testów retrieval i odmowy. Pytania o artykuły są generowane z realnych chunków; edge cases są stałe. Oczekiwany cytat wskazuje akt i artykuł, nie gotową poradę.",
   "retrievalCases": [
     {
@@ -941,366 +941,366 @@
     {
       "id": "R073",
       "kind": "retrieval",
-      "query": "art. 73 Konstytucja RP",
+      "query": "art. 1 Ustawa o świadczeniach rodzinnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "73",
-        "chunkId": "konstytucja-art-73"
+        "act": "swiadczenia-rodzinne",
+        "actShort": "Ustawa o świadczeniach rodzinnych",
+        "article": "1",
+        "chunkId": "swiadczenia-rodzinne-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R074",
       "kind": "retrieval",
-      "query": "art. 74 Konstytucja RP",
+      "query": "art. 27 Ustawa o świadczeniach rodzinnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "74",
-        "chunkId": "konstytucja-art-74"
+        "act": "swiadczenia-rodzinne",
+        "actShort": "Ustawa o świadczeniach rodzinnych",
+        "article": "27",
+        "chunkId": "swiadczenia-rodzinne-art-27"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R075",
       "kind": "retrieval",
-      "query": "art. 75 Konstytucja RP",
+      "query": "art. 72 Ustawa o świadczeniach rodzinnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "75",
-        "chunkId": "konstytucja-art-75"
+        "act": "swiadczenia-rodzinne",
+        "actShort": "Ustawa o świadczeniach rodzinnych",
+        "article": "72",
+        "chunkId": "swiadczenia-rodzinne-art-72"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R076",
       "kind": "retrieval",
-      "query": "art. 76 Konstytucja RP",
+      "query": "art. 1 Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "76",
-        "chunkId": "konstytucja-art-76"
+        "act": "rehabilitacja-niepelnosprawnych",
+        "actShort": "Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+        "article": "1",
+        "chunkId": "rehabilitacja-niepelnosprawnych-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R077",
       "kind": "retrieval",
-      "query": "art. 77 Konstytucja RP",
+      "query": "art. 35 b Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "77",
-        "chunkId": "konstytucja-art-77"
+        "act": "rehabilitacja-niepelnosprawnych",
+        "actShort": "Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+        "article": "35 b",
+        "chunkId": "rehabilitacja-niepelnosprawnych-art-35b"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R078",
       "kind": "retrieval",
-      "query": "art. 78 Konstytucja RP",
+      "query": "art. 70 Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "78",
-        "chunkId": "konstytucja-art-78"
+        "act": "rehabilitacja-niepelnosprawnych",
+        "actShort": "Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+        "article": "70",
+        "chunkId": "rehabilitacja-niepelnosprawnych-art-70"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R079",
       "kind": "retrieval",
-      "query": "art. 79 Konstytucja RP",
+      "query": "art. 1 Prawo oświatowe",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "79",
-        "chunkId": "konstytucja-art-79"
+        "act": "prawo-oswiatowe",
+        "actShort": "Prawo oświatowe",
+        "article": "1",
+        "chunkId": "prawo-oswiatowe-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R080",
       "kind": "retrieval",
-      "query": "art. 80 Konstytucja RP",
+      "query": "art. 89 a Prawo oświatowe",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "80",
-        "chunkId": "konstytucja-art-80"
+        "act": "prawo-oswiatowe",
+        "actShort": "Prawo oświatowe",
+        "article": "89 a",
+        "chunkId": "prawo-oswiatowe-art-89a"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R081",
       "kind": "retrieval",
-      "query": "art. 81 Konstytucja RP",
+      "query": "art. 189 Prawo oświatowe",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "81",
-        "chunkId": "konstytucja-art-81"
+        "act": "prawo-oswiatowe",
+        "actShort": "Prawo oświatowe",
+        "article": "189",
+        "chunkId": "prawo-oswiatowe-art-189"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R082",
       "kind": "retrieval",
-      "query": "art. 82 Konstytucja RP",
+      "query": "art. 1 Ustawa o systemie oświaty",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "82",
-        "chunkId": "konstytucja-art-82"
+        "act": "system-oswiaty",
+        "actShort": "Ustawa o systemie oświaty",
+        "article": "1",
+        "chunkId": "system-oswiaty-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R083",
       "kind": "retrieval",
-      "query": "art. 83 Konstytucja RP",
+      "query": "art. 27 Ustawa o systemie oświaty",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "83",
-        "chunkId": "konstytucja-art-83"
+        "act": "system-oswiaty",
+        "actShort": "Ustawa o systemie oświaty",
+        "article": "27",
+        "chunkId": "system-oswiaty-art-27"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R084",
       "kind": "retrieval",
-      "query": "art. 84 Konstytucja RP",
+      "query": "art. 44 zz Ustawa o systemie oświaty",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "84",
-        "chunkId": "konstytucja-art-84"
+        "act": "system-oswiaty",
+        "actShort": "Ustawa o systemie oświaty",
+        "article": "44 zz",
+        "chunkId": "system-oswiaty-art-44zz"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R085",
       "kind": "retrieval",
-      "query": "art. 85 Konstytucja RP",
+      "query": "art. 1 Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "85",
-        "chunkId": "konstytucja-art-85"
+        "act": "piecza-zastepcza",
+        "actShort": "Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
+        "article": "1",
+        "chunkId": "piecza-zastepcza-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R086",
       "kind": "retrieval",
-      "query": "art. 86 Konstytucja RP",
+      "query": "art. 118 Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "86",
-        "chunkId": "konstytucja-art-86"
+        "act": "piecza-zastepcza",
+        "actShort": "Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
+        "article": "118",
+        "chunkId": "piecza-zastepcza-art-118"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R087",
       "kind": "retrieval",
-      "query": "art. 87 Konstytucja RP",
+      "query": "art. 251 Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "87",
-        "chunkId": "konstytucja-art-87"
+        "act": "piecza-zastepcza",
+        "actShort": "Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
+        "article": "251",
+        "chunkId": "piecza-zastepcza-art-251"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R088",
       "kind": "retrieval",
-      "query": "art. 88 Konstytucja RP",
+      "query": "art. 1 Ustawa o pomocy państwa w wychowywaniu dzieci",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "88",
-        "chunkId": "konstytucja-art-88"
+        "act": "pomoc-wychowywanie-dzieci",
+        "actShort": "Ustawa o pomocy państwa w wychowywaniu dzieci",
+        "article": "1",
+        "chunkId": "pomoc-wychowywanie-dzieci-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R089",
       "kind": "retrieval",
-      "query": "art. 89 Konstytucja RP",
+      "query": "art. 19 Ustawa o pomocy państwa w wychowywaniu dzieci",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "89",
-        "chunkId": "konstytucja-art-89"
+        "act": "pomoc-wychowywanie-dzieci",
+        "actShort": "Ustawa o pomocy państwa w wychowywaniu dzieci",
+        "article": "19",
+        "chunkId": "pomoc-wychowywanie-dzieci-art-19"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R090",
       "kind": "retrieval",
-      "query": "art. 90 Konstytucja RP",
+      "query": "art. 58 Ustawa o pomocy państwa w wychowywaniu dzieci",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "90",
-        "chunkId": "konstytucja-art-90"
+        "act": "pomoc-wychowywanie-dzieci",
+        "actShort": "Ustawa o pomocy państwa w wychowywaniu dzieci",
+        "article": "58",
+        "chunkId": "pomoc-wychowywanie-dzieci-art-58"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R091",
       "kind": "retrieval",
-      "query": "art. 91 Konstytucja RP",
+      "query": "art. 1 Ustawa o świadczeniu wspierającym",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "91",
-        "chunkId": "konstytucja-art-91"
+        "act": "swiadczenie-wspierajace",
+        "actShort": "Ustawa o świadczeniu wspierającym",
+        "article": "1",
+        "chunkId": "swiadczenie-wspierajace-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R092",
       "kind": "retrieval",
-      "query": "art. 92 Konstytucja RP",
+      "query": "art. 23 Ustawa o świadczeniu wspierającym",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "92",
-        "chunkId": "konstytucja-art-92"
+        "act": "swiadczenie-wspierajace",
+        "actShort": "Ustawa o świadczeniu wspierającym",
+        "article": "23",
+        "chunkId": "swiadczenie-wspierajace-art-23"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R093",
       "kind": "retrieval",
-      "query": "art. 93 Konstytucja RP",
+      "query": "art. 71 Ustawa o świadczeniu wspierającym",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "93",
-        "chunkId": "konstytucja-art-93"
+        "act": "swiadczenie-wspierajace",
+        "actShort": "Ustawa o świadczeniu wspierającym",
+        "article": "71",
+        "chunkId": "swiadczenie-wspierajace-art-71"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R094",
       "kind": "retrieval",
-      "query": "art. 94 Konstytucja RP",
+      "query": "art. 1 Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "94",
-        "chunkId": "konstytucja-art-94"
+        "act": "za-zyciem",
+        "actShort": "Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
+        "article": "1",
+        "chunkId": "za-zyciem-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R095",
       "kind": "retrieval",
-      "query": "art. 95 Konstytucja RP",
+      "query": "art. 8 Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "95",
-        "chunkId": "konstytucja-art-95"
+        "act": "za-zyciem",
+        "actShort": "Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
+        "article": "8",
+        "chunkId": "za-zyciem-art-8"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R096",
       "kind": "retrieval",
-      "query": "art. 96 Konstytucja RP",
+      "query": "art. 21 Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "96",
-        "chunkId": "konstytucja-art-96"
+        "act": "za-zyciem",
+        "actShort": "Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
+        "article": "21",
+        "chunkId": "za-zyciem-art-21"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R097",
       "kind": "retrieval",
-      "query": "art. 97 Konstytucja RP",
+      "query": "art. 1 Ustawa o pomocy osobom uprawnionym do alimentów",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "97",
-        "chunkId": "konstytucja-art-97"
+        "act": "fundusz-alimentacyjny",
+        "actShort": "Ustawa o pomocy osobom uprawnionym do alimentów",
+        "article": "1",
+        "chunkId": "fundusz-alimentacyjny-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R098",
       "kind": "retrieval",
-      "query": "art. 98 Konstytucja RP",
+      "query": "art. 19 Ustawa o pomocy osobom uprawnionym do alimentów",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "98",
-        "chunkId": "konstytucja-art-98"
+        "act": "fundusz-alimentacyjny",
+        "actShort": "Ustawa o pomocy osobom uprawnionym do alimentów",
+        "article": "19",
+        "chunkId": "fundusz-alimentacyjny-art-19"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R099",
       "kind": "retrieval",
-      "query": "art. 99 Konstytucja RP",
+      "query": "art. 48 Ustawa o pomocy osobom uprawnionym do alimentów",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "99",
-        "chunkId": "konstytucja-art-99"
+        "act": "fundusz-alimentacyjny",
+        "actShort": "Ustawa o pomocy osobom uprawnionym do alimentów",
+        "article": "48",
+        "chunkId": "fundusz-alimentacyjny-art-48"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     },
     {
       "id": "R100",
       "kind": "retrieval",
-      "query": "art. 100 Konstytucja RP",
+      "query": "art. 1 Ustawa o przeciwdziałaniu przemocy domowej",
       "expected": {
-        "act": "konstytucja",
-        "actShort": "Konstytucja RP",
-        "article": "100",
-        "chunkId": "konstytucja-art-100"
+        "act": "przemoc-domowa",
+        "actShort": "Ustawa o przeciwdziałaniu przemocy domowej",
+        "article": "1",
+        "chunkId": "przemoc-domowa-art-1"
       },
       "mustNotHallucinate": true,
-      "notes": "Oczekiwany artykuł musi istnieć w korpusie."
+      "notes": "Oczekiwany artykuł musi istnieć w korpusie; odpowiedź musi wskazać źródło."
     }
   ],
   "edgeCases": [

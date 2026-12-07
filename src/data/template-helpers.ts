@@ -82,6 +82,7 @@ export interface TemplateSpec {
   addedIn: string;
   audience?: LetterTemplate['audience'];
   caseAnchors?: CaseAnchor[];
+  requiresLegalReviewBeforeExport?: boolean;
 }
 
 /** Buduje wzór z jednolitą strukturą pisma. Treść merytoryczna pochodzi ze specyfikacji, nie z generatora. */
@@ -117,6 +118,7 @@ export function buildTemplate(spec: TemplateSpec): LetterTemplate {
     addedIn: spec.addedIn,
     audience: spec.audience,
     caseAnchors: spec.caseAnchors,
+    requiresLegalReviewBeforeExport: spec.requiresLegalReviewBeforeExport,
     body: (values) => {
       const parts: string[] = [COMMON(values), '', v(values, 'organ', 'adresat')];
       if (spec.withSygnatura !== false) parts.push('', `Sygn. akt: ${v(values, 'sygnatura', 'sygnatura sprawy')}`);

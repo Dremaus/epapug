@@ -1,45 +1,45 @@
 # Graf powiązań ePapug
 
-> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-05. Hash grafu: `sha256:26fb4e1b37f4646358c53535a3d87b7938ef5383cfbf02fe6d3e904b4546f624`.
+> Plik generowany przez `npm run graph`. Nie edytuj ręcznie. Stan korpusu: 2026-12-07. Hash grafu: `sha256:86e91dc60acd6628d2d1d3389dff40948c6fe5c9dbd5693395856410998edccd`.
 >
 > **Informacja, nie porada prawna.** Graf jest niepełny i nieprzejrzany przez prawnika. Brak krawędzi nie oznacza braku związku. Typ relacji pochodzi z frazy w tym samym zdaniu; zakresu tej frazy parser nie analizuje. Decyzje: [ADR-0005](ADR/0005-graf-powiazan.md). Dane: [GRAPH.json](GRAPH.json). Diagram: [graph/hierarchy.html](graph/hierarchy.html). Analiza graphify: [graphify/GRAPH_REPORT.md](graphify/GRAPH_REPORT.md).
 
 ## Liczby
 
-Razem: 2518 węzłów, 6660 krawędzi.
+Razem: 2605 węzłów, 7449 krawędzi.
 
 | Węzły | Liczba |
 | --- | --- |
 | akt_zmieniajacy | 1499 |
-| wzor | 563 |
-| akt_zewnetrzny | 336 |
-| procedura | 54 |
+| wzor | 577 |
+| akt_zewnetrzny | 386 |
+| procedura | 67 |
 | zrodlo | 42 |
-| akt | 24 |
+| akt | 34 |
 
 | Typ krawędzi | Liczba |
 | --- | --- |
+| odeslanie | 2582 |
 | nowelizacja | 2443 |
-| odeslanie | 1986 |
-| podstawa_wzoru | 1553 |
-| podstawa_procedury | 257 |
-| odpowiednie | 146 |
-| posilkowe | 97 |
+| podstawa_wzoru | 1596 |
+| podstawa_procedury | 332 |
+| odpowiednie | 179 |
+| posilkowe | 112 |
 | zrodlo_dotyczy | 92 |
-| wylaczenie | 56 |
-| nadrzednosc | 23 |
+| wylaczenie | 73 |
+| nadrzednosc | 33 |
 | w_zwiazku | 4 |
 | zrodla_prawa | 2 |
 | pierwszenstwo_umowy_przed_ustawa | 1 |
 
 | Pochodzenie | Liczba |
 | --- | --- |
+| przepis | 2950 |
 | metadane | 2443 |
-| przepis | 2289 |
-| wzor | 1553 |
-| procedura | 257 |
+| wzor | 1596 |
+| procedura | 332 |
 | rejestr_zrodel | 92 |
-| konstytucja | 26 |
+| konstytucja | 36 |
 
 ## Hierarchia (cytaty z Konstytucji)
 
@@ -99,6 +99,7 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 
 | Przepis | Cel | Cytat |
 | --- | --- | --- |
+| Ustawa o pomocy osobom uprawnionym do alimentów art. 25 | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych stosuje się odpowiednio przepisy ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego. |
 | Kodeks karny wykonawczy art. 192 | Kodeks cywilny | W zakresie nieuregulowanym w niniejszej ustawie do odpowiedzialności, o której mowa w § 1, stosuje się prze- pisy Kodeksu cywilnego. |
 | Kodeks karny wykonawczy art. 195 c | Kodeks postępowania cywilnego | Do zarządu przymusowego stosuje się odpowiednio przepisy Kodeksu postępowania cywilnego o zarządzie przymusowym w zakresie nieuregulowanym przepisami ustawy – Kodeks postępowania karnego. |
 | Kodeks karny wykonawczy art. 195 c | Kodeks postępowania karnego | Do zarządu przymusowego stosuje się odpowiednio przepisy Kodeksu postępowania cywilnego o zarządzie przymusowym w zakresie nieuregulowanym przepisami ustawy – Kodeks postępowania karnego. |
@@ -120,6 +121,10 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Ordynacja podatkowa art. 20 zt | Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym | samochodu osobowego – w układzie odpowiadającym Nomenklaturze Scalonej (CN), przy czym w zakresie nieuregulowanym w niniejszym dziale stosuje się odpowiednio przepisy art. 7e ust. 2 i 3 oraz art. 7f ust. 1–3, ust. 4 zdanie pierwsze, ust. 6 i 7 ustawy z dnia 6 grudnia 2008 r. o podatku akcyzowym; |
 | Ordynacja podatkowa art. 20 zt | Ustawa z dnia 16 października 2019 r. o rozstrzyganiusporówdotyczącychpodwójnego opodatkowania | ocenę,żecenatransferowatransakcjikontrolowanejjestustalonanawarunkach,któreustaliłybymiędzy sobąpodmioty niepowiązane, przy czym w zakresie nieuregulowanym w niniejszym dziale stosuje się odpowiednio przepisy art. 83–86, art. 90, art. 92, art. 103, art. 104, art. 106 i art. 107 ustawy z dnia 16 października 2019 r. o rozstrzyganiu sporów dotyczących podwójnego opodatkowania oraz zawieraniu uprzednich porozumień cenowych; |
 | Ordynacja podatkowa art. 86 m | Kodeks postępowania administracyjnego | W zakresie nieuregulowanym w niniejszym rozdziale do nakładania kary pieniężnej stosuje się przepisy działu IVA Kodeksu postępowania administracyjnego. |
+| Ustawa o wspieraniu rodziny i systemie pieczy zastępczej art. 197 g | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych w niniejszym dziale stosuje się przepisy ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego. |
+| Ustawa o wspieraniu rodziny i systemie pieczy zastępczej art. 54 | Kodeks cywilny | W zakresie nieuregulowanym ustawą do umowy mają zastosowanie przepisy ustawy z dnia 23 kwietnia 1964 r. – Kodeks cywilny dotyczące umowy zlecenia. |
+| Ustawa o wspieraniu rodziny i systemie pieczy zastępczej art. 75 | Kodeks cywilny | W zakresie nieuregulowanym ustawą do umowy mają zastosowanie przepisy ustawy z dnia 23 kwietnia 1964 r. – Kodeks cywilny dotyczące umowy zlecenia. |
+| Ustawa o pomocy państwa w wychowywaniu dzieci art. 28 | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych w niniejszej ustawie stosuje się przepisy ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r. poz. 1691), z zastrzeżeniem ust. 2 oraz z zastrzeżeniem, żeorga- nem wyższego stopnia w stosunku do Zakładu |
 | Prawo o postępowaniu przed sądami administracyjnymi art. 300 | Kodeks postępowania cywilnego | sprawach nieuregulowanych w ustawie do postępowania w zakresie obrotu zagranicznego stosuje się od- powiednio przepisy o ustroju sądów powszechnych oraz przepisy Kodeksu postępowania cywilnego dotyczące między- narodowego postępowania cywilnego. |
 | Prawo lotnicze art. 103 d | Kodeks pracy | W sprawachdotyczącychczasupracyczłonkówzałógstatków powietrznych,nieuregulowanychwprzepisach art. 102a–103ca, stosuje się przepisy Kodeksu pracy. |
 | Prawo lotnicze art. 184 | Prawo przedsiębiorców | W sprawach lotniczej działalności gospodarczej nieuregulowanych w ustawie stosuje się przepisy ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców. |
@@ -127,6 +132,13 @@ Liczby to odesłania z tekstu. Samej kwalifikacji pary żaden przepis tu nie cyt
 | Prawo lotnicze art. 26 m | Ordynacja podatkowa | W zakresie nieuregulowanym w ustawie do opłat lotniczych i wpłaty lotniczej, stosuje się odpowiednio przepisy ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (Dz. U. z 2026 r. poz. 622, z późn. zm.24) ). |
 | Prawo o ruchu drogowym art. 65 i | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych w art. 65–65h stosuje się przepisy Kodeksu postępowania administracyjnego. |
 | Prawo przedsiębiorców art. 59 | Kodeks postępowania administracyjnego | Do postępowań, o których mowa w ust. 6, 7 i 9, w zakresie nieuregulowanym stosuje się przepisy Kodeksu postępo- wania administracyjnego. |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych art. 45 | Kodeks postępowania administracyjnego | Przy rozpatrywaniu i rozstrzyganiu spraw przez Fundusz, w zakresie nieuregulowanym w odrębnych przepisach, stosuje się przepisy Kodeksu postępowania administracyjnego. |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych art. 66 | Kodeks cywilny | W sprawach nieunormowanych przepisami ustawy stosuje się Kodeks postępowania administracyjnego, Kodeks cywilny oraz Kodeks pracy. |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych art. 66 | Kodeks postępowania administracyjnego | W sprawach nieunormowanych przepisami ustawy stosuje się Kodeks postępowania administracyjnego, Kodeks cywilny oraz Kodeks pracy. |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych art. 66 | Kodeks pracy | W sprawach nieunormowanych przepisami ustawy stosuje się Kodeks postępowania administracyjnego, Kodeks cywilny oraz Kodeks pracy. |
+| Ustawa o świadczeniach rodzinnych art. 32 | Kodeks postępowania administracyjnego | W sprawach nieuregulowanych w niniejszej ustawie stosuje się przepisy ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r. poz. 1691), z zastrzeżeniem ust. 3. |
+| Ustawa o świadczeniu wspierającym art. 30 | Kodeks postępowania administracyjnego | 1.W sprawachnieuregulowanychw niniejszejustawiestosuje sięprzepisyustawyz dnia14 czerwca1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r. poz. 1691), przy czym: 1) jeżeli przepisyustawy z dnia14 czerwca1960 r.–Kodeks postępowania administracyjnegoprzewidują |
+| Ustawa o świadczeniu wspierającym art. 30 | Kodeks postępowania administracyjnego | sprawachnieuregulowanychw niniejszejustawiestosuje sięprzepisyustawyz dnia14 czerwca1960 r. – Kodeks postępowania administracyjnego (Dz. U. z 2025 r. poz. 1691), przy czym: 1) jeżeli przepisyustawy z dnia14 czerwca1960 r.–Kodeks postępowania administracyjnegoprzewidują wydanieposta- nowieniakończącegopostępowaniew sprawie,ZakładUbezpieczeń Społecznychw tych przypadkachwydajedecyzję; |
 | Ustawa o ochronie danych osobowych art. 100 | Kodeks postępowania cywilnego | przepisów o ochronie danych osobowych, o których mowa w art. 79 i art. 82 rozporządzenia 2016/679, w zakresie nieuregulowanym niniejszą ustawą stosuje się przepisy ustawy z dnia 17 listopada 1964 r. – Kodeks postępowania cywilnego. |
 | Ustawa o ochronie danych osobowych art. 15 | RODO — rozporządzenie 2016/679 (EUR-Lex) | W sprawach dokonywania certyfikacji przez podmiot certyfikujący nieuregulowanych w rozporządzeniu 2016/679 i ustawie stosuje się postanowienia umowy cywilnoprawnej zawartej między podmiotem certyfikującym a podmiotem ubiegającym |
 | Ustawa o ochronie danych osobowych art. 4 | RODO — rozporządzenie 2016/679 (EUR-Lex) | W zakresie nieuregulowanym w art. 14 ust. 5 rozporządzenia 2016/679 administrator wykonujący zadanie publiczne nie przekazuje informacji, o których mowa w art. 14 ust. 1, 2 i 4 rozporządzenia |
@@ -204,46 +216,49 @@ Krawędź akt → ten sam akt z flagą `cel_niewskazany`. Zwykle chodzi o przepi
 | Prawo lotnicze art. 190 | Przepisy niniejszego działu stosuje się do przewozów lotniczych krajowych oraz, w zakresie nieuregulowa- nym odmiennie przez umowy międzynarodowe, do przewozów lotniczych międzynarodowych, wykonywanyc |
 | Prawo lotnicze art. 196 | Do zezwoleń,o których mowa w ust. 2, w zakresie nieuregulowanymniniejsząustawą stosuje się odpowiednioprze- pisy ustawy, o której mowa w art. 184. |
 | Prawo lotnicze art. 205 | Do umowy przewozu lotniczego, w tym czarteru lotniczego oraz do innych stosunków cywilnoprawnych związanych z przewozem lotniczym, nieuregulowanych przepisami niniejszej ustawy i umowami międzynarodow |
+| Prawo oświatowe art. 183 | W zakresie nieuregulowanym w przepisach wydanych na podstawie art. 188 ust. 1 do niepublicznych placówek doskonalenia stosuje się przepisy rozdziału 8. |
+| Prawo oświatowe art. 188 | W zakresie nieuregulowanym odmiennie w przepisach wydanych na podstawie ust. 1 do placówek doskonalenia stosuje się przepisy dotyczące placówek. |
+| Prawo oświatowe art. 30 | W zakresie nieuregulowanym odmiennie w przepisach wydanych na podstawie ust. 4 i 5 do kolegiów pracowników służb społecznych stosuje się przepisy dotyczące szkół. |
 | Prawo przedsiębiorców art. 45 | W zakresie nieuregulowanym w niniejszym rozdziale stosuje się odrębne przepisy. |
 
 Pozostałe relacje lex specialis / lex generalis: **nieustalona — wymaga prawnika**.
 
 ## Akty spoza korpusu
 
-318 węzłów zewnętrznych cytowanych w przepisach; 30 najczęstszych. Tytuły są wycięte z tekstu i bywają skrócone, więc jeden akt może mieć dwa węzły.
+368 węzłów zewnętrznych cytowanych w przepisach; 30 najczęstszych. Tytuły są wycięte z tekstu i bywają skrócone, więc jeden akt może mieć dwa węzły.
 
 | Akt (poza korpusem) | Krawędzie |
 | --- | --- |
-| RODO — rozporządzenie 2016/679 (EUR-Lex) | 117 |
-| Ustawa z dnia 11 marca 2004 r. opodatkuod towarów i usług | 58 |
+| RODO — rozporządzenie 2016/679 (EUR-Lex) | 127 |
+| Ustawa z dnia 26 lipca 1991 r. o podatkudochodowymodosóbfizycznych | 64 |
+| Ustawa z dnia 11 marca 2004 r. opodatkuod towarów i usług | 60 |
+| Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne | 53 |
 | Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym odosób prawnych | 52 |
-| Ustawa z dnia 26 lipca 1991 r. o podatkudochodowymodosóbfizycznych | 51 |
-| Ustawa z dnia 23 listopada 2012 r. Prawo pocztowe | 49 |
-| Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne | 48 |
+| Ustawa z dnia 23 listopada 2012 r. Prawo pocztowe | 50 |
+| Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych | 34 |
 | Ustawa z dnia 29 lipca 2005 r. o obrocie instrumentami finansowymi | 34 |
 | Ustawa z dnia 18 listopada 2020 r. o doręczeniachelektronicznych | 34 |
-| Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych | 30 |
-| Ustawa z dnia 5 stycznia 2011 r. o kierującychpojazdami | 26 |
+| Ustawa z dnia 28 listopada 2003 r. o świadczeniach rodzinnych | 33 |
+| Ustawa z dnia 5 stycznia 2011 r. o kierującychpojazdami | 30 |
+| Ustawa z dnia 19 lipca 2019 r. o realizowaniuusługspołecznychprzezcentrumusług społecznych | 29 |
+| Ustawa z dnia 9 czerwca 2011 r. o wspieraniu rodzinyi systemiepieczyzastępczej | 28 |
+| Ustawa z dnia 27 sierpnia 1997 r. o rehabilitacji zawodowej i społecznej | 25 |
+| Ustawa z dnia 26 stycznia 1982 r. Karta Nauczyciela | 24 |
+| Ustawa z dnia 12 grudnia 2013 r. o cudzoziemcach | 24 |
+| Ustawa z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym w administracji | 22 |
+| Ustawa z dnia 15 kwietnia 2011 r. o systemie informacji oświatowej | 22 |
 | Ustawa z dnia 14 kwietnia 2023 r. o systemach homologacji pojazdów | 22 |
-| Ustawa z dnia 17 czerwca 1966 r. o postępowaniu egzekucyjnym w administracji | 21 |
+| Ustawa z dnia 27 sierpnia 2009 r. o finansach publicznych | 20 |
+| Ustawa z dnia 19 sierpnia 2011 r. o usługach płatniczych | 19 |
+| Ustawa z dnia 27 sierpnia 2004 r. oświadczeniachopiekizdrowotnejfinansowanychześrodków publicznych | 18 |
+| Ustawa z dnia 16 listopada 2016 r. oKrajowej Administracji Skarbowej | 18 |
+| Ustawa z dnia 24 września 2010 r. o ewidencji ludności | 17 |
+| Ustawa z dnia 6 kwietnia 1990 r. o Policji | 16 |
+| Ustawa z dnia 24 kwietnia 2003 r. o działalności pożytku publicznego i o wolontariacie | 16 |
 | Ustawa z dnia 13 kwietnia 2007 r. o PaństwowejInspekcjiPracy | 16 |
-| Ustawa z dnia 16 listopada 2016 r. oKrajowej Administracji Skarbowej | 16 |
-| Ustawa z dnia 9 czerwca 2011 r. o wspieraniu rodzinyi systemiepieczyzastępczej | 15 |
 | Ustawa z dnia 9 marca 2017 r. o wymianieinformacjipodatkowychz innymipaństwami | 15 |
 | Ustawa z dnia 16 października 2019 r. o rozstrzyganiusporówdotyczącychpodwójnego opodatkowania | 15 |
 | Ustawa z dnia 21 marca 1985 r. o drogachpublicznych | 14 |
-| Ustawa z dnia 6 kwietnia 1990 r. o Policji | 14 |
-| Ustawa z dnia 29 sierpnia 1997 r. Prawo bankowe | 14 |
-| Ustawa z dnia 16 lutego 2007 r. o ochronie konkurencji i konsumentów | 14 |
-| Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym | 14 |
-| Ustawa z dnia 19 sierpnia 2011 r. o usługach płatniczych | 13 |
-| Ustawa z dnia 6 września 2001 r. o transporcie drogowym | 12 |
-| Ustawa z dnia 24 sierpnia 2001 r. o Żandarmerii Wojskowej i wojskowych organach porządkowych | 11 |
-| Ustawa z dnia 22 maja 2003 r. o ubezpieczeniachobowiązkowych | 11 |
-| Ustawa z dnia 12 lipca 2024 r. Prawo komunikacji elektronicznej | 11 |
-| Ustawa z dnia 29 września 1994 r. o rachunkowości | 10 |
-| Ustawa z dnia 27 czerwca 1997 r. o partiach politycznych | 10 |
-| Ustawa z dnia 24 maja 2002 r. o Agencji Bezpieczeństwa Wewnętrznego | 10 |
 
 ## Luki
 
@@ -254,11 +269,15 @@ Pozostałe relacje lex specialis / lex generalis: **nieustalona — wymaga prawn
 - **Kodeks postępowania karnego**, art. 468–484: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Kodeks spółek handlowych**, art. 596–609: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Ordynacja podatkowa**, art. 307–323: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
+- **Ustawa o wspieraniu rodziny i systemie pieczy zastępczej**, art. 201–225: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
+- **Ustawa o pomocy państwa w wychowywaniu dzieci**, art. 31–47: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Prawo o ruchu drogowym**, art. 87–99: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
 - **Prawo o ruchu drogowym**, art. 101–113: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
-- Pominięte wzmianki o aktach w przypisach o zmianach: 182.
-- Nierozstrzygnięte odesłania (wskazany artykuł nie istnieje w korpusie): 13.
-- Listy z 400 pozycjami są obcięte (flaga `lista_obcieta`). Akty bez krawędzi nowelizacji w metadanych: brak.
+- **Ustawa o świadczeniach rodzinnych**, art. 34–46: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
+- **Ustawa o świadczeniu wspierającym**, art. 33–58: brak artykułów w korpusie — odesłań z tych i do tych artykułów graf nie zawiera.
+- Pominięte wzmianki o aktach w przypisach o zmianach: 220.
+- Nierozstrzygnięte odesłania (wskazany artykuł nie istnieje w korpusie): 17.
+- Listy z 400 pozycjami są obcięte (flaga `lista_obcieta`). Akty bez krawędzi nowelizacji w metadanych: Ustawa o pomocy osobom uprawnionym do alimentów, Ustawa o wspieraniu rodziny i systemie pieczy zastępczej, Ustawa o pomocy państwa w wychowywaniu dzieci, Prawo oświatowe, Ustawa o przeciwdziałaniu przemocy domowej, Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych, Ustawa o świadczeniach rodzinnych, Ustawa o świadczeniu wspierającym, Ustawa o systemie oświaty, Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”.
 - Parser nie rozwiązuje „tej ustawy”, skrótów zdefiniowanych w akcie, odesłań opisowych („odrębne przepisy”) ani odesłań wewnątrz aktu poza klauzulami posiłkowymi.
 - Indeks górny sklejony z numerem (art. 23¹ zapisany jako „231”) może wskazać istniejący artykuł o tym numerze. Przed użyciem krawędzi sprawdź cytat w tekście źródłowym.
 
@@ -266,6 +285,7 @@ Pierwsze 40 nierozstrzygniętych:
 
 | Skąd | Cel | Artykuł | Powód |
 | --- | --- | --- | --- |
+| Ustawa o pomocy osobom uprawnionym do alimentów art. 8 | Kodeks rodzinny i opiekuńczy | 132i | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Kodeks postępowania w sprawach o wykroczenia art. 121 | Kodeks postępowania karnego | 618l | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Kodeks rodzinny i opiekuńczy art. 101 | Kodeks postępowania cywilnego | 6401 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Kodeks rodzinny i opiekuńczy art. 101 | Kodeks postępowania cywilnego | 6401 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
@@ -278,4 +298,7 @@ Pierwsze 40 nierozstrzygniętych:
 | Prawo o postępowaniu przed sądami administracyjnymi art. 146 | Ordynacja podatkowa | 119zzl | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Prawo o postępowaniu przed sądami administracyjnymi art. 3 | Ordynacja podatkowa | 119zzl | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Prawo o postępowaniu przed sądami administracyjnymi art. 57 a | Ordynacja podatkowa | 119zzl | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
+| Ustawa o przeciwdziałaniu przemocy domowej art. 12 a | Kodeks postępowania cywilnego | 59810 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
+| Ustawa o przeciwdziałaniu przemocy domowej art. 12 a | Kodeks postępowania cywilnego | 59811 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
+| Ustawa o przeciwdziałaniu przemocy domowej art. 12 a | Kodeks postępowania cywilnego | 59812 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |
 | Ustawa o ochronie danych osobowych art. 49 | Kodeks pracy | 775 | brak artykułu o tym numerze w korpusie (możliwy indeks górny sklejony z numerem) |

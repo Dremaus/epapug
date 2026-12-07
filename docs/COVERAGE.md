@@ -4,11 +4,11 @@
 
 | Poziom | Znaczenie | Liczba aktów |
 | --- | --- | ---: |
-| `structured` | Pełny tekst podzielony na artykuły, wyszukiwanie, cytowanie, metadane | 24 |
+| `structured` | Pełny tekst podzielony na artykuły, wyszukiwanie, cytowanie, metadane | 34 |
 | `fulltext` | Pełny tekst bez struktury artykułów | 0 |
 | `metadata` | Tylko rekord i link | 0 |
 
-Wszystkie 24 aktów w korpusie ma poziom `structured`. Nie oznacza to kompletności prawa polskiego.
+Wszystkie 34 aktów w korpusie ma poziom `structured`. Nie oznacza to kompletności prawa polskiego.
 
 ## Co pokrywamy
 
@@ -31,7 +31,7 @@ Wszystkie 24 aktów w korpusie ma poziom `structured`. Nie oznacza to kompletno�
 
 ## Kompletność — jawnie
 
-Korpus **nie jest kompletny**. Data ostatniej synchronizacji: 2026-12-05. Liczba aktów: 24. Liczba artykułów: 9685. Brak audytu kompletności względem ISAP.
+Korpus **nie jest kompletny**. Data ostatniej synchronizacji: 2026-12-07. Liczba aktów: 34. Liczba artykułów: 10811. Brak audytu kompletności względem ISAP.
 
 ## Zasada wersji
 

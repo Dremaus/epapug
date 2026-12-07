@@ -16,6 +16,11 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 - Test zgodności dokumentu prywatności z kluczami `localStorage` i limitem tekstu.
 - Testy audytu linków dokumentacji (brakujący plik, URL-e, kotwice, ścieżki zakodowane).
 - E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu, braku ruchu zewnętrznego podczas analizy oraz axe dla „Moich spraw”.
+- Obszar „prawa rodzicielskie i dziecko z niepełnosprawnością”: kolekcja, 13 procedur, 14 wzorów i 10 nowych aktów (34 akty / 10 811 artykułów).
+- Rejestr **1 200 orzeczeń SAOS** z URL, sądem, sygnaturą, datą, statusem HTTP, SHA-256 i cytatem; audyt próby 120/120 ([`docs/CHILDREN_SOURCES_AUDIT.md`](docs/CHILDREN_SOURCES_AUDIT.md)).
+- Twarda blokada eksportu DOCX/PDF dla trzech wzorów o nieodwracalnych skutkach (`requiresLegalReviewBeforeExport`).
+- `npm run audit:skills:children` — 26 skilli z plikiem dowodowym i wzorcem ([`docs/SKILL_AUDIT_CHILDREN.md`](docs/SKILL_AUDIT_CHILDREN.md)).
+- Dokumenty obszaru: [`docs/CHILDREN.md`](docs/CHILDREN.md), [`docs/VERIFICATION_CHILDREN.md`](docs/VERIFICATION_CHILDREN.md) i cztery rady w [`docs/COUNCIL.md`](docs/COUNCIL.md) (#10–#13).
 
 ### Fixed
 
@@ -32,7 +37,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **231/231**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **241/241**, E2E **87/87**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:children-sources` 120/120, `audit:skills:children` 26/26.
 
 ## [0.1.0] — 2026-12-06
 
