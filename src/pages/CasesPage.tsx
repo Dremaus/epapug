@@ -289,6 +289,8 @@ export default function CasesPage() {
 
   async function removeCase(id: string) {
     if (!cases) return;
+    const item = cases.find((c) => c.id === id);
+    if (!window.confirm(`Usunąć sprawę „${item?.title ?? 'bez nazwy'}”? Tej operacji nie można cofnąć.`)) return;
     await persist(cases.filter((c) => c.id !== id));
     appendAudit('case_remove', {});
   }

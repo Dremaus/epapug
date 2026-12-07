@@ -586,6 +586,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 **Werdykt (sesja 50):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
+## Sesja 51 (2026-12-06) — potwierdzenie usunięcia sprawy
+
+- **Zmiana:** usunięcie pojedynczej sprawy wymaga potwierdzenia z tytułem i ostrzeżeniem o braku cofnięcia; wcześniej jedno kliknięcie usuwało dane.
+- **Test:** E2E sprawdza anulowanie (sprawa zostaje) i potwierdzenie (sprawa znika); usunięcie całego sejfu nadal ma osobne potwierdzenie.
+- **Bramki:** Vitest **227/227**, E2E **76/76**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 51):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
 ## Kanał ZK/AS — scalony
 
 `master` zawiera kanał telefoniczny ZK/AS z brancha `zk-telephony`. Osobna bramka: `npm run verify:zk` — typecheck usług, **38/38 testów**, `audit:skills:zk` **52/52**. Szczegóły: [`VERIFICATION_ZK.md`](VERIFICATION_ZK.md), [`ZK_TELEPHONY.md`](ZK_TELEPHONY.md), [`BILLING.md`](BILLING.md). To nie jest wdrożenie produkcyjne: brak operatora, umów z ZK/AS i przeglądu prawnego.

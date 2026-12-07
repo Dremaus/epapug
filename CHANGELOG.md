@@ -20,6 +20,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 ### Fixed
 
 - Pusty TXT, PDF bez warstwy tekstowej i DOCX bez tekstu pokazują jawny komunikat zamiast cichego pustego wyniku.
+- Usunięcie pojedynczej sprawy wymaga potwierdzenia; wcześniej jedno kliknięcie usuwało dane.
 - Formularz „Dodaj sprawę” nie drukuje się już razem z kartą sprawy.
 - `audit:citations` i `audit:gaps` kończą się kodem 1 i nie nadpisują raportów, gdy brak PDF-ów w `.tmp`.
 - `audit:sources` sprawdza cytat w treści pobranej przez `curl`, także poza Windows.

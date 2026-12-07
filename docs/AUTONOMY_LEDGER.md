@@ -67,6 +67,7 @@
 - [x] **AN. Testy błędów plików.** Dodano 5 testów: plik >10 MB, uszkodzony PDF, uszkodzony DOCX, nieobsługiwany format i obcięcie tekstu do 20 000 znaków z wielokropkiem. Każdy przypadek daje jawny komunikat, nie udaje odczytu. Vitest: **226/226**.
 - [x] **AO. Pusty tekst daje jawny komunikat.** Pusty TXT, PDF bez warstwy tekstowej i DOCX bez tekstu mają teraz własne ostrzeżenie zamiast cichego pustego wyniku. Test jednostkowy dla pustego TXT i E2E dla pustego PDF; analiza nie pojawia się. Vitest: **227/227**, E2E: **75/75**.
 - [x] **AP. E2E pustego DOCX.** Dodano test z prawdziwym DOCX zawierającym tylko spację: ePapug pokazuje „DOCX nie zawiera tekstu”, nie tworzy analizy. E2E: **76/76**.
+- [x] **AQ. Potwierdzenie usunięcia sprawy.** Pojedyncza sprawa nie znika już po jednym kliknięciu: `window.confirm` pokazuje tytuł i ostrzega, że operacji nie można cofnąć. Test E2E sprawdza anulowanie (sprawa zostaje) i potwierdzenie (znika). E2E: **76/76**.
 
 ## Stan po sesji
 

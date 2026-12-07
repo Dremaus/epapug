@@ -258,11 +258,19 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Zapisane sprawy \(2\)/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Usuń sprawę Sprawa pierwsza' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(2\)/)).toBeVisible();
+
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await page.getByRole('button', { name: 'Usuń sprawę Sprawa pierwsza' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(2\)/)).toBeVisible();
+
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.getByRole('button', { name: 'Usuń sprawę Sprawa pierwsza' }).click();
     await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
     await expect(page.getByText(/Sprawa pierwsza/)).toHaveCount(0);
     await expect(page.getByText(/Sprawa druga/).first()).toBeVisible();
 
-    page.on('dialog', (dialog) => dialog.accept());
+    page.once('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', { name: 'Usuń wszystko' }).click();
     await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
     await page.reload();
