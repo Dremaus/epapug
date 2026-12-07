@@ -105,6 +105,10 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 6. Wzory: eksport pliku, zero automatycznego składania i podpisu.
 7. Komentarze: wskazane źródło, cytat i ograniczenia. Otwarty komentarz Apache-2.0 jest oznaczony jako źródło wtórne (adwokat + AI, bez recenzji). Brak źródła jest luką, nie zaproszeniem do generowania interpretacji.
 
+## Graf zbiorów dla asystenta autora
+
+[`assistant/graph.json`](assistant/graph.json) (wersja 1) opisuje realne kolekcje ePapug — akty, wzory pism, procedury, kolekcje tematyczne, komentarze, rejestr źródeł, kontekst orzeczniczy, terminy, „Moje sprawy” i typy dokumentów — wraz z regułami `rule:cite-source`, `rule:no-user-visible-ai` i pojęciem `concept:citation-id`. Zadania `find-source` i `draft-letter` mają głębokość 2 i limit 24 węzłów. [`src/assistant/domainGraph.ts`](src/assistant/domainGraph.ts) waliduje graf, wybiera wycinek BFS i buduje deterministyczny prompt dla przyszłego narzędzia autora; testy są w `src/assistant/domainGraph.test.ts`. To fundament pod narzędzie autora, nie funkcja dla użytkownika: bez UI, bez wywołań modelu, bez tokenów. Nie zmienia zakazu AI widocznego dla użytkownika (ADR 0002) ani zasady „brak źródła = brak odpowiedzi”.
+
 ## Dokumentacja
 
 - [`docs/CORPUS.md`](docs/CORPUS.md) — rejestr aktów i pipeline
