@@ -421,8 +421,13 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await page.getByLabel('Powtórz hasło').fill('testpass123');
     await page.getByRole('button', { name: 'Utwórz sejf' }).click();
     await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeVisible();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa axe');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
 
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 });

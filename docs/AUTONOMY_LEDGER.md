@@ -74,9 +74,10 @@
 - [x] **AU. Brak cookies i obcych kluczy.** Test po utworzeniu sejfu i zapisaniu sprawy sprawdza, że przeglądarka nie ma cookies, a `localStorage` zawiera tylko `epapug.audit`, `epapug.cases.v1` i `epapug.disclaimer.consent`. E2E: **81/81**.
 - [x] **AV. Drobne poprawki dokumentacji.** Nagłówek `docs/VERIFICATION.md` wskazuje sesję 55; `THIRD_PARTY_NOTICES.md` wymienia `pdf-lib` (MIT) jako narzędzie testowe.
 - [x] **AW. Walidacja haseł sejfu.** Test sprawdza komunikat dla hasła krótszego niż 8 znaków i dla niezgodnych haseł; formularz pozostaje otwarty, sejf nie powstaje. E2E: **82/82**.
-- [x] **AX. Przegląd kodu i poprawki.** Naprawiono: podwójne cięcie tekstu do 10 000 znaków (teraz pełne 20 000), zapis wklejonej treści jako `excerpt`, analizę liczoną od aktualnej treści przy zapisie, czyszczenie szkicu przy blokadzie/usunięciu, wyświetlanie statusu poza widokiem odblokowanym, obsługę błędów usuwania, duplikację treści w druku, nazwy plików wpływające na klasyfikację oraz audyt linków (brakujący plik, tytuły linków, bloki kodu). Test druku sprawdza też, że ekranowy blok sprawy jest ukryty w `print`. Vitest: **230/230**, E2E: **83/83**.
+- [x] **AX. Przegląd kodu i poprawki.** Naprawiono: podwójne cięcie tekstu do 10 000 znaków (teraz pełne 20 000), zapis wklejonej treści jako `excerpt`, analizę liczoną od aktualnej treści przy zapisie, czyszczenie szkicu przy blokadzie/usunięciu, wyświetlanie statusu poza widokiem odblokowanym, obsługę błędów usuwania, duplikację treści w druku, nazwy plików wpływające na klasyfikację oraz audyt linków (brakujący plik, tytuły linków, bloki kodu). Test druku sprawdza też, że ekranowy blok sprawy jest ukryty w `print`. Vitest: **231/231**, E2E: **83/83**.
 - [x] **AY. Mobile test z prawdziwym overflow.** Test 320/360 px zapisuje sprawę z 90-znakową nazwą bez spacji i otwiera 80-cyfrową wklejoną treść, więc sprawdza realne zawijanie, nie pusty formularz. E2E bez zmian: **83/83**.
 - [x] **AZ. Wyścig zapisu i blokady.** Przyciski „Zablokuj”, „Eksport zaszyfrowany”, „Usuń wszystko”, „Zapisz sprawę” i „Usuń” przy sprawie są nieaktywne podczas zapisu (`busy`), więc szybkie kliknięcie blokady nie może wyprzedzić `persist` i zostawić odblokowanego widoku. Test dodatkowo czeka na „Zapisane sprawy (1)” przed blokadą. Pełne E2E **83/83**.
+- [x] **BA. Druga runda przeglądu.** Jeden globalny przycisk „Drukuj sprawy” w pasku zamiast przycisków przy każdej sprawie (nazwa dostępna zgodna z widoczną, WCAG 2.5.3); usunięto `aria-label` logo, które nie zawierało widocznego tekstu; `removeCase` ustawia `busy` i nie startuje w trakcie zapisu; edycja tekstu czyści starą analizę; `excerpt` dostaje wielokropek przy 20 000; audyt linków obsługuje `<plik> "tytuł"`, nazwy nie-ASCII (`git ls-files -z`) i ma test. Vitest: **231/231**, E2E: **83/83**.
 
 ## Stan po sesji
 
@@ -84,7 +85,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 230/230, E2E 83/83, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 231/231, E2E 83/83, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

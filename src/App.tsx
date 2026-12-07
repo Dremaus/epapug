@@ -98,7 +98,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       </a>
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" className="wordmark" aria-label="ePapug — strona główna">
+          <Link to="/" className="wordmark" title="ePapug — strona główna">
             e<span>Papug</span>
             <span className="wordmark-sub">Prawo. Źródła. Kontekst.</span>
           </Link>

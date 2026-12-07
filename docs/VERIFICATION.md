@@ -1,12 +1,12 @@
 # Weryfikacja
 
-Data: 2026-12-07 (sesja 59). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
+Data: 2026-12-07 (sesja 60). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
 ## Stan bieżący
 
 - **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite) — bez błędów.
 - **Types: PASS**. `tsc --noEmit`: 0 błędów.
-- **Tests: PASS**. Vitest: **30 plików, 230/230**.
+- **Tests: PASS**. Vitest: **30 plików, 231/231**.
 - **E2E: PASS**. Playwright, Chromium: **83/83** (m.in. TXT, PDF, PDF bez warstwy tekstowej, DOCX, DOCX bez tekstu, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, trwałość terminu/notatki/analizy, brak ruchu zewnętrznego, brak cookies i obcych kluczy, walidacja haseł, axe dla „Moich spraw”, strony głównej, prywatności i regulaminu, mobile 320/360 px).
 - **A11y: PASS (axe)**. WCAG 2.2 AA: 0 naruszeń na stronach objętych testami, w tym `/sprawy` po utworzeniu sejfu.
 - **Korpus: PASS**. `corpus:verify`: 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
@@ -673,6 +673,17 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 59):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 60 (2026-12-06) — druga runda przeglądu
+
+- **Druk:** jeden globalny przycisk „Drukuj sprawy” w pasku (widoczna nazwa = dostępna), zamiast przycisków przy każdej sprawie. Drukuje wszystkie sprawy.
+- **A11y:** usunięto `aria-label` logo, które nie zawierało widocznego tekstu (WCAG 2.5.3); axe dla `/sprawy` z zapisaną sprawą i tagiem `wcag21a` przechodzi.
+- **Dane:** edycja wklejonej treści czyści starą analizę; `excerpt` przy 20 000 znaków dostaje wielokropek; `removeCase` jest chroniony przez `busy`.
+- **Audyt linków:** obsługuje `<plik> "tytuł"`, nazwy nie-ASCII przez `git ls-files -z`; 6 testów.
+- **Bramki:** Vitest **231/231**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 60):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

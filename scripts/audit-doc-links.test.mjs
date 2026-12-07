@@ -68,4 +68,12 @@ describe('audyt linków w dokumentacji', () => {
     });
     expect(findBrokenLinks(root, ['docs/a.md'])).toEqual([]);
   });
+
+  it('obsługuje link w nawiasach kątowych z tytułem', () => {
+    const root = fixture({
+      'docs/a.md': '[dobry](<b.md> "Tytuł")',
+      'docs/b.md': '# B'
+    });
+    expect(findBrokenLinks(root, ['docs/a.md'])).toEqual([]);
+  });
 });

@@ -32,7 +32,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **230/230**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **231/231**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

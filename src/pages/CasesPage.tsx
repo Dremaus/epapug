@@ -275,7 +275,12 @@ export default function CasesPage() {
         ? analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType)
         : undefined;
     const storedFiles = files;
-    const excerpt = manualText.trim() ? manualText.slice(0, MAX_TEXT_TO_STORE) : undefined;
+    const trimmedManual = manualText.trim();
+    const excerpt = trimmedManual
+      ? trimmedManual.length > MAX_TEXT_TO_STORE
+        ? `${trimmedManual.slice(0, MAX_TEXT_TO_STORE)}\n…`
+        : trimmedManual
+      : undefined;
     const caseId =
       typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
@@ -304,14 +309,17 @@ export default function CasesPage() {
   }
 
   async function removeCase(id: string) {
-    if (!cases) return;
+    if (!cases || busy) return;
     const item = cases.find((c) => c.id === id);
     if (!window.confirm(`Usunąć sprawę „${item?.title ?? 'bez nazwy'}”? Tej operacji nie można cofnąć.`)) return;
     try {
+      setBusy(true);
       await persist(cases.filter((c) => c.id !== id));
       appendAudit('case_remove', {});
     } catch (err) {
       setError((err as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -420,6 +428,9 @@ export default function CasesPage() {
             <button className="btn btn-secondary" type="button" onClick={lock} disabled={busy}>
               Zablokuj
             </button>
+            <button className="btn btn-secondary" type="button" onClick={() => window.print()}>
+              Drukuj sprawy
+            </button>
             <button className="btn btn-secondary" type="button" onClick={exportEncrypted} disabled={busy}>
               Eksport zaszyfrowany
             </button>
@@ -468,7 +479,14 @@ export default function CasesPage() {
               ) : null}
               <div className="field" style={{ marginBottom: '0.8rem' }}>
                 <label htmlFor="case-manual">Nie udało się odczytać? Wklej treść pisma</label>
-                <textarea id="case-manual" value={manualText} onChange={(e) => setManualText(e.target.value)} />
+                <textarea
+                  id="case-manual"
+                  value={manualText}
+                  onChange={(e) => {
+                    setManualText(e.target.value);
+                    setAnalysis(null);
+                  }}
+                />
               </div>
               <div className="field" style={{ marginBottom: '0.8rem' }}>
                 <label htmlFor="case-type">Typ pisma (jeśli rozpoznanie jest błędne)</label>
@@ -524,9 +542,6 @@ export default function CasesPage() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                           <strong>{item.title}</strong>
                           <div style={{ display: 'flex', gap: '0.4rem' }}>
-                            <button type="button" className="btn btn-quiet small" onClick={() => window.print()} aria-label={`Drukuj sprawę ${item.title}`}>
-                              Drukuj sprawy
-                            </button>
                             <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`} disabled={busy}>
                               Usuń
                             </button>

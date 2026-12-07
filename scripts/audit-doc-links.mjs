@@ -32,7 +32,7 @@ export function findBrokenLinks(root, files) {
         let target = match[1].trim();
         if (!target) continue;
         if (/^(https?:|mailto:|tel:|data:|#)/i.test(target)) continue;
-        target = target.replace(/^<|>$/g, '').replace(/\s+("[^"]*"|'[^']*')\s*$/, '');
+        target = target.replace(/\s+("[^"]*"|'[^']*')\s*$/, '').replace(/^<|>$/g, '').trim();
         target = target.split('#')[0].trim();
         if (!target) continue;
         let decoded = target;
@@ -56,8 +56,8 @@ const isCli = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(
 
 if (isCli) {
   const ROOT = path.resolve(import.meta.dirname, '..');
-  const raw = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], { cwd: ROOT, encoding: 'utf8' });
-  const files = [...new Set(raw.trim().split('\n').filter(Boolean))];
+  const raw = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '*.md'], { cwd: ROOT, encoding: 'utf8' });
+  const files = [...new Set(raw.split('\0').filter(Boolean))];
   const broken = findBrokenLinks(ROOT, files);
 
   if (broken.length) {
