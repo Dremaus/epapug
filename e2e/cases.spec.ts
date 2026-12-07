@@ -404,6 +404,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
 
     await page.getByLabel(/Wklej treść pisma/).fill('Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni.');
     await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
     await page.getByRole('button', { name: 'Zablokuj' }).click();
     await page.getByLabel(/^Hasło$/).fill('testpass123');
     await page.getByRole('button', { name: 'Odblokuj' }).click();
