@@ -13,6 +13,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 - `docs/OCR_ANALYSIS.md` — analiza wykonalności OCR bez wdrożenia i bez nowej zależności.
 - `npm run audit:docs-links` — audyt względnych linków w plikach Markdown (także nieśledzonych); uruchamiany w CI.
 - `docs/PRIVACY.md` — dane lokalne, szyfrowanie sejfu, dziennik zdarzeń i granice ochrony.
+- Test zgodności dokumentu prywatności z kluczami `localStorage` i limitem tekstu.
 - E2E dla druku karty sprawy (tryb `print`), eksportu bez jawnych danych, usuwania spraw i sejfu, blokady sejfu, braku ruchu zewnętrznego podczas analizy oraz axe dla „Moich spraw”.
 
 ### Fixed
@@ -24,7 +25,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **218/218**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

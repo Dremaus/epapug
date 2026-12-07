@@ -60,6 +60,7 @@
 - [x] **AG. Audyt linków w dokumentacji.** Dodano `npm run audit:docs-links`: skanuje pliki Markdown (śledzone i nieśledzone, bez ignorowanych) i zgłasza martwe linki względne (bez URL-i zewnętrznych i kotwic). Wynik: **72 pliki, 0 martwych**. Komenda dodana do CI, `CONTRIBUTING.md` i `docs/OPEN_SOURCE.md`.
 - [x] **AH. Dokument prywatności.** Dodano `docs/PRIVACY.md`: klucze `localStorage`, AES-GCM 256, PBKDF2 250 000, co zawiera dziennik zdarzeń, eksport, blokada, usuwanie i granice ochrony. Poprawiono dokumentację limitu tekstu z 10 000 na **20 000** znaków, zgodnie z `MAX_TEXT_TO_STORE`.
 - [x] **AI. Cache service workera opisany.** `docs/PRIVACY.md` wyjaśnia, że `public/sw.js` cache'uje tylko statyczne zasoby tej samej domeny i korpus, nie ma dostępu do `localStorage` i nie cache'uje danych sejfu ani `POST`.
+- [x] **AJ. Test zgodności dokumentu prywatności z kodem.** `src/lib/privacy-doc.test.ts` sprawdza, że `docs/PRIVACY.md` wymienia rzeczywiste klucze `localStorage`, limit 20 000 znaków zgadza się z `MAX_TEXT_TO_STORE` i dokument nie twierdzi, że dane są wysyłane. Vitest: **218/218**.
 
 ## Stan po sesji
 
@@ -67,7 +68,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 215/215, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 218/218, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).
