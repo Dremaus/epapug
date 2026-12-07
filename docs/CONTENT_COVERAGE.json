@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T00:12:34.098Z",
-  "templateCount": 563,
-  "guideCount": 54,
+  "generatedAt": "2026-12-07T18:04:25.841Z",
+  "templateCount": 577,
+  "guideCount": 67,
   "reviewedCount": 0,
   "categories": {
     "Najem": 1,
@@ -14,7 +14,8 @@
     "Konsument": 5,
     "RODO": 7,
     "Praca": 56,
-    "Prawa człowieka": 17
+    "Prawa człowieka": 17,
+    "Dziecko i niepełnosprawność": 14
   },
   "domains": {
     "administracyjne": 10,
@@ -25,7 +26,8 @@
     "karne": 15,
     "podatkowe": 2,
     "gospodarcze": 4,
-    "rodo": 1
+    "rodo": 1,
+    "dziecko-niepelnosprawnosc": 13
   },
   "templatesPerAct": {
     "kc": 54,
@@ -34,9 +36,9 @@
     "kk": 27,
     "kkw": 42,
     "kw": 8,
-    "kro": 45,
+    "kro": 48,
     "kpc": 62,
-    "kpa": 56,
+    "kpa": 58,
     "dostep-do-informacji-publicznej": 4,
     "ppsa": 10,
     "ksh": 27,
@@ -44,14 +46,21 @@
     "ordynacja-podatkowa": 42,
     "prawa-konsumenta": 5,
     "uodo": 4,
-    "kp": 52,
+    "kp": 53,
     "system-ubezpieczen-spolecznych": 6,
     "kks": 10,
     "konstytucja": 5,
     "prawo-o-ruchu-drogowym": 6,
     "kodeks-morski": 3,
     "kodeks-wyborczy": 3,
-    "prawo-lotnicze": 3
+    "prawo-lotnicze": 3,
+    "rehabilitacja-niepelnosprawnych": 2,
+    "prawo-oswiatowe": 2,
+    "swiadczenia-rodzinne": 3,
+    "swiadczenie-wspierajace": 1,
+    "fundusz-alimentacyjny": 1,
+    "przemoc-domowa": 1,
+    "piecza-zastepcza": 1
   },
   "externalOnly": 20
 }

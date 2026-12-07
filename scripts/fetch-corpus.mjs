@@ -43,7 +43,17 @@ const ACTS = [
   { eli: 'DU/1999/930', slug: 'kks', short: 'Kodeks karny skarbowy', domain: 'karne' },
   { eli: 'DU/2001/1545', slug: 'kodeks-morski', short: 'Kodeks morski', domain: 'gospodarcze' },
   { eli: 'DU/2011/112', slug: 'kodeks-wyborczy', short: 'Kodeks wyborczy', domain: 'ustrojowe' },
-  { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' }
+  { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' },
+  { eli: 'DU/2026/1240', slug: 'swiadczenia-rodzinne', short: 'Ustawa o świadczeniach rodzinnych', domain: 'rodzinne' },
+  { eli: 'DU/2026/884', slug: 'rehabilitacja-niepelnosprawnych', short: 'Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych', domain: 'praca' },
+  { eli: 'DU/2026/820', slug: 'prawo-oswiatowe', short: 'Prawo oświatowe', domain: 'administracyjne' },
+  { eli: 'DU/2025/881', slug: 'system-oswiaty', short: 'Ustawa o systemie oświaty', domain: 'administracyjne' },
+  { eli: 'DU/2026/980', slug: 'piecza-zastepcza', short: 'Ustawa o wspieraniu rodziny i systemie pieczy zastępczej', domain: 'rodzinne' },
+  { eli: 'DU/2026/508', slug: 'pomoc-wychowywanie-dzieci', short: 'Ustawa o pomocy państwa w wychowywaniu dzieci', domain: 'rodzinne' },
+  { eli: 'DU/2026/873', slug: 'swiadczenie-wspierajace', short: 'Ustawa o świadczeniu wspierającym', domain: 'rodzinne' },
+  { eli: 'DU/2024/1829', slug: 'za-zyciem', short: 'Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”', domain: 'rodzinne' },
+  { eli: 'DU/2026/79', slug: 'fundusz-alimentacyjny', short: 'Ustawa o pomocy osobom uprawnionym do alimentów', domain: 'rodzinne' },
+  { eli: 'DU/2024/1673', slug: 'przemoc-domowa', short: 'Ustawa o przeciwdziałaniu przemocy domowej', domain: 'rodzinne' }
 ];
 
 function decodeEntities(s) {

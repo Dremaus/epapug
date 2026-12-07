@@ -1,12 +1,12 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-07. Pokrycie: **15/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-07. Pokrycie: **15/577** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 
 - **Opisany** oznacza, że przy wzorze jest co najmniej jeden publiczny przypadek (ETPC, sąd, HFPC), w którym użyto podobnego instrumentu. Każdy wpis mówi, co pokazuje i czego nie dowodzi.
 - **Brak** oznacza, że nie opisano publicznego rozstrzygnięcia. **To nie jest decyzja negatywna** ani dowód, że instrument nie działa. Większość pism nie trafia do publikowanych orzeczeń.
-- Żaden wpis nie jest przeglądem prawnym wzoru. Status przeglądu pozostaje **0/563**. Cytowanie sprawy nie oznacza, że wzór jest poprawny, kompletny albo że podobna sprawa zakończy się tak samo.
+- Żaden wpis nie jest przeglądem prawnym wzoru. Status przeglądu pozostaje **0/577**. Cytowanie sprawy nie oznacza, że wzór jest poprawny, kompletny albo że podobna sprawa zakończy się tak samo.
 - Sprawy są publikowane wybiórczo. Brak sprawy w tym rejestrze nie oznacza braku orzecznictwa.
 
 ## Pokrycie po kategorii
@@ -21,6 +21,7 @@ Wygenerowano: 2026-12-07. Pokrycie: **15/563** wzorów ma co najmniej jedno publ
 | Gospodarcze | 49 | 0 | 49 |
 | Rodzinne | 46 | 1 | 45 |
 | Prawa człowieka | 17 | 3 | 14 |
+|  | 14 | 0 | 14 |
 | RODO | 7 | 1 | 6 |
 | Konsument | 5 | 1 | 4 |
 | Najem | 1 | 0 | 1 |
@@ -29,6 +30,20 @@ Wygenerowano: 2026-12-07. Pokrycie: **15/563** wzorów ma co najmniej jedno publ
 
 | ID | Kategoria | Tytuł | Liczba opisanych spraw | Status |
 | --- | --- | --- | ---: | --- |
+| `dziecko-odwolanie-swiadczenie-pielegnacyjne` |  | Odwołanie od decyzji o świadczeniu pielęgnacyjnym | 0 | brak |
+| `dziecko-odwolanie-orzeczenie-niepelnosprawnosc` |  | Odwołanie od orzeczenia o niepełnosprawności | 0 | brak |
+| `rodzina-wniosek-urlop-opieka` |  | Wniosek do pracodawcy o urlop lub zwolnienie na opiekę | 0 | brak |
+| `rodzina-wniosek-wladza-rodzicielska` |  | Wniosek do sądu opiekuńczego o zmianę władzy rodzicielskiej | 0 | brak |
+| `rodzina-wniosek-kontakty` |  | Wniosek o określenie kontaktów z dzieckiem | 0 | brak |
+| `rodzina-wniosek-fundusz-alimentacyjny` |  | Wniosek o świadczenia z funduszu alimentacyjnego | 0 | brak |
+| `dziecko-wniosek-swiadczenie-pielegnacyjne` |  | Wniosek o świadczenie pielęgnacyjne | 0 | brak |
+| `dziecko-wniosek-swiadczenie-wspierajace` |  | Wniosek o świadczenie wspierające | 0 | brak |
+| `rodzina-wniosek-piecza-kontakt` |  | Wniosek o uregulowanie kontaktów z dzieckiem w pieczy zastępczej | 0 | brak |
+| `dziecko-wniosek-orzeczenie-niepelnosprawnosc` |  | Wniosek o wydanie orzeczenia o niepełnosprawności dziecka | 0 | brak |
+| `dziecko-wniosek-ksztalcenie-specjalne` |  | Wniosek o wydanie orzeczenia o potrzebie kształcenia specjalnego | 0 | brak |
+| `dziecko-wniosek-dowoz-szkola` |  | Wniosek o zapewnienie dowozu dziecka do szkoły | 0 | brak |
+| `dziecko-wniosek-zasilek-pielegnacyjny` |  | Wniosek o zasiłek pielęgnacyjny i dodatki rodzinne | 0 | brak |
+| `rodzina-zawiadomienie-przemoc` |  | Zawiadomienie o podejrzeniu przemocy wobec dziecka | 0 | brak |
 | `adm-odwolanie-od-decyzji` | Administracja | Odwołanie od decyzji administracyjnej | 0 | brak |
 | `adm-odwolanie-odmowa-informacji` | Administracja | Odwołanie od odmowy udostępnienia informacji publicznej | 0 | brak |
 | `adm7-kpa-oswiadczenie-zrzeczenie-odwolania` | Administracja | Oświadczenie o zrzeczeniu się prawa do wniesienia odwołania | 0 | brak |

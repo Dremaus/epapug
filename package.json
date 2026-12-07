@@ -38,6 +38,8 @@
     "audit:skills": "node scripts/skill-audit.mjs",
     "audit:unslop": "node scripts/unslop-detector.mjs",
     "audit:sources": "node scripts/source-audit.mjs",
+    "research:children": "node scripts/research-children.mjs",
+    "audit:children-sources": "node scripts/audit-children-sources.mjs",
     "analysis:sites": "node scripts/analyze-sites.mjs",
     "e2e": "playwright test",
     "verify": "npm run corpus:verify && npm run audit:gaps && npm run commentaries && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
@@ -46,7 +48,12 @@
     "typecheck:services": "tsc -p tsconfig.services.json --noEmit",
     "test:services": "vitest run -c vitest.services.config.ts",
     "audit:skills:zk": "node scripts/skill-audit-zk.mjs",
-    "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk"
+    "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk",
+    "audit:skills:children": "node scripts/audit-skills-children.mjs",
+    "audit:children-pii": "node scripts/audit-children-pii.mjs",
+    "audit:children-pii:method2": "node scripts/audit-children-pii-method2.mjs",
+    "build:children-pii-allowlist": "node scripts/build-children-pii-allowlist.mjs",
+    "redact:children-pii": "node scripts/redact-children-pii.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",

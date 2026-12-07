@@ -68,7 +68,8 @@ export default function TemplateDetailPage() {
   const tpl = template;
   const review = reviewStatus(tpl);
   const preview = tpl.body(values);
-  const canExport = understood && missing.length === 0 && tpl.status === 'current';
+  const exportBlocked = tpl.requiresLegalReviewBeforeExport === true;
+  const canExport = understood && missing.length === 0 && tpl.status === 'current' && !exportBlocked;
 
   function setField(fieldId: string, value: string) {
     setValues((prev) => ({ ...prev, [fieldId]: value }));
@@ -198,6 +199,17 @@ export default function TemplateDetailPage() {
         <HighRiskBanner categories={['pismo wysokiego ryzyka — wymaga weryfikacji prawnika']} />
       ) : null}
 
+      {exportBlocked ? (
+        <div className="banner banner-danger" role="alert">
+          <h2>Eksport wstrzymany do przeglądu prawnego</h2>
+          <p>
+            Ten wzór dotyczy sprawy o nieodwracalnych skutkach. Możesz przeczytać treść i checklistę, ale ePapug nie
+            pozwoli wyeksportować ani wydrukować pisma, dopóki nie przejrzy go prawnik. Skorzystaj z pomocy adwokata,
+            radcy prawnego lub punktu nieodpłatnej pomocy prawnej.
+          </p>
+        </div>
+      ) : null}
+
       <div className="banner banner-warn">
         <h2>Kiedy nie używać tego wzoru</h2>
         <ul>
@@ -286,6 +298,12 @@ export default function TemplateDetailPage() {
             {missing.length > 0 ? (
               <p className="small" style={{ color: 'var(--danger)' }}>
                 Do eksportu brakuje: {missing.join(', ')}.
+              </p>
+            ) : null}
+
+            {exportBlocked ? (
+              <p className="small" style={{ color: 'var(--danger)' }}>
+                Eksport i druk są zablokowane: ten wzór czeka na przegląd prawny z powodu nieodwracalnych skutków.
               </p>
             ) : null}
 

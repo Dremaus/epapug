@@ -9,18 +9,19 @@ Informacyjna i edukacyjna aplikacja przeglądarkowa o polskim prawie dla obywate
 
 ## Status: v0.1 — zweryfikowany rdzeń, nie pełna specyfikacja
 
-Ten projekt **nie** deklaruje 1000 przeanalizowanych źródeł, 50 wzorów ani kompletnego pokrycia prawa. Deklarowanie takich liczb w jednej sesji byłoby źródłem pozornym. Dostarczamy:
+Ten projekt **nie** deklaruje „1000 przeanalizowanych źródeł” w rozumieniu pełnej bazy prawa ani kompletnego pokrycia. Rejestr **1 200 orzeczeń SAOS** jest jawnie oznaczony jako warstwa orzecznicza, nie podstawa prawna. Dostarczamy:
 
-- **24 akty** pobrane z API Sejmu (Konstytucja, kodeksy i wybrane ustawy; w tym KKS, Kodeks morski, Kodeks wyborczy i Prawo lotnicze),
-- **9 685 artykułów** z tekstów jednolitych,
+- **34 akty** pobrane z API Sejmu (Konstytucja, kodeksy i wybrane ustawy; w tym KKS, Kodeks morski, Kodeks wyborczy, Prawo lotnicze, Prawo oświatowe, ustawa o pieczy zastępczej i ustawa o świadczeniach rodzinnych),
+- **10 811 artykułów** z tekstów jednolitych,
 - deterministyczne wyszukiwanie z cytowaniem,
-- 54 przewodniki proceduralne (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy i ZUS, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO),
-- panel „Komentarz i źródła” przy każdym artykule: **9 656 z 9 685 artykułów** ma otwarty komentarz z projektu Open Commentary (Apache-2.0), a **31** ma konkretne wskazanie źródła eksperckiego lub urzędowego; **163** mają tylko zakres publikacji, **29** nie ma żadnego komentarza — bez generowania odpowiedzi modelem w czasie rzeczywistym,
-- **563 wzory pism** z podstawą prawną (150 karnych, 80 administracyjnych, 56 z prawa pracy, 95 cywilnych, 46 rodzinnych, 49 gospodarczych, 57 podatkowych, 17 z praw człowieka, 5 konsumenckich, 7 RODO, 1 najem); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **11,7% celu 4 800** (24 akty × 200),
-- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 563** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
+- 67 przewodników proceduralnych (w tym 13 w obszarze prawa rodzicielskie i dziecko z niepełnosprawnością),
+- panel „Komentarz i źródła” przy artykule: **9 656 z 9 685 artykułów objętych Open Commentary** ma otwarty komentarz (Apache-2.0), a **31** ma konkretne wskazanie źródła eksperckiego lub urzędowego; **163** mają tylko zakres publikacji, **29** nie ma żadnego komentarza. Pozostałe **1 126 artykułów** nowych aktów nie ma komentarza — to jawna luka, nie generujemy interpretacji modelem,
+- **577 wzorów pism** z podstawą prawną (150 karnych, 80 administracyjnych, 56 z prawa pracy, 95 cywilnych, 46 rodzinnych, 49 gospodarczych, 57 podatkowych, 17 z praw człowieka, 5 konsumenckich, 7 RODO, 1 najem, 14 w obszarze dziecka i niepełnosprawności); 11 starszych duplikatów scalono, a ich adresy przekierowują do następców; to ok. **8,5% celu 6 800** (34 akty × 200),
+- przy każdym wzorze: status przeglądu prawnika (dziś **0 z 577** przejrzanych) i data stanu korpusu (tekst jednolity, stan prawny, data pobrania),
 - katalog pism `/katalog-pism` pogrupowany po kategorii, z filtrami (kategoria, ryzyko, odbiorca, przegląd prawnika, fraza) i licznikiem „wzory / 200” dla każdego aktu,
 - raport różnic korpus ↔ ISAP (`npm run isap:diff` → `docs/ISAP_DIFF.md`; tylko raport, korpus się nie zmienia),
-- 6 kolekcji tematycznych z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”,
+- **7 kolekcji tematycznych** z procedurami, wzorami, aktami, „Co dalej” i „Pytania do prawnika”, w tym „Prawa rodzicielskie i dziecko z niepełnosprawnością”,
+- **rejestr 1 200 orzeczeń SAOS** (`docs/CHILDREN_SOURCES.md`) z URL, sądem, sygnaturą, datą, statusem HTTP, SHA-256 i cytatem; próba audytu **120/120** — to kontekst, nie prawo i nie dowód wyniku sprawy,
 - kalkulator terminów,
 - zaszyfrowany lokalny notes spraw z dodawaniem plików (TXT/PDF/DOCX) i lokalną, wstępną analizą dokumentu: 124 typy w 13 obszarach, ręczny wybór typu i stałe zastrzeżenie — to informacja, nie porada prawna,
 - rejestr źródeł z notatkami analitycznymi,
@@ -40,7 +41,7 @@ Pełny raport luk i ograniczeń: [`docs/REPORT.md`](docs/REPORT.md).
 - **Zasady publicznego repo:** [`docs/OPEN_SOURCE.md`](docs/OPEN_SOURCE.md).
 - **Zmiany:** [`CHANGELOG.md`](CHANGELOG.md).
 - **Licencje składników:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-- **Status:** demonstrator, 0/563 wzorów po przeglądzie prawnika, bez auto-send. To nie jest porada prawna.
+- **Status:** demonstrator, 0/577 wzorów po przeglądzie prawnika, bez auto-send. To nie jest porada prawna.
 
 ## Szybki start
 
@@ -87,10 +88,10 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - **Terminy**: `src/lib/deadlines.ts` — KPA/KC, święta, przesunięcia.
 - **Szyfrowanie**: `src/lib/crypto.ts` — AES-256-GCM + PBKDF2-SHA256.
 - **Wzory**: `src/data/templates.ts` — deterministyczne, bez LLM w klauzulach.
-- **Partie treści**: sesja 3 — `src/data/templates/criminal-s3.ts`, `src/data/templates/family-civil.ts`, `src/data/guides/session3.ts`; sesja 4 — `src/data/templates/batch4.ts`, `src/data/guides/session4.ts`. Wspólna struktura pisma: `buildTemplate` w `src/data/template-helpers.ts`.
+- **Partie treści**: sesja 3 — `src/data/templates/criminal-s3.ts`, `src/data/templates/family-civil.ts`, `src/data/guides/session3.ts`; sesja 4 — `src/data/templates/batch4.ts`, `src/data/guides/session4.ts`; obszar dziecka — `src/data/templates/children.ts`, `src/data/guides/children.ts`. Wspólna struktura pisma: `buildTemplate` w `src/data/template-helpers.ts`.
 - **Przekierowania i pochodzenie**: `src/data/template-redirects.ts` (stare id → następca), `src/data/corpus-state.ts` (data stanu korpusu przy wzorze), status przeglądu w `reviewStatus` (`src/data/catalog.ts`).
 - **Bundle**: `vite.config.ts` wydziela `data-templates`, `data-guides`, `vendor-react` i `vendor-docx`; główny plik ma ok. 39 kB (wcześniej 769 kB).
-- **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (6 kolekcji).
+- **Katalog i powiązania**: `src/data/catalog.ts` (filtry, liczniki „n/200”), `src/data/relations.ts` (wzór ↔ procedura, „Co dalej”, „Pytania do prawnika”), `src/data/collections.ts` (7 kolekcji).
 
 - **Graf powiązań**: `scripts/lib/graph-core.mjs` (regex na korpusie, bez LLM), panel „Powiązane akty” w `src/components/RelatedActs.tsx`. Po zmianie korpusu, wzorów, procedur lub parsera uruchom `npm run graph`; test pilnuje aktualności. Analiza skupień: `python scripts/graphify-export.py` (wymaga graphify).
 - **Komentarze**: `scripts/build-commentaries.mjs` mapuje `public/sources.json` → `public/commentaries.json`; `scripts/fetch-open-commentary.mjs` pobiera otwarte komentarze Apache-2.0 z `open-commentary.com` → `public/open-commentary/`. Panel `src/components/ArticleCommentary.tsx`, strona `/komentarze`. Wpis konkretny, zakres i komentarz otwarty są rozdzielone, a brak źródła jest jawny. Żadna interpretacja nie jest generowana modelem.
@@ -114,7 +115,7 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/SOURCES.md`](docs/SOURCES.md) — rejestr źródeł
 - [`docs/TEMPLATES.md`](docs/TEMPLATES.md) — rejestr wzorów
 - [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
-- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 563 wzory, 189 wysokiego ryzyka
+- [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 577 wzorów, 201 wysokiego ryzyka
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
 - [`docs/PRIVACY.md`](docs/PRIVACY.md) — dane lokalne, szyfrowanie sejfu i granice ochrony
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
@@ -134,7 +135,12 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/ETPC_PROCEDURES.md`](docs/ETPC_PROCEDURES.md) — mapa wszystkich procedur Europejskiego Trybunału Praw Człowieka
 - [`docs/HFHR.md`](docs/HFHR.md) — Helsińska Fundacja Praw Człowieka: programy, pomoc prawna i procedury
 - [`docs/UI_BENCHMARK_200.md`](docs/UI_BENCHMARK_200.md) — benchmark 200 stron: sygnały UI, treści i wdrożone wnioski
-- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 563 wzorów: 15 opisanych, 548 jawnie bez opisu (to nie jest przegląd prawny)
+- [`docs/CASE_ANCHORS.md`](docs/CASE_ANCHORS.md) — kontekst orzeczniczy wszystkich 577 wzorów: 15 opisanych, 562 jawnie bez opisu (to nie jest przegląd prawny)
+- [`docs/CHILDREN.md`](docs/CHILDREN.md) — prawa rodzicielskie i dziecko z niepełnosprawnością: zakres, liczby, metoda źródeł i luki (to nie porada prawna)
+- [`docs/CHILDREN_SOURCES.md`](docs/CHILDREN_SOURCES.md) — rejestr 1 200 orzeczeń SAOS z URL, sygnaturą, datą, hashem i cytatem
+- [`docs/CHILDREN_SOURCES_AUDIT.md`](docs/CHILDREN_SOURCES_AUDIT.md) — audyt próby 120/120: HTTP, SHA-256 i dosłowny cytat
+- [`docs/VERIFICATION_CHILDREN.md`](docs/VERIFICATION_CHILDREN.md) — bramki obszaru: typy, 241 testów, build, E2E, audyty
+- [`docs/SKILL_AUDIT_CHILDREN.md`](docs/SKILL_AUDIT_CHILDREN.md) — 26 skilli z plikiem dowodowym i wzorcem
 - [`docs/PAROLE.md`](docs/PAROLE.md) — warunkowe zwolnienie: mapa procedury z art. 77–78 KK i art. 161–163 KKW (to nie jest opinia prawna)
 - [`docs/PAROLE_SOURCES.md`](docs/PAROLE_SOURCES.md) — rejestr źródeł: 9 685 artykułów korpusu przeskanowanych, 47 trafień, 9 źródeł zewnętrznych
 - [`docs/EVIDENCE_AUDIT.md`](docs/EVIDENCE_AUDIT.md) — audyt dowodów: 1 560 cytacji, 15 wzorów z anchorem, 0 błędów; katalog ma filtr „Kontekst orzeczniczy”
