@@ -318,6 +318,32 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     expect(external).toEqual([]);
   });
 
+  test('termin, notatka i analiza przeżywają blokadę i odblokowanie', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa z terminem');
+    await page.getByLabel(/Termin/).fill('2026-12-20');
+    await page.getByLabel(/^Notatka$/).fill('Zachować potwierdzenie nadania');
+    await page.getByLabel(/Wklej treść pisma/).fill('Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni.');
+    await page.getByRole('button', { name: 'Analizuj tekst' }).click();
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
+
+    await page.getByRole('button', { name: 'Zablokuj' }).click();
+    await page.getByLabel(/^Hasło$/).fill('testpass123');
+    await page.getByRole('button', { name: 'Odblokuj' }).click();
+
+    await expect(page.getByText(/Sprawa z terminem/).first()).toBeVisible();
+    await expect(page.getByText(/Termin: 2026-12-20/).first()).toBeVisible();
+    await expect(page.getByText(/Zachować potwierdzenie nadania/).first()).toBeVisible();
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/).first()).toBeVisible();
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
