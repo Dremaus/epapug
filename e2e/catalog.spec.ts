@@ -114,7 +114,9 @@ test.describe('dostępność WCAG 2.2 AA — nowe strony', () => {
     ['kolekcja rodzina', '/kolekcje/rodzina'],
     ['procedura karna nowa', '/procedury/karne-wykonanie-kary'],
     ['wzór karny nowy', '/wzory/karne-uchylenie-zmiana-srodka'],
-    ['wzór cywilny nowy', '/wzory/cyw-sprzeciw-nakaz-zaplaty']
+    ['wzór cywilny nowy', '/wzory/cyw-sprzeciw-nakaz-zaplaty'],
+    ['prywatność', '/prywatnosc'],
+    ['regulamin', '/regulamin']
   ] as const) {
     test(`axe: ${name}`, async ({ page }) => {
       await acceptDisclaimer(page);
