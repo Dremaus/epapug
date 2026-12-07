@@ -62,6 +62,7 @@
 - [x] **AI. Cache service workera opisany.** `docs/PRIVACY.md` wyjaśnia, że `public/sw.js` cache'uje tylko statyczne zasoby tej samej domeny i korpus, nie ma dostępu do `localStorage` i nie cache'uje danych sejfu ani `POST`.
 - [x] **AJ. Test zgodności dokumentu prywatności z kodem.** `src/lib/privacy-doc.test.ts` sprawdza, że `docs/PRIVACY.md` wymienia rzeczywiste klucze `localStorage`, limit 20 000 znaków zgadza się z `MAX_TEXT_TO_STORE` i dokument nie twierdzi, że dane są wysyłane. Vitest: **218/218**.
 - [x] **AK. Odświeżone audyty zewnętrzne.** `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` po ponowieniach **15/15 reachable**, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5. Kilka przebiegów miało przejściowe błędy sieci po stronie serwerów sądowych.
+- [x] **AL. Test samego audytu linków.** `scripts/audit-doc-links.test.mjs` sprawdza wykrywanie brakującego pliku, pomijanie URL-i i kotwic, linki zakodowane oraz ścieżki od katalogu głównego. `findBrokenLinks` jest eksportowane; CLI działa tylko przy bezpośrednim uruchomieniu. Vitest: **221/221**.
 
 ## Stan po sesji
 
@@ -69,7 +70,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 218/218, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 221/221, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).
