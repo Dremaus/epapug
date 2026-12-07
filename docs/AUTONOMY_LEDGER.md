@@ -88,7 +88,7 @@
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
 - Bramki: Vitest 231/231, E2E 83/83, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
-- Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone dla `ccc0ac7` (test + E2E), Dependabot + CodeQL, `npm audit` 0 podatności high.
+- Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone dla `006d8d3` (test + E2E), Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).
 
 ## Checkpointy
