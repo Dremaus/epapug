@@ -428,7 +428,7 @@ export default function CasesPage() {
             <button className="btn btn-secondary" type="button" onClick={lock} disabled={busy}>
               Zablokuj
             </button>
-            <button className="btn btn-secondary" type="button" onClick={() => window.print()}>
+            <button className="btn btn-secondary" type="button" onClick={() => window.print()} disabled={cases.length === 0}>
               Drukuj sprawy
             </button>
             <button className="btn btn-secondary" type="button" onClick={exportEncrypted} disabled={busy}>
