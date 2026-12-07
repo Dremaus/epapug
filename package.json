@@ -53,7 +53,8 @@
     "audit:children-pii": "node scripts/audit-children-pii.mjs",
     "audit:children-pii:method2": "node scripts/audit-children-pii-method2.mjs",
     "build:children-pii-allowlist": "node scripts/build-children-pii-allowlist.mjs",
-    "redact:children-pii": "node scripts/redact-children-pii.mjs"
+    "redact:children-pii": "node scripts/redact-children-pii.mjs",
+    "docs:legal-review:children": "node scripts/build-legal-review-children-docx.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",
