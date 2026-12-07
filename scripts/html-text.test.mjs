@@ -9,6 +9,16 @@ describe('html-text', () => {
     expect(decodeEntities('&#65;&#x42;')).toBe('AB');
   });
 
+  it('nie rzuca na nieprawidłowej encji numerycznej', () => {
+    expect(decodeEntities('&#999999999;')).toBe('&#999999999;');
+    expect(decodeEntities('&#0;')).toBe('&#0;');
+  });
+
+  it('nie traktuje encji jako tagu przed dekodowaniem', () => {
+    expect(stripTags('&lt;script&gt;')).toBe('&lt;script&gt;');
+    expect(decodeEntities(stripTags('&lt;script&gt;'))).toBe('<script>');
+  });
+
   it('usuwa tagi, ale zachowuje tekst i obsługuje > w atrybucie', () => {
     const norm = (value) => value.replace(/\s+/g, ' ').trim();
     expect(norm(stripTags('<p>Ala <b>ma</b> kota</p>'))).toBe('Ala ma kota');
