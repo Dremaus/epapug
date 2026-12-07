@@ -1,8 +1,21 @@
 # Weryfikacja
 
-Data: 2026-12-05 (sesja 3: katalog pism, partie karna, rodzinno-cywilna i procedury admin/praca/ZUS).
+Data: 2026-12-07 (sesja 46). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
-## Wynik
+## Stan bieżący
+
+- **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite) — bez błędów.
+- **Types: PASS**. `tsc --noEmit`: 0 błędów.
+- **Tests: PASS**. Vitest: **30 plików, 221/221**.
+- **E2E: PASS**. Playwright, Chromium: **74/74** (m.in. TXT, PDF, DOCX, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, brak ruchu zewnętrznego, axe dla „Moich spraw”, mobile 320/360 px).
+- **A11y: PASS (axe)**. WCAG 2.2 AA: 0 naruszeń na stronach objętych testami, w tym `/sprawy` po utworzeniu sejfu.
+- **Korpus: PASS**. `corpus:verify`: 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
+- **Katalog:** **563 wzory**, **15/563** z anchorem, **0/563** po przeglądzie prawnym, **189** wysokiego ryzyka (12 z anchorem, 177 bez).
+- **Audyty:** `audit:evidence` 0 błędów (1 560 cytacji); `audit:docs-links` 0 martwych (72 pliki); `audit:anchors` 15/15 reachable, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5 (resztę trzeba sprawdzić ręcznie).
+- **Bezpieczeństwo:** `npm audit --omit=dev --audit-level=high` 0 podatności; test E2E potwierdza brak żądań poza aplikacją podczas analizy pliku; sejf AES-GCM 256 z PBKDF2-SHA256 (250 000).
+- **Ograniczenia:** brak OCR (obrazy i skany wymagają wklejenia treści); PDF wymaga warstwy tekstowej i jest czytany do 20 stron; rozpoznawanie dokumentów opiera się na słowach kluczowych; brak operatora, domeny i polityki prywatności usługi; **to nie jest porada prawna**.
+
+## Wynik (sesja 3, 2026-12-05)
 
 - **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite 7) w 1,4 s. Główny chunk ma 769 kB (194 kB gzip), wcześniej 904 kB. Strony ładują się leniwie (`React.lazy`). Vite nadal ostrzega o chunku powyżej 500 kB.
 - **Types: PASS**. `tsc --noEmit`: 0 błędów.
@@ -536,6 +549,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 46):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 47 (2026-12-06) — bieżący stan na górze weryfikacji
+
+- **Dokumentacja:** `docs/VERIFICATION.md` ma na górze aktualny stan: 30 plików / **221 testów**, **74 E2E**, 24 akty / 9 685 artykułów, 563 wzory, 15 anchorów, 0/563 po przeglądzie, audyty i ograniczenia.
+- **Historia:** stary wpis z sesji 3 (71/71, 137 wzorów) jest jawnie oznaczony jako `Wynik (sesja 3, 2026-12-05)`.
+- **Bramki:** Vitest **221/221**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 47):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

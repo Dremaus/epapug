@@ -63,6 +63,7 @@
 - [x] **AJ. Test zgodności dokumentu prywatności z kodem.** `src/lib/privacy-doc.test.ts` sprawdza, że `docs/PRIVACY.md` wymienia rzeczywiste klucze `localStorage`, limit 20 000 znaków zgadza się z `MAX_TEXT_TO_STORE` i dokument nie twierdzi, że dane są wysyłane. Vitest: **218/218**.
 - [x] **AK. Odświeżone audyty zewnętrzne.** `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` po ponowieniach **15/15 reachable**, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5. Kilka przebiegów miało przejściowe błędy sieci po stronie serwerów sądowych.
 - [x] **AL. Test samego audytu linków.** `scripts/audit-doc-links.test.mjs` sprawdza wykrywanie brakującego pliku, pomijanie URL-i i kotwic, linki zakodowane oraz ścieżki od katalogu głównego. `findBrokenLinks` jest eksportowane; CLI działa tylko przy bezpośrednim uruchomieniu. Vitest: **221/221**.
+- [x] **AM. Bieżący stan na górze weryfikacji.** `docs/VERIFICATION.md` zaczyna się od aktualnego stanu (221 testów, 74 E2E, 563 wzory, 15 anchorów, 0/563), a stary wpis sesji 3 jest jawnie oznaczony jako historia. Wcześniej nagłówek pokazywał 71/71 i 137 wzorów.
 
 ## Stan po sesji
 
