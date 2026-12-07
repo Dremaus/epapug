@@ -23,7 +23,7 @@ Zapisana sprawa ma przycisk **„Drukuj sprawy”**. Wersja do druku zawiera kar
 | Format | Odczyt | Uwagi |
 | --- | --- | --- |
 | TXT, MD, CSV, JSON | tak | zwykły tekst |
-| PDF | tak | pierwsze 20 stron; PDF ze skanem może nie mieć warstwy tekstowej |
+| PDF | tak | pierwsze 20 stron; PDF ze skanem może nie mieć warstwy tekstowej — wtedy jawny komunikat i ręczne wklejenie |
 | DOCX | tak | przez `mammoth`, tylko tekst |
 | Obraz (JPG, PNG, WEBP) | tylko załącznik | **bez OCR**; użytkownik może wkleić treść ręcznie. Analiza wykonalności OCR: [`OCR_ANALYSIS.md`](OCR_ANALYSIS.md) — bez wdrożenia. |
 | Inne | nie | jawny komunikat, bez udawania odczytu |

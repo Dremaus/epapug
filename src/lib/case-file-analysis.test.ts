@@ -136,6 +136,14 @@ describe('lokalna analiza plików w „Moich sprawach”', () => {
     expect(parsed.text).not.toContain('a'.repeat(20_002));
   });
 
+  it('pusty plik tekstowy ma jawny komunikat, nie pustą analizę', async () => {
+    const file = new File(['   \n'], 'pusty.txt', { type: 'text/plain' });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.kind).toBe('text');
+    expect(parsed.text.trim()).toBe('');
+    expect(parsed.warning).toMatch(/nie zawiera tekstu/);
+  });
+
   it('łączy tekst plików i tekst wklejony ręcznie', () => {
     const combined = combineFileText(
       [

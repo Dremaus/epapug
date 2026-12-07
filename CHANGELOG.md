@@ -19,6 +19,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Fixed
 
+- Pusty TXT, PDF bez warstwy tekstowej i DOCX bez tekstu pokazują jawny komunikat zamiast cichego pustego wyniku.
 - Formularz „Dodaj sprawę” nie drukuje się już razem z kartą sprawy.
 - `audit:citations` i `audit:gaps` kończą się kodem 1 i nie nadpisują raportów, gdy brak PDF-ów w `.tmp`.
 - `audit:sources` sprawdza cytat w treści pobranej przez `curl`, także poza Windows.
@@ -26,7 +27,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **226/226**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **227/227**, E2E **75/75**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

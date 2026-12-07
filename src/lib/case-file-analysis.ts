@@ -418,13 +418,25 @@ export async function extractTextFromFile(file: File): Promise<CaseFile> {
 
   if (name.endsWith('.txt') || name.endsWith('.md') || name.endsWith('.csv') || name.endsWith('.json')) {
     const raw = await readFileText(file);
-    return { ...base, kind: 'text', text: truncate(raw, MAX_TEXT_TO_STORE) };
+    const text = truncate(raw, MAX_TEXT_TO_STORE);
+    return {
+      ...base,
+      kind: 'text',
+      text,
+      ...(text.trim() ? {} : { warning: 'Plik nie zawiera tekstu. Wklej treść ręcznie.' })
+    };
   }
 
   if (name.endsWith('.pdf') || file.type === 'application/pdf') {
     try {
       const raw = await extractPdf(file);
-      return { ...base, kind: 'pdf', text: truncate(raw, MAX_TEXT_TO_STORE) };
+      const text = truncate(raw, MAX_TEXT_TO_STORE);
+      return {
+        ...base,
+        kind: 'pdf',
+        text,
+        ...(text.trim() ? {} : { warning: 'PDF nie zawiera tekstu. Może to być skan — wklej treść ręcznie.' })
+      };
     } catch {
       return {
         ...base,
@@ -438,7 +450,13 @@ export async function extractTextFromFile(file: File): Promise<CaseFile> {
   if (name.endsWith('.docx') || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
     try {
       const raw = await extractDocx(file);
-      return { ...base, kind: 'docx', text: truncate(raw, MAX_TEXT_TO_STORE) };
+      const text = truncate(raw, MAX_TEXT_TO_STORE);
+      return {
+        ...base,
+        kind: 'docx',
+        text,
+        ...(text.trim() ? {} : { warning: 'DOCX nie zawiera tekstu. Wklej treść ręcznie.' })
+      };
     } catch {
       return {
         ...base,

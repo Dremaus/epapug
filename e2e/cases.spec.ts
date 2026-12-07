@@ -128,6 +128,27 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 
+  test('PDF bez warstwy tekstowej pokazuje jawne ograniczenie', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    const pdf = await PDFDocument.create();
+    pdf.addPage([595, 842]);
+    const bytes = await pdf.save();
+
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'skan.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from(bytes)
+    });
+
+    await expect(page.getByText(/PDF nie zawiera tekstu/)).toBeVisible();
+    await expect(page.getByText(/Wstępna analiza/)).toHaveCount(0);
+  });
+
   test('obraz bez OCR pokazuje ograniczenie, a wklejona treść daje analizę', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
