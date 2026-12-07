@@ -82,7 +82,7 @@ Pełna lista jest w [`DOCUMENT_TAXONOMY.md`](DOCUMENT_TAXONOMY.md). Dla każdego
 ## Testy
 
 - `src/lib/case-file-analysis.test.ts` — rozpoznawanie typów, dat, kwot, plik tekstowy, łączenie tekstu.
-- `e2e/cases.spec.ts` — plik tekstowy, prawdziwy DOCX (generowany przez `docx`), prawdziwy PDF (generowany przez `pdf-lib`), ręczny wybór typu i obraz bez OCR z wklejoną treścią. Wszystkie sprawdzają analizę i zastrzeżenie.
+- `e2e/cases.spec.ts` — plik tekstowy, DOCX, DOCX bez tekstu, PDF, PDF bez warstwy tekstowej, obraz bez OCR z wklejoną treścią, druk karty, eksport bez jawnych danych, blokada, usuwanie, trwałość danych, cookies i axe.
 
 ## Przykład
 

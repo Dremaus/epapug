@@ -48,6 +48,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(printCard).toBeVisible();
     await expect(printCard.getByText('Termin: 2026-12-20')).toBeVisible();
     await expect(printCard.getByText('Notatka: Zachować potwierdzenie nadania')).toBeVisible();
+    await expect(page.locator('li .no-print').first()).toBeHidden();
     await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeHidden();
     await expect(page.getByRole('button', { name: /Drukuj spraw/ })).toBeHidden();
   });
