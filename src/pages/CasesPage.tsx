@@ -527,7 +527,7 @@ export default function CasesPage() {
                             <button type="button" className="btn btn-quiet small" onClick={() => window.print()} aria-label={`Drukuj sprawę ${item.title}`}>
                               Drukuj sprawy
                             </button>
-                            <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`}>
+                            <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`} disabled={busy}>
                               Usuń
                             </button>
                           </div>
