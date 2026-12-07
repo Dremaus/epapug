@@ -12,15 +12,28 @@ export function findBrokenLinks(root, files) {
   const broken = [];
 
   for (const file of files) {
-    const text = readFileSync(path.join(root, file), 'utf8');
+    let text;
+    try {
+      text = readFileSync(path.join(root, file), 'utf8');
+    } catch {
+      broken.push({ file, line: 0, target: '<missing file>' });
+      continue;
+    }
     const lines = text.split('\n');
+    let inFence = false;
     for (let i = 0; i < lines.length; i++) {
+      if (/^\s*(```|~~~)/.test(lines[i])) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) continue;
       const re = /\[[^\]]*\]\(([^)]+)\)/g;
       for (const match of lines[i].matchAll(re)) {
         let target = match[1].trim();
         if (!target) continue;
         if (/^(https?:|mailto:|tel:|data:|#)/i.test(target)) continue;
-        target = target.split('#')[0].replace(/^<|>$/g, '').trim();
+        target = target.replace(/^<|>$/g, '').replace(/\s+("[^"]*"|'[^']*')\s*$/, '');
+        target = target.split('#')[0].trim();
         if (!target) continue;
         let decoded = target;
         try {

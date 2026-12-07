@@ -7,6 +7,7 @@ import {
   combineFileText,
   documentTypesForProceeding,
   extractTextFromFile,
+  MAX_TEXT_TO_STORE,
   PROCEEDINGS,
   type CaseAnalysis,
   type CaseDocumentType,
@@ -20,6 +21,7 @@ interface CaseItem {
   deadline: string;
   createdAt: string;
   files?: CaseFile[];
+  excerpt?: string;
   analysis?: CaseAnalysis;
 }
 
@@ -128,6 +130,18 @@ export default function CasesPage() {
   const [busy, setBusy] = useState(false);
   const [forcedType, setForcedType] = useState<CaseDocumentType | 'auto'>('auto');
 
+  function resetDraft() {
+    setTitle('');
+    setNote('');
+    setDeadline('');
+    setFiles([]);
+    setManualText('');
+    setAnalysis(null);
+    setForcedType('auto');
+    setFileMessage('');
+    setError('');
+  }
+
   async function createVault(e: FormEvent) {
     e.preventDefault();
     setError('');
@@ -203,7 +217,11 @@ export default function CasesPage() {
       const text = combineFileText(next, manualText);
       if (text.trim().length >= 30) {
         setAnalysis(analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType));
-        setFileMessage('Odczytano plik lokalnie. Sprawdź analizę i zastrzeżenie.');
+        setFileMessage(
+          parsed.some((file) => file.text.trim())
+            ? 'Odczytano plik lokalnie. Sprawdź analizę i zastrzeżenie.'
+            : 'Plik nie dał tekstu — wykorzystano wklejoną treść. Sprawdź analizę i zastrzeżenie.'
+        );
       } else {
         setFileMessage('Nie udało się odczytać tekstu. Wklej treść pisma ręcznie.');
       }
@@ -219,6 +237,7 @@ export default function CasesPage() {
     setFileMessage('');
     const text = combineFileText(files, manualText);
     if (text.trim().length < 30) {
+      setAnalysis(null);
       setFileMessage('Wklej co najmniej 30 znaków albo dodaj plik z tekstem.');
       return;
     }
@@ -252,11 +271,11 @@ export default function CasesPage() {
     }
     const text = combineFileText(files, manualText);
     const analysisToSave =
-      analysis ??
-      (text.trim().length >= 30
+      text.trim().length >= 30
         ? analyzeCaseText(text, forcedType === 'auto' ? undefined : forcedType)
-        : undefined);
-    const storedFiles = files.map((file) => ({ ...file, text: file.text.slice(0, 10_000) }));
+        : undefined;
+    const storedFiles = files;
+    const excerpt = manualText.trim() ? manualText.slice(0, MAX_TEXT_TO_STORE) : undefined;
     const caseId =
       typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
@@ -268,18 +287,12 @@ export default function CasesPage() {
       deadline,
       createdAt: new Date().toISOString(),
       files: storedFiles.length ? storedFiles : undefined,
+      excerpt,
       analysis: analysisToSave
     };
     try {
       await persist([item, ...cases]);
-      setTitle('');
-      setNote('');
-      setDeadline('');
-      setFiles([]);
-      setManualText('');
-      setAnalysis(null);
-      setForcedType('auto');
-      setFileMessage('');
+      resetDraft();
       setStatus('Dodano sprawę. Dane, wyciąg tekstu i analiza są zapisane zaszyfrowane.');
       appendAudit('case_add', { hasDeadline: Boolean(deadline), files: storedFiles.length, analyzed: Boolean(analysisToSave) });
     } catch (err) {
@@ -291,13 +304,19 @@ export default function CasesPage() {
     if (!cases) return;
     const item = cases.find((c) => c.id === id);
     if (!window.confirm(`Usunąć sprawę „${item?.title ?? 'bez nazwy'}”? Tej operacji nie można cofnąć.`)) return;
-    await persist(cases.filter((c) => c.id !== id));
-    appendAudit('case_remove', {});
+    try {
+      await persist(cases.filter((c) => c.id !== id));
+      appendAudit('case_remove', {});
+    } catch (err) {
+      setError((err as Error).message);
+    }
   }
 
   function lock() {
     setCases(null);
     setPassword('');
+    setConfirm('');
+    resetDraft();
     setStatus('Sejf zablokowany.');
   }
 
@@ -319,6 +338,8 @@ export default function CasesPage() {
     setBlob(null);
     setCases(null);
     setPassword('');
+    setConfirm('');
+    resetDraft();
     setStatus('Usunięto sejf i wszystkie sprawy z tego urządzenia.');
     appendAudit('cases_delete_all', {});
   }
@@ -327,12 +348,12 @@ export default function CasesPage() {
     <>
       <p className="eyebrow">Prywatność</p>
       <h1>Moje sprawy</h1>
-      <p className="lede">
+      <p className="lede no-print">
         Lokalny, zaszyfrowany notes spraw i terminów. Możesz dodać plik, a ePapug odczyta jego tekst i pokaże wstępną
         analizę oraz możliwe kroki. To tylko informacja, nie porada prawna. Dane nie opuszczają przeglądarki.
       </p>
 
-      <div className="banner banner-warn">
+      <div className="banner banner-warn no-print">
         <h2>Zanim zapiszesz dane</h2>
         <p>
           Sejf jest szyfrowany w przeglądarce (AES-GCM, klucz z hasła PBKDF2). Hasła nie można odzyskać. Dane są zapisane
@@ -349,6 +370,12 @@ export default function CasesPage() {
           bezpiecznego narzędzia kancelarii lub prawnika.
         </p>
       </div>
+
+      {status ? (
+        <p className="small" role="status">
+          {status}
+        </p>
+      ) : null}
 
       {!blob ? (
         <form className="card" onSubmit={createVault} style={{ maxWidth: '620px' }}>
@@ -397,12 +424,6 @@ export default function CasesPage() {
               Usuń wszystko
             </button>
           </div>
-
-          {status ? (
-            <p className="small" role="status">
-              {status}
-            </p>
-          ) : null}
 
           <div className="grid grid-2" style={{ alignItems: 'start' }}>
             <form className="card no-print" onSubmit={addCase}>
@@ -496,29 +517,35 @@ export default function CasesPage() {
                 <ul style={{ listStyle: 'none', padding: 0 }}>
                   {cases.map((item) => (
                     <li key={item.id} style={{ borderBottom: '1px solid var(--line)', padding: '0.8rem 0' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-                        <strong>{item.title}</strong>
-                        <div className="no-print" style={{ display: 'flex', gap: '0.4rem' }}>
-                          <button type="button" className="btn btn-quiet small" onClick={() => window.print()}>
-                            Drukuj sprawy
-                          </button>
-                          <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`}>
-                            Usuń
-                          </button>
-                        </div>
-                      </div>
-                      {item.deadline ? <div className="small">Termin: {item.deadline}</div> : null}
-                      {item.note ? <p className="small" style={{ margin: '0.3rem 0 0' }}>{item.note}</p> : null}
-                      {item.files?.length ? (
-                        <p className="small muted" style={{ margin: '0.3rem 0 0' }}>
-                          Pliki: {item.files.map((file) => file.name).join(', ')}
-                        </p>
-                      ) : null}
                       <div className="no-print">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+                          <strong>{item.title}</strong>
+                          <div style={{ display: 'flex', gap: '0.4rem' }}>
+                            <button type="button" className="btn btn-quiet small" onClick={() => window.print()} aria-label={`Drukuj sprawę ${item.title}`}>
+                              Drukuj sprawy
+                            </button>
+                            <button type="button" className="btn btn-quiet small" onClick={() => removeCase(item.id)} aria-label={`Usuń sprawę ${item.title}`}>
+                              Usuń
+                            </button>
+                          </div>
+                        </div>
+                        {item.deadline ? <div className="small">Termin: {item.deadline}</div> : null}
+                        {item.note ? <p className="small" style={{ margin: '0.3rem 0 0' }}>{item.note}</p> : null}
+                        {item.files?.length ? (
+                          <p className="small muted" style={{ margin: '0.3rem 0 0' }}>
+                            Pliki: {item.files.map((file) => file.name).join(', ')}
+                          </p>
+                        ) : null}
                         {item.analysis ? (
                           <details style={{ marginTop: '0.5rem' }}>
                             <summary className="small">Wstępna analiza: {item.analysis.label}</summary>
                             <AnalysisView analysis={item.analysis} />
+                          </details>
+                        ) : null}
+                        {item.excerpt ? (
+                          <details style={{ marginTop: '0.5rem' }}>
+                            <summary className="small">Zapisana wklejona treść</summary>
+                            <p className="small" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{item.excerpt}</p>
                           </details>
                         ) : null}
                       </div>
@@ -535,6 +562,11 @@ export default function CasesPage() {
                         {item.files?.length ? (
                           <p>
                             <strong>Pliki:</strong> {item.files.map((file) => file.name).join(', ')}
+                          </p>
+                        ) : null}
+                        {item.excerpt ? (
+                          <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                            <strong>Wklejona treść:</strong> {item.excerpt}
                           </p>
                         ) : null}
                         {item.analysis ? (

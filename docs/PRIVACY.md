@@ -9,7 +9,7 @@
 | Zgoda na zastrzeżenie | `localStorage`, klucz `epapug.disclaimer.consent` | nie |
 | Lokalny dziennik zdarzeń | `localStorage`, klucz `epapug.audit` | nie |
 | Sejf „Moje sprawy” | `localStorage`, klucz `epapug.cases.v1` | AES-GCM 256 |
-| Wyciąg tekstu i analiza plików | wewnątrz zaszyfrowanego sejfu | AES-GCM 256 |
+| Wyciąg tekstu plików i wklejonej treści oraz analiza | wewnątrz zaszyfrowanego sejfu | AES-GCM 256 |
 
 Sejf jest szyfrowany kluczem wyprowadzonym z hasła przez PBKDF2-SHA256 (250 000 iteracji) z losowym salt i IV. Hasło nie jest zapisywane. **Nie ma odzyskiwania hasła** — bez hasła dane pozostają nieczytelne.
 
@@ -19,7 +19,7 @@ Sejf jest szyfrowany kluczem wyprowadzonym z hasła przez PBKDF2-SHA256 (250 000
 - PDF jest czytany do 20 stron; PDF bez warstwy tekstowej może nie dać tekstu.
 - DOCX jest czytany przez `mammoth`, tylko tekst.
 - Obrazy (JPG, PNG, WEBP) **nie mają OCR**. Użytkownik może wkleić treść ręcznie.
-- W sejfie zapisywany jest wyciąg tekstu (maks. 20 000 znaków na plik) i analiza, **nie oryginalny plik**.
+- W sejfie zapisywany jest wyciąg tekstu (maks. 20 000 znaków na plik), wklejona treść (maks. 20 000 znaków) i analiza, **nie oryginalny plik**.
 - Test E2E sprawdza, że analiza TXT nie wysyła żądań poza `127.0.0.1`/`localhost`.
 
 ## Czego aplikacja nie robi
@@ -32,7 +32,7 @@ Sejf jest szyfrowany kluczem wyprowadzonym z hasła przez PBKDF2-SHA256 (250 000
 
 ## Dziennik zdarzeń
 
-`epapug.audit` zawiera maksymalnie 200 wpisów: datę, nazwę zdarzenia i metadane, takie jak liczba plików, długość tekstu albo informacja o terminie. **Nie zawiera tytułów spraw, treści pism, kwot ani nazw plików.** Dziennik nie jest szyfrowany; każdy, kto ma dostęp do profilu przeglądarki, może go odczytać.
+`epapug.audit` zawiera maksymalnie 200 wpisów: datę, nazwę zdarzenia i metadane, takie jak liczba plików, informacja czy tekst był analizowany albo czy sprawa ma termin. **Nie zawiera tytułów spraw, treści pism, kwot ani nazw plików.** Dziennik nie jest szyfrowany; każdy, kto ma dostęp do profilu przeglądarki, może go odczytać.
 
 ## Eksport, blokada i usuwanie
 

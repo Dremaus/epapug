@@ -162,4 +162,20 @@ describe('lokalna analiza plików w „Moich sprawach”', () => {
     expect(combined).toContain('Wezwanie do zapłaty');
     expect(combined).toContain('kwota 500 zł');
   });
+
+  it('nazwa pliku nie wpływa na klasyfikację tekstu', () => {
+    const combined = combineFileText([
+      {
+        id: '1',
+        name: 'wezwanie-do-zaplaty.txt',
+        mime: 'text/plain',
+        size: 10,
+        kind: 'text',
+        text: 'Notatka o pogodzie i zakupach.',
+        addedAt: '2026-12-06T00:00:00.000Z'
+      }
+    ]);
+    expect(combined).not.toContain('wezwanie-do-zaplaty');
+    expect(analyzeCaseText(combined).documentType).toBe('nieznany');
+  });
 });

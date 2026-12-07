@@ -64,7 +64,7 @@ export const CASE_ANALYSIS_DISCLAIMER =
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_TEXT_FOR_ANALYSIS = 50_000;
-const MAX_TEXT_TO_STORE = 20_000;
+export const MAX_TEXT_TO_STORE = 20_000;
 
 const FOLD: Record<string, string> = {
   ą: 'a',
@@ -487,7 +487,7 @@ export async function extractTextFromFile(file: File): Promise<CaseFile> {
 export function combineFileText(files: CaseFile[], manualText = ''): string {
   const fromFiles = files
     .filter((file) => file.text.trim())
-    .map((file) => `--- ${file.name} ---\n${file.text}`)
+    .map((file) => file.text.trim())
     .join('\n\n');
   return truncate(clean(`${fromFiles}\n\n${manualText}`), MAX_TEXT_FOR_ANALYSIS);
 }

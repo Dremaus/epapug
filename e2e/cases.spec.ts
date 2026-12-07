@@ -40,7 +40,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
     await expect(page.getByText(/Zapisane sprawy \(1\)/)).toBeVisible();
     await expect(page.getByText(/Pliki: wezwanie.txt/).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Drukuj spraw/ })).toBeVisible();
     const printCard = page.locator('.print-only').filter({ hasText: 'Karta sprawy: Wezwanie od firmy' });
     await expect(printCard).toBeHidden();
 
@@ -49,7 +49,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(printCard.getByText('Termin: 2026-12-20')).toBeVisible();
     await expect(printCard.getByText('Notatka: Zachować potwierdzenie nadania')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Dodaj sprawę' })).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Drukuj sprawy' })).toBeHidden();
+    await expect(page.getByRole('button', { name: /Drukuj spraw/ })).toBeHidden();
   });
 
   test('ręczny wybór typu pisma działa, gdy automat się myli', async ({ page }) => {
@@ -272,6 +272,7 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
 
     page.once('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', { name: 'Usuń wszystko' }).click();
+    await expect(page.getByRole('status')).toContainText(/Usunięto sejf/);
     await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
@@ -288,10 +289,17 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
     await expect(page.getByText(/Sprawa widoczna/).first()).toBeVisible();
 
+    await page.getByLabel(/Nazwa sprawy/).fill('Szkic, który nie może wrócić');
     await page.getByRole('button', { name: 'Zablokuj' }).click();
     await expect(page.getByRole('heading', { name: 'Odblokuj sejf' })).toBeVisible();
+    await expect(page.getByRole('status')).toContainText(/Sejf zablokowany/);
     await expect(page.getByText(/Sprawa widoczna/)).toHaveCount(0);
     await expect(page.getByLabel(/^Hasło$/)).toHaveValue('');
+
+    await page.getByLabel(/^Hasło$/).fill('testpass123');
+    await page.getByRole('button', { name: 'Odblokuj' }).click();
+    await expect(page.getByRole('status')).toContainText(/Sejf odblokowany/);
+    await expect(page.getByLabel(/Nazwa sprawy/)).toHaveValue('');
   });
 
   test('analiza pliku nie wysyła żądań poza aplikację', async ({ page }) => {
@@ -342,6 +350,9 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Termin: 2026-12-20/).first()).toBeVisible();
     await expect(page.getByText(/Zachować potwierdzenie nadania/).first()).toBeVisible();
     await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/).first()).toBeVisible();
+    await page.getByText('Zapisana wklejona treść').click();
+    const excerpt = page.locator('details').filter({ hasText: 'Zapisana wklejona treść' });
+    await expect(excerpt.getByText(/Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni\./)).toBeVisible();
   });
 
   test('aplikacja nie ustawia cookies ani obcych kluczy localStorage', async ({ page, context }) => {
@@ -360,6 +371,44 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
       'epapug.cases.v1',
       'epapug.disclaimer.consent'
     ]);
+  });
+
+  test('tworzenie sejfu waliduje długość i zgodność haseł', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('krotkie');
+    await page.getByLabel('Powtórz hasło').fill('krotkie');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await expect(page.getByRole('alert')).toContainText(/co najmniej 8 znaków/);
+
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass124');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await expect(page.getByRole('alert')).toContainText(/nie są identyczne/);
+    await expect(page.getByRole('heading', { name: 'Utwórz zaszyfrowany sejf' })).toBeVisible();
+  });
+
+  test('zapis liczy analizę z aktualnej treści, nie z poprzedniej', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    await page.getByLabel(/Nazwa sprawy/).fill('Zmieniona treść');
+    await page.getByLabel(/Wklej treść pisma/).fill('Skarga do UODO na przetwarzanie danych osobowych.');
+    await page.getByRole('button', { name: 'Analizuj tekst' }).click();
+    await expect(page.getByText(/Wstępna analiza: Skarga do UODO/)).toBeVisible();
+
+    await page.getByLabel(/Wklej treść pisma/).fill('Wezwanie do zapłaty kwoty 1 200 zł w terminie 7 dni.');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+    await page.getByRole('button', { name: 'Zablokuj' }).click();
+    await page.getByLabel(/^Hasło$/).fill('testpass123');
+    await page.getByRole('button', { name: 'Odblokuj' }).click();
+
+    await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/).first()).toBeVisible();
+    await expect(page.getByText(/Wstępna analiza: Skarga do UODO/)).toHaveCount(0);
   });
 
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {

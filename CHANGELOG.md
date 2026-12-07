@@ -21,6 +21,10 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 - Pusty TXT, PDF bez warstwy tekstowej i DOCX bez tekstu pokazują jawny komunikat zamiast cichego pustego wyniku.
 - Usunięcie pojedynczej sprawy wymaga potwierdzenia; wcześniej jedno kliknięcie usuwało dane.
+- Sejf zapisuje pełne 20 000 znaków tekstu (usunięto drugie cięcie do 10 000) oraz wklejoną treść jako `excerpt`.
+- Analiza jest liczona od aktualnej treści przy zapisie; „Zablokuj” i „Usuń wszystko” czyszczą szkic formularza.
+- Druk sprawy nie duplikuje ekranowej treści; nazwa pliku nie wpływa na klasyfikację tekstu.
+- Audyt linków obsługuje brakujący plik, tytuły linków i bloki kodu.
 - Formularz „Dodaj sprawę” nie drukuje się już razem z kartą sprawy.
 - `audit:citations` i `audit:gaps` kończą się kodem 1 i nie nadpisują raportów, gdy brak PDF-ów w `.tmp`.
 - `audit:sources` sprawdza cytat w treści pobranej przez `curl`, także poza Windows.
@@ -28,7 +32,7 @@ Wszystkie istotne zmiany w projekcie. Format inspirowany Keep a Changelog; wersj
 
 ### Tests
 
-- Vitest **227/227**, E2E **81/81**, build PASS, unslop 0, `audit:evidence` 0 błędów.
+- Vitest **230/230**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów.
 
 ## [0.1.0] — 2026-12-06
 

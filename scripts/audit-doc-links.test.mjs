@@ -54,4 +54,18 @@ describe('audyt linków w dokumentacji', () => {
     expect(broken).toHaveLength(1);
     expect(broken[0].target).toBe('/docs/nie-ma.md');
   });
+
+  it('zgłasza brakujący plik dokumentu zamiast się wywracać', () => {
+    const root = fixture({});
+    const broken = findBrokenLinks(root, ['docs/nie-ma.md']);
+    expect(broken).toEqual([{ file: 'docs/nie-ma.md', line: 0, target: '<missing file>' }]);
+  });
+
+  it('obsługuje tytuł linku i pomija bloki kodu', () => {
+    const root = fixture({
+      'docs/a.md': '[dobry](b.md "Tytuł")\n\n```md\n[przykład](brak.md)\n```\n',
+      'docs/b.md': '# B'
+    });
+    expect(findBrokenLinks(root, ['docs/a.md'])).toEqual([]);
+  });
 });

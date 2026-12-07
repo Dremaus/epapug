@@ -1,13 +1,13 @@
 # Weryfikacja
 
-Data: 2026-12-07 (sesja 55). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
+Data: 2026-12-07 (sesja 57). Poniżej bieżący stan, a dalej historia wcześniejszych sesji.
 
 ## Stan bieżący
 
 - **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite) — bez błędów.
 - **Types: PASS**. `tsc --noEmit`: 0 błędów.
-- **Tests: PASS**. Vitest: **30 plików, 227/227**.
-- **E2E: PASS**. Playwright, Chromium: **81/81** (m.in. TXT, PDF, PDF bez warstwy tekstowej, DOCX, DOCX bez tekstu, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, trwałość terminu/notatki/analizy, brak ruchu zewnętrznego, brak cookies i obcych kluczy, axe dla „Moich spraw”, strony głównej, prywatności i regulaminu, mobile 320/360 px).
+- **Tests: PASS**. Vitest: **30 plików, 230/230**.
+- **E2E: PASS**. Playwright, Chromium: **83/83** (m.in. TXT, PDF, PDF bez warstwy tekstowej, DOCX, DOCX bez tekstu, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, trwałość terminu/notatki/analizy, brak ruchu zewnętrznego, brak cookies i obcych kluczy, walidacja haseł, axe dla „Moich spraw”, strony głównej, prywatności i regulaminu, mobile 320/360 px).
 - **A11y: PASS (axe)**. WCAG 2.2 AA: 0 naruszeń na stronach objętych testami, w tym `/sprawy` po utworzeniu sejfu.
 - **Korpus: PASS**. `corpus:verify`: 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
 - **Katalog:** **563 wzory**, **15/563** z anchorem, **0/563** po przeglądzie prawnym, **189** wysokiego ryzyka (12 z anchorem, 177 bez).
@@ -632,6 +632,28 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 55):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 56 (2026-12-06) — walidacja haseł sejfu
+
+- **Test:** hasło krótsze niż 8 znaków daje „co najmniej 8 znaków”; niezgodne hasła dają „nie są identyczne”; formularz pozostaje otwarty, sejf nie powstaje.
+- **Zakres E2E:** **82/82** (16 testów w `cases.spec.ts`).
+- **Bramki:** Vitest **227/227**, E2E **82/82**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 56):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 57 (2026-12-06) — poprawki po przeglądzie kodu
+
+- **Zapis:** usunięto drugie cięcie tekstu do 10 000 znaków; sejf przechowuje pełne 20 000 znaków. Wklejona treść jest zapisywana jako `excerpt` i widoczna po odblokowaniu oraz w druku.
+- **Analiza:** przy zapisie jest liczona od aktualnej treści, nie z wcześniej wyświetlanej analizy. Krótka ręczna treść czyści stary wynik.
+- **Sesja:** „Zablokuj” i „Usuń wszystko” czyszczą szkic formularza; status jest widoczny także na ekranie tworzenia/odblokowania.
+- **Druk:** ekranowa treść sprawy jest w `no-print`, więc karta nie duplikuje tytułu, terminu, notatki i plików.
+- **Klasyfikacja:** nazwa pliku nie trafia już do tekstu analizy.
+- **Audyt linków:** obsługuje brakujący plik, tytuły linków i pomija bloki kodu; 5 testów.
+- **Bramki:** Vitest **230/230**, E2E **83/83**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 57):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 
