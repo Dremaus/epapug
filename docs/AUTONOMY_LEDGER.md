@@ -70,6 +70,7 @@
 - [x] **AQ. Potwierdzenie usunięcia sprawy.** Pojedyncza sprawa nie znika już po jednym kliknięciu: `window.confirm` pokazuje tytuł i ostrzega, że operacji nie można cofnąć. Test E2E sprawdza anulowanie (sprawa zostaje) i potwierdzenie (znika). E2E: **76/76**.
 - [x] **AR. Trwałość terminu, notatki i analizy.** Test zapisuje sprawę z terminem, notatką i analizą, blokuje sejf, odblokowuje hasłem i sprawdza, że wszystkie trzy dane wróciły z zaszyfrowanego sejfu. E2E: **77/77**.
 - [x] **AS. Axe dla prywatności i regulaminu.** Dodano testy dostępności WCAG 2.2 AA dla `/prywatnosc` i `/regulamin`; oba przechodzą bez naruszeń. E2E: **79/79**.
+- [x] **AT. Axe dla strony głównej.** Dodano test dostępności WCAG 2.2 AA dla `/`; przechodzi bez naruszeń. E2E: **80/80**.
 
 ## Stan po sesji
 
@@ -77,7 +78,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 227/227, E2E 79/79, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 227/227, E2E 80/80, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

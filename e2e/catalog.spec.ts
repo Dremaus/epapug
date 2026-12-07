@@ -110,6 +110,7 @@ test.describe('sesja 3 — katalog pism i nawigacja', () => {
 test.describe('dostępność WCAG 2.2 AA — nowe strony', () => {
   for (const [name, path] of [
     ['katalog pism', '/katalog-pism'],
+    ['strona główna', '/'],
     ['katalog — filtr', '/katalog-pism?kategoria=Rodzinne'],
     ['kolekcja rodzina', '/kolekcje/rodzina'],
     ['procedura karna nowa', '/procedury/karne-wykonanie-kary'],
