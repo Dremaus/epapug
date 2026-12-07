@@ -1,6 +1,6 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-06. Liczba wzorów: **563**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-07. Liczba wzorów: **563**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 

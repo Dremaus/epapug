@@ -1,6 +1,6 @@
 # Komentarze do artykułów — rejestr
 
-Data: 2026-12-05.
+Data: 2026-12-07.
 
 ## Zasada
 

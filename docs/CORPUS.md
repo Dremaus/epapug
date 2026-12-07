@@ -1,6 +1,6 @@
 # Korpus aktów ePapug
 
-Wygenerowano: 2026-12-05. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
+Wygenerowano: 2026-12-07. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
 
 ## Rejestr aktów
 

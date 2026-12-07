@@ -1,6 +1,6 @@
 # Kontekst orzeczniczy wzorów
 
-Wygenerowano: 2026-12-06. Pokrycie: **15/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
+Wygenerowano: 2026-12-07. Pokrycie: **15/563** wzorów ma co najmniej jedno publicznie opisane rozstrzygnięcie podobnego instrumentu.
 
 ## Co to jest, a czym nie jest
 

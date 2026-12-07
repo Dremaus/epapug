@@ -1,6 +1,6 @@
 # Macierz pokrycia treści
 
-Wygenerowano: 2026-12-05. Liczby pochodzą z plików danych, nie z deklaracji.
+Wygenerowano: 2026-12-07. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
