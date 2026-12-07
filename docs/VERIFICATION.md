@@ -484,13 +484,22 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 ## Sesja 41 (2026-12-06) — audyt linków w dokumentacji
 
-- **Nowe narzędzie:** `scripts/audit-doc-links.mjs` + `npm run audit:docs-links`. Skanuje pliki Markdown z `git ls-files`, pomija URL-e zewnętrzne i kotwice, zgłasza brakujące pliki względne.
+- **Nowe narzędzie:** `scripts/audit-doc-links.mjs` + `npm run audit:docs-links`. Skanuje pliki Markdown śledzone i nieśledzone (bez ignorowanych), pomija URL-e zewnętrzne i kotwice, zgłasza brakujące pliki względne.
 - **Wynik:** 70 plików Markdown, **0 martwych linków**.
 - **CI:** krok dodany po `audit:evidence`; komenda w `CONTRIBUTING.md` i `docs/OPEN_SOURCE.md`.
-- **Bramki:** Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych.
+- **Bramki:** Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki, także nieśledzone).
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 41):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 42 (2026-12-06) — dokument prywatności
+
+- **Dokument:** `docs/PRIVACY.md` opisuje klucze `localStorage`, szyfrowanie AES-GCM 256 z PBKDF2-SHA256 (250 000), zawartość dziennika zdarzeń, eksport, blokadę, usuwanie i granice ochrony. Linki z README i `docs/CASES_FILES.md`.
+- **Poprawka dokumentacji:** limit wyciągu tekstu w sejfie to **20 000** znaków na plik (`MAX_TEXT_TO_STORE`), nie 10 000. Zaktualizowano `docs/CASES_FILES.md` i `docs/PRIVACY.md`.
+- **Bramki:** Vitest **215/215**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki, także nieśledzone).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 42):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

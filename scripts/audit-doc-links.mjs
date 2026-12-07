@@ -9,8 +9,8 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const raw = execFileSync('git', ['ls-files', '*.md'], { cwd: ROOT, encoding: 'utf8' });
-const files = raw.trim().split('\n').filter(Boolean);
+const raw = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], { cwd: ROOT, encoding: 'utf8' });
+const files = [...new Set(raw.trim().split('\n').filter(Boolean))];
 const broken = [];
 
 for (const file of files) {

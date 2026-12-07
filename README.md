@@ -35,6 +35,7 @@ Pełny raport luk i ograniczeń: [`docs/REPORT.md`](docs/REPORT.md).
 - **Repo:** [github.com/Dremaus/epapug](https://github.com/Dremaus/epapug).
 - **Współtworzenie:** [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Bezpieczeństwo:** [`SECURITY.md`](SECURITY.md) — prywatne zgłoszenia przez GitHub Security Advisories.
+- **Prywatność:** [`docs/PRIVACY.md`](docs/PRIVACY.md) — co zostaje lokalnie, szyfrowanie sejfu i granice ochrony.
 - **Kodeks postępowania:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Zasady publicznego repo:** [`docs/OPEN_SOURCE.md`](docs/OPEN_SOURCE.md).
 - **Zmiany:** [`CHANGELOG.md`](CHANGELOG.md).
@@ -115,6 +116,7 @@ Przed publicznym uruchomieniem uzupełnij operatora, dane rejestrowe, kontakt, r
 - [`docs/TEMPLATE_SOURCES.md`](docs/TEMPLATE_SOURCES.md) — źródła wzorów: oficjalne, komercyjne i zasady użycia
 - [`docs/REVIEW_QUEUE.md`](docs/REVIEW_QUEUE.md) — kolejka przeglądu prawnego: 563 wzory, 189 wysokiego ryzyka
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — model zagrożeń
+- [`docs/PRIVACY.md`](docs/PRIVACY.md) — dane lokalne, szyfrowanie sejfu i granice ochrony
 - [`docs/GOLDEN_DATASET.json`](docs/GOLDEN_DATASET.json) — pytania testowe
 - [`docs/ADR/`](docs/ADR/README.md) — decyzje architektoniczne
 - [`docs/GRAPH.md`](docs/GRAPH.md) — graf powiązań, luki i relacje nieustalone

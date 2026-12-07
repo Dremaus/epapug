@@ -12,6 +12,8 @@ W „Moich sprawach” możesz dodać plik do sprawy. ePapug odczyta tekst **lok
 
 Funkcja nie ocenia szans, nie przewiduje wyniku, nie wysyła plików i nie składa pism.
 
+**Prywatność:** co dokładnie zostaje w przeglądarce, jak działa szyfrowanie i czego nie chroni — [`PRIVACY.md`](PRIVACY.md).
+
 ## Druk sprawy
 
 Zapisana sprawa ma przycisk **„Drukuj sprawy”**. Wersja do druku zawiera kartę sprawy: tytuł, termin, notatkę, pliki, analizę i zastrzeżenie. Formularz, nawigacja i przyciski są ukryte w druku.
@@ -26,7 +28,7 @@ Zapisana sprawa ma przycisk **„Drukuj sprawy”**. Wersja do druku zawiera kar
 | Obraz (JPG, PNG, WEBP) | tylko załącznik | **bez OCR**; użytkownik może wkleić treść ręcznie. Analiza wykonalności OCR: [`OCR_ANALYSIS.md`](OCR_ANALYSIS.md) — bez wdrożenia. |
 | Inne | nie | jawny komunikat, bez udawania odczytu |
 
-Limit: 10 MB na plik. W sejfie zapisujemy wyciąg tekstu (maks. 10 000 znaków na plik) i analizę, **nie oryginalny plik**.
+Limit: 10 MB na plik. W sejfie zapisujemy wyciąg tekstu (maks. 20 000 znaków na plik) i analizę, **nie oryginalny plik**.
 
 ## Jak działa analiza
 
