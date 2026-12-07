@@ -94,6 +94,48 @@ describe('lokalna analiza plików w „Moich sprawach”', () => {
     expect(parsed.warning).toBeUndefined();
   });
 
+  it('odrzuca plik większy niż 10 MB z jawnym komunikatem', async () => {
+    const file = new File([new ArrayBuffer(10 * 1024 * 1024 + 1)], 'duzy.txt', { type: 'text/plain' });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.kind).toBe('unsupported');
+    expect(parsed.text).toBe('');
+    expect(parsed.warning).toMatch(/większy niż 10 MB/);
+  });
+
+  it('nie udaje odczytu uszkodzonego PDF', async () => {
+    const file = new File(['to nie jest pdf'], 'uszkodzony.pdf', { type: 'application/pdf' });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.kind).toBe('pdf');
+    expect(parsed.text).toBe('');
+    expect(parsed.warning).toMatch(/Wklej treść ręcznie/);
+  });
+
+  it('nie udaje odczytu uszkodzonego DOCX', async () => {
+    const file = new File(['to nie jest docx'], 'uszkodzony.docx', {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.kind).toBe('docx');
+    expect(parsed.text).toBe('');
+    expect(parsed.warning).toMatch(/Wklej treść ręcznie/);
+  });
+
+  it('nie udaje odczytu nieobsługiwanego formatu', async () => {
+    const file = new File(['binarne dane'], 'plik.bin', { type: 'application/octet-stream' });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.kind).toBe('unsupported');
+    expect(parsed.warning).toMatch(/TXT, MD, CSV, JSON, PDF i DOCX/);
+  });
+
+  it('obcina zapis tekstu do 20 000 znaków i dodaje wielokropek', async () => {
+    const text = 'a'.repeat(25_000);
+    const file = new File([text], 'dlugi.txt', { type: 'text/plain' });
+    const parsed = await extractTextFromFile(file);
+    expect(parsed.text.length).toBeLessThanOrEqual(20_002);
+    expect(parsed.text.endsWith('\n…')).toBe(true);
+    expect(parsed.text).not.toContain('a'.repeat(20_002));
+  });
+
   it('łączy tekst plików i tekst wklejony ręcznie', () => {
     const combined = combineFileText(
       [

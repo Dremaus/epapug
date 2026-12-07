@@ -6,7 +6,7 @@ Data: 2026-12-07 (sesja 46). Poniżej bieżący stan, a dalej historia wcześnie
 
 - **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite) — bez błędów.
 - **Types: PASS**. `tsc --noEmit`: 0 błędów.
-- **Tests: PASS**. Vitest: **30 plików, 221/221**.
+- **Tests: PASS**. Vitest: **30 plików, 226/226**.
 - **E2E: PASS**. Playwright, Chromium: **74/74** (m.in. TXT, PDF, DOCX, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, brak ruchu zewnętrznego, axe dla „Moich spraw”, mobile 320/360 px).
 - **A11y: PASS (axe)**. WCAG 2.2 AA: 0 naruszeń na stronach objętych testami, w tym `/sprawy` po utworzeniu sejfu.
 - **Korpus: PASS**. `corpus:verify`: 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
@@ -552,12 +552,21 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 
 ## Sesja 47 (2026-12-06) — bieżący stan na górze weryfikacji
 
-- **Dokumentacja:** `docs/VERIFICATION.md` ma na górze aktualny stan: 30 plików / **221 testów**, **74 E2E**, 24 akty / 9 685 artykułów, 563 wzory, 15 anchorów, 0/563 po przeglądzie, audyty i ograniczenia.
+- **Dokumentacja:** `docs/VERIFICATION.md` ma na górze aktualny stan: 30 plików / **226 testów**, **74 E2E**, 24 akty / 9 685 artykułów, 563 wzory, 15 anchorów, 0/563 po przeglądzie, audyty i ograniczenia.
 - **Historia:** stary wpis z sesji 3 (71/71, 137 wzorów) jest jawnie oznaczony jako `Wynik (sesja 3, 2026-12-05)`.
 - **Bramki:** Vitest **221/221**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 47):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 48 (2026-12-06) — błędy plików bez udawania odczytu
+
+- **Testy:** 5 nowych przypadków: plik większy niż 10 MB, uszkodzony PDF, uszkodzony DOCX, nieobsługiwany format i obcięcie tekstu do 20 000 znaków z wielokropkiem.
+- **Znaczenie:** każdy błąd daje jawny komunikat i nie tworzy pustej analizy udającej sukces.
+- **Bramki:** Vitest **226/226**, E2E **74/74**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 48):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

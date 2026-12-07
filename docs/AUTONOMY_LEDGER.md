@@ -64,6 +64,7 @@
 - [x] **AK. Odświeżone audyty zewnętrzne.** `corpus:verify` 24 akty / 9 685 artykułów / 0 ostrzeżeń; `audit:anchors` po ponowieniach **15/15 reachable**, 0 twardych błędów; `audit:sources` linki 5/5, cytaty 2/5. Kilka przebiegów miało przejściowe błędy sieci po stronie serwerów sądowych.
 - [x] **AL. Test samego audytu linków.** `scripts/audit-doc-links.test.mjs` sprawdza wykrywanie brakującego pliku, pomijanie URL-i i kotwic, linki zakodowane oraz ścieżki od katalogu głównego. `findBrokenLinks` jest eksportowane; CLI działa tylko przy bezpośrednim uruchomieniu. Vitest: **221/221**.
 - [x] **AM. Bieżący stan na górze weryfikacji.** `docs/VERIFICATION.md` zaczyna się od aktualnego stanu (221 testów, 74 E2E, 563 wzory, 15 anchorów, 0/563), a stary wpis sesji 3 jest jawnie oznaczony jako historia. Wcześniej nagłówek pokazywał 71/71 i 137 wzorów.
+- [x] **AN. Testy błędów plików.** Dodano 5 testów: plik >10 MB, uszkodzony PDF, uszkodzony DOCX, nieobsługiwany format i obcięcie tekstu do 20 000 znaków z wielokropkiem. Każdy przypadek daje jawny komunikat, nie udaje odczytu. Vitest: **226/226**.
 
 ## Stan po sesji
 
@@ -71,7 +72,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 221/221, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 226/226, E2E 74/74, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

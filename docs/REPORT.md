@@ -336,4 +336,4 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 
 **OCR:** `docs/OCR_ANALYSIS.md` opisuje wykonalność bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Szacowany pierwszy OCR ~17 MB. Nie dodano zależności — potrzebna decyzja właściciela.
 
-**Bramki:** Vitest **221/221** (13 testów analizy, test dokumentu prywatności, 3 testy audytu linków), E2E **74/74** (11 testów plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+**Bramki:** Vitest **226/226** (18 testów analizy plików, test dokumentu prywatności, 3 testy audytu linków), E2E **74/74** (11 testów plików), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
