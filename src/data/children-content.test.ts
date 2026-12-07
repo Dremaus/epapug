@@ -60,6 +60,20 @@ describe('obszar: prawa rodzicielskie i dziecko z niepełnosprawnością', () =>
     expect(text).toMatch(/dziecko z niepełnosprawnością|uczeń ze specjalnymi potrzebami edukacyjnymi/i);
   });
 
+  it('pakiet przeglądu obejmuje wszystkie wzory i oznacza blokady', () => {
+    const doc = readFileSync('docs/LEGAL_REVIEW_CHILDREN.md', 'utf8');
+    const ids = [...doc.matchAll(/^\s*-\s+\*\*Identyfikator:\*\*\s+`([^`]+)`/gm)].map((m) => m[1]);
+    expect(new Set(ids)).toEqual(new Set(CHILDREN_TEMPLATES.map((t) => t.id)));
+    const sections = doc.split(/\n## /).slice(1);
+    const blocked = CHILDREN_TEMPLATES.filter((t) => t.requiresLegalReviewBeforeExport).map((t) => t.id);
+    expect(blocked.length).toBeGreaterThan(0);
+    for (const id of blocked) {
+      const section = sections.find((s) => s.includes(`\`${id}\``));
+      expect(section, id).toBeTruthy();
+      expect(section, id).toMatch(/eksport zablokowany/i);
+    }
+  });
+
   it('kolekcja zawiera właściwe akty i jest wysoko ryzykowna', () => {
     const collection = COLLECTIONS.find((c) => c.id === 'dziecko-niepelnosprawnosc');
     expect(collection?.risk).toBe('high');
