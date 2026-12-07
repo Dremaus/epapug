@@ -7,7 +7,7 @@ Data: 2026-12-07 (sesja 46). Poniżej bieżący stan, a dalej historia wcześnie
 - **Build: PASS**. `npm run build` (`tsc --noEmit` + Vite) — bez błędów.
 - **Types: PASS**. `tsc --noEmit`: 0 błędów.
 - **Tests: PASS**. Vitest: **30 plików, 227/227**.
-- **E2E: PASS**. Playwright, Chromium: **75/75** (m.in. TXT, PDF, PDF bez warstwy tekstowej, DOCX, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, brak ruchu zewnętrznego, axe dla „Moich spraw”, mobile 320/360 px).
+- **E2E: PASS**. Playwright, Chromium: **76/76** (m.in. TXT, PDF, PDF bez warstwy tekstowej, DOCX, DOCX bez tekstu, obraz bez OCR z wklejeniem treści, druk karty sprawy, eksport, blokada, usuwanie, brak ruchu zewnętrznego, axe dla „Moich spraw”, mobile 320/360 px).
 - **A11y: PASS (axe)**. WCAG 2.2 AA: 0 naruszeń na stronach objętych testami, w tym `/sprawy` po utworzeniu sejfu.
 - **Korpus: PASS**. `corpus:verify`: 24 akty, 9 685 artykułów, 9 685 chunków, 0 ostrzeżeń.
 - **Katalog:** **563 wzory**, **15/563** z anchorem, **0/563** po przeglądzie prawnym, **189** wysokiego ryzyka (12 z anchorem, 177 bez).
@@ -576,6 +576,15 @@ Skill `verification-loop` + `tdd-workflow` + `santa-method` (planowana kontrola)
 - **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
 
 **Werdykt (sesja 49):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
+
+## Sesja 50 (2026-12-06) — E2E pustego DOCX
+
+- **Test:** prawdziwy DOCX z samą spacją przechodzi przez formularz; ePapug pokazuje „DOCX nie zawiera tekstu” i nie tworzy analizy.
+- **Zakres E2E:** **76/76** (13 testów w `cases.spec.ts`).
+- **Bramki:** Vitest **227/227**, E2E **76/76**, build PASS, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych (72 pliki).
+- **Bez zmian:** 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+**Werdykt (sesja 50):** **READY do lokalnego demo**. **NOT READY do publikacji** bez przeglądu prawnego.
 
 ## Kanał ZK/AS — scalony
 

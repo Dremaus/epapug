@@ -66,6 +66,7 @@
 - [x] **AM. Bieżący stan na górze weryfikacji.** `docs/VERIFICATION.md` zaczyna się od aktualnego stanu (221 testów, 74 E2E, 563 wzory, 15 anchorów, 0/563), a stary wpis sesji 3 jest jawnie oznaczony jako historia. Wcześniej nagłówek pokazywał 71/71 i 137 wzorów.
 - [x] **AN. Testy błędów plików.** Dodano 5 testów: plik >10 MB, uszkodzony PDF, uszkodzony DOCX, nieobsługiwany format i obcięcie tekstu do 20 000 znaków z wielokropkiem. Każdy przypadek daje jawny komunikat, nie udaje odczytu. Vitest: **226/226**.
 - [x] **AO. Pusty tekst daje jawny komunikat.** Pusty TXT, PDF bez warstwy tekstowej i DOCX bez tekstu mają teraz własne ostrzeżenie zamiast cichego pustego wyniku. Test jednostkowy dla pustego TXT i E2E dla pustego PDF; analiza nie pojawia się. Vitest: **227/227**, E2E: **75/75**.
+- [x] **AP. E2E pustego DOCX.** Dodano test z prawdziwym DOCX zawierającym tylko spację: ePapug pokazuje „DOCX nie zawiera tekstu”, nie tworzy analizy. E2E: **76/76**.
 
 ## Stan po sesji
 
@@ -73,7 +74,7 @@
 - Z anchorem: 15/563.
 - Po przeglądzie prawnym: 0/563.
 - Wysokie ryzyko: 189; z anchorem 12; bez anchora 177.
-- Bramki: Vitest 227/227, E2E 75/75, build PASS, unslop 0, audit:evidence 0 błędów.
+- Bramki: Vitest 227/227, E2E 76/76, build PASS, unslop 0, audit:evidence 0 błędów.
 - Linki anchorów: 15/15 reachable, 0 twardych błędów (`npm run audit:anchors`).
 - Publiczne repo: `https://github.com/Dremaus/epapug` (MIT, `master`), CI zielone, Dependabot + CodeQL, `npm audit` 0 podatności high.
 - Ostatnie zadania: M (testy PDF/DOCX), N (druk karty sprawy), O (higiena repo), P (dokumentacja etapu).

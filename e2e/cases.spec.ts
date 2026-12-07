@@ -99,6 +99,26 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/To tylko informacja, nie porada prawna/).first()).toBeVisible();
   });
 
+  test('DOCX bez tekstu pokazuje jawny komunikat', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+
+    const doc = new Document({ sections: [{ children: [new Paragraph(' ')] }] });
+    const buffer = await Packer.toBuffer(doc);
+
+    await page.getByLabel(/Dodaj pliki/).setInputFiles({
+      name: 'pusty.docx',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      buffer
+    });
+
+    await expect(page.getByText(/DOCX nie zawiera tekstu/)).toBeVisible();
+    await expect(page.getByText(/Wstępna analiza/)).toHaveCount(0);
+  });
+
   test('plik PDF jest czytany lokalnie i analizowany', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
