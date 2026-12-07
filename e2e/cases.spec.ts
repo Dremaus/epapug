@@ -344,6 +344,24 @@ test.describe('Moje sprawy — pliki i wstępna analiza', () => {
     await expect(page.getByText(/Wstępna analiza: Wezwanie do zapłaty/).first()).toBeVisible();
   });
 
+  test('aplikacja nie ustawia cookies ani obcych kluczy localStorage', async ({ page, context }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/sprawy');
+    await page.getByLabel('Hasło (min. 8 znaków)').fill('testpass123');
+    await page.getByLabel('Powtórz hasło').fill('testpass123');
+    await page.getByRole('button', { name: 'Utwórz sejf' }).click();
+    await page.getByLabel(/Nazwa sprawy/).fill('Sprawa testowa');
+    await page.getByRole('button', { name: 'Zapisz sprawę' }).click();
+
+    expect(await context.cookies()).toEqual([]);
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    expect(keys.sort()).toEqual([
+      'epapug.audit',
+      'epapug.cases.v1',
+      'epapug.disclaimer.consent'
+    ]);
+  });
+
   test('axe: Moje sprawy po utworzeniu sejfu', async ({ page }) => {
     await acceptDisclaimer(page);
     await page.goto('/sprawy');
