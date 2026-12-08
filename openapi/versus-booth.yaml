@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: ePapug Versus — rozumienie mowy i wyszukiwanie dla budki ZK/AS
+  version: 0.1.0
+  description: >
+    Kontrakt między ivr-gateway a Versus. Versus jest wyłącznie warstwą
+    rozumienia mowy i wyszukiwania: zwraca kandydatów {actSlug, article albo
+    procedureId, segmentId, score} albo odmowę/timeout. Nie generuje tekstu
+    prawnego i nie decyduje o wyniku. ePapug odtwarza wyłącznie segmenty
+    `przejrzany` z korpusu, ze stanem prawnym i cytatem.
+  license:
+    name: wewnętrzny projekt
+servers:
+  - url: https://versus.epapug.internal/v1
+    description: Prywatny link (mTLS) lub HMAC; brak publicznego internetu.
+
+security:
+  - mtls: []
+    hmac: []
+
+paths:
+  /resolve:
+    post:
+      operationId: resolveBoothUtterance
+      summary: Rozpoznaj wypowiedź i zwróć kandydatów, odmowę lub timeout.
+      parameters:
+        - name: X-Versus-Timestamp
+          in: header
+          required: false
+          schema: { type: string }
+        - name: X-Versus-Signature
+          in: header
+          required: false
+          schema: { type: string }
+        - name: X-Versus-Key-Id
+          in: header
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VersusRequest' }
+            examples:
+              syntetyczna-wypowiedz:
+                value:
+                  callId: 'call-synthetic-1'
+                  language: 'pl'
+                  menuState: 'speech_intro'
+                  transcript: 'chcę informacji o karze'
+      responses:
+        '200':
+          description: Kandydaci, odmowa albo timeout.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VersusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '504': { $ref: '#/components/responses/Error' }
+
+components:
+  securitySchemes:
+    mtls:
+      type: mutualTLS
+    hmac:
+      type: apiKey
+      in: header
+      name: X-Versus-Signature
+
+  schemas:
+    VersusRequest:
+      type: object
+      required: [callId, language, menuState]
+      properties:
+        callId: { type: string }
+        language: { type: string, enum: [pl] }
+        menuState: { type: string }
+        audio:
+          type: object
+          properties:
+            mimeType: { type: string }
+            dataBase64: { type: string, contentEncoding: base64 }
+        transcript: { type: string, maxLength: 2000 }
+
+    VersusCandidate:
+      type: object
+      required: [segmentId, score]
+      properties:
+        actSlug: { type: string }
+        article: { type: string }
+        procedureId: { type: string }
+        segmentId: { type: string }
+        score: { type: number, minimum: 0, maximum: 1 }
+
+    VersusResponse:
+      type: object
+      required: [decision, candidates]
+      properties:
+        decision: { type: string, enum: [candidates, refusal, timeout] }
+        candidates:
+          type: array
+          maxItems: 3
+          items: { $ref: '#/components/schemas/VersusCandidate' }
+        refusalReason:
+          type: string
+          enum: [no_match, low_confidence, prompt_injection, unsupported_language, as_path_disabled]
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+
+  responses:
+    Error:
+      description: Błąd kontraktu.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }

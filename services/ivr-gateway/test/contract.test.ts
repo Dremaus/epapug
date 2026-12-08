@@ -10,9 +10,13 @@ import {
   RECONCILE_CLASSES,
   REFUND_REASONS,
   BILLING_ACTIONS,
+  VERSUS_DECISIONS,
+  VERSUS_REFUSAL_REASONS,
+  VERSUS_AUTH_MODES,
 } from '@contracts';
 
 const yaml = readFileSync(path.resolve(process.cwd(), 'openapi/ivr.yaml'), 'utf8');
+const versusYaml = readFileSync(path.resolve(process.cwd(), 'openapi/versus-booth.yaml'), 'utf8');
 
 /** Contract-first: enumy w packages/provider-contracts NIE mogą dryfować od openapi/ivr.yaml. */
 describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
@@ -32,6 +36,15 @@ describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
       expect(missing).toEqual([]);
     });
   }
+
+  it('enumy Versus występują w openapi/versus-booth.yaml', () => {
+    for (const values of [VERSUS_DECISIONS, VERSUS_REFUSAL_REASONS, VERSUS_AUTH_MODES]) {
+      for (const value of values) expect(versusYaml).toContain(value);
+    }
+    for (const field of ['callId', 'language', 'menuState', 'transcript', 'candidates', 'refusalReason', 'segmentId', 'score']) {
+      expect(versusYaml).toContain(field);
+    }
+  });
 
   // Strukturalny dowód: pola realnie produkowane przez services muszą być w kontrakcie.
   it('ReconcileReport.lines i schemat ReconcileLine są w kontrakcie', () => {

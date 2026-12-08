@@ -7,11 +7,15 @@ import {
   type ContentSource,
   type DtmfKey,
   type Price,
+  type VersusPort,
+  type VersusResponse,
 } from '@contracts';
 
 export interface MachineConfig {
   stateDate: string; // stan prawny korpusu, podawany w powitaniu
   priceForPaidSegment: () => Price;
+  /** Ścieżka mowy wyłączona domyślnie. DTMF działa zawsze. */
+  versusEnabled?: boolean;
 }
 
 interface Ctx {
@@ -24,6 +28,8 @@ interface Ctx {
   currentSegment?: AudioSegment;
   paidCommitted: boolean;
   lastPlan: AudioSegment[];
+  versusCandidates: VersusResponse['candidates'];
+  versusIndex: number;
 }
 
 const DIGITS = new Set(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
@@ -44,7 +50,7 @@ export class IvrMachine {
     private readonly content: ContentSource,
     private readonly cfg: MachineConfig,
   ) {
-    this.ctx = { callId, state: 'greeting', buffer: '', paidCommitted: false, lastPlan: [] };
+    this.ctx = { callId, state: 'greeting', buffer: '', paidCommitted: false, lastPlan: [], versusCandidates: [], versusIndex: 0 };
   }
 
   get state(): CallState {
@@ -69,7 +75,7 @@ export class IvrMachine {
   input(key: DtmfKey, buffer?: string): CallStateResponse {
     // Nawigacja globalna
     if (key === '*') return this.cancel();
-    if (key === '0' && this.ctx.state !== 'pick_act' && this.ctx.state !== 'pick_article') {
+    if (key === '0' && this.ctx.state !== 'pick_act' && this.ctx.state !== 'pick_article' && this.ctx.state !== 'speech_question') {
       return this.repeat();
     }
     switch (this.ctx.state) {
@@ -77,6 +83,10 @@ export class IvrMachine {
         return key === '1' ? this.toMenu() : key === '0' ? this.cancel() : this.repeat();
       case 'menu':
         return this.fromMenu(key);
+      case 'speech_intro':
+        return key === '9' ? this.toMenu() : this.repeat();
+      case 'speech_question':
+        return this.fromSpeechQuestion(key);
       case 'pick_act':
         return this.pickAct(key, buffer);
       case 'pick_article':
@@ -95,8 +105,11 @@ export class IvrMachine {
 
   private toMenu(): CallStateResponse {
     this.ctx.buffer = '';
+    const voice = this.cfg.versusEnabled
+      ? ' 5, aby powiedzieć, czego dotyczy sprawa.'
+      : '';
     const segments = [
-      seg('prompt', 'Menu. Naciśnij 1, aby znaleźć artykuł. 2, aby przejść problem i procedurę. 3, aby poprosić o kontakt z pomocą prawną. 4, aby zgłosić problem. 0 powtarza, gwiazdka anuluje.'),
+      seg('prompt', `Menu. Naciśnij 1, aby znaleźć artykuł. 2, aby przejść problem i procedurę. 3, aby poprosić o kontakt z pomocą prawną. 4, aby zgłosić problem.${voice} 0 powtarza, gwiazdka anuluje.`),
     ];
     return this.respond('menu', segments, { action: 'none' });
   }
@@ -114,9 +127,93 @@ export class IvrMachine {
         ], { action: 'none' });
       case '4':
         return this.respond('report', [seg('prompt', 'Zgłoszenie problemu. 1 brak artykułu, 2 błędne audio, 3 rozliczenie, 4 dostępność. 9 wraca.')], { action: 'none' });
+      case '5':
+        return this.startSpeech();
       default:
         return this.repeat();
     }
+  }
+
+  /** Wejście w ścieżkę mowy; domyślnie wyłączone. DTMF zawsze działa. */
+  startSpeech(): CallStateResponse {
+    if (!this.cfg.versusEnabled) {
+      return this.speechFallback('as_path_disabled');
+    }
+    this.ctx.versusCandidates = [];
+    this.ctx.versusIndex = 0;
+    return this.respond('speech_intro', [
+      seg('prompt', 'Powiedz, czego dotyczy sprawa. Po chwili zadam pytania zamknięte. Naciśnij 9, aby wrócić do menu.'),
+    ], { action: 'none' });
+  }
+
+  /**
+   * Wynik rozumienia mowy. Versus zwraca wyłącznie kandydatów lub odmowę;
+   * treść prawną i tak bierzemy z ContentSource i tylko po reviewStatus.
+   */
+  async handleSpeech(transcript: string, versus: VersusPort): Promise<CallStateResponse> {
+    if (!this.cfg.versusEnabled) return this.speechFallback('as_path_disabled');
+    if (this.ctx.state !== 'speech_intro') return this.repeat();
+    const result = await versus.resolve({
+      callId: this.ctx.callId,
+      language: 'pl',
+      menuState: this.ctx.state,
+      transcript,
+    });
+    if (result.decision !== 'candidates') {
+      return this.speechFallback(result.refusalReason ?? result.decision);
+    }
+    const approved = result.candidates
+      .filter((c) => Boolean(c.actSlug && c.article))
+      .filter((c) => this.content.getSegment(c.actSlug!, c.article!)?.reviewStatus === 'przejrzany')
+      .slice(0, 3);
+    if (!approved.length) return this.speechFallback('no_match');
+    this.ctx.versusCandidates = approved;
+    this.ctx.versusIndex = 0;
+    return this.speechQuestion();
+  }
+
+  private speechQuestion(): CallStateResponse {
+    const c = this.ctx.versusCandidates[this.ctx.versusIndex];
+    const label = this.content.getActLabel?.(c.actSlug ?? '') ?? c.actSlug ?? 'przepis';
+    const question = c.article
+      ? `Czy chodzi o: ${label}, artykuł ${c.article}?`
+      : `Czy chodzi o procedurę ${c.procedureId ?? c.segmentId}?`;
+    return this.respond('speech_question', [
+      seg('prompt', `${question} Naciśnij 1 tak, 2 następny, 9 wstecz.`),
+    ], { action: 'none' });
+  }
+
+  private fromSpeechQuestion(key: DtmfKey): CallStateResponse {
+    const c = this.ctx.versusCandidates[this.ctx.versusIndex];
+    if (key === '1') {
+      if (!c?.actSlug || !c.article) return this.speechFallback('no_match');
+      const segment = this.content.getSegment(c.actSlug, c.article);
+      if (!segment || segment.reviewStatus !== 'przejrzany') return this.speechFallback('no_match');
+      this.ctx.pendingActSlug = c.actSlug;
+      this.ctx.pendingArticle = c.article;
+      this.ctx.currentSegment = segment;
+      if (segment.free) return this.play(segment, { action: 'none' }, false);
+      const price = this.cfg.priceForPaidSegment();
+      return this.respond('offer_price', [this.priceSegment(price)], { action: 'announce_price', price });
+    }
+    if (key === '2') {
+      if (this.ctx.versusIndex + 1 >= this.ctx.versusCandidates.length) return this.speechFallback('no_match');
+      this.ctx.versusIndex += 1;
+      return this.speechQuestion();
+    }
+    if (key === '9') return this.toMenu();
+    if (key === '0') return this.speechQuestion();
+    if (key === '*') return this.cancel();
+    return this.speechQuestion();
+  }
+
+  /** Brak kandydata/timeout/injection: komunikat i bezpieczny powrót do DTMF, bez opłaty. */
+  speechFallback(_reason: string): CallStateResponse {
+    this.ctx.versusCandidates = [];
+    this.ctx.versusIndex = 0;
+    return this.respond('menu', [
+      seg('prompt', 'Nie rozpoznałem sprawy albo nie mogę bezpiecznie dopasować przepisu. Przechodzę do menu DTMF. Nie naliczono opłaty za tę próbę.'),
+    ], { action: 'cancel_no_charge' });
   }
 
   private pickAct(key: DtmfKey, buffer?: string): CallStateResponse {

@@ -6,6 +6,7 @@ import {
   type DtmfKey,
   type Price,
   type TelcoProvider,
+  type VersusPort,
 } from '@contracts';
 import { Ledger, computePrice } from '../../billing/src/ledger';
 import type { CallOutcome } from '../../billing/src/reconcile';
@@ -13,6 +14,7 @@ import { IvrMachine } from './machine';
 
 export interface Facility {
   id: string;
+  kind?: 'ZK' | 'AS';
   vatRate: number;
   aniAllowlist: ReadonlySet<string>;
   stateDate: string;
@@ -51,6 +53,11 @@ export class Gateway {
       provider: TelcoProvider;
       content: ContentSource;
       facility: Facility;
+      versus?: VersusPort;
+      /** Domyślnie false. Włączenie wymaga świadomej konfiguracji. */
+      versusEnabled?: boolean;
+      /** Ścieżka AS wyłączona do zamknięcia luki L1. */
+      asPathEnabled?: boolean;
     },
   ) {}
 
@@ -76,6 +83,7 @@ export class Gateway {
     const machine = new IvrMachine(callId, this.deps.content, {
       stateDate: this.deps.facility.stateDate,
       priceForPaidSegment: () => this.priceForPaidSegment(),
+      versusEnabled: this.deps.versusEnabled === true,
     });
     // DPIA: surowy ANI użyty tylko do verifyCall; przechowujemy wyłącznie pseudonim.
     this.calls.set(callId, { machine, facilityId: input.facilityId, aniHash: this.hashAni(input.ani), operatorCallId: input.operatorCallId });
@@ -86,8 +94,43 @@ export class Gateway {
     const meta = this.calls.get(callId);
     if (!meta) throw new EpapugError('CALL_NOT_FOUND', 'Brak sesji.');
     const response = meta.machine.input(key, buffer);
+    this.applyBilling(callId, meta, response);
+    return response;
+  }
+
+  /** Wejście w ścieżkę mowy — tylko gdy flaga włączona i nie AS (do L1). */
+  startSpeech(callId: string): CallStateResponse {
+    const meta = this.calls.get(callId);
+    if (!meta) throw new EpapugError('CALL_NOT_FOUND', 'Brak sesji.');
+    if (this.deps.versusEnabled !== true || !this.deps.versus) {
+      throw new EpapugError('FORBIDDEN', 'Ścieżka mowy jest wyłączona.');
+    }
+    if (this.deps.facility.kind === 'AS' && this.deps.asPathEnabled !== true) {
+      return meta.machine.speechFallback('as_path_disabled');
+    }
+    return meta.machine.startSpeech();
+  }
+
+  /**
+   * Przekazanie transkryptu do Versus. Audio/transkrypt nie jest zapisywane
+   * ani logowane; odpowiedź to tylko kandydaci/odmowa.
+   */
+  async sendSpeech(callId: string, transcript: string): Promise<CallStateResponse> {
+    const meta = this.calls.get(callId);
+    if (!meta) throw new EpapugError('CALL_NOT_FOUND', 'Brak sesji.');
+    if (this.deps.versusEnabled !== true || !this.deps.versus) {
+      throw new EpapugError('FORBIDDEN', 'Ścieżka mowy jest wyłączona.');
+    }
+    if (this.deps.facility.kind === 'AS' && this.deps.asPathEnabled !== true) {
+      return meta.machine.speechFallback('as_path_disabled');
+    }
+    const response = await meta.machine.handleSpeech(transcript, this.deps.versus);
+    this.applyBilling(callId, meta, response);
+    return response;
+  }
+
+  private applyBilling(callId: string, meta: CallMeta, response: CallStateResponse): void {
     if (response.billing?.action === 'commit_paid_content' && response.billing.price) {
-      // Failed-call-no-charge: naliczamy dopiero tutaj, po potwierdzeniu #.
       this.deps.ledger.charge({
         callId,
         operatorCallId: meta.operatorCallId,
@@ -96,7 +139,6 @@ export class Gateway {
         idempotencyKey: `${meta.facilityId}:${callId}:paid`,
       });
     }
-    return response;
   }
 
   endCall(callId: string): CallSummary {

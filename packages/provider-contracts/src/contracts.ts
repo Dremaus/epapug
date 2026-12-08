@@ -28,6 +28,8 @@ export type DtmfKey = (typeof DTMF_KEYS)[number];
 export const CALL_STATES = [
   'greeting',
   'menu',
+  'speech_intro',
+  'speech_question',
   'pick_act',
   'pick_article',
   'offer_price',
@@ -194,8 +196,64 @@ export interface TelcoProvider {
   health(): Promise<{ status: 'ok' | 'degraded' }>;
 }
 
-/** Port źródła treści (hexagonal — outbound). MVP: fixture; prod: public/corpus. */
+/** Port źródła treści (hexagonal - outbound). MVP: fixture; prod: public/corpus. */
 export interface ContentSource {
   resolveAct(numericCode: string): { actSlug: string; actShort: string } | null;
   getSegment(actSlug: string, article: string): AudioSegment | null;
+  /** Etykieta aktu do pytania zamkniętego; opcjonalna (fallback: slug). */
+  getActLabel?(actSlug: string): string | null;
+}
+
+// ——— Versus: wyłącznie rozumienie mowy i wyszukiwanie, bez tekstu prawnego ———
+
+export const VERSUS_DECISIONS = ['candidates', 'refusal', 'timeout'] as const;
+export type VersusDecision = (typeof VERSUS_DECISIONS)[number];
+
+export const VERSUS_REFUSAL_REASONS = [
+  'no_match',
+  'low_confidence',
+  'prompt_injection',
+  'unsupported_language',
+  'as_path_disabled',
+] as const;
+export type VersusRefusalReason = (typeof VERSUS_REFUSAL_REASONS)[number];
+
+export const VERSUS_AUTH_MODES = ['hmac', 'mtls'] as const;
+export type VersusAuthMode = (typeof VERSUS_AUTH_MODES)[number];
+
+/** Nagłówki HMAC — wyłącznie nazwy, wartości wyłącznie ze środowiska. */
+export const VERSUS_HMAC_HEADERS = ['x-versus-timestamp', 'x-versus-signature', 'x-versus-key-id'] as const;
+
+/**
+ * Kandydat wskazany przez Versus. To *wyszukiwanie*, nie odpowiedź prawna:
+ * ePapug sam sprawdza segment w korpusie i odtwarza tylko `przejrzany`.
+ */
+export interface VersusCandidate {
+  actSlug?: string;
+  article?: string;
+  procedureId?: string;
+  segmentId: string;
+  score: number;
+}
+
+export interface VersusRequest {
+  callId: string;
+  language: 'pl';
+  menuState: string;
+  /** Albo audio (base64), albo transkrypt. Nie zapisujemy żadnego z nich. */
+  audio?: { mimeType: string; dataBase64: string };
+  transcript?: string;
+}
+
+export interface VersusResponse {
+  decision: VersusDecision;
+  candidates: VersusCandidate[];
+  refusalReason?: VersusRefusalReason;
+}
+
+/** Port Versus (outbound). Implementacja: mock w testach, adapter HMAC/mTLS w produkcji. */
+export interface VersusPort {
+  readonly name: string;
+  resolve(input: VersusRequest): Promise<VersusResponse>;
+  health(): Promise<{ status: 'ok' | 'degraded' }>;
 }

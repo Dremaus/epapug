@@ -64,3 +64,14 @@ Wyzwanie: osadzony dzwoni anonimowo (brak konta). Dlatego:
 
 ## 9. Konkluzja
 Projekt jest zgodny z zasadą minimalizacji **pod warunkiem**: (a) brak przechowywania treści zapytań (spełnione w projekcie), (b) umowy powierzenia z operatorem/zakładem (do zawarcia), (c) zatwierdzenie retencji przez IOD, (d) preferencja on-prem dla zakładów o wyższych wymaganiach. Bez (b)–(c) **nie wdrażać**.
+
+## 10. Versus — rozumienie mowy (2026-12-08)
+
+- **Audio i transkrypt:** przetwarzane epizodycznie w pamięci, **nie są zapisywane** przez ePapug ani w logach, ani w ledgerze, ani w odpowiedzi. Po odpowiedzi Versus dane wejściowe są odrzucane.
+- **Logi:** wyłącznie metadane — `callId`, czas, stan, decyzja (`candidates`/`refusal`/`timeout`), powód odmowy, liczba kandydatów, score. Bez transkryptu i bez tematu sprawy.
+- **Dane z art. 10 RODO:** wypowiedź może ujawnić dane o wyrokach/skazaniach. Nie łączymy jej z tożsamością; nie zapisujemy; nie przekazujemy operatorowi budki.
+- **Minimalizacja:** Versus dostaje tylko to, co potrzebne do wyszukania; brak identyfikatora osadzonego, brak numeru celi, brak historii połączeń.
+- **Retencja:** 0 dla audio/transkryptu; metadane wg tabeli retencji.
+- **Prawa osób:** brak profilu i brak trwałego zapisu treści; reklamacje po `callId`.
+- **Ryzyko resztkowe:** model mowy może błędnie zrozumieć wypowiedź; dlatego pytania zamknięte, DTMF i gate `przejrzany` pozostają.
+- **Status:** projekt; wymaga DPIA IOD i umowy z Versus. Ścieżka AS wyłączona do L1.
