@@ -91,7 +91,7 @@ export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void 
         <p id="consent-hint" className="small muted">
           {DISCLAIMER_HINT_TEXT}
         </p>
-        <div className="btn-row" style={{ marginTop: '1rem' }}>
+        <div className="btn-row disclaimer-actions">
           <button type="button" className="btn" onClick={accept} disabled={!checked || saving}>
             {saving ? 'Zapisywanie…' : 'Kontynuuj'}
           </button>
@@ -99,7 +99,7 @@ export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void 
             Prywatność i dane
           </a>
         </div>
-        <p className="small muted" style={{ marginTop: '1rem', marginBottom: 0 }}>
+        <p className="small muted disclaimer-emergency">
           {DISCLAIMER_EMERGENCY_TEXT.replace('112.', '')}
           <a href="tel:112">112</a>.
         </p>

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { CONTENT_SECURITY_POLICY } from './src/lib/csp.ts';
 
 /**
  * Podział bundla (sesja 4): dane wzorów i procedur oraz biblioteki trafiają do osobnych chunków,
@@ -26,7 +27,11 @@ function chunkFor(id: string): string | undefined {
 export default defineConfig({
   plugins: [react()],
   server: { port: 5173, strictPort: true },
-  preview: { port: 4173, strictPort: true },
+  preview: {
+    port: 4173,
+    strictPort: true,
+    headers: { 'Content-Security-Policy': CONTENT_SECURITY_POLICY },
+  },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 500,
