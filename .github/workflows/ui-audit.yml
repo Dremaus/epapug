@@ -1,0 +1,49 @@
+name: UI audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'scripts/audit-ui.mjs'
+      - 'scripts/build-sitemap.mjs'
+      - '.github/workflows/ui-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ui-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Start preview
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          npx --yes wait-on@8 http://127.0.0.1:4173
+      - name: Audit UI, SEO, axe
+        run: npm run audit:ui -- --base http://127.0.0.1:4173 --out docs/audit/ci --screenshots
+      - name: Lighthouse local (3 runs)
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+          for i in 1 2 3; do
+            npx --yes lighthouse@12 http://127.0.0.1:4173 --quiet \
+              --chrome-flags="--headless=new --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="docs/audit/ci/lighthouse-$i.json"
+          done
+      - name: Upload audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-audit
+          path: docs/audit/ci
+          retention-days: 14
