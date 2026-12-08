@@ -1,0 +1,68 @@
+/*
+ * ePapug — motyw przed pierwszym malowaniem.
+ * Klasyczny skrypt w <head>, zgodny z CSP script-src 'self'.
+ * Ustawienie UI w localStorage `epapug-theme` (light|dark|system), nie dane użytkownika.
+ */
+(function () {
+  var KEY = 'epapug-theme';
+  var LIGHT = '#f6f2e9';
+  var DARK = '#141614';
+  var root = document.documentElement;
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function readPreference() {
+    try {
+      var value = window.localStorage.getItem(KEY);
+      return value === 'light' || value === 'dark' || value === 'system' ? value : 'system';
+    } catch (error) {
+      return 'system';
+    }
+  }
+
+  function resolve(preference) {
+    if (preference === 'system') return media && media.matches ? 'dark' : 'light';
+    return preference;
+  }
+
+  function apply(preference) {
+    var resolved = resolve(preference);
+    root.setAttribute('data-theme', resolved);
+    root.setAttribute('data-theme-preference', preference);
+    root.style.colorScheme = resolved;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? DARK : LIGHT);
+    try {
+      window.dispatchEvent(
+        new CustomEvent('epapug-theme-change', { detail: { preference: preference, resolved: resolved } })
+      );
+    } catch (error) {
+      /* CustomEvent niedostępny: motyw i tak jest już zastosowany. */
+    }
+  }
+
+  function set(preference) {
+    var next = preference === 'light' || preference === 'dark' || preference === 'system' ? preference : 'system';
+    try {
+      window.localStorage.setItem(KEY, next);
+    } catch (error) {
+      /* Brak localStorage: motyw działa do końca sesji. */
+    }
+    apply(next);
+  }
+
+  window.epapugTheme = { key: KEY, get: readPreference, resolved: function () { return resolve(readPreference()); }, set: set };
+
+  apply(readPreference());
+
+  if (media) {
+    var onSystemChange = function () {
+      if (readPreference() === 'system') apply('system');
+    };
+    if (media.addEventListener) media.addEventListener('change', onSystemChange);
+    else if (media.addListener) media.addListener(onSystemChange);
+  }
+
+  window.addEventListener('storage', function (event) {
+    if (!event.key || event.key === KEY) apply(readPreference());
+  });
+})();

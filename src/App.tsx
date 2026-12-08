@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
+import ThemeSwitch from './components/ThemeSwitch';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import SeoHead from './components/SeoHead';
 // Strona główna ładowana od razu: leniwy chunk na pierwszym ekranie zawieszał się w E2E na zimnym starcie
@@ -171,6 +172,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               </li>
             </ul>
           </div>
+          <ThemeSwitch />
         </div>
         <div className="footer-inner">
           <p className="footer-disclaimer">

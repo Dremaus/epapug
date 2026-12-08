@@ -105,13 +105,16 @@ try {
     report.seo.push({ url, ...(await measure(page)) });
   }
 
-  // 3. Axe na dwóch szerokościach.
-  for (const width of [320, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const url of PAGES) {
-      await prepare(page, url);
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-      report.axe.push({ url, width, violations: results.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })) });
+  // 3. Axe na dwóch szerokościach × dwóch motywach (systemowy).
+  for (const theme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const url of PAGES) {
+        await prepare(page, url);
+        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+        report.axe.push({ url, theme, width, violations: results.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })) });
+      }
     }
   }
 
