@@ -238,7 +238,7 @@ const actRows = topActs
   .join('\n');
 
 const externalRows = external
-  .map((e) => `| ${e.date} | ${e.publisher} | ${e.title.replace(/\|/g, '\\|')} | [źródło](${e.url}) |`)
+  .map((e) => `| ${e.date} | ${e.publisher} | ${e.title.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | [źródło](${e.url}) |`)
   .join('\n');
 
 const md = `# Warunkowe zwolnienia — rejestr źródeł

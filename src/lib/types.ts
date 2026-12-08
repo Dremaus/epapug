@@ -199,6 +199,11 @@ export interface LetterTemplate {
   review?: TemplateReview;
   /** Publicznie opisane rozstrzygnięcia podobnego instrumentu. Nie zmieniają statusu przeglądu. */
   caseAnchors?: CaseAnchor[];
+  /**
+   * Twarda blokada eksportu DOCX/PDF do czasu przeglądu prawnego.
+   * Dla wzorów o nieodwracalnych skutkach; sam banner i checklista to za mało.
+   */
+  requiresLegalReviewBeforeExport?: boolean;
 }
 
 export type ReviewStatus = 'przejrzany' | 'nieprzejrzany';

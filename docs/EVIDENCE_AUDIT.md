@@ -1,18 +1,18 @@
 # Audyt dowodów ePapug
 
-Wygenerowano: 2026-12-07. **Status: PASS.** To audyt kompletności danych, nie przegląd prawny. Status przeglądu prawnego pozostaje **0/563**.
+Wygenerowano: 2026-12-07. **Status: PASS.** To audyt kompletności danych, nie przegląd prawny. Status przeglądu prawnego pozostaje **0/577**.
 
 ## Podsumowanie
 
 | Miara | Wartość |
 | --- | ---: |
-| Wzory | 563 |
+| Wzory | 577 |
 | Cytacje prawne | 1560 |
 | Wzory z co najmniej jednym case anchor | 15 |
 | Unikalne case anchors użyte w wzorach | 15 |
-| Wzory wysokiego ryzyka | 189 |
+| Wzory wysokiego ryzyka | 201 |
 | Wysokie ryzyko z anchorem | 12 |
-| Wysokie ryzyko bez anchora | 177 |
+| Wysokie ryzyko bez anchora | 189 |
 | Błędy audytu | 0 |
 
 ## Wzory z kontekstem orzeczniczym
@@ -44,6 +44,7 @@ Wygenerowano: 2026-12-07. **Status: PASS.** To audyt kompletności danych, nie p
 | Cywilne | 28 |
 | Administracja | 13 |
 | Praca | 13 |
+|  | 12 |
 | Podatki | 10 |
 | Gospodarcze | 8 |
 | Prawa człowieka | 5 |

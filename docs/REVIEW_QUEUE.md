@@ -1,18 +1,18 @@
 # Kolejka przeglądu prawnego
 
-Wygenerowano: 2026-12-06. Liczby z `src/data/templates.ts`.
+Wygenerowano: 2026-12-07. Liczby z `src/data/templates.ts`.
 
 ## Stan
 
-- Wzory: **563**
+- Wzory: **577**
 - Przejrzane przez prawnika: **0**
-- Do przeglądu: **563**
-- Wysokie ryzyko: **189**
-- Podwyższone ryzyko: **246**
+- Do przeglądu: **577**
+- Wysokie ryzyko: **201**
+- Podwyższone ryzyko: **248**
 - Standardowe: **128**
 - Z publicznym kontekstem orzeczniczym: **15**
 - Wysokie ryzyko z anchorem: **12**
-- Wysokie ryzyko bez anchora: **177**
+- Wysokie ryzyko bez anchora: **189**
 
 ## Pierwsza kolejka (30)
 
@@ -70,7 +70,7 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 11 | Prawa człowieka | Szkic skargi indywidualnej do ETPC | `etpc-szkic-skargi` | EKPC art. 34, EKPC art. 35, EKPC art. 41, Regulamin ETPC art. 47 |
 | 12 | Prawa człowieka | Wniosek o środek tymczasowy Rule 39 | `etpc-wniosek-srodek-tymczasowy` | EKPC art. 34, Regulamin ETPC art. 39 |
 
-## Wysokie ryzyko bez anchora (177)
+## Wysokie ryzyko bez anchora (189)
 
 | # | Kategoria | Tytuł | ID | Podstawa |
 | ---: | --- | --- | --- | --- |
@@ -248,9 +248,21 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | 172 | Administracja | Skarga konstytucyjna do Trybunału Konstytucyjnego | `pub7-konst-skarga-konstytucyjna` | Konstytucja RP art. 79 |
 | 173 | Administracja | Wniosek o sporządzenie aktu pełnomocnictwa do głosowania | `pub7-kw-pelnomocnictwo-glosowanie` | Kodeks wyborczy art. 54, Kodeks wyborczy art. 55, Kodeks wyborczy art. 56 |
 | 174 | Administracja | Wniosek o wydanie świadectwa zdatności do lotu | `pub7-pl-swiatectwo-zdatnosci` | Prawo lotnicze art. 45, Prawo lotnicze art. 49, Prawo lotnicze art. 50 |
-| 175 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
-| 176 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
-| 177 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
+| 175 | Dziecko i niepełnosprawność | Odwołanie od orzeczenia o niepełnosprawności | `dziecko-odwolanie-orzeczenie-niepelnosprawnosc` | Ustawa o rehabilitacji art. 6, Ustawa o rehabilitacji art. 6 b, KPA art. 127, KPA art. 128 |
+| 176 | Dziecko i niepełnosprawność | Odwołanie od decyzji o świadczeniu pielęgnacyjnym | `dziecko-odwolanie-swiadczenie-pielegnacyjne` | Ustawa o świadczeniach rodzinnych art. 17, Ustawa o świadczeniach rodzinnych art. 28, KPA art. 127, KPA art. 128 |
+| 177 | Dziecko i niepełnosprawność | Wniosek o wydanie orzeczenia o potrzebie kształcenia specjalnego | `dziecko-wniosek-ksztalcenie-specjalne` | Prawo oświatowe art. 127, Prawo oświatowe art. 10 |
+| 178 | Dziecko i niepełnosprawność | Wniosek o wydanie orzeczenia o niepełnosprawności dziecka | `dziecko-wniosek-orzeczenie-niepelnosprawnosc` | Ustawa o rehabilitacji art. 4 a, Ustawa o rehabilitacji art. 6, Ustawa o rehabilitacji art. 6 b |
+| 179 | Dziecko i niepełnosprawność | Wniosek o świadczenie pielęgnacyjne | `dziecko-wniosek-swiadczenie-pielegnacyjne` | Ustawa o świadczeniach rodzinnych art. 17, Ustawa o świadczeniach rodzinnych art. 23, Ustawa o świadczeniach rodzinnych art. 24 |
+| 180 | Dziecko i niepełnosprawność | Wniosek o świadczenie wspierające | `dziecko-wniosek-swiadczenie-wspierajace` | Ustawa o świadczeniu wspierającym art. 3, Ustawa o świadczeniu wspierającym art. 7, Ustawa o świadczeniu wspierającym art. 9, Ustawa o świadczeniu wspierającym art. 24 |
+| 181 | Dziecko i niepełnosprawność | Wniosek o zasiłek pielęgnacyjny i dodatki rodzinne | `dziecko-wniosek-zasilek-pielegnacyjny` | Ustawa o świadczeniach rodzinnych art. 16, Ustawa o świadczeniach rodzinnych art. 13, Ustawa o świadczeniach rodzinnych art. 23 |
+| 182 | Prawa człowieka | Odwołanie od wyroku Izby do Wielkiej Izby | `etpc-odwolanie-wielka-izba` | EKPC art. 43, Regulamin ETPC art. 73 |
+| 183 | Prawa człowieka | Wniosek o uchylenie lub zmianę środka tymczasowego Rule 39 | `etpc-wniosek-o-uchylenie-rule-39` | Regulamin ETPC art. 39, EKPC art. 34 |
+| 184 | Prawa człowieka | Wniosek o wznowienie wyroku ETPC | `etpc-wniosek-wznowienie` | Regulamin ETPC art. 80 |
+| 185 | Dziecko i niepełnosprawność | Wniosek o świadczenia z funduszu alimentacyjnego | `rodzina-wniosek-fundusz-alimentacyjny` | Ustawa o funduszu alimentacyjnym art. 3, Ustawa o funduszu alimentacyjnym art. 9, Ustawa o funduszu alimentacyjnym art. 15 |
+| 186 | Dziecko i niepełnosprawność | Wniosek o określenie kontaktów z dzieckiem | `rodzina-wniosek-kontakty` | KRO art. 107, KRO art. 113, KRO art. 113, KRO art. 113 |
+| 187 | Dziecko i niepełnosprawność | Wniosek o uregulowanie kontaktów z dzieckiem w pieczy zastępczej | `rodzina-wniosek-piecza-kontakt` | KRO art. 113, Ustawa o pieczy zastępczej art. 4, Ustawa o pieczy zastępczej art. 4 a |
+| 188 | Dziecko i niepełnosprawność | Wniosek do sądu opiekuńczego o zmianę władzy rodzicielskiej | `rodzina-wniosek-wladza-rodzicielska` | KRO art. 107, KRO art. 109, KRO art. 110, KRO art. 111 |
+| 189 | Dziecko i niepełnosprawność | Zawiadomienie o podejrzeniu przemocy wobec dziecka | `rodzina-zawiadomienie-przemoc` | Ustawa o przeciwdziałaniu przemocy domowej art. 2, Ustawa o przeciwdziałaniu przemocy domowej art. 9 d, Ustawa o przeciwdziałaniu przemocy domowej art. 12 |
 
 ## Kategorie
 
@@ -264,6 +276,7 @@ Brak anchora nie oznacza, że wzór jest zły. Oznacza brak publicznie opisanego
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
 | Prawa człowieka | 17 |
+| Dziecko i niepełnosprawność | 14 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |

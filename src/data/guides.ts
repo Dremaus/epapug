@@ -2,6 +2,7 @@ import type { Guide } from '../lib/types';
 import { CRIMINAL_GUIDES } from './guides/criminal';
 import { SESSION3_GUIDES } from './guides/session3';
 import { SESSION4_GUIDES } from './guides/session4';
+import { CHILDREN_GUIDES } from './guides/children';
 
 /**
  * Przewodniki redakcyjne. Każdy krok wskazuje przepis; test verify-corpus
@@ -508,6 +509,6 @@ const BASE_GUIDES: Guide[] = [
   }
 ];
 
-export const GUIDES: Guide[] = [...BASE_GUIDES, ...CRIMINAL_GUIDES, ...SESSION3_GUIDES, ...SESSION4_GUIDES];
+export const GUIDES: Guide[] = [...BASE_GUIDES, ...CRIMINAL_GUIDES, ...SESSION3_GUIDES, ...SESSION4_GUIDES, ...CHILDREN_GUIDES];
 
 export const GUIDE_DOMAINS = [...new Set(GUIDES.map((g) => g.domain))].sort();

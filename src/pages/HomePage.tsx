@@ -8,6 +8,7 @@ import { COLLECTIONS } from '../data/collections';
 import { GUIDES } from '../data/guides';
 import { TEMPLATES } from '../data/templates';
 import RiskBadge from '../components/RiskBadge';
+import LegalStatusNotice from '../components/LegalStatusNotice';
 import { collectionPath } from '../data/collections';
 import { catalogCounts, RECENT_BATCH } from '../data/catalog';
 
@@ -65,6 +66,7 @@ export default function HomePage() {
           Aplikacja informacyjna. Nie stanowi porady prawnej i nie tworzy relacji klient–prawnik. W zagrożeniu życia
           dzwoń pod <a href="tel:112">112</a>.
         </p>
+        <LegalStatusNotice />
       </section>
 
       <div className="stat-row" aria-label="Stan korpusu">

@@ -280,7 +280,7 @@ const citationCount = templates.reduce((n, t) => n + t.citations.length, 0);
 const date = new Date().toISOString().slice(0, 10);
 const status = errors.length === 0 ? 'PASS' : 'FAIL';
 const errorRows = errors.length
-  ? errors.map((e) => `| ${e.replace(/\|/g, '\\|')} |`).join('\n')
+  ? errors.map((e) => `| ${e.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |`).join('\n')
   : '| — |';
 const anchoredRows = anchoredTemplates
   .sort((a, b) => b.anchorNames.length - a.anchorNames.length || a.id.localeCompare(b.id))

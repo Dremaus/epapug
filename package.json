@@ -38,6 +38,8 @@
     "audit:skills": "node scripts/skill-audit.mjs",
     "audit:unslop": "node scripts/unslop-detector.mjs",
     "audit:sources": "node scripts/source-audit.mjs",
+    "research:children": "node scripts/research-children.mjs",
+    "audit:children-sources": "node scripts/audit-children-sources.mjs",
     "analysis:sites": "node scripts/analyze-sites.mjs",
     "e2e": "playwright test",
     "verify": "npm run corpus:verify && npm run audit:gaps && npm run commentaries && npm test && npm run build && npm run audit:unslop && npm run audit:skills",
@@ -46,7 +48,13 @@
     "typecheck:services": "tsc -p tsconfig.services.json --noEmit",
     "test:services": "vitest run -c vitest.services.config.ts",
     "audit:skills:zk": "node scripts/skill-audit-zk.mjs",
-    "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk"
+    "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk",
+    "audit:skills:children": "node scripts/audit-skills-children.mjs",
+    "audit:children-pii": "node scripts/audit-children-pii.mjs",
+    "audit:children-pii:method2": "node scripts/audit-children-pii-method2.mjs",
+    "build:children-pii-allowlist": "node scripts/build-children-pii-allowlist.mjs",
+    "redact:children-pii": "node scripts/redact-children-pii.mjs",
+    "docs:legal-review:children": "node scripts/build-legal-review-children-docx.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",
@@ -59,16 +67,16 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.53.0",
-    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^4.5.2",
-    "jsdom": "^26.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
     "pdf-lib": "^1.17.1",
-    "typescript": "~5.8.3",
-    "vite": "^7.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "allowScripts": {

@@ -30,8 +30,18 @@ Wygenerowano: 2026-12-07. Źródło: **api.sejm.gov.pl/eli** (Sejm RP / ISAP).
 | Kodeks morski | Dz.U. 2001 nr 138 poz. 1545 | 2023-05-23 | 386 | structured | [DU/2001/1545](https://api.sejm.gov.pl/eli/acts/DU/2001/1545) |
 | Kodeks wyborczy | Dz.U. 2011 nr 21 poz. 112 | 2026-08-25 | 595 | structured | [DU/2011/112](https://api.sejm.gov.pl/eli/acts/DU/2011/112) |
 | Prawo lotnicze | Dz.U. 2002 nr 130 poz. 1112 | 2026-09-16 | 498 | structured | [DU/2002/1112](https://api.sejm.gov.pl/eli/acts/DU/2002/1112) |
+| Ustawa o świadczeniach rodzinnych | Dz.U. 2026 poz. 1240 | 2026-08-05 | 86 | structured | [DU/2026/1240](https://api.sejm.gov.pl/eli/acts/DU/2026/1240) |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych | Dz.U. 2026 poz. 884 | 2026-06-16 | 166 | structured | [DU/2026/884](https://api.sejm.gov.pl/eli/acts/DU/2026/884) |
+| Prawo oświatowe | Dz.U. 2026 poz. 820 | 2026-06-07 | 230 | structured | [DU/2026/820](https://api.sejm.gov.pl/eli/acts/DU/2026/820) |
+| Ustawa o systemie oświaty | Dz.U. 2025 poz. 881 | 2025-06-04 | 164 | structured | [DU/2025/881](https://api.sejm.gov.pl/eli/acts/DU/2025/881) |
+| Ustawa o wspieraniu rodziny i systemie pieczy zastępczej | Dz.U. 2026 poz. 980 | 2026-07-15 | 279 | structured | [DU/2026/980](https://api.sejm.gov.pl/eli/acts/DU/2026/980) |
+| Ustawa o pomocy państwa w wychowywaniu dzieci | Dz.U. 2026 poz. 508 | 2026-03-16 | 49 | structured | [DU/2026/508](https://api.sejm.gov.pl/eli/acts/DU/2026/508) |
+| Ustawa o świadczeniu wspierającym | Dz.U. 2026 poz. 873 | 2026-06-16 | 45 | structured | [DU/2026/873](https://api.sejm.gov.pl/eli/acts/DU/2026/873) |
+| Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem” | Dz.U. 2024 poz. 1829 | 2024-11-28 | 14 | structured | [DU/2024/1829](https://api.sejm.gov.pl/eli/acts/DU/2024/1829) |
+| Ustawa o pomocy osobom uprawnionym do alimentów | Dz.U. 2026 poz. 79 | 2026-01-12 | 50 | structured | [DU/2026/79](https://api.sejm.gov.pl/eli/acts/DU/2026/79) |
+| Ustawa o przeciwdziałaniu przemocy domowej | Dz.U. 2024 poz. 1673 | 2024-10-23 | 43 | structured | [DU/2024/1673](https://api.sejm.gov.pl/eli/acts/DU/2024/1673) |
 
-**Razem:** 24 aktów, 9685 artykułów.
+**Razem:** 34 aktów, 10811 artykułów.
 
 ## Jak powstaje tekst
 

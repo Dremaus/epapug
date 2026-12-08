@@ -52,9 +52,9 @@ test.describe('sesja 3 — katalog pism i nawigacja', () => {
     await expect(page.getByRole('heading', { name: 'Brak wzorów dla tych filtrów' })).toBeVisible();
   });
 
-  test('strona główna ma 6 kolekcji, popularne sprawy i ostatnio dodane wzory', async ({ page }) => {
+  test('strona główna ma 7 kolekcji, popularne sprawy i ostatnio dodane wzory', async ({ page }) => {
     await acceptDisclaimer(page);
-    await expect(page.locator('section[aria-labelledby="kolekcje-title"] a.card-link')).toHaveCount(6);
+    await expect(page.locator('section[aria-labelledby="kolekcje-title"] a.card-link')).toHaveCount(7);
     await expect(page.getByRole('heading', { name: 'Popularne sprawy' })).toBeVisible();
     await expect(page.locator('section[aria-labelledby="popularne-title"] a')).not.toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Ostatnio dodane wzory' })).toBeVisible();
@@ -69,6 +69,33 @@ test.describe('sesja 3 — katalog pism i nawigacja', () => {
     await expect(page.locator('section[aria-labelledby="sytuacje-title"] a')).toHaveCount(6);
     await page.getByRole('link', { name: /Zatrzymała mnie policja/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: /Zatrzymanie/ })).toBeVisible();
+  });
+
+  test('kolekcja „Dziecko i niepełnosprawność” ma procedury, wzory i kontakty pomocowe', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/kolekcje/dziecko-niepelnosprawnosc');
+    await expect(page.getByRole('heading', { level: 1, name: /Prawa rodzicielskie i dziecko/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Orzeczenie o niepełnosprawności dziecka/ })).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="collection-templates"] a.card-link').first()).toBeVisible();
+    await expect(page.getByText(/800 12 12 12/).first()).toBeVisible();
+    await expect(page.getByText(/116 111/).first()).toBeVisible();
+    await expect(page.getByText(/112/).first()).toBeVisible();
+  });
+
+  test('wyszukiwanie „niepełnosprawność” trafia w nową procedurę', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/szukaj?q=niepe%C5%82nosprawno%C5%9B%C4%87');
+    await expect(page.getByText(/Orzeczenie o niepełnosprawności dziecka|Kształcenie specjalne/).first()).toBeVisible();
+  });
+
+  test('wzór o nieodwracalnych skutkach ma zablokowany eksport do przeglądu', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/wzory/rodzina-zawiadomienie-przemoc');
+    await expect(page.getByRole('heading', { level: 1, name: /Zawiadomienie o podejrzeniu przemocy/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Eksport wstrzymany do przeglądu prawnego' })).toBeVisible();
+    await page.getByRole('checkbox', { name: /Rozumiem, że to wyłącznie wzór/i }).check();
+    await expect(page.getByRole('button', { name: 'Eksport DOCX' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Drukuj / PDF' })).toBeDisabled();
   });
 
   test('kolekcja „Rodzina” ma wzory, procedury, pytania do prawnika i „co dalej”', async ({ page }) => {
@@ -117,7 +144,8 @@ test.describe('dostępność WCAG 2.2 AA — nowe strony', () => {
     ['wzór karny nowy', '/wzory/karne-uchylenie-zmiana-srodka'],
     ['wzór cywilny nowy', '/wzory/cyw-sprzeciw-nakaz-zaplaty'],
     ['prywatność', '/prywatnosc'],
-    ['regulamin', '/regulamin']
+    ['regulamin', '/regulamin'],
+    ['kolekcja dziecko i niepełnosprawność', '/kolekcje/dziecko-niepelnosprawnosc']
   ] as const) {
     test(`axe: ${name}`, async ({ page }) => {
       await acceptDisclaimer(page);

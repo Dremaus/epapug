@@ -100,7 +100,9 @@ function findMentions(text, keys, external) {
     const date = `${m[3]}-${m[2].toLowerCase()}-${m[1]}`;
     const head = m.index + m[0].length;
     const after = text.slice(head, head + 260);
-    const own = keys.find((k) => k.date === date && squash(after).startsWith(k.title));
+    const own = keys
+      .filter((k) => k.date === date && squash(after).startsWith(k.title))
+      .sort((a, b) => b.title.length - a.title.length)[0];
     if (own) {
       found.push({ id: own.id, start: m.index, end: head + prefixLength(after, own.title.length) });
       continue;
@@ -119,7 +121,13 @@ function findMentions(text, keys, external) {
       if (!found.some((f) => start < f.end && end > f.start)) found.push({ id, start, end });
     }
   }
-  return found.sort((a, b) => a.start - b.start);
+  const sorted = found.sort((a, b) => a.start - b.start || b.end - a.end);
+  const kept = [];
+  for (const f of sorted) {
+    if (kept.some((p) => f.start < p.end && f.end > p.start)) continue;
+    kept.push(f);
+  }
+  return kept;
 }
 
 /* ——— numery artykułów przed nazwą aktu ——— */
