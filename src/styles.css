@@ -201,7 +201,9 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
   cursor: pointer;
   text-decoration: none;
   line-height: 1.2;
+  min-height: 44px;
 }
+input, select, textarea { min-height: 44px; }
 .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
@@ -684,6 +686,11 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
   .article-text { font-size: 1rem; }
 }
 
+@media (max-width: 360px) {
+  /* Przy 200% tekstu podtytuł wordmarku poszerzał nagłówek poza 320 px. */
+  .wordmark-sub { display: none; }
+}
+
 @media print {
   .site-header, .site-footer, .main-nav, .no-print, .searchbar, .filters, .btn, .btn-row, .toc { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
@@ -765,7 +772,7 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 @media (max-width: 599px) {
   /* Na Linuxie fonty są szersze niż na Windows; mniejszy padding i odstęp zapobiegają 11 px overflow. */
   .header-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
-  .main-nav { flex-wrap: nowrap; overflow: visible; gap: 0.4rem; max-width: 100%; }
+  .main-nav { flex-wrap: nowrap; overflow-x: auto; gap: 0.4rem; max-width: 100%; }
   .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.84rem; }
   .main-nav > a.nav-secondary { display: none; }
   .nav-more { display: block; margin-left: auto; }

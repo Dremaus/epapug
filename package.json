@@ -54,7 +54,9 @@
     "audit:children-pii:method2": "node scripts/audit-children-pii-method2.mjs",
     "build:children-pii-allowlist": "node scripts/build-children-pii-allowlist.mjs",
     "redact:children-pii": "node scripts/redact-children-pii.mjs",
-    "docs:legal-review:children": "node scripts/build-legal-review-children-docx.mjs"
+    "docs:legal-review:children": "node scripts/build-legal-review-children-docx.mjs",
+    "sitemap": "node scripts/build-sitemap.mjs",
+    "audit:ui": "node scripts/audit-ui.mjs"
   },
   "dependencies": {
     "docx": "^9.5.1",
@@ -75,7 +77,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
     "pdf-lib": "^1.17.1",
-    "typescript": "~5.8.3",
+    "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
