@@ -55,7 +55,10 @@ export async function decryptJson<T = unknown>(password: string, blob: Encrypted
   const salt = fromB64(blob.salt);
   const iv = fromB64(blob.iv);
   const key = await deriveKey(password, salt, blob.iterations);
-  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, fromB64(blob.ciphertext));
+  const encrypted = fromB64(blob.ciphertext);
+  const ciphertext = new Uint8Array(encrypted.length);
+  ciphertext.set(encrypted);
+  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, ciphertext);
   return JSON.parse(new TextDecoder().decode(plaintext)) as T;
 }
 
