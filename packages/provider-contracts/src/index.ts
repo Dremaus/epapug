@@ -59,6 +59,9 @@ export function fixtureContentSource(): ContentSource {
     getArticleText(actSlug, article) {
       return fx.segments[`${actSlug}:${article}`]?.text ?? null;
     },
+    getArticleStateDate(actSlug, article) {
+      return fx.segments[`${actSlug}:${article}`]?.stateDate ?? null;
+    },
     getActLabel(actSlug) {
       const found = Object.values(fx.actCodes).find((a) => a.actSlug === actSlug);
       return found?.actShort ?? null;

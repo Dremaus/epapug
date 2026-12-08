@@ -201,6 +201,8 @@ export interface ContentSource {
   getSegment(actSlug: string, article: string): AudioSegment | null;
   /** Surowy/roboczy tekst artykułu do walidacji cytatu (nie do odczytu audio). */
   getArticleText(actSlug: string, article: string): string | null;
+  /** Stan prawny artykułu; musi zgadzać się z cytatem Versus. */
+  getArticleStateDate(actSlug: string, article: string): string | null;
   /** Etykieta aktu do pytania zamkniętego; opcjonalna (fallback: slug). */
   getActLabel?(actSlug: string): string | null;
 }

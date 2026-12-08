@@ -25,3 +25,7 @@ Nie używamy LLM do ustalania przepisów, wnioskowania prawniczego ani generowan
 ## Zasada
 
 Brak źródła = brak odpowiedzi. Odmowa jest funkcją, nie błędem.
+
+## Wyjątek dla kanału budki
+
+[ADR-0008](0008-versus-booth-voice.md) (status `proposed`) dopuszcza krótką odpowiedź generowaną przez Versus **wyłącznie w kanale telefonicznym budki ZK/AS**, z walidacją każdego cytatu w korpusie i brakiem odtworzenia przy błędzie. SPA nadal nie używa LLM do ustalania prawa. Wyjątek wymaga decyzji właściciela, umowy z Versus i przeglądu ryzyk; nie zmienia statusu 0/577 wzorów.

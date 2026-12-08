@@ -65,6 +65,14 @@ describe('Versus — odpowiedź głosowa za flagą', () => {
     expect(m.paidCommitted).toBe(false);
   });
 
+  it('niezgodny stateDate jest odrzucany', async () => {
+    const m = newMachine();
+    const r = await answer(m, 'wrong-date');
+    expect(r.state).toBe('menu');
+    expect(r.billing?.action).toBe('cancel_no_charge');
+    expect(m.paidCommitted).toBe(false);
+  });
+
   it('zakazane sformułowania (ocena szans/strategia) są odrzucane', async () => {
     const m = newMachine();
     const r = await answer(m, 'banned');

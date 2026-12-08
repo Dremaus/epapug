@@ -164,7 +164,13 @@ export class IvrMachine {
     }
     for (const citation of result.citations) {
       const articleText = this.content.getArticleText(citation.actSlug, citation.article);
-      if (!articleText || !citation.stateDate || !this.normalize(articleText).includes(this.normalize(citation.quotedFragment))) {
+      const articleStateDate = this.content.getArticleStateDate(citation.actSlug, citation.article);
+      if (
+        !articleText ||
+        !citation.stateDate ||
+        citation.stateDate !== articleStateDate ||
+        !this.normalize(articleText).includes(this.normalize(citation.quotedFragment))
+      ) {
         return this.speechFallback('citation_invalid');
       }
     }
@@ -176,7 +182,7 @@ export class IvrMachine {
     this.ctx.currentSegment = {
       kind: 'legal_summary',
       free: false,
-      text: `Stan prawny na dzień ${this.cfg.stateDate}. To informacja o prawie, nie porada prawna. ${result.answerText}`,
+      text: `Stan prawny na dzień ${first.stateDate}. To informacja o prawie, nie porada prawna. ${result.answerText}`,
       actSlug: first.actSlug,
       article: first.article,
       stateDate: first.stateDate,

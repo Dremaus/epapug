@@ -8,6 +8,7 @@ export type VersusBehavior =
   | 'injection'
   | 'invalid-citation'
   | 'mismatch'
+  | 'wrong-date'
   | 'banned';
 
 const CITATION_KKW_8 = {
@@ -45,6 +46,13 @@ export function versusMock(behavior: VersusBehavior): VersusPort {
           decision: 'answer',
           answerText: 'Przepis dotyczy pomocy prawnej.',
           citations: [{ ...CITATION_KKW_8, quotedFragment: 'fragment, którego nie ma w artykule' }],
+        };
+      }
+      if (behavior === 'wrong-date') {
+        return {
+          decision: 'answer',
+          answerText: 'Przepis dotyczy pomocy prawnej.',
+          citations: [{ ...CITATION_KKW_8, stateDate: '2020-01-01' }],
         };
       }
       if (behavior === 'banned') {
