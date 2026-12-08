@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-07",
+  "note": "Allowlista klasa a: sędzia, ławnik lub protokolant w roli urzędowej. Zapisujemy tylko SHA-256 dopasowania, bez treści.",
+  "count": 18,
+  "entries": [
+    {
+      "index": 88,
+      "id": "saos-541994",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:8f1a5e21ab7cc7dc9cedfb80c09f22fb12adfecb2b9c55aeebea1f0029c2414d"
+    },
+    {
+      "index": 775,
+      "id": "saos-485685",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:9cd9c366e0e6dccdff4b0ca342f9273980e6453a37f982c044540c44a88caba3"
+    },
+    {
+      "index": 775,
+      "id": "saos-485685",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:89a4a39ccbc2e3beab8fbe4138627c811a3a6b610366a8fc0e1d8af4c1b6b181"
+    },
+    {
+      "index": 776,
+      "id": "saos-474700",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:c5f7e1cc80117300208279653109c4e53057f89e87804702a7ce61da29146464"
+    },
+    {
+      "index": 777,
+      "id": "saos-478532",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:a5a9bd9dd651f077adbdc1f99d6c144f4e461d9d5db7fdb8a2f354984ec5dab8"
+    },
+    {
+      "index": 777,
+      "id": "saos-478532",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:d89e25b4801c18af7c8596b94c3ac96e78352c01f0f780b1721ea4c1ac066537"
+    },
+    {
+      "index": 777,
+      "id": "saos-478532",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:b12d6c413c1942456e0e42dc21c1554c9a566fceff74810aafd6d8e723bf0a07"
+    },
+    {
+      "index": 783,
+      "id": "saos-452633",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:e5d0abd9f030c8e6d92a52e5d85784153dd49150b7476392bfaf15182f347682"
+    },
+    {
+      "index": 783,
+      "id": "saos-452633",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:b68615b8ecfbf0dd023e5f190c0f5c1eef340a9fdcfe22e60d563ac7acc2e764"
+    },
+    {
+      "index": 783,
+      "id": "saos-452633",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:116cefcde5e9a8299de5366debb3f1ef1ef6335e169d5279052fbd828bf6db49"
+    },
+    {
+      "index": 786,
+      "id": "saos-443738",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:30a39e4f80185a48d46dcbc9725ab124f8b2330a7e7a043c81c2ec1f49a02e1a"
+    },
+    {
+      "index": 790,
+      "id": "saos-426314",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:fd957f2948822752b8159f0e2d63d50fd0cad7998fd2e7cf88febb4e222197a0"
+    },
+    {
+      "index": 790,
+      "id": "saos-426314",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:1b0448783c6d0b9eb56dbd291b8c4ed3a50b4232dab6e80c91b478101028150f"
+    },
+    {
+      "index": 805,
+      "id": "saos-280839",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:12cb87b19f709d209b7c0a803e1dc6c7e5c49df718d801670d54518dded5c4c2"
+    },
+    {
+      "index": 805,
+      "id": "saos-280839",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:5f0442ae15012945f132d51b94b747b5c008405d5feb0644633ac7776cfecc8d"
+    },
+    {
+      "index": 805,
+      "id": "saos-280839",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:770103fb242dbc0e7c4a7455c3e16b4e575c2ee4e439755735b2c23f3d095056"
+    },
+    {
+      "index": 806,
+      "id": "saos-294289",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:14c69cc98cf75d7f8a332fadbe3b759d340671bd9795dc3686d835a43186ae64"
+    },
+    {
+      "index": 806,
+      "id": "saos-294289",
+      "field": "quote",
+      "type": "imię_i_nazwisko",
+      "class": "a",
+      "reason": "sędzia lub protokolant w roli urzędowej — weryfikacja ręczna",
+      "matchSha256": "sha256:5d1bdfddead86693e58decba126ca7bff6b80b28534b89bbb45577d21186072d"
+    }
+  ]
+}

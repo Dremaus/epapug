@@ -82,7 +82,7 @@ Dla każdego z ${index.acts.length} aktów wybrano 5 artykułów (pierwszy, 25%,
 - Znaleziono w PDF: **${found}** (${total ? Math.round((found / total) * 100) : 0}%).
 - Nie znaleziono: **${misses.length}**.
 
-${misses.length ? `### Artykuły nieznalezione\n\n| Akt | Artykuł | Powód | Fragment |\n| --- | --- | --- | --- |\n${misses.map((m) => `| ${m.act} | ${m.article} | ${m.reason} | ${(m.excerpt ?? '').replace(/\|/g, '\\|')} |`).join('\n')}` : 'Wszystkie sprawdzone artykuły znalazły swoje fragmenty w PDF.'}
+${misses.length ? `### Artykuły nieznalezione\n\n| Akt | Artykuł | Powód | Fragment |\n| --- | --- | --- | --- |\n${misses.map((m) => `| ${m.act} | ${m.article} | ${m.reason} | ${(m.excerpt ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |`).join('\n')}` : 'Wszystkie sprawdzone artykuły znalazły swoje fragmenty w PDF.'}
 
 ## Ograniczenia
 

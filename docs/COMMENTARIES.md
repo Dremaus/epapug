@@ -16,15 +16,15 @@ Ten plik dotyczy **tylko** rejestru źródeł eksperckich i urzędowych. Osobno 
 
 ## Pokrycie
 
-- Artykuły w korpusie: **9685**
-- Artykuły z jakimkolwiek wskazanym źródłem: **194** (2,0%)
+- Artykuły w korpusie: **10811**
+- Artykuły z jakimkolwiek wskazanym źródłem: **194** (1,8%)
 - Artykuły ze źródłem konkretnym: **31** (0,3%)
 - Artykuły z komentarzem eksperckim (naukowym lub specjalistycznym): **12** (0,1%)
 - Artykuły z objaśnieniem urzędowym: **8**
 - Artykuły z orzecznictwem: **11**
 - Artykuły wyłącznie z zakresem (bez tezy): **163**
 - Mapowania źródło–artykuł: **216**
-- Akty z jakimkolwiek źródłem: **10/24**
+- Akty z jakimkolwiek źródłem: **10/34**
 
 To nie jest pokrycie 100%. Pełne pokrycie wymaga licencji na komentarze (Wolters Kluwer, Legalis, Lex, C.H. Beck) i przeglądu prawnika. Nie uzupełniamy liczby streszczeniami z LLM.
 
@@ -53,9 +53,19 @@ To nie jest pokrycie 100%. Pełne pokrycie wymaga licencji na komentarze (Wolter
 | Kodeks wykroczeń | 205 | 0 | 0 | 0 | 0 |
 | Prawo lotnicze | 498 | 0 | 0 | 0 | 0 |
 | Prawo o ruchu drogowym | 310 | 0 | 0 | 0 | 0 |
+| Prawo oświatowe | 230 | 0 | 0 | 0 | 0 |
 | Prawo przedsiębiorców | 81 | 0 | 0 | 0 | 0 |
 | Ustawa o ochronie danych osobowych | 112 | 0 | 0 | 0 | 0 |
+| Ustawa o pomocy osobom uprawnionym do alimentów | 50 | 0 | 0 | 0 | 0 |
+| Ustawa o pomocy państwa w wychowywaniu dzieci | 49 | 0 | 0 | 0 | 0 |
+| Ustawa o przeciwdziałaniu przemocy domowej | 43 | 0 | 0 | 0 | 0 |
+| Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych | 166 | 0 | 0 | 0 | 0 |
+| Ustawa o systemie oświaty | 164 | 0 | 0 | 0 | 0 |
 | Ustawa o systemie ubezpieczeń społecznych | 215 | 0 | 0 | 0 | 0 |
+| Ustawa o świadczeniach rodzinnych | 86 | 0 | 0 | 0 | 0 |
+| Ustawa o świadczeniu wspierającym | 45 | 0 | 0 | 0 | 0 |
+| Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem” | 14 | 0 | 0 | 0 | 0 |
+| Ustawa o wspieraniu rodziny i systemie pieczy zastępczej | 279 | 0 | 0 | 0 | 0 |
 
 ## Pliki
 

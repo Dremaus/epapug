@@ -337,3 +337,17 @@ Cytacje tych wzorów nie udają aktów z polskiego korpusu: mają `actSlug: ''` 
 **OCR:** `docs/OCR_ANALYSIS.md` opisuje wykonalność bez wdrożenia. OCR może działać lokalnie, ale domyślnie pobiera worker, rdzeń WASM i model z CDN; pełna lokalność wymaga self-hostingu. Szacowany pierwszy OCR ~17 MB. Nie dodano zależności — potrzebna decyzja właściciela.
 
 **Bramki:** Vitest **231/231** (20 testów analizy plików, test dokumentu prywatności, 6 testów audytu linków), E2E **83/83** (17 testów plików, 9 stron axe), build PASS, unslop 0, audit:evidence 0 błędów. Stan katalogu bez zmian: 563 wzory, 15 z anchorem, 0/563 po przeglądzie.
+
+## 23. Obszar: prawa rodzicielskie i dziecko z niepełnosprawnością (2026-12-07)
+
+**Zakres:** nowa kolekcja, **13 procedur**, **14 wzorów**, **10 nowych aktów** w korpusie (razem **34 akty / 10 811 artykułów**) oraz rejestr **1 200 orzeczeń SAOS**. Szczegóły: [`CHILDREN.md`](CHILDREN.md).
+
+**Źródła:** każde z 1 200 orzeczeń zostało otwarte przez publiczne API SAOS i zapisane z URL, sądem, sygnaturą, datą, statusem HTTP, SHA-256 i cytatem ≤300 znaków. Losowa próba **120/120** przeszła ponowne otwarcie, porównanie hasha i cytatu ([`CHILDREN_SOURCES_AUDIT.md`](CHILDREN_SOURCES_AUDIT.md)). To **jeden typ źródła** — orzecznictwo, nie raporty, nauka, NGO ani pełne teksty traktatów. Nie deklarujemy „1000 źródeł” jako bazy prawa.
+
+**Bezpieczeństwo:** trzy wzory o nieodwracalnych skutkach (zawiadomienie o przemocy, władza rodzicielska, kontakty w pieczy) mają **twardą blokadę eksportu DOCX/PDF** do przeglądu prawnego. Pozostałe są widoczne jako „wzór redakcyjny — nieprzejrzany”. Aplikacja nie wysyła i nie podpisuje pism. Dane o zdrowiu są minimalizowane; wzory nie zbierają diagnozy ani ICD.
+
+**Status prawny:** **0 z 577** wzorów po przeglądzie prawnika. Wcześniejsze 0/563 pozostaje prawdziwe; 14 nowych wzorów również nie ma recenzenta. To nie jest porada prawna.
+
+**Bramki:** tsc PASS, Vitest **241/241**, build PASS, E2E **87/87**, unslop 0, `audit:evidence` 0 błędów, `audit:docs-links` 0 martwych linków, `corpus:verify` 34 akty / 10 811 artykułów / 0 ostrzeżeń, `audit:children-sources` 120/120, `audit:skills:children` 26/26. Raport: [`VERIFICATION_CHILDREN.md`](VERIFICATION_CHILDREN.md).
+
+**Czego nadal nie ma:** przeglądu prawnika, operatora i regulaminu produkcji, pełnych tekstów konwencji haskiej i ONZ w korpusie, źródeł pozarzeczniczych. Wdrożenie publiczne i merge do `master` wymagają zgody właściciela.

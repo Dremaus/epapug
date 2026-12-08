@@ -151,7 +151,7 @@ Data: ${accessedAt}. Liczba źródeł: **${sources.length}** (w tym ${sources.fi
 
 | ID | Typ | Tytuł | Instytucja | Rok | Status | Pewność |
 | --- | --- | --- | --- | --- | --- | --- |
-${sources.map((s) => `| ${s.id} | ${s.type} | ${s.title.replace(/\|/g, '\\|')} | ${s.institution} | ${s.year} | ${s.legalStatus}${s.rejected ? ' (odrzucone)' : ''} | ${s.confidence} |`).join('\n')}
+${sources.map((s) => `| ${s.id} | ${s.type} | ${s.title.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${s.institution} | ${s.year} | ${s.legalStatus}${s.rejected ? ' (odrzucone)' : ''} | ${s.confidence} |`).join('\n')}
 
 ## Notatki
 

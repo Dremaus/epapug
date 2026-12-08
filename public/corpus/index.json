@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:37:32.714Z",
+  "generatedAt": "2026-12-07T12:57:12.549Z",
   "source": "api.sejm.gov.pl/eli",
   "acts": [
     {
@@ -19,7 +19,7 @@
       "contentHash": "sha256:513640e8836a96097bd9574cafdfce60282a26685233ca5c3552c93d7f8755fe",
       "coverage": "structured",
       "articleCount": 243,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": "Akt najwyższej rangi; tekst ujednolicony z API Sejmu."
     },
     {
@@ -39,7 +39,7 @@
       "contentHash": "sha256:a7c23a7d1694de178167ed2a4adfb3d7e9debaaa9baeae0a039653254f0810e9",
       "coverage": "structured",
       "articleCount": 1080,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -59,7 +59,7 @@
       "contentHash": "sha256:9f5cf3b3dd7ba96fdee3baac6cfe216c4514f16b96f7a93d4878c910dce4dccb",
       "coverage": "structured",
       "articleCount": 1169,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -79,7 +79,7 @@
       "contentHash": "sha256:c878a0fb9866911484538083b11778565aad322d12ba1b13ab1b2472f4b17850",
       "coverage": "structured",
       "articleCount": 461,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -99,7 +99,7 @@
       "contentHash": "sha256:747db55af97b80f4d066821183991e5b11bd22ab88cf872d7936299974349940",
       "coverage": "structured",
       "articleCount": 953,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -119,7 +119,7 @@
       "contentHash": "sha256:261022c4bf901c9317ae11a5e7c8864c720e2b892bd11ce1b468d2a02d8e3126",
       "coverage": "structured",
       "articleCount": 433,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -139,7 +139,7 @@
       "contentHash": "sha256:ffd73d20fa953bb1b19c26e5390dad95f875a689a832ec6c3935472f0d578663",
       "coverage": "structured",
       "articleCount": 276,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -159,7 +159,7 @@
       "contentHash": "sha256:057d735427bebebbf02cb0f11016a195a99de10bb211595e63d5d2fa83762fbd",
       "coverage": "structured",
       "articleCount": 300,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -179,7 +179,7 @@
       "contentHash": "sha256:aec6ce7f37ae95169f5c5e570c2e1a483ec34ffc2c4fb2e0e44e4f93c947278f",
       "coverage": "structured",
       "articleCount": 619,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -199,7 +199,7 @@
       "contentHash": "sha256:7a9bd294be56c6d70f07e75227491a6cc31e62ad6a78e7c89698419b14545bbd",
       "coverage": "structured",
       "articleCount": 184,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -219,7 +219,7 @@
       "contentHash": "sha256:d9a2da3da56fc36a14b0f3431c6ad54fc042c228c56f2c940d1b5cc9650448b6",
       "coverage": "structured",
       "articleCount": 721,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -239,7 +239,7 @@
       "contentHash": "sha256:f39fc76dc29af658457408250509bd857a4df1429ea6537e0ac354b054acb89a",
       "coverage": "structured",
       "articleCount": 205,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -259,7 +259,7 @@
       "contentHash": "sha256:50123e6323fa1f981e696979213c23bb0aee95d21abe2816a4874ae6101bc84a",
       "coverage": "structured",
       "articleCount": 133,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -279,7 +279,7 @@
       "contentHash": "sha256:bf1459d1690c02983e34a8bf2fca10afa6d7e2ffaa6dcf580eaeeec82d83c958",
       "coverage": "structured",
       "articleCount": 310,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -299,7 +299,7 @@
       "contentHash": "sha256:e828088e23fc9de5ce06021942e6df6e92e3280b2053093e320c920875a3658c",
       "coverage": "structured",
       "articleCount": 73,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -319,7 +319,7 @@
       "contentHash": "sha256:941d885f009bcd85db1f06a9c24afe1b242549d8c732754dad9b5f0c9786edec",
       "coverage": "structured",
       "articleCount": 112,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -339,7 +339,7 @@
       "contentHash": "sha256:c6209ee041525c417a13ac2db5640231a4a111d743ff4c0753ee40daa23b09e7",
       "coverage": "structured",
       "articleCount": 81,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -359,7 +359,7 @@
       "contentHash": "sha256:c239cf0ab832081420490665960c6ca283944a79e469caa280dd62a077bd8dc2",
       "coverage": "structured",
       "articleCount": 32,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -379,7 +379,7 @@
       "contentHash": "sha256:74d109b702beb21f32639e4134c45f5854bdbe70c8d638b446d2ef23b8fdbf61",
       "coverage": "structured",
       "articleCount": 343,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -399,7 +399,7 @@
       "contentHash": "sha256:c006ec400a803f097ac1d60dd1b41cb04943ee648c58855b364e8379b78d303a",
       "coverage": "structured",
       "articleCount": 215,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -419,7 +419,7 @@
       "contentHash": "sha256:eb7384f4c7258a7a72a901ce0e967c58adee3dfe90391d5bf36516b31d10709d",
       "coverage": "structured",
       "articleCount": 263,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -439,7 +439,7 @@
       "contentHash": "sha256:4c2034da5d57f5c332ab432e251bc44b7b79533a9be997f599b97ebaba9bdc20",
       "coverage": "structured",
       "articleCount": 386,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -459,7 +459,7 @@
       "contentHash": "sha256:77276cf289e41942383a198a2b5053013c87772f147a14b1f5b81227d49a3ef1",
       "coverage": "structured",
       "articleCount": 595,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
       "note": null
     },
     {
@@ -479,7 +479,207 @@
       "contentHash": "sha256:7ab0aaadd64514344ab3efeda63b6dfa7ed32109b4f22b9662a84d4488f03bb1",
       "coverage": "structured",
       "articleCount": 498,
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "swiadczenia-rodzinne",
+      "eli": "DU/2026/1240",
+      "shortTitle": "Ustawa o świadczeniach rodzinnych",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 1 września 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o świadczeniach rodzinnych",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2026-08-05",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 1240",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/1240",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/1240/text.pdf?type=U",
+      "textSourceEli": "DU/2026/1240",
+      "textSourceAddress": "Dz.U. 2026 poz. 1240",
+      "contentHash": "sha256:96665eece65d1d6afab8cf76b3d7bfe022a56cdc09d383b178afa6dfce3b967b",
+      "coverage": "structured",
+      "articleCount": 86,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "rehabilitacja-niepelnosprawnych",
+      "eli": "DU/2026/884",
+      "shortTitle": "Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 19 czerwca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+      "domain": "praca",
+      "status": "obowiązujący",
+      "validFrom": "2026-06-16",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 884",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/884",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/884/text.pdf?type=U",
+      "textSourceEli": "DU/2026/884",
+      "textSourceAddress": "Dz.U. 2026 poz. 884",
+      "contentHash": "sha256:35432b3f5383d9c5b8c81ec14dbe19b2403e4ad031e9689ed39e9fb1729fafa0",
+      "coverage": "structured",
+      "articleCount": 166,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "prawo-oswiatowe",
+      "eli": "DU/2026/820",
+      "shortTitle": "Prawo oświatowe",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 12 czerwca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy - Prawo oświatowe",
+      "domain": "administracyjne",
+      "status": "obowiązujący",
+      "validFrom": "2026-06-07",
+      "changeDate": "2026-11-26T15:50:16",
+      "displayAddress": "Dz.U. 2026 poz. 820",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/820",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/820/text.pdf?type=U",
+      "textSourceEli": "DU/2026/820",
+      "textSourceAddress": "Dz.U. 2026 poz. 820",
+      "contentHash": "sha256:12a49d6f229b58a3060f30b34085ea09d927651049b6a951ac21be03185bd41b",
+      "coverage": "structured",
+      "articleCount": 230,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "system-oswiaty",
+      "eli": "DU/2025/881",
+      "shortTitle": "Ustawa o systemie oświaty",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 11 czerwca 2025 r. w sprawie ogłoszenia jednolitego tekstu ustawy o systemie oświaty",
+      "domain": "administracyjne",
+      "status": "obowiązujący",
+      "validFrom": "2025-06-04",
+      "changeDate": "2026-07-28T14:56:36",
+      "displayAddress": "Dz.U. 2025 poz. 881",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2025/881",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2025/881/text.pdf?type=U",
+      "textSourceEli": "DU/2025/881",
+      "textSourceAddress": "Dz.U. 2025 poz. 881",
+      "contentHash": "sha256:0f53f098ff3185fce05c75e8a99ad9a6e7ae703e047dc497bf68a126562c4ab0",
+      "coverage": "structured",
+      "articleCount": 164,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "piecza-zastepcza",
+      "eli": "DU/2026/980",
+      "shortTitle": "Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 16 lipca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o wspieraniu rodziny i systemie pieczy zastępczej",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2026-07-15",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 980",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/980",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/980/text.pdf?type=U",
+      "textSourceEli": "DU/2026/980",
+      "textSourceAddress": "Dz.U. 2026 poz. 980",
+      "contentHash": "sha256:38c333718118f8e691798ec36ff8c0a1c7b28f88fe652449bcfce4910efe45d1",
+      "coverage": "structured",
+      "articleCount": 279,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "pomoc-wychowywanie-dzieci",
+      "eli": "DU/2026/508",
+      "shortTitle": "Ustawa o pomocy państwa w wychowywaniu dzieci",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 27 marca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o pomocy państwa w wychowywaniu dzieci",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2026-03-16",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 508",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/508",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/508/text.pdf?type=U",
+      "textSourceEli": "DU/2026/508",
+      "textSourceAddress": "Dz.U. 2026 poz. 508",
+      "contentHash": "sha256:ec074c27b1b31745d1d420156c077f078375b1311464889e5a3ed5092ff99b18",
+      "coverage": "structured",
+      "articleCount": 49,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "swiadczenie-wspierajace",
+      "eli": "DU/2026/873",
+      "shortTitle": "Ustawa o świadczeniu wspierającym",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 19 czerwca 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o świadczeniu wspierającym",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2026-06-16",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 873",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/873",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/873/text.pdf?type=U",
+      "textSourceEli": "DU/2026/873",
+      "textSourceAddress": "Dz.U. 2026 poz. 873",
+      "contentHash": "sha256:c91286da3a1250ed5571e6f708bb0f2358cc204a28fba1cc1e531ba741da36b7",
+      "coverage": "structured",
+      "articleCount": 45,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "za-zyciem",
+      "eli": "DU/2024/1829",
+      "shortTitle": "Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 6 grudnia 2024 r. w sprawie ogłoszenia jednolitego tekstu ustawy o wsparciu kobiet w ciąży i rodzin \"Za życiem\"",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2024-11-28",
+      "changeDate": "2024-12-12T11:05:42",
+      "displayAddress": "Dz.U. 2024 poz. 1829",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2024/1829",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2024/1829/text.pdf?type=U",
+      "textSourceEli": "DU/2024/1829",
+      "textSourceAddress": "Dz.U. 2024 poz. 1829",
+      "contentHash": "sha256:d81bc6496b50450f6efb51128e550045c6b174aaf8b3e9658a517050fef0fb26",
+      "coverage": "structured",
+      "articleCount": 14,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "fundusz-alimentacyjny",
+      "eli": "DU/2026/79",
+      "shortTitle": "Ustawa o pomocy osobom uprawnionym do alimentów",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 21 stycznia 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy o pomocy osobom uprawnionym do alimentów",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2026-01-12",
+      "changeDate": "2026-10-26T10:02:14",
+      "displayAddress": "Dz.U. 2026 poz. 79",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/79",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2026/79/text.pdf?type=U",
+      "textSourceEli": "DU/2026/79",
+      "textSourceAddress": "Dz.U. 2026 poz. 79",
+      "contentHash": "sha256:d2ed819e285ba0239c3ff232a0170388c75a4db618bc36453fdd8875f6cac19c",
+      "coverage": "structured",
+      "articleCount": 50,
+      "accessedAt": "2026-12-07",
+      "note": null
+    },
+    {
+      "slug": "przemoc-domowa",
+      "eli": "DU/2024/1673",
+      "shortTitle": "Ustawa o przeciwdziałaniu przemocy domowej",
+      "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 7 listopada 2024 r. w sprawie ogłoszenia jednolitego tekstu ustawy o przeciwdziałaniu przemocy domowej",
+      "domain": "rodzinne",
+      "status": "obowiązujący",
+      "validFrom": "2024-10-23",
+      "changeDate": "2026-02-27T14:46:01",
+      "displayAddress": "Dz.U. 2024 poz. 1673",
+      "sourceUrl": "https://api.sejm.gov.pl/eli/acts/DU/2024/1673",
+      "sourceTextUrl": "https://api.sejm.gov.pl/eli/acts/DU/2024/1673/text.pdf?type=U",
+      "textSourceEli": "DU/2024/1673",
+      "textSourceAddress": "Dz.U. 2024 poz. 1673",
+      "contentHash": "sha256:f0de8625330f1b9288f4edd33f14acba4caa4c9a37bd373a0d04a7ee9dbeb559",
+      "coverage": "structured",
+      "articleCount": 43,
+      "accessedAt": "2026-12-07",
       "note": null
     }
   ],

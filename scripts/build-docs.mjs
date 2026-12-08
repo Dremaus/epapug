@@ -14,7 +14,7 @@ const index = JSON.parse(readFileSync(path.join(CORPUS, 'index.json'), 'utf8'));
 const acts = index.acts.map((a) => JSON.parse(readFileSync(path.join(CORPUS, 'acts', `${a.slug}.json`), 'utf8')));
 
 function mdEscape(s) {
-  return String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  return String(s ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 }
 
 const corpusRows = acts

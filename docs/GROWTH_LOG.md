@@ -122,3 +122,11 @@
 **Root cause:** Pierwsza próba kontrolna na `HEAD` przeszła 48/48 i wskazywała na moją zmianę; późniejsza na tym samym `HEAD` padła tak samo. Pojedyncze porównanie przy zmiennym obciążeniu nic nie rozstrzyga.
 **Rule:** A/B przy niestabilnych testach robię naprzemiennie i co najmniej dwa razy na wariant, a nierozstrzygnięty wynik zapisuję jako nierozstrzygnięty.
 **Signal:** Liczba porażek zmienia się między identycznymi przebiegami.
+
+## Wpis 13 — kodowanie pliku to część dowodu, nie kosmetyka
+
+**Root cause:** Zapis polskich plików przez PowerShell Set-Content -Encoding UTF8 w środowisku z inną stroną kodową zamienił znaki ł, ą, ę na sekwencje zastępcze. Testy treści nadal przechodziły częściowo, bo część stringów nie zawierała uszkodzonych znaków, a UI wyglądał poprawnie w podglądzie. Dopiero test języka i ręczne otwarcie pliku ujawniły mojibake.
+
+**Rule:** Pliki z polskim tekstem zapisuję przez narzędzie edycyjne albo Node z jawnym utf8, a po każdej masowej zmianie skanuję repo pod kątem U+FFFD. Test na diakrytyki jest bramką, nie ozdobą.
+
+**Signal:** W pliku pojawia się znak zastępczy U+FFFD albo sekwencja Ĺ, a test dopasowania frazy z polskim znakiem nagle nie trafia.
