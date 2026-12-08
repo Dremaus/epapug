@@ -18,3 +18,12 @@ Data: 2026-12-07. Dokument dla właściciela; nie jest poradą prawną.
 - **Demo / przegląd:** można przeglądać drafty #8, #9, #10.
 - **Produkcja:** nie przed R1, R3 i R8.
 - **Merge do `master`:** tylko za pisemną zgodą właściciela; dziś brak zgody.
+
+## Kolejność merge Dependabota (plan, nie zgoda)
+
+1. **#12** — `jsdom` 31.
+2. **#11** — `@testing-library/jest-dom` 8.
+3. **#13** — Vite 8 + `@vitejs/plugin-react` 6.
+4. **#14** — TypeScript 7 + minimalna poprawka `BufferSource`.
+
+Po każdym merge: rebase następnego PR i pełne CI. Żaden merge bez pisemnej zgody właściciela. Status przeglądu prawnego pozostaje **0/577** na v2 i **0/563** na master — bez mocniejszych twierdzeń.
