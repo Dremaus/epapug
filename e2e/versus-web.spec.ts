@@ -28,13 +28,20 @@ async function mock(page: import('@playwright/test').Page, body: unknown, status
 }
 
 async function ask(page: import('@playwright/test').Page, question = 'Chcę informacji o postępowaniu administracyjnym') {
-  await acceptDisclaimer(page);
   await page.goto('/zapytaj');
   await page.getByLabel('Czego dotyczy sprawa?').fill(question);
   await page.getByRole('button', { name: 'Zapytaj' }).click();
 }
 
+const PANEL_BUILD = process.env.VITE_VERSUS_WEB_ENABLED === 'true';
+
 test.describe('panel Versus w SPA (build z flagą)', () => {
+  test.beforeEach(async ({ page }) => {
+    test.skip(!PANEL_BUILD, 'panel Zapytaj wyłączony w tym buildzie (VITE_VERSUS_WEB_ENABLED != true)');
+    await acceptDisclaimer(page);
+    await page.goto('/zapytaj');
+  });
+
   test('poprawna odpowiedź pokazuje AI, stan prawny i link do cytatu', async ({ page }) => {
     await mock(page, valid);
     await ask(page);
@@ -78,7 +85,6 @@ test.describe('panel Versus w SPA (build z flagą)', () => {
 
   test('axe i mobilny układ panelu bez poziomego przewijania', async ({ page }) => {
     await mock(page, valid);
-    await acceptDisclaimer(page);
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto('/zapytaj');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

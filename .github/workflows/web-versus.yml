@@ -26,4 +26,4 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: VITE_VERSUS_WEB_ENABLED=true VITE_VERSUS_WEB_TIMEOUT_MS=500 npm run build
-      - run: npx playwright test e2e/versus-web.spec.ts --workers=1
+      - run: VITE_VERSUS_WEB_ENABLED=true npx playwright test e2e/versus-web.spec.ts --workers=1
