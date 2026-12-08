@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { DISCLAIMER_TEXT, DISCLAIMER_VERSION, getConsent, recordConsent } from '../lib/disclaimer';
+import {
+  DISCLAIMER_CONSENT_TEXT,
+  DISCLAIMER_EMERGENCY_TEXT,
+  DISCLAIMER_HINT_TEXT,
+  DISCLAIMER_TEXT,
+  DISCLAIMER_TITLE,
+  DISCLAIMER_VERSION,
+  getConsent,
+  recordConsent,
+} from '../lib/disclaimer';
 
 export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void }) {
   const [accepted, setAccepted] = useState(() => Boolean(getConsent()));
@@ -64,7 +73,7 @@ export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void 
           e<span>Papug</span>
         </span>
         <p className="eyebrow">Zanim zaczniesz · wersja {DISCLAIMER_VERSION}</p>
-        <h1 id="disclaimer-title">To nie jest porada prawna</h1>
+        <h1 id="disclaimer-title">{DISCLAIMER_TITLE}</h1>
         <div className="disclaimer-text" id="disclaimer-body">
           <p>{DISCLAIMER_TEXT}</p>
         </div>
@@ -76,13 +85,11 @@ export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void 
             aria-describedby="consent-hint"
           />
           <span>
-            Rozumiem, że ePapug ma charakter wyłącznie informacyjny i edukacyjny, nie stanowi porady prawnej i nie tworzy
-            relacji klient–prawnik. Akceptuję korzystanie z aplikacji na własną odpowiedzialność.
+            {DISCLAIMER_CONSENT_TEXT}
           </span>
         </label>
         <p id="consent-hint" className="small muted">
-          Bez zaznaczenia tej zgody aplikacja pozostaje zablokowana. Data, wersja tekstu i hash zgody zostaną zapisane
-          lokalnie w dzienniku zdarzeń. Nie wysyłamy ich na serwer.
+          {DISCLAIMER_HINT_TEXT}
         </p>
         <div className="btn-row" style={{ marginTop: '1rem' }}>
           <button type="button" className="btn" onClick={accept} disabled={!checked || saving}>
@@ -93,7 +100,8 @@ export default function DisclaimerGate({ onAccepted }: { onAccepted: () => void 
           </a>
         </div>
         <p className="small muted" style={{ marginTop: '1rem', marginBottom: 0 }}>
-          W sytuacji zagrożenia życia lub bezpieczeństwa dzwoń pod <a href="tel:112">112</a>.
+          {DISCLAIMER_EMERGENCY_TEXT.replace('112.', '')}
+          <a href="tel:112">112</a>.
         </p>
       </div>
     </div>

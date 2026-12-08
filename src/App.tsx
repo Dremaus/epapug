@@ -4,9 +4,7 @@ import DisclaimerGate from './components/DisclaimerGate';
 import ThemeSwitch from './components/ThemeSwitch';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import SeoHead from './components/SeoHead';
-// Strona główna ładowana od razu: leniwy chunk na pierwszym ekranie zawieszał się w E2E na zimnym starcie
-// (trace: żądania chunków bez odpowiedzi >10 s). Dane wzorów i procedur nadal są w osobnych chunkach (vite.config.ts).
-import HomePage from './pages/HomePage';
+const HomePage = lazy(() => import('./pages/HomePage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const ActsPage = lazy(() => import('./pages/ActsPage'));
 const ActPage = lazy(() => import('./pages/ActPage'));

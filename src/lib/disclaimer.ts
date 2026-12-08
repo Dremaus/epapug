@@ -1,5 +1,11 @@
 export const DISCLAIMER_VERSION = '1.0';
 export const DISCLAIMER_DATE = '2026-12-05';
+export const DISCLAIMER_TITLE = 'To nie jest porada prawna';
+export const DISCLAIMER_CONSENT_TEXT =
+  'Rozumiem, że ePapug ma charakter wyłącznie informacyjny i edukacyjny, nie stanowi porady prawnej i nie tworzy relacji klient–prawnik. Akceptuję korzystanie z aplikacji na własną odpowiedzialność.';
+export const DISCLAIMER_HINT_TEXT =
+  'Bez zaznaczenia tej zgody aplikacja pozostaje zablokowana. Data, wersja tekstu i hash zgody zostaną zapisane lokalnie w dzienniku zdarzeń. Nie wysyłamy ich na serwer.';
+export const DISCLAIMER_EMERGENCY_TEXT = 'W sytuacji zagrożenia życia lub bezpieczeństwa dzwoń pod 112.';
 export const DISCLAIMER_TEXT = `Aplikacja ePapug ma charakter wyłącznie informacyjny i edukacyjny. Nie stanowi porady prawnej ani nie zastępuje adwokata, radcy prawnego, notariusza, komornika, doradcy podatkowego, rzecznika patentowego ani innego uprawnionego profesjonalisty. Nie tworzy relacji klient–prawnik ani nie obejmuje tajemnicy zawodowej. Informacje mogą nie odpowiadać Twojemu stanowi faktycznemu i mogą być nieaktualne. Przed podjęciem czynności prawnej, złożeniem pisma, wniesieniem środka zaskarżenia lub stawieniem się w sądzie skonsultuj się z prawnikiem. W sytuacji zagrożenia życia lub bezpieczeństwa dzwoń pod 112. Korzystasz z aplikacji na własną odpowiedzialność.`;
 
 export const CONSENT_KEY = 'epapug.disclaimer.consent';

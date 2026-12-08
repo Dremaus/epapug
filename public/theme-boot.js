@@ -61,6 +61,12 @@
 
   window.epapugTheme = { key: KEY, get: readPreference, resolved: function () { return resolve(readPreference()); }, set: set };
 
+  try {
+    if (window.localStorage.getItem('epapug.disclaimer.consent')) root.setAttribute('data-consent', '1');
+  } catch (error) {
+    /* Brak localStorage: statyczny disclaimer zostaje widoczny do zamontowania Reacta. */
+  }
+
   apply(readPreference());
 
   if (media) {
