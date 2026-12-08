@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:4175",
-  "generatedAt": "2026-12-08T14:07:24.287Z",
+  "base": "http://127.0.0.1:4176",
+  "generatedAt": "2026-12-08T14:22:11.524Z",
   "layout": [
     {
       "url": "/",
@@ -902,267 +902,267 @@
     {
       "href": "/",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/"
+      "finalUrl": "http://127.0.0.1:4176/"
     },
     {
       "href": "/szukaj",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/szukaj"
+      "finalUrl": "http://127.0.0.1:4176/szukaj"
     },
     {
       "href": "/akty",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty"
+      "finalUrl": "http://127.0.0.1:4176/akty"
     },
     {
       "href": "/procedury",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/procedury"
+      "finalUrl": "http://127.0.0.1:4176/procedury"
     },
     {
       "href": "/katalog-pism",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism"
     },
     {
       "href": "/sprawy-karne",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/sprawy-karne"
+      "finalUrl": "http://127.0.0.1:4176/sprawy-karne"
     },
     {
       "href": "/kolekcje/rodzina",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/rodzina"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/rodzina"
     },
     {
       "href": "/terminy",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/terminy"
+      "finalUrl": "http://127.0.0.1:4176/terminy"
     },
     {
       "href": "/zrodla",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/zrodla"
+      "finalUrl": "http://127.0.0.1:4176/zrodla"
     },
     {
       "href": "/sprawy",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/sprawy"
+      "finalUrl": "http://127.0.0.1:4176/sprawy"
     },
     {
       "href": "/o-aplikacji",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/o-aplikacji"
+      "finalUrl": "http://127.0.0.1:4176/o-aplikacji"
     },
     {
       "href": "/prywatnosc",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/prywatnosc"
+      "finalUrl": "http://127.0.0.1:4176/prywatnosc"
     },
     {
       "href": "/regulamin",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/regulamin"
+      "finalUrl": "http://127.0.0.1:4176/regulamin"
     },
     {
       "href": "/procedury/zatrzymanie-prawa",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/procedury/zatrzymanie-prawa"
+      "finalUrl": "http://127.0.0.1:4176/procedury/zatrzymanie-prawa"
     },
     {
       "href": "/procedury/sprzeciw-mandat",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/procedury/sprzeciw-mandat"
+      "finalUrl": "http://127.0.0.1:4176/procedury/sprzeciw-mandat"
     },
     {
       "href": "/kolekcje/sprawy-karne",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/sprawy-karne"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/sprawy-karne"
     },
     {
       "href": "/kolekcje/administracja",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/administracja"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/administracja"
     },
     {
       "href": "/katalog-pism?kategoria=Karne",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Karne"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Karne"
     },
     {
       "href": "/kolekcje/praca",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/praca"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/praca"
     },
     {
       "href": "/kolekcje/konsument",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/konsument"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/konsument"
     },
     {
       "href": "/kolekcje/dziecko-niepelnosprawnosc",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/dziecko-niepelnosprawnosc"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/dziecko-niepelnosprawnosc"
     },
     {
       "href": "/kolekcje/firma",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/kolekcje/firma"
+      "finalUrl": "http://127.0.0.1:4176/kolekcje/firma"
     },
     {
       "href": "/wzory/zawiadomienie-o-przestepstwie",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/zawiadomienie-o-przestepstwie"
+      "finalUrl": "http://127.0.0.1:4176/wzory/zawiadomienie-o-przestepstwie"
     },
     {
       "href": "/wzory/wniosek-o-dostep-do-akt-karnych",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/wniosek-o-dostep-do-akt-karnych"
+      "finalUrl": "http://127.0.0.1:4176/wzory/wniosek-o-dostep-do-akt-karnych"
     },
     {
       "href": "/wzory/karne-wniosek-dowodowy",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/karne-wniosek-dowodowy"
+      "finalUrl": "http://127.0.0.1:4176/wzory/karne-wniosek-dowodowy"
     },
     {
       "href": "/wzory/kons-reklamacja-7a",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/kons-reklamacja-7a"
+      "finalUrl": "http://127.0.0.1:4176/wzory/kons-reklamacja-7a"
     },
     {
       "href": "/wzory/praca-odwolanie-wypowiedzenie",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/praca-odwolanie-wypowiedzenie"
+      "finalUrl": "http://127.0.0.1:4176/wzory/praca-odwolanie-wypowiedzenie"
     },
     {
       "href": "/wzory/rod-pozew-alimenty",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/rod-pozew-alimenty"
+      "finalUrl": "http://127.0.0.1:4176/wzory/rod-pozew-alimenty"
     },
     {
       "href": "/wzory/cyw-sprzeciw-nakaz-zaplaty",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/cyw-sprzeciw-nakaz-zaplaty"
+      "finalUrl": "http://127.0.0.1:4176/wzory/cyw-sprzeciw-nakaz-zaplaty"
     },
     {
       "href": "/wzory/adm-odwolanie-od-decyzji",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/adm-odwolanie-od-decyzji"
+      "finalUrl": "http://127.0.0.1:4176/wzory/adm-odwolanie-od-decyzji"
     },
     {
       "href": "/wzory/etpc-wniosek-o-priorytet",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/etpc-wniosek-o-priorytet"
+      "finalUrl": "http://127.0.0.1:4176/wzory/etpc-wniosek-o-priorytet"
     },
     {
       "href": "/wzory/etpc-wniosek-o-rozprawe",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/etpc-wniosek-o-rozprawe"
+      "finalUrl": "http://127.0.0.1:4176/wzory/etpc-wniosek-o-rozprawe"
     },
     {
       "href": "/wzory/etpc-wniosek-o-sluszne-zadoscuczynienie",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/etpc-wniosek-o-sluszne-zadoscuczynienie"
+      "finalUrl": "http://127.0.0.1:4176/wzory/etpc-wniosek-o-sluszne-zadoscuczynienie"
     },
     {
       "href": "/wzory/etpc-wycofanie-skargi",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/etpc-wycofanie-skargi"
+      "finalUrl": "http://127.0.0.1:4176/wzory/etpc-wycofanie-skargi"
     },
     {
       "href": "/wzory/etpc-wniosek-o-uchylenie-rule-39",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/wzory/etpc-wniosek-o-uchylenie-rule-39"
+      "finalUrl": "http://127.0.0.1:4176/wzory/etpc-wniosek-o-uchylenie-rule-39"
     },
     {
       "href": "/katalog-pism?kategoria=Cywilne",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Cywilne"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Cywilne"
     },
     {
       "href": "/katalog-pism?kategoria=Administracja",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Administracja"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Administracja"
     },
     {
       "href": "/katalog-pism?kategoria=Podatki",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Podatki"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Podatki"
     },
     {
       "href": "/katalog-pism?kategoria=Praca",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Praca"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Praca"
     },
     {
       "href": "/katalog-pism?kategoria=Gospodarcze",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Gospodarcze"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Gospodarcze"
     },
     {
       "href": "/katalog-pism?kategoria=Rodzinne",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Rodzinne"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Rodzinne"
     },
     {
       "href": "/katalog-pism?kategoria=Prawa%20cz%C5%82owieka",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Prawa%20cz%C5%82owieka"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Prawa%20cz%C5%82owieka"
     },
     {
       "href": "/katalog-pism?kategoria=Dziecko%20i%20niepe%C5%82nosprawno%C5%9B%C4%87",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Dziecko%20i%20niepe%C5%82nosprawno%C5%9B%C4%87"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Dziecko%20i%20niepe%C5%82nosprawno%C5%9B%C4%87"
     },
     {
       "href": "/katalog-pism?kategoria=RODO",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=RODO"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=RODO"
     },
     {
       "href": "/katalog-pism?kategoria=Konsument",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Konsument"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Konsument"
     },
     {
       "href": "/katalog-pism?kategoria=Najem",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/katalog-pism?kategoria=Najem"
+      "finalUrl": "http://127.0.0.1:4176/katalog-pism?kategoria=Najem"
     },
     {
       "href": "/pokrycie",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/pokrycie"
+      "finalUrl": "http://127.0.0.1:4176/pokrycie"
     },
     {
       "href": "/akty/konstytucja",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/konstytucja"
+      "finalUrl": "http://127.0.0.1:4176/akty/konstytucja"
     },
     {
       "href": "/akty/kc",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/kc"
+      "finalUrl": "http://127.0.0.1:4176/akty/kc"
     },
     {
       "href": "/akty/kpc",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/kpc"
+      "finalUrl": "http://127.0.0.1:4176/akty/kpc"
     },
     {
       "href": "/akty/kk",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/kk"
+      "finalUrl": "http://127.0.0.1:4176/akty/kk"
     },
     {
       "href": "/akty/kpk",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/kpk"
+      "finalUrl": "http://127.0.0.1:4176/akty/kpk"
     },
     {
       "href": "/akty/kkw",
       "status": 200,
-      "finalUrl": "http://127.0.0.1:4175/akty/kkw"
+      "finalUrl": "http://127.0.0.1:4176/akty/kkw"
     },
     {
       "href": "/robots.txt",

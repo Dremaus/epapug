@@ -43,7 +43,7 @@ async function prepare(page, url) {
 
 async function measure(page) {
   return page.evaluate(() => {
-    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    const overflow = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth;
     const controls = [...document.querySelectorAll('button, input, select, textarea, summary, .btn, [role="button"]')]
       .filter((el) => {
         const style = getComputedStyle(el);
