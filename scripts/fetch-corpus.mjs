@@ -13,6 +13,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { decodeEntities, stripTags } from './lib/html-text.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'public', 'corpus');
@@ -43,16 +44,18 @@ const ACTS = [
   { eli: 'DU/1999/930', slug: 'kks', short: 'Kodeks karny skarbowy', domain: 'karne' },
   { eli: 'DU/2001/1545', slug: 'kodeks-morski', short: 'Kodeks morski', domain: 'gospodarcze' },
   { eli: 'DU/2011/112', slug: 'kodeks-wyborczy', short: 'Kodeks wyborczy', domain: 'ustrojowe' },
-  { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' }
+  { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' },
+  { eli: 'DU/2026/1240', slug: 'swiadczenia-rodzinne', short: 'Ustawa o świadczeniach rodzinnych', domain: 'rodzinne' },
+  { eli: 'DU/2026/884', slug: 'rehabilitacja-niepelnosprawnych', short: 'Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych', domain: 'praca' },
+  { eli: 'DU/2026/820', slug: 'prawo-oswiatowe', short: 'Prawo oświatowe', domain: 'administracyjne' },
+  { eli: 'DU/2025/881', slug: 'system-oswiaty', short: 'Ustawa o systemie oświaty', domain: 'administracyjne' },
+  { eli: 'DU/2026/980', slug: 'piecza-zastepcza', short: 'Ustawa o wspieraniu rodziny i systemie pieczy zastępczej', domain: 'rodzinne' },
+  { eli: 'DU/2026/508', slug: 'pomoc-wychowywanie-dzieci', short: 'Ustawa o pomocy państwa w wychowywaniu dzieci', domain: 'rodzinne' },
+  { eli: 'DU/2026/873', slug: 'swiadczenie-wspierajace', short: 'Ustawa o świadczeniu wspierającym', domain: 'rodzinne' },
+  { eli: 'DU/2024/1829', slug: 'za-zyciem', short: 'Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”', domain: 'rodzinne' },
+  { eli: 'DU/2026/79', slug: 'fundusz-alimentacyjny', short: 'Ustawa o pomocy osobom uprawnionym do alimentów', domain: 'rodzinne' },
+  { eli: 'DU/2024/1673', slug: 'przemoc-domowa', short: 'Ustawa o przeciwdziałaniu przemocy domowej', domain: 'rodzinne' }
 ];
-
-function decodeEntities(s) {
-  const named = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", oacute: 'ó', Oacute: 'Ó', lstrok: 'ł', Lstrok: 'Ł', sacute: 'ś', Sacute: 'Ś', zacute: 'ź', Zacute: 'Ź', zdot: 'ż', Zdot: 'Ż', cacute: 'ć', Cacute: 'Ć', nacute: 'ń', Nacute: 'Ń', eogon: 'ę', Eogon: 'Ę', aogon: 'ą', Aogon: 'Ą' };
-  return s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-zA-Z]+);/g, (m, k) => named[k] ?? m);
-}
 
 function htmlToText(html) {
   let s = html;
@@ -63,7 +66,7 @@ function htmlToText(html) {
   s = s.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '');
   s = s.replace(/<br\s*\/?>/gi, '\n');
   s = s.replace(/<\/(p|div|li|tr|h[1-6])>/gi, '\n');
-  s = s.replace(/<[^>]+>/g, ' ');
+  s = stripTags(s);
   s = decodeEntities(s);
   s = s.replace(/\r/g, '');
   s = s.replace(/[ \t\u00a0]+/g, ' ');

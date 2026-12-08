@@ -131,6 +131,45 @@ export const COLLECTIONS: Collection[] = [
     emptyMessage: EMPTY
   },
   {
+    id: 'dziecko-niepelnosprawnosc',
+    title: 'Prawa rodzicielskie i dziecko z niepełnosprawnością',
+    lead: 'Władza rodzicielska, kontakty, alimenty, orzeczenia, kształcenie specjalne, świadczenia i wsparcie rodziny.',
+    description:
+      'Obszar rodzinny i niepełnosprawności: procedury i wzory porządkują drogę, ale nie oceniają szans. Sprawy dotyczące dzieci są wysokiego ryzyka — terminy i decyzje konsultuj z prawnikiem. W zagrożeniu życia dzwoń pod 112. Telefon Zaufania RPD: 800 12 12 12; telefon zaufania dla dzieci i młodzieży: 116 111.',
+    guideDomains: ['dziecko-niepelnosprawnosc'],
+    templateCategories: ['Dziecko i niepełnosprawność'],
+    actSlugs: [
+      'kro',
+      'kpc',
+      'kpa',
+      'kp',
+      'swiadczenia-rodzinne',
+      'rehabilitacja-niepelnosprawnych',
+      'prawo-oswiatowe',
+      'system-oswiaty',
+      'piecza-zastepcza',
+      'swiadczenie-wspierajace',
+      'za-zyciem',
+      'fundusz-alimentacyjny',
+      'przemoc-domowa'
+    ],
+    risk: 'high',
+    lawyerQuestions: [
+      'Jaki organ lub sąd jest właściwy i na jakim etapie jest sprawa?',
+      'Jaki termin mnie obowiązuje i czy jest zawity?',
+      'Czy moje żądanie dotyczy władzy rodzicielskiej, kontaktów, alimentów czy świadczenia?',
+      'Jakie dokumenty o dziecku są naprawdę potrzebne, a które są zbędne?',
+      'Czy sprawa wymaga pilnego zabezpieczenia bezpieczeństwa dziecka?'
+    ],
+    nextSteps: [
+      'Ustal, czy sprawa jest sądowa, administracyjna czy pracownicza — od tego zależy organ i termin.',
+      'Wybierz procedurę i wzór; sprawdź aktualny tekst przepisu oraz pouczenie w otrzymanym piśmie.',
+      'W sprawach przemocy lub zagrożenia życia skontaktuj się z 112 albo lokalnym ośrodkiem pomocy; nie czekaj na pismo.',
+      'Skonsultuj plan z prawnikiem, zwłaszcza gdy spór dotyczy władzy rodzicielskiej, pieczy lub bezpieczeństwa dziecka.'
+    ],
+    emptyMessage: EMPTY
+  },
+  {
     id: 'firma',
     title: 'Firma, podatki i RODO',
     lead: 'Spółka, KRS, CEIDG, interpretacje podatkowe, raty i nadpłaty, wnioski RODO.',
