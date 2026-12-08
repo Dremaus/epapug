@@ -53,6 +53,13 @@ async function measure(page) {
       .map((el) => ({ tag: el.tagName, text: (el.textContent ?? '').trim().slice(0, 40), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) }));
     return {
       overflow,
+      overflowing: [...document.querySelectorAll('body *')]
+        .map((el) => {
+          const rect = el.getBoundingClientRect();
+          return { tag: el.tagName, cls: String(el.className ?? '').slice(0, 60), left: Math.round(rect.left), right: Math.round(rect.right), w: Math.round(rect.width) };
+        })
+        .filter((x) => x.right > window.innerWidth + 1 || x.left < -1)
+        .slice(0, 12),
       smallControls: controls.filter((c) => c.w < 44 || c.h < 44),
       h1: document.querySelectorAll('h1').length,
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
