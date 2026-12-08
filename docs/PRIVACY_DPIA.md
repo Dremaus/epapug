@@ -68,6 +68,8 @@ Projekt jest zgodny z zasadą minimalizacji **pod warunkiem**: (a) brak przechow
 ## 10. Versus — rozumienie mowy (2026-12-08)
 
 - **Audio i transkrypt:** przetwarzane epizodycznie w pamięci, **nie są zapisywane** przez ePapug ani w logach, ani w ledgerze, ani w odpowiedzi. Po odpowiedzi Versus dane wejściowe są odrzucane.
+- **Dostawca:** do czasu lokalnego mini PC Versus korzysta z **NVIDIA NIM w chmurze**; pytanie (SPA) lub transkrypt po maskowaniu PII (budka) trafia do NVIDIA jako **podmiotu przetwarzającego**. W budce mogą wystąpić dane z art. 10 RODO.
+- **Warunek produkcji:** wyłącznie płatny plan z **umową powierzenia (DPA)**; do tego czasu kanał jest **demo**. Docelowo lokalny mini PC.
 - **Logi:** wyłącznie metadane — `callId`, czas, stan, decyzja (`answer`/`refusal`/`timeout`), powód odmowy, liczba cytatów. Bez transkryptu, bez `answerText` i bez tematu sprawy.
 - **Dane z art. 10 RODO:** wypowiedź może ujawnić dane o wyrokach/skazaniach. Nie łączymy jej z tożsamością; nie zapisujemy; nie przekazujemy operatorowi budki.
 - **Minimalizacja:** Versus dostaje tylko to, co potrzebne do odpowiedzi; brak identyfikatora osadzonego, brak numeru celi, brak historii połączeń.

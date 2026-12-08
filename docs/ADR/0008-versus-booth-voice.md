@@ -25,6 +25,16 @@ Osadzony w budce nie zna numeru artykułu; chce powiedzieć, czego dotyczy spraw
 - `openapi/versus-booth.yaml`: odpowiedź `answer`/`refusal`/`timeout`, `answerText`, `citations`, błędy 400/401/403/422/504, `mtls`/`hmac`.
 - `openapi/ivr.yaml`: endpoint `speech` i stan `speech_intro`.
 
+## Dostawca Versus: NVIDIA NIM tymczasowo, lokalny mini PC docelowo
+
+Decyzja właściciela (2026-12-08): Versus korzysta wstępnie z **NVIDIA NIM w chmurze**, a docelowo z lokalnego mini PC. Kontrakt i panel Zapytaj nie zależą od dostawcy.
+
+- **Budka:** transkrypt mowy, po maskowaniu PII, trafia do Versus, a obecnie do **NVIDIA jako podmiotu przetwarzającego**. W budce mogą wystąpić dane z art. 10 RODO; dlatego produkcja jest dozwolona **tylko na płatnym planie z umową powierzenia (DPA)**, a do tego czasu kanał pozostaje **demo**.
+- **SPA:** pytanie tekstowe trafia do Versus/NVIDIA jako podmiotu przetwarzającego; panel jawnie to komunikuje. Nie zapisujemy pytań w localStorage ani analityce.
+- **CSP:** panel używa ścieżki względnej `/api/versus/epapug` (same-origin); istniejące `connect-src 'self'` już ją obejmuje. Nie dodajemy nowego originu do bundla; jeśli proxy przeniesie Versus na inny origin, CSP rozszerza się tylko o ten origin.
+- **Ryzyko:** transfer do dostawcy chmury, retencja po stronie dostawcy, brak DPA, zmiana podprocesora. Mitygacje: minimalizacja, maskowanie PII w budce, brak zapisu po stronie ePapug, umowa DPA, docelowy mini PC.
+- **Rollback:** wyłączenie `versusEnabled` / `VITE_VERSUS_WEB_ENABLED` przywraca DTMF i wyszukiwarkę bez Versus.
+
 ## Przepływ w IVR
 
 1. Menu (tylko przy fladze): „5 — powiedz, czego dotyczy sprawa”.

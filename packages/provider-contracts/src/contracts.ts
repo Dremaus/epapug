@@ -245,6 +245,14 @@ export interface VersusRequest {
   transcript?: string;
 }
 
+/** Osobna operacja dla SPA: pytanie tekstowe, bez callId i audio. */
+export interface VersusWebRequest {
+  question: string;
+  language: 'pl';
+}
+
+export type VersusWebResponse = VersusResponse;
+
 /**
  * Odpowiedź Versus: krótki tekst do odczytu + cytaty albo odmowa/timeout.
  * Tekst nie jest prawem; ePapug waliduje każdy cytat przed odtworzeniem.

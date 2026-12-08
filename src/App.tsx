@@ -23,8 +23,10 @@ const SourcesPage = lazy(() => import('./pages/SourcesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
+const AskPage = lazy(() => import('./pages/AskPage'));
 import NotFoundPage from './pages/NotFoundPage';
 import { DISCLAIMER_TEXT, DISCLAIMER_VERSION } from './lib/disclaimer';
+import { VERSUS_WEB_ENABLED } from './lib/versus';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -48,7 +50,8 @@ const NAV_ITEMS: { to: string; label: string; primary: boolean }[] = [
   { to: '/kolekcje/rodzina', label: 'Rodzina i spadek', primary: false },
   { to: '/terminy', label: 'Terminy', primary: true },
   { to: '/zrodla', label: 'Źródła', primary: false },
-  { to: '/sprawy', label: 'Moje sprawy', primary: false }
+  { to: '/sprawy', label: 'Moje sprawy', primary: false },
+  ...(VERSUS_WEB_ENABLED ? [{ to: '/zapytaj', label: 'Zapytaj', primary: false }] : [])
 ];
 
 function MainNav() {
@@ -211,6 +214,7 @@ export default function App() {
               <Route path="/o-aplikacji" element={<AboutPage />} />
               <Route path="/prywatnosc" element={<PrivacyPage />} />
               <Route path="/regulamin" element={<TermsPage />} />
+              <Route path="/zapytaj" element={<AskPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
             </Suspense>

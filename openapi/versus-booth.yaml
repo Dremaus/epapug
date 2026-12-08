@@ -60,6 +60,29 @@ paths:
         '422': { $ref: '#/components/responses/Error' }
         '504': { $ref: '#/components/responses/Error' }
 
+  /resolve-web:
+    post:
+      operationId: resolveWebQuestion
+      summary: Odpowiedz na pytanie z SPA (tekst + cytaty) albo odmowa/timeout.
+      security:
+        - mtls: []
+          hmac: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VersusWebRequest' }
+      responses:
+        '200':
+          description: Odpowiedź z cytatami, odmowa albo timeout.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VersusResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '504': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     mtls:
@@ -83,6 +106,13 @@ components:
             mimeType: { type: string }
             dataBase64: { type: string, contentEncoding: base64 }
         transcript: { type: string, maxLength: 2000 }
+
+    VersusWebRequest:
+      type: object
+      required: [question, language]
+      properties:
+        question: { type: string, maxLength: 2000 }
+        language: { type: string, enum: [pl] }
 
     VersusCitation:
       type: object
