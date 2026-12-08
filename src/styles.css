@@ -772,8 +772,8 @@ mark { background: #f2e2a6; color: var(--ink); padding: 0 0.08em; }
 @media (max-width: 599px) {
   /* Na Linuxie fonty są szersze niż na Windows; mniejszy padding i odstęp zapobiegają 11 px overflow. */
   .header-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
-  .main-nav { flex-wrap: wrap; overflow: visible; gap: 0.4rem; row-gap: 0.2rem; max-width: 100%; }
-  .main-nav > a, .nav-more summary { white-space: normal; font-size: 0.84rem; }
+  .main-nav { flex-wrap: nowrap; overflow-x: auto; gap: 0.4rem; max-width: 100%; }
+  .main-nav > a, .nav-more summary { white-space: nowrap; font-size: 0.84rem; }
   .main-nav > a.nav-secondary { display: none; }
   .nav-more { display: block; margin-left: auto; }
 }
