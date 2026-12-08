@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "collection:akty",
+      "kind": "collection",
+      "label": "Akty prawne",
+      "description": "24 akty z API Sejmu (Konstytucja, kodeksy i wybrane ustawy): 9 685 artykułów w tekstach jednolitych, z adresem Dz.U., datą stanu prawnego i hashem treści.",
+      "use": [
+        "Szukaj deterministycznie po treści artykułów przez src/lib/search.ts i public/corpus/search.json.",
+        "Otwórz indeks /akty albo konkretny akt przez /akty/:slug; każde twierdzenie wiąż z aktem i artykułem.",
+        "Sprawdzaj pokrycie i braki w docs/COVERAGE.md oraz docs/CORPUS.md."
+      ],
+      "cite": "actSlug + numer artykułu + adres Dz.U. + data stanu prawnego; bez tego nie ma odpowiedzi."
+    },
+    {
+      "id": "collection:wzory-pism",
+      "kind": "collection",
+      "label": "Wzory pism",
+      "description": "563 wzory pism w 11 kategoriach (150 karnych, 95 cywilnych, 80 administracyjnych, 57 podatkowych, 56 z prawa pracy, 49 gospodarczych, 46 rodzinnych, 17 z praw człowieka, 7 RODO, 5 konsumenckich, 1 najem). Status przeglądu: 0/563.",
+      "use": [
+        "Wybierz wzór w /katalog-pism albo /wzory/:id; sprawdź legalBasis, risk, attachments i checklist.",
+        "Eksportuj plik; aplikacja nie składa i nie podpisuje pisma automatycznie.",
+        "Łącz wzór z procedurą przez templateIds i src/data/relations.ts."
+      ],
+      "cite": "id wzoru + legalBasis (akt i artykuł) + data stanu korpusu; status przeglądu zawsze jawny."
+    },
+    {
+      "id": "collection:procedury",
+      "kind": "collection",
+      "label": "Procedury",
+      "description": "54 przewodniki proceduralne w 9 dziedzinach (15 karnych, 10 administracyjnych, 9 cywilnych, 7 rodzinnych, 4 z prawa pracy, 4 gospodarcze, 2 podatkowe, 2 konsumenckie, 1 RODO); każdy krok ma cytat aktu.",
+      "use": [
+        "Zacznij od /procedury lub /procedury/:id, gdy pytanie dotyczy kolejności kroków, organu, terminu albo opłaty.",
+        "Czytaj pola authority, deadline, fee, form, appeal, risks i steps.",
+        "Łącz procedurę z wzorami przez templateIds i src/data/relations.ts."
+      ],
+      "cite": "id procedury + cytat aktu z kroku; terminy i opłaty zawsze do weryfikacji w tekście przepisu."
+    },
+    {
+      "id": "collection:kolekcje",
+      "kind": "collection",
+      "label": "Kolekcje tematyczne",
+      "description": "6 kolekcji tematycznych: sprawy karne, rodzina i spadek/cywilne, administracja, praca i ubezpieczenia, konsument oraz firma/podatki/RODO.",
+      "use": [
+        "Użyj /sprawy-karne albo /kolekcje/:id jako punktu wejścia do zestawu procedur, wzorów i aktów.",
+        "Czytaj lawyerQuestions i nextSteps jako porządek rozmowy, nie jako poradę."
+      ],
+      "cite": "Kolekcja nie jest źródłem prawa; cytuj akt i artykuł wskazany w jej elementach."
+    },
+    {
+      "id": "collection:komentarze",
+      "kind": "collection",
+      "label": "Komentarze i wskazania źródeł",
+      "description": "Rejestr komentarzy przypisanych do artykułów: 194 z 9 685 artykułów ma jakiekolwiek wskazanie, 31 konkretne źródło; poziomy expert, official, case_law i pointer. 163 mają tylko zakres, 29 nie ma komentarza.",
+      "use": [
+        "Otwórz /komentarze albo panel przy artykule; rozdziel źródło konkretne od samego zakresu publikacji.",
+        "Traktuj komentarz jako źródło wtórne; nie zastępuje tekstu aktu.",
+        "Brak komentarza jest luką, nie zaproszeniem do generowania interpretacji."
+      ],
+      "cite": "id źródła + autor lub instytucja + rok + URL + zakres artykułów."
+    },
+    {
+      "id": "collection:komentarze-otwarte",
+      "kind": "collection",
+      "label": "Otwarte komentarze",
+      "description": "Otwarte komentarze Apache-2.0 z open-commentary.com w public/open-commentary/*.json; 9 656 z 9 685 artykułów ma komentarz otwarty.",
+      "use": [
+        "Czytaj /komentarze i public/open-commentary/index.json; sprawdź atrybucję oraz licencję.",
+        "Oznaczaj jako źródło wtórne (adwokat i AI, bez recenzji).",
+        "Nie traktuj jako wykładni wiążącej."
+      ],
+      "cite": "nazwa źródła + autor + licencja Apache-2.0 + URL."
+    },
+    {
+      "id": "collection:zrodla",
+      "kind": "collection",
+      "label": "Rejestr źródeł",
+      "description": "Rejestr 42 przyjętych źródeł (15 official_explanation, 11 scientific, 10 case_law, 6 specialist) i 2 odrzuconych; cytaty do 300 znaków, data dostępu, status prawny i ograniczenia.",
+      "use": [
+        "Otwórz /zrodla albo public/sources.json; filtruj po typie i statusie.",
+        "Sprawdź legalStatus: binding, interpretive, informational lub persuasive.",
+        "Nie traktuj źródła oficjalnego ani orzeczenia jak tekstu ustawy."
+      ],
+      "cite": "id + autor lub instytucja + rok + URL + data dostępu + ograniczenia."
+    },
+    {
+      "id": "collection:orzecznictwo",
+      "kind": "collection",
+      "label": "Kontekst orzeczniczy",
+      "description": "15 publicznie opisanych orzeczeń (ETPC, SN, NSA i sądy powszechne) jako kontekst przy 15 wzorach; każdy wpis mówi, co dowodzi i czego nie dowodzi.",
+      "use": [
+        "Czytaj docs/CASE_ANCHORS.md i src/data/case-anchors.ts; otwieraj pełny tekst w źródle.",
+        "Używaj jako kontekstu perswazyjnego, nie jako podstawy rozstrzygnięcia.",
+        "Nie przenoś tezy orzeczenia na inny stan faktyczny bez sprawdzenia."
+      ],
+      "cite": "sąd + sygnatura + data + URL; zaznacz, że to kontekst, nie przegląd wzoru."
+    },
+    {
+      "id": "collection:terminy",
+      "kind": "collection",
+      "label": "Terminy",
+      "description": "Deterministyczny kalkulator terminów: KPA i KC, dni wolne oraz przesunięcia w src/lib/deadlines.ts, strona /terminy.",
+      "use": [
+        "Użyj do wstępnego policzenia terminu, ale zawsze wskaż przepis i datę doręczenia.",
+        "Sprawdź, czy termin jest zawity i czy koniec wypada w dzień wolny.",
+        "Nie zastępuje wykładni terminów z przepisów szczególnych."
+      ],
+      "cite": "przepis + data doręczenia lub zdarzenia + wynik obliczenia; bez przepisu wynik nie jest źródłem."
+    },
+    {
+      "id": "collection:moje-sprawy",
+      "kind": "collection",
+      "label": "Moje sprawy",
+      "description": "Lokalny, zaszyfrowany sejf spraw (AES-256-GCM, PBKDF2-SHA256) z plikami TXT/PDF/DOCX i wstępną analizą; dane zostają na urządzeniu, bez backendu i telemetrii.",
+      "use": [
+        "Otwórz /sprawy; nie wysyłaj plików ani notatek do modelu.",
+        "Analiza jest lokalna i wstępna; użytkownik ręcznie wybiera typ dokumentu.",
+        "Nigdy nie cytuj danych ze sprawy jako źródła publicznego."
+      ],
+      "cite": "Brak cytowania publicznego; dane użytkownika nie są źródłem prawa."
+    },
+    {
+      "id": "collection:typy-dokumentow",
+      "kind": "collection",
+      "label": "Typy dokumentów",
+      "description": "124 typy dokumentów w 13 obszarach w src/data/document-taxonomy.ts; deterministyczne dopasowanie po słowach kluczowych z ręcznym wyborem typu.",
+      "use": [
+        "Użyj do nazwania rodzaju pisma w /sprawy po lokalnym odczycie.",
+        "Przy niskiej pewności pozwól użytkownikowi wybrać typ ręcznie.",
+        "Łącz typ z procedurą i wzorem; brak typu jest jawną luką."
+      ],
+      "cite": "typ dokumentu + obszar; to nie jest opinią prawną ani klasyfikacją wiążącą."
+    },
+    {
+      "id": "rule:cite-source",
+      "kind": "rule",
+      "label": "Cytuj źródło albo odmów",
+      "description": "Każde twierdzenie prawne musi wskazywać akt, artykuł, źródło i datę stanu prawnego. Brak źródła oznacza brak odpowiedzi; nie zgaduj.",
+      "use": [
+        "Przed odpowiedzią znajdź cytat w korpusie albo rejestrze źródeł.",
+        "Jeśli nie ma źródła, powiedz wprost, że go brak, i wskaż lukę.",
+        "Nie mieszaj wersji ani nie przenoś cytatu poza jego zakres."
+      ]
+    },
+    {
+      "id": "rule:no-user-visible-ai",
+      "kind": "rule",
+      "label": "Bez AI widocznego dla użytkownika",
+      "description": "Graf i przyszły asystent autora wspierają redakcję repozytorium. Nie dodają czatu, generowania odpowiedzi ani oznaczania treści jako AI w interfejsie użytkownika.",
+      "use": [
+        "Używaj grafu tylko w narzędziach autora i testach.",
+        "Nie wywołuj modelu w aplikacji ani w czasie odpowiedzi dla użytkownika.",
+        "Nie zmieniaj zakazu LLM z ADR 0002."
+      ]
+    },
+    {
+      "id": "concept:citation-id",
+      "kind": "concept",
+      "label": "Identyfikator cytatu",
+      "description": "Minimalny identyfikator: actSlug lub id źródła, numer artykułu, adres publikacji i data stanu. Dla źródeł zewnętrznych: id, autor lub instytucja, rok i URL.",
+      "use": [
+        "Używaj tego samego identyfikatora w grafie, teście i przyszłym narzędziu.",
+        "Nie skracaj identyfikatora do samego numeru artykułu.",
+        "Dla RODO i innych źródeł poza korpusem wskaż URL i oznacz źródło zewnętrzne."
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "collection:akty", "to": "collection:wzory-pism" },
+    { "from": "collection:akty", "to": "collection:komentarze" },
+    { "from": "collection:akty", "to": "collection:zrodla" },
+    { "from": "collection:akty", "to": "concept:citation-id" },
+    { "from": "collection:akty", "to": "rule:cite-source" },
+    { "from": "collection:akty", "to": "rule:no-user-visible-ai" },
+    { "from": "collection:wzory-pism", "to": "collection:procedury" },
+    { "from": "collection:wzory-pism", "to": "collection:kolekcje" },
+    { "from": "collection:wzory-pism", "to": "collection:orzecznictwo" },
+    { "from": "collection:wzory-pism", "to": "collection:moje-sprawy" },
+    { "from": "collection:wzory-pism", "to": "collection:akty" },
+    { "from": "collection:wzory-pism", "to": "concept:citation-id" },
+    { "from": "collection:wzory-pism", "to": "rule:cite-source" },
+    { "from": "collection:wzory-pism", "to": "rule:no-user-visible-ai" },
+    { "from": "collection:procedury", "to": "collection:akty" },
+    { "from": "collection:procedury", "to": "collection:wzory-pism" },
+    { "from": "collection:procedury", "to": "collection:kolekcje" },
+    { "from": "collection:procedury", "to": "collection:terminy" },
+    { "from": "collection:procedury", "to": "rule:cite-source" },
+    { "from": "collection:procedury", "to": "rule:no-user-visible-ai" },
+    { "from": "collection:kolekcje", "to": "collection:procedury" },
+    { "from": "collection:kolekcje", "to": "collection:wzory-pism" },
+    { "from": "collection:kolekcje", "to": "collection:akty" },
+    { "from": "collection:komentarze", "to": "collection:akty" },
+    { "from": "collection:komentarze", "to": "collection:zrodla" },
+    { "from": "collection:komentarze", "to": "collection:komentarze-otwarte" },
+    { "from": "collection:komentarze", "to": "concept:citation-id" },
+    { "from": "collection:komentarze-otwarte", "to": "collection:akty" },
+    { "from": "collection:komentarze-otwarte", "to": "collection:komentarze" },
+    { "from": "collection:komentarze-otwarte", "to": "collection:zrodla" },
+    { "from": "collection:zrodla", "to": "collection:akty" },
+    { "from": "collection:zrodla", "to": "collection:komentarze" },
+    { "from": "collection:zrodla", "to": "collection:orzecznictwo" },
+    { "from": "collection:zrodla", "to": "concept:citation-id" },
+    { "from": "collection:zrodla", "to": "rule:cite-source" },
+    { "from": "collection:zrodla", "to": "rule:no-user-visible-ai" },
+    { "from": "collection:orzecznictwo", "to": "collection:wzory-pism" },
+    { "from": "collection:orzecznictwo", "to": "collection:zrodla" },
+    { "from": "collection:orzecznictwo", "to": "rule:cite-source" },
+    { "from": "collection:terminy", "to": "collection:procedury" },
+    { "from": "collection:terminy", "to": "collection:akty" },
+    { "from": "collection:moje-sprawy", "to": "collection:typy-dokumentow" },
+    { "from": "collection:moje-sprawy", "to": "collection:wzory-pism" },
+    { "from": "collection:moje-sprawy", "to": "rule:no-user-visible-ai" },
+    { "from": "collection:typy-dokumentow", "to": "collection:moje-sprawy" },
+    { "from": "collection:typy-dokumentow", "to": "collection:wzory-pism" },
+    { "from": "collection:typy-dokumentow", "to": "collection:procedury" },
+    { "from": "concept:citation-id", "to": "rule:cite-source" }
+  ],
+  "tasks": [
+    {
+      "id": "find-source",
+      "label": "Znajdź przepis lub źródło",
+      "entry": ["collection:akty", "collection:zrodla"],
+      "depth": 2,
+      "max_nodes": 24
+    },
+    {
+      "id": "draft-letter",
+      "label": "Przygotuj projekt pisma",
+      "entry": ["collection:wzory-pism", "collection:procedury"],
+      "depth": 2,
+      "max_nodes": 24
+    }
+  ]
+}
