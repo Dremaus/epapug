@@ -52,4 +52,37 @@ describe('VersusClient — POST /v1/booth/lookup', () => {
     await expect(client.resolve({ callId: 'c1' })).rejects.toThrow(/transcript/);
     expect(called).toBe(false);
   });
+
+  it('health() woła publiczne GET /v1/booth/health i nie wysyła tokenu', async () => {
+    let seenUrl = '';
+    let seenInit: FetchInit | undefined;
+    const client = new VersusClient({
+      baseUrl: 'http://versus:8088',
+      token: 'booth-token',
+      fetchImpl: (async (url: string | URL | Request, init?: FetchInit) => {
+        seenUrl = String(url);
+        seenInit = init;
+        return jsonResponse({ status: 'ok', service: 'booth' });
+      }) as typeof fetch,
+    });
+    await expect(client.health()).resolves.toEqual({ status: 'ok' });
+    expect(seenUrl).toBe('http://versus:8088/v1/booth/health');
+    expect(seenInit?.method).toBe('GET');
+    expect(seenInit?.headers).toBeUndefined();
+  });
+
+  it('health() zwraca degraded przy błędzie lub innym service', async () => {
+    const failing = new VersusClient({
+      baseUrl: 'http://versus:8088',
+      fetchImpl: (async () => jsonResponse({ status: 'ok', service: 'web' })) as typeof fetch,
+    });
+    await expect(failing.health()).resolves.toEqual({ status: 'degraded' });
+    const offline = new VersusClient({
+      baseUrl: 'http://versus:8088',
+      fetchImpl: (async () => {
+        throw new Error('offline');
+      }) as typeof fetch,
+    });
+    await expect(offline.health()).resolves.toEqual({ status: 'degraded' });
+  });
 });

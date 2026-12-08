@@ -589,6 +589,8 @@ mark { background: var(--mark); color: var(--ink); padding: 0 0.08em; }
 .answer-section { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
 .answer-section h2, .answer-heading { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: none; color: var(--muted); margin-bottom: 0.5rem; }
 .answer-section p, .answer-section li { font-size: 0.92rem; }
+.citation-marker { font-family: var(--mono); font-size: 0.82em; text-decoration: none; padding: 0 0.05em; }
+.citation-marker:hover { text-decoration: underline; }
 
 .template-preview {
   background: var(--surface-input);

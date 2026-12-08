@@ -25,9 +25,9 @@ const yaml = readFileSync(path.resolve(process.cwd(), 'openapi/ivr.yaml'), 'utf8
 const boothRaw = readFileSync(path.resolve(process.cwd(), 'openapi/versus-booth.yaml'), 'utf8');
 const webRaw = readFileSync(path.resolve(process.cwd(), 'openapi/versus-web.yaml'), 'utf8');
 
-/** Sumy dosłownej treści z Dremaus/Versus@a1b6771 (bez nagłówka źródła). */
-const BOOTH_SHA256 = '3511bff8cd2bc3e54959806d698ae92e23682c38a9fe63d1b73f7a1046f65857';
-const WEB_SHA256 = '15dc8230f6c4b700c3859a2d9dd7b0721ad3bc453662d638e8789602ef9d4dd0';
+/** Sumy dosłownej treści z Dremaus/Versus@7a3abe6 (bez nagłówka źródła). */
+const BOOTH_SHA256 = '9f1eecb08cab834ac557061fda365f2f9bd4d6ea2dbc73168329964fb9c6aa68';
+const WEB_SHA256 = '5605533929038d8dc041856348d76244f85f82e9dce642ae25b11c425c4b65f2';
 
 /** Contract-first: enumy w packages/provider-contracts NIE mogą dryfować od openapi/ivr.yaml. */
 describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
@@ -107,9 +107,10 @@ describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
     expect(
       validateSchema(web, component(web, 'RefusalResponse'), {
         outcome: 'refused',
-        reason: 'no_source',
+        stateDate: '2025-11-03',
+        reason: 'timeout',
         message: 'Brak źródła.',
-        candidates: [],
+        candidates: [{ actSlug: 'kpa', article: '1', segmentId: 'kpa:1', label: 'art. 1 Kodeks postępowania administracyjnego' }],
       })
     ).toEqual([]);
   });

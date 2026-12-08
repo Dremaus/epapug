@@ -20,6 +20,7 @@ async function theme(page: Page) {
     preference: document.documentElement.getAttribute('data-theme-preference'),
     colorScheme: getComputedStyle(document.documentElement).colorScheme,
     meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+    manifest: document.querySelector('link[rel="manifest"]')?.getAttribute('href'),
     body: getComputedStyle(document.body).backgroundColor,
     stored: localStorage.getItem('epapug-theme'),
   }));
@@ -45,6 +46,9 @@ test.describe('motyw: cztery warianty systemu i wymuszenia', () => {
       expect(state.preference).toBe(variant.stored ?? 'system');
       expect(state.colorScheme).toBe(variant.expected);
       expect(state.meta).toBe(variant.meta);
+      expect(state.manifest).toBe(
+        variant.expected === 'dark' ? '/manifest-dark.webmanifest?v=1' : '/manifest.webmanifest?v=1'
+      );
       expect(state.body).toBe(variant.body);
       const checked = variant.stored ?? 'system';
       await expect(page.getByRole('radio', { name: checked === 'light' ? 'Jasny' : checked === 'dark' ? 'Ciemny' : 'Systemowy' })).toBeChecked();

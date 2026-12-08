@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import {
+  VERSUS_BOOTH_HEALTH_PATH,
   VERSUS_BOOTH_PATH,
   type VersusBoothRequest,
   type VersusBoothResponse,
@@ -64,6 +65,21 @@ export class VersusClient implements VersusPort {
   }
 
   async health(): Promise<{ status: 'ok' | 'degraded' }> {
-    return { status: 'ok' };
+    const doFetch = this.cfg.fetchImpl ?? fetch;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.cfg.timeoutMs ?? 3000);
+    try {
+      const response = await doFetch(`${this.cfg.baseUrl.replace(/\/$/, '')}${VERSUS_BOOTH_HEALTH_PATH}`, {
+        method: 'GET',
+        signal: controller.signal,
+      });
+      if (!response.ok) return { status: 'degraded' };
+      const body = (await response.json()) as { status?: string; service?: string };
+      return body.status === 'ok' && body.service === 'booth' ? { status: 'ok' } : { status: 'degraded' };
+    } catch {
+      return { status: 'degraded' };
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }

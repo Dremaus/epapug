@@ -5,6 +5,7 @@ export type VersusBehavior =
   | 'free'
   | 'refusal'
   | 'timeout'
+  | 'transport-timeout'
   | 'injection'
   | 'invalid-citation'
   | 'mismatch'
@@ -36,11 +37,26 @@ export function versusMock(behavior: VersusBehavior): VersusPort {
   return {
     name: `mock-versus-${behavior}`,
     async resolve(input: VersusBoothRequest): Promise<VersusBoothResponse> {
-      if (behavior === 'timeout') throw new Error('versus_timeout');
+      if (behavior === 'transport-timeout') {
+        const error = new Error('versus_aborted');
+        error.name = 'AbortError';
+        throw error;
+      }
+      if (behavior === 'timeout') {
+        return {
+          callId: input.callId,
+          outcome: 'refused',
+          stateDate: '2026-09-02',
+          reason: 'timeout',
+          message: 'Versus nie odpowiedział na czas. Wybierz artykuł z klawiatury.',
+          candidates: [],
+        };
+      }
       if (behavior === 'refusal') {
         return {
           callId: input.callId,
           outcome: 'refused',
+          stateDate: '2026-09-02',
           reason: 'no_source',
           message: 'Nie znalazłem artykułu. Możesz wybrać artykuł z klawiatury.',
           candidates: [],
@@ -50,6 +66,7 @@ export function versusMock(behavior: VersusBehavior): VersusPort {
         return {
           callId: input.callId,
           outcome: 'refused',
+          stateDate: '',
           reason: 'unsafe_advice',
           message: 'Nie mogę odpowiedzieć na to pytanie.',
           candidates: [],

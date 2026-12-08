@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { askVersus, validateVersusAnswer, VERSUS_WEB_ENABLED, type VersusValidation } from '../lib/versus';
 import { formatDate } from '../lib/corpus';
+import AnswerWithCitations from './AnswerWithCitations';
+import type { VersusCandidate, VersusWebRefusal } from '../../packages/provider-contracts/src/contracts';
 
 type ValidAnswer = Extract<VersusValidation, { ok: true }>;
 
@@ -14,6 +16,7 @@ export default function VersusPanel() {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
   const [answer, setAnswer] = useState<ValidAnswer | null>(null);
+  const [refusal, setRefusal] = useState<VersusWebRefusal | null>(null);
   const [message, setMessage] = useState('');
 
   if (!VERSUS_WEB_ENABLED) return null;
@@ -23,9 +26,14 @@ export default function VersusPanel() {
     if (!question.trim() || loading) return;
     setLoading(true);
     setAnswer(null);
+    setRefusal(null);
     setMessage('');
     try {
       const response = await askVersus(question.trim());
+      if (response.outcome === 'refused') {
+        setRefusal(response);
+        return;
+      }
       const valid = await validateVersusAnswer(response);
       if (!valid.ok) {
         setMessage('Nie mogę bezpiecznie odtworzyć odpowiedzi. Skorzystaj z wyszukiwarki.');
@@ -40,6 +48,15 @@ export default function VersusPanel() {
   }
 
   const searchHref = `/szukaj?q=${encodeURIComponent(question.trim())}`;
+
+  function candidateLink(candidate: VersusCandidate) {
+    if (!candidate.actSlug || !candidate.article) return candidate.label;
+    return (
+      <Link to={`/akty/${encodeURIComponent(candidate.actSlug)}#art-${encodeURIComponent(candidate.article)}`}>
+        {candidate.label}
+      </Link>
+    );
+  }
 
   return (
     <section className="card" aria-labelledby="versus-title">
@@ -75,6 +92,27 @@ export default function VersusPanel() {
       </p>
 
       <div aria-live="polite">
+        {refusal ? (
+          <div className="banner banner-warn">
+            <p>{refusal.message}</p>
+            {refusal.stateDate ? <p className="small">Stan prawny: {formatDate(refusal.stateDate)}</p> : null}
+            {refusal.candidates.length ? (
+              <>
+                <h3>Propozycje z korpusu</h3>
+                <ul>
+                  {refusal.candidates.map((candidate) => (
+                    <li key={candidate.segmentId}>{candidateLink(candidate)}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            <p className="small">
+              <Link to={searchHref}>Szukaj „{question.trim() || 'sprawa'}” w korpusie</Link> ·{' '}
+              <Link to="/katalog-pism">Katalog wzorów</Link>
+            </p>
+          </div>
+        ) : null}
+
         {message ? (
           <div className="banner banner-danger" role="alert">
             <p>{message}</p>
@@ -92,7 +130,7 @@ export default function VersusPanel() {
             <p className="small muted">
               Stan prawny: {formatDate(answer.stateDate)}. To informacja, nie porada prawna.
             </p>
-            <p>{withoutContractPrefix(answer.answer)}</p>
+            <AnswerWithCitations answer={withoutContractPrefix(answer.answer)} citations={answer.citations} />
             <h3>Cytaty</h3>
             <ul>
               {answer.citations.map((citation) => (
@@ -104,6 +142,16 @@ export default function VersusPanel() {
                 </li>
               ))}
             </ul>
+            {answer.candidates.length ? (
+              <>
+                <h3>Powiązane w korpusie</h3>
+                <ul>
+                  {answer.candidates.map((candidate) => (
+                    <li key={candidate.segmentId}>{candidateLink(candidate)}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </article>
         ) : null}
       </div>

@@ -1,9 +1,9 @@
-# Źródło: Dremaus/Versus, docs/contracts/versus-booth.yaml, commit a1b6771
+# Źródło: Dremaus/Versus, docs/contracts/versus-booth.yaml, commit 7a3abe6
 # Kopia dosłowna kontraktu Versus. Nie edytuj: zmiana wymaga zmiany w Versus i sumy SHA-256 w teście.
 openapi: 3.1.0
 info:
   title: Versus booth API (ePapug ZK/AS)
-  version: 0.1.0
+  version: 0.1.1
   description: |
     Audio albo transkrypt -> krótka odpowiedź głosowa z cytatami z korpusu ePapug.
     Versus nie generuje prawa poza wyszukanymi fragmentami; każdy cytat jest
@@ -12,6 +12,21 @@ servers:
   - url: http://127.0.0.1:8088
     description: Versus za lokalnym proxy; z zewnątrz tylko przez prywatny link.
 paths:
+  /v1/booth/health:
+    get:
+      summary: Publiczny health (bez tokenu, bez konfiguracji)
+      responses:
+        '200':
+          description: Usługa działa
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status, service]
+                properties:
+                  status: {type: string, enum: [ok]}
+                  service: {type: string, enum: [booth]}
   /v1/booth/lookup:
     post:
       summary: Odpowiedź na pytanie z budki (audio albo transkrypt)
@@ -135,9 +150,11 @@ components:
         stateDate: {type: string}
         answer:
           type: string
+          maxLength: 1500
           description: |
             Zaczyna się od "Stan prawny: <data>. To informacja prawna, nie porada."
             Każde zdanie z twierdzeniem prawnym ma marker [n] wskazujący cytat.
+            Mapowanie: [n] -> citations[n-1] (indeks 1-based); np. [2] to citations[1].
         citations:
           type: array
           minItems: 1
@@ -149,10 +166,13 @@ components:
     RefusalResponse:
       type: object
       additionalProperties: false
-      required: [callId, outcome, reason, message, candidates]
+      required: [callId, outcome, stateDate, reason, message, candidates]
       properties:
         callId: {type: string}
         outcome: {type: string, enum: [refused]}
+        stateDate:
+          type: string
+          description: Najnowszy stan prawny źródeł; pusty, gdy brak źródła.
         reason:
           type: string
           enum:
@@ -164,6 +184,7 @@ components:
             - invalid_answer
             - unsafe_advice
             - answer_unavailable
+            - timeout
             - invalid_ranking
         message:
           type: string

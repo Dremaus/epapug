@@ -43,7 +43,7 @@ describe('E2E Versus: mowa -> odpowiedź -> # -> segment -> ledger', () => {
   });
 
   it('odmowa, timeout i injection nie naliczają', async () => {
-    for (const behavior of ['refusal', 'timeout', 'injection'] as const) {
+    for (const behavior of ['refusal', 'timeout', 'injection', 'transport-timeout'] as const) {
       const { ledger, gw } = newGateway('ZK', behavior);
       const { callId } = await gw.startCall({ facilityId: 'ZK-ZK', ani: '48600000001', operatorCallId: `OP-${behavior}` });
       gw.startSpeech(callId);
