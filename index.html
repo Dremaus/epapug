@@ -6,7 +6,7 @@
     <meta name="description" content="ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna." />
     <meta name="theme-color" content="#f6f2e9" />
     <!-- Po zmianie public/theme-boot.js podnieś ?v (nginx cache'uje go rok). -->
-    <script src="/theme-boot.js?v=2"></script>
+    <script src="/theme-boot.js?v=3"></script>
     <meta property="og:title" content="ePapug — Prawo. Źródła. Kontekst." />
     <meta property="og:description" content="Przepisy, procedury i wzory pism z jawnym źródłem. Aplikacja informacyjna, nie porada prawna." />
     <meta property="og:type" content="website" />
@@ -16,7 +16,30 @@
     <title>ePapug — Prawo. Źródła. Kontekst.</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- boot-disclaimer:start -->
+      <div id="boot-disclaimer" class="disclaimer-modal" role="presentation">
+        <div class="disclaimer-panel" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title" aria-describedby="disclaimer-body" tabindex="-1">
+          <span class="wordmark" aria-hidden="true">e<span>Papug</span></span>
+          <p class="eyebrow">Zanim zaczniesz — wersja 1.0</p>
+          <h1 id="disclaimer-title">To nie jest porada prawna</h1>
+          <div class="disclaimer-text" id="disclaimer-body">
+            <p>Aplikacja ePapug ma charakter wyłącznie informacyjny i edukacyjny. Nie stanowi porady prawnej ani nie zastępuje adwokata, radcy prawnego, notariusza, komornika, doradcy podatkowego, rzecznika patentowego ani innego uprawnionego profesjonalisty. Nie tworzy relacji klient–prawnik ani nie obejmuje tajemnicy zawodowej. Informacje mogą nie odpowiadać Twojemu stanowi faktycznemu i mogą być nieaktualne. Przed podjęciem czynności prawnej, złożeniem pisma, wniesieniem środka zaskarżenia lub stawieniem się w sądzie skonsultuj się z prawnikiem. W sytuacji zagrożenia życia lub bezpieczeństwa dzwoń pod 112. Korzystasz z aplikacji na własną odpowiedzialność.</p>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" disabled aria-describedby="consent-hint" />
+            <span>Rozumiem, że ePapug ma charakter wyłącznie informacyjny i edukacyjny, nie stanowi porady prawnej i nie tworzy relacji klient–prawnik. Akceptuję korzystanie z aplikacji na własną odpowiedzialność.</span>
+          </label>
+          <p id="consent-hint" class="small muted">Bez zaznaczenia tej zgody aplikacja pozostaje zablokowana. Data, wersja tekstu i hash zgody zostaną zapisane lokalnie w dzienniku zdarzeń. Nie wysyłamy ich na serwer.</p>
+          <div class="btn-row" style="margin-top: 1rem">
+            <button type="button" class="btn" disabled>Kontynuuj</button>
+            <a class="btn btn-secondary" href="/prywatnosc" target="_blank" rel="noreferrer">Prywatność i dane</a>
+          </div>
+          <p class="small muted" style="margin-top: 1rem; margin-bottom: 0">W sytuacji zagrożenia życia lub bezpieczeństwa dzwoń pod <a href="tel:112">112</a>.</p>
+        </div>
+      </div>
+      <!-- boot-disclaimer:end -->
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

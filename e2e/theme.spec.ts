@@ -127,9 +127,11 @@ test.describe('motyw: trwałość, klawiatura, axe, brak mignięcia', () => {
       theme: document.documentElement.getAttribute('data-theme'),
       meta: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
       rootChildren: document.getElementById('root')?.childElementCount ?? 0,
+      bootDisclaimer: Boolean(document.getElementById('boot-disclaimer')),
     }));
     expect(beforeReact.theme).toBe('dark');
     expect(beforeReact.meta).toBe('#141614');
-    expect(beforeReact.rootChildren).toBe(0);
+    expect(beforeReact.rootChildren).toBe(1);
+    expect(beforeReact.bootDisclaimer).toBe(true);
   });
 });
