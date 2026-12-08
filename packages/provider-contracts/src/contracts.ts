@@ -28,6 +28,7 @@ export type DtmfKey = (typeof DTMF_KEYS)[number];
 export const CALL_STATES = [
   'greeting',
   'menu',
+  'speech_intro',
   'pick_act',
   'pick_article',
   'offer_price',
@@ -194,8 +195,129 @@ export interface TelcoProvider {
   health(): Promise<{ status: 'ok' | 'degraded' }>;
 }
 
-/** Port źródła treści (hexagonal — outbound). MVP: fixture; prod: public/corpus. */
+/** Port źródła treści (hexagonal - outbound). MVP: fixture; prod: public/corpus. */
 export interface ContentSource {
   resolveAct(numericCode: string): { actSlug: string; actShort: string } | null;
   getSegment(actSlug: string, article: string): AudioSegment | null;
+  /** Surowy/roboczy tekst artykułu do walidacji cytatu (nie do odczytu audio). */
+  getArticleText(actSlug: string, article: string): string | null;
+  /** Stan prawny artykułu; musi zgadzać się z cytatem Versus. */
+  getArticleStateDate(actSlug: string, article: string): string | null;
+  /** Etykieta aktu do pytania zamkniętego; opcjonalna (fallback: slug). */
+  getActLabel?(actSlug: string): string | null;
+}
+
+// ——— Versus: kontrakt serwera Versus (źródło: Dremaus/Versus@a1b6771) ———
+
+/** Ścieżki 1:1 z openapi/versus-booth.yaml i openapi/versus-web.yaml. */
+export const VERSUS_BOOTH_PATH = '/v1/booth/lookup';
+export const VERSUS_WEB_PATH = '/v1/web/ask';
+
+export const VERSUS_OUTCOMES = ['ok', 'refused'] as const;
+export type VersusOutcome = (typeof VERSUS_OUTCOMES)[number];
+
+export const VERSUS_REFUSAL_REASONS = [
+  'empty_transcript',
+  'out_of_scope',
+  'no_source',
+  'below_threshold',
+  'invalid_citation',
+  'invalid_answer',
+  'unsafe_advice',
+  'answer_unavailable',
+  'invalid_ranking',
+] as const;
+export type VersusRefusalReason = (typeof VERSUS_REFUSAL_REASONS)[number];
+
+export const VERSUS_AUDIO_FORMATS = ['wav', 'mp3', 'm4a', 'ogg', 'webm'] as const;
+export type VersusAudioFormat = (typeof VERSUS_AUDIO_FORMATS)[number];
+
+export const VERSUS_AUTH_MODES = ['bearer', 'hmac'] as const;
+export type VersusAuthMode = (typeof VERSUS_AUTH_MODES)[number];
+
+/** Nagłówki HMAC — wyłącznie nazwy, wartości wyłącznie ze środowiska. */
+export const VERSUS_HMAC_HEADERS = ['x-versus-timestamp', 'x-versus-signature'] as const;
+
+export interface VersusCandidate {
+  actSlug: string | null;
+  article: string | null;
+  segmentId: string;
+  label?: string;
+}
+
+/** Budka: pole cytatu to `quote` (openapi/versus-booth.yaml). */
+export interface VersusCitation {
+  actSlug: string;
+  article: string;
+  stateDate: string;
+  quote: string;
+}
+
+/** SPA: pole cytatu to `fragment` (openapi/versus-web.yaml). */
+export interface VersusWebCitation {
+  actSlug: string;
+  article: string;
+  stateDate: string;
+  fragment: string;
+}
+
+/**
+ * Żądanie budki: `callId` + dokładnie jedno z `transcript` / `audioBase64`.
+ * Nie zapisujemy transkryptu ani audio.
+ */
+export interface VersusBoothRequest {
+  callId: string;
+  transcript?: string;
+  audioBase64?: string;
+  audioFormat?: VersusAudioFormat;
+  language?: 'pl';
+}
+
+export interface VersusWebRequest {
+  question: string;
+  stream?: boolean;
+}
+
+export interface VersusBoothAnswer {
+  callId: string;
+  outcome: 'ok';
+  stateDate: string;
+  /** Zaczyna się od „Stan prawny: <data>. To informacja prawna, nie porada.” */
+  answer: string;
+  citations: VersusCitation[];
+  candidates: VersusCandidate[];
+}
+
+export interface VersusBoothRefusal {
+  callId: string;
+  outcome: 'refused';
+  reason: VersusRefusalReason;
+  message: string;
+  candidates: VersusCandidate[];
+}
+
+export type VersusBoothResponse = VersusBoothAnswer | VersusBoothRefusal;
+
+export interface VersusWebAnswer {
+  outcome: 'ok';
+  stateDate: string;
+  answer: string;
+  citations: VersusWebCitation[];
+  candidates: VersusCandidate[];
+}
+
+export interface VersusWebRefusal {
+  outcome: 'refused';
+  reason: VersusRefusalReason;
+  message: string;
+  candidates: VersusCandidate[];
+}
+
+export type VersusWebResponse = VersusWebAnswer | VersusWebRefusal;
+
+/** Port Versus (outbound). Implementacja: mock w testach, klient HTTP w produkcji. */
+export interface VersusPort {
+  readonly name: string;
+  resolve(input: VersusBoothRequest): Promise<VersusBoothResponse>;
+  health(): Promise<{ status: 'ok' | 'degraded' }>;
 }

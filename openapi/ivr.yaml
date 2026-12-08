@@ -71,6 +71,33 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
 
+  /calls/{callId}/speech:
+    post:
+      tags: [ivr]
+      operationId: sendSpeech
+      summary: Przekaż transkrypt do Versus; odpowiedź z cytatami albo fallback DTMF.
+      description: >
+        Ścieżka za flagą `versusEnabled`, domyślnie wyłączona. Audio/transkrypt
+        nie są zapisywane. Cytaty są walidowane w korpusie; pełny tekst tylko z segmentu `przejrzany`.
+      parameters:
+        - $ref: '#/components/parameters/CallId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SpeechRequest' }
+      responses:
+        '200':
+          description: Odpowiedź z cytatami, odmowa albo fallback.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CallStateResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '504': { $ref: '#/components/responses/Error' }
+
   /calls/{callId}/end:
     post:
       tags: [ivr]
@@ -254,6 +281,15 @@ components:
           pattern: '^[0-9]*$'
           description: Opcjonalny bufor cyfr (np. numer artykułu) zatwierdzany #.
 
+    SpeechRequest:
+      type: object
+      required: [transcript]
+      properties:
+        transcript:
+          type: string
+          maxLength: 2000
+          description: Transkrypt syntetyczny lub z ASR; nie jest zapisywany.
+
     CallStateResponse:
       type: object
       required: [callId, state, audioPlan]
@@ -261,7 +297,7 @@ components:
         callId: { type: string }
         state:
           type: string
-          enum: [greeting, menu, pick_act, pick_article, offer_price, playing, help_legal, report, ended]
+          enum: [greeting, menu, speech_intro, pick_act, pick_article, offer_price, playing, help_legal, report, ended]
         audioPlan: { $ref: '#/components/schemas/AudioPlan' }
         billing: { $ref: '#/components/schemas/BillingDirective' }
 

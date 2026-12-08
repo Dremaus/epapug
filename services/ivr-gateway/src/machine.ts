@@ -7,11 +7,14 @@ import {
   type ContentSource,
   type DtmfKey,
   type Price,
+  type VersusPort,
 } from '@contracts';
 
 export interface MachineConfig {
   stateDate: string; // stan prawny korpusu, podawany w powitaniu
   priceForPaidSegment: () => Price;
+  /** Ścieżka mowy wyłączona domyślnie. DTMF działa zawsze. */
+  versusEnabled?: boolean;
 }
 
 interface Ctx {
@@ -24,6 +27,8 @@ interface Ctx {
   currentSegment?: AudioSegment;
   paidCommitted: boolean;
   lastPlan: AudioSegment[];
+  versusAnswer?: string;
+  approvedFullSegment?: AudioSegment;
 }
 
 const DIGITS = new Set(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
@@ -77,6 +82,8 @@ export class IvrMachine {
         return key === '1' ? this.toMenu() : key === '0' ? this.cancel() : this.repeat();
       case 'menu':
         return this.fromMenu(key);
+      case 'speech_intro':
+        return key === '9' ? this.toMenu() : this.repeat();
       case 'pick_act':
         return this.pickAct(key, buffer);
       case 'pick_article':
@@ -95,8 +102,11 @@ export class IvrMachine {
 
   private toMenu(): CallStateResponse {
     this.ctx.buffer = '';
+    const voice = this.cfg.versusEnabled
+      ? ' 5, aby powiedzieć, czego dotyczy sprawa.'
+      : '';
     const segments = [
-      seg('prompt', 'Menu. Naciśnij 1, aby znaleźć artykuł. 2, aby przejść problem i procedurę. 3, aby poprosić o kontakt z pomocą prawną. 4, aby zgłosić problem. 0 powtarza, gwiazdka anuluje.'),
+      seg('prompt', `Menu. Naciśnij 1, aby znaleźć artykuł. 2, aby przejść problem i procedurę. 3, aby poprosić o kontakt z pomocą prawną. 4, aby zgłosić problem.${voice} 0 powtarza, gwiazdka anuluje.`),
     ];
     return this.respond('menu', segments, { action: 'none' });
   }
@@ -114,9 +124,97 @@ export class IvrMachine {
         ], { action: 'none' });
       case '4':
         return this.respond('report', [seg('prompt', 'Zgłoszenie problemu. 1 brak artykułu, 2 błędne audio, 3 rozliczenie, 4 dostępność. 9 wraca.')], { action: 'none' });
+      case '5':
+        return this.startSpeech();
       default:
         return this.repeat();
     }
+  }
+
+  /** Wejście w ścieżkę mowy; domyślnie wyłączone. DTMF zawsze działa. */
+  startSpeech(): CallStateResponse {
+    if (!this.cfg.versusEnabled) {
+      return this.speechFallback('as_path_disabled');
+    }
+    this.ctx.versusAnswer = undefined;
+    this.ctx.approvedFullSegment = undefined;
+    return this.respond('speech_intro', [
+      seg('prompt', 'Powiedz, czego dotyczy sprawa. Przygotuję krótką odpowiedź z cytatem. Naciśnij 9, aby wrócić do menu.'),
+    ], { action: 'none' });
+  }
+
+  /**
+   * Wynik rozumienia mowy. Kontrakt Versus: `outcome: 'ok' | 'refused'`,
+   * cytat to `quote`. Treść i cytat i tak sprawdzamy w ContentSource.
+   */
+  async handleSpeech(transcript: string, versus: VersusPort): Promise<CallStateResponse> {
+    if (!this.cfg.versusEnabled) return this.speechFallback('as_path_disabled');
+    if (this.ctx.state !== 'speech_intro') return this.repeat();
+    let result;
+    try {
+      result = await versus.resolve({
+        callId: this.ctx.callId,
+        transcript,
+        language: 'pl',
+        audioFormat: 'wav',
+      });
+    } catch {
+      // Timeout/awaria transportu: brak odpowiedzi, bez opłaty.
+      return this.speechFallback('answer_unavailable');
+    }
+    if (result.outcome !== 'ok') return this.speechFallback(result.reason);
+    const answer = result.answer.trim();
+    if (
+      !answer ||
+      !result.citations.length ||
+      !/^Stan prawny:\s*\d{4}-\d{2}-\d{2}\./.test(answer) ||
+      !/nie porada/i.test(answer) ||
+      /(powinieneś|radzę|wygrasz|masz szans|gwarantuj|strategi|skuteczno)/i.test(answer)
+    ) {
+      return this.speechFallback('invalid_answer');
+    }
+    for (const citation of result.citations) {
+      const articleText = this.content.getArticleText(citation.actSlug, citation.article);
+      const articleStateDate = this.content.getArticleStateDate(citation.actSlug, citation.article);
+      if (
+        !articleText ||
+        !citation.stateDate ||
+        citation.stateDate !== articleStateDate ||
+        citation.stateDate !== result.stateDate ||
+        !this.normalize(articleText).includes(this.normalize(citation.quote))
+      ) {
+        return this.speechFallback('invalid_citation');
+      }
+    }
+    const first = result.citations[0];
+    this.ctx.versusAnswer = answer;
+    this.ctx.approvedFullSegment = result.citations
+      .map((c) => this.content.getSegment(c.actSlug, c.article))
+      .find((s) => s?.reviewStatus === 'przejrzany') ?? undefined;
+    this.ctx.currentSegment = {
+      kind: 'legal_summary',
+      free: false,
+      // Markery [n] są dla czytającego; na głos ich nie czytamy.
+      text: answer.replace(/\s*\[\d+\]/g, ''),
+      actSlug: first.actSlug,
+      article: first.article,
+      stateDate: first.stateDate,
+    };
+    const price = this.cfg.priceForPaidSegment();
+    return this.respond('offer_price', [this.priceSegment(price)], { action: 'announce_price', price });
+  }
+
+  private normalize(value: string): string {
+    return String(value ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  /** Brak odpowiedzi/timeout/injection/niezgodny cytat: komunikat i powrót do DTMF, bez opłaty. */
+  speechFallback(_reason: string): CallStateResponse {
+    this.ctx.versusAnswer = undefined;
+    this.ctx.approvedFullSegment = undefined;
+    return this.respond('menu', [
+      seg('prompt', 'Nie mogę bezpiecznie odtworzyć odpowiedzi. Przechodzę do menu DTMF; możesz wybrać artykuł ręcznie. Nie naliczono opłaty za tę próbę.'),
+    ], { action: 'cancel_no_charge' });
   }
 
   private pickAct(key: DtmfKey, buffer?: string): CallStateResponse {
@@ -206,8 +304,18 @@ export class IvrMachine {
     switch (key) {
       case '4':
         return this.respond('playing', [{ ...segment, kind: 'legal_summary' }, seg('prompt', 'Naciśnij 9, aby wrócić do menu.')], { action: 'none' });
-      case '1':
-        return this.respond('playing', [{ ...segment, kind: 'legal_fulltext' }, seg('prompt', 'To był pełny dostępny tekst. 9 menu.')], { action: 'none' });
+      case '1': {
+        const full = this.ctx.approvedFullSegment ?? (segment.reviewStatus === 'przejrzany' ? segment : null);
+        if (!full) {
+          return this.respond('playing', [
+            seg('error', 'Brak zatwierdzonego pełnego tekstu dla tej odpowiedzi. 9 wraca do menu.'),
+          ], { action: 'none' });
+        }
+        return this.respond('playing', [
+          { ...full, kind: 'legal_fulltext' },
+          seg('prompt', 'To był pełny dostępny tekst zatwierdzonego segmentu. 9 menu.'),
+        ], { action: 'none' });
+      }
       case '9':
         return this.toMenu();
       default:

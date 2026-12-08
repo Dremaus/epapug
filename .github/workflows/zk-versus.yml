@@ -1,0 +1,28 @@
+name: ZK Versus contract
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'services/**'
+      - 'packages/**'
+      - 'openapi/**'
+      - 'docs/ADR/0008*'
+      - '.github/workflows/zk-versus.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  versus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:services
+      - run: npm run test:services
