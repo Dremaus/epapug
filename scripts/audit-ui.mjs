@@ -84,7 +84,7 @@ try {
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
           await prepare(page, url);
-          if (zoom === 200) await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+          if (zoom === 200) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
           const m = await measure(page);
           report.layout.push({ url, theme, zoom, width, ...m });
           if (SHOTS && [320, 768, 1280].includes(width) && zoom === 100) {
