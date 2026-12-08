@@ -13,6 +13,7 @@ Data noty: 2026-12-07. Status: **decyzja właściciela otwarta**. To nie jest oc
 
 - `master` **nie zawiera** pliku rejestru źródeł; PR #8 jest **OPEN i draft**, niezmergowany.
 - Stare commity z zamkniętego PR #7 pozostają osiągalne na GitHubie. **Pełna lista SHA i dróg dostępu jest u właściciela, poza repo** i nie jest publikowana w tym dokumencie.
+- SHA i trasy **nie są obecne w bieżącej treści tej noty i naszych opisów**, ale **nie zostały usunięte z historii**: pozostają w historii edycji komentarzy, forkach, klonach, cache, mirrorach i logach CI. To ograniczenie widoczności w bieżących tekstach, nie eliminacja danych.
 - To nie potwierdza usunięcia danych. Liczba forków i klonów nie została zweryfikowana.
 
 ## Czego ta nota nie robi
