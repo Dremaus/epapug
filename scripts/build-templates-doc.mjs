@@ -72,7 +72,7 @@ ${Object.entries(byCategory)
 ${rows
   .map(
     (r) =>
-      `| \`${r.id}\` | ${r.category} | ${r.title.replace(/\|/g, '\\|')} | ${r.legal.replace(/\|/g, '\\|')} | ${r.fieldCount} | ${r.risk} | ${r.version} | ${r.status} | ${r.anchorCount ? 'opisany' : 'brak'} |`
+      `| \`${r.id}\` | ${r.category} | ${r.title.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${r.legal.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${r.fieldCount} | ${r.risk} | ${r.version} | ${r.status} | ${r.anchorCount ? 'opisany' : 'brak'} |`
   )
   .join('\n')}
 
@@ -130,7 +130,7 @@ ${Object.entries(anchorByCategory)
 ${rows
   .map(
     (r) =>
-      `| \`${r.id}\` | ${r.category} | ${r.title.replace(/\|/g, '\\|')} | ${r.anchorCount} | ${r.anchorCount ? 'opisany' : 'brak'} |`
+      `| \`${r.id}\` | ${r.category} | ${r.title.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${r.anchorCount} | ${r.anchorCount ? 'opisany' : 'brak'} |`
   )
   .join('\n')}
 

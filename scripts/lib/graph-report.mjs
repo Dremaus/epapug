@@ -1,5 +1,5 @@
 /** docs/GRAPH.md z danych grafu. Bez dat generowania — ten sam graf daje ten sam plik. */
-const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 const table = (head, rows) => `| ${head.join(' | ')} |\n|${head.map(() => ' --- ').join('|')}|\n${rows.map((r) => `| ${r.map(esc).join(' | ')} |`).join('\n')}`;
 const tally = (list, key) => {
   const m = new Map();

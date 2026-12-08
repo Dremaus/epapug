@@ -95,7 +95,7 @@ writeFileSync(path.join(ROOT, 'docs', 'ANCHOR_LINKS.json'), `${JSON.stringify(js
 const rows = results
   .map(
     (r) =>
-      `| \`${r.id}\` | ${r.label.replace(/\|/g, '\\|')} | ${r.state} | ${r.status || '—'} | ${r.bytes} | ${r.ms} ms | ${r.error || r.finalUrl} |`
+      `| \`${r.id}\` | ${r.label.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${r.state} | ${r.status || '-'} | ${r.bytes} | ${r.ms} ms | ${r.error || r.finalUrl} |`
   )
   .join('\n');
 

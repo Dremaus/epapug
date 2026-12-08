@@ -48,7 +48,7 @@ const sections = proceedings
     const rows = list
       .map(
         (e) =>
-          `| \`${e.type}\` | ${e.label.replace(/\|/g, '\\|')} | ${e.family} | ${e.patterns.length} | \`/katalog-pism?q=${e.query}\` |`
+          `| \`${e.type}\` | ${e.label.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} | ${e.family} | ${e.patterns.length} | \`/katalog-pism?q=${e.query}\` |`
       )
       .join('\n');
     return `## ${p.label} (${list.length})\n\n${p.description}\n\n| Typ | Etykieta | Rodzina | Wzorce | Szukaj |\n| --- | --- | --- | ---: | --- |\n${rows || '| — | — | — | 0 | — |'}`;

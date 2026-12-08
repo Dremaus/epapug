@@ -13,6 +13,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { decodeEntities, stripTags } from './lib/html-text.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'public', 'corpus');
@@ -46,14 +47,6 @@ const ACTS = [
   { eli: 'DU/2002/1112', slug: 'prawo-lotnicze', short: 'Prawo lotnicze', domain: 'administracyjne' }
 ];
 
-function decodeEntities(s) {
-  const named = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", oacute: 'ó', Oacute: 'Ó', lstrok: 'ł', Lstrok: 'Ł', sacute: 'ś', Sacute: 'Ś', zacute: 'ź', Zacute: 'Ź', zdot: 'ż', Zdot: 'Ż', cacute: 'ć', Cacute: 'Ć', nacute: 'ń', Nacute: 'Ń', eogon: 'ę', Eogon: 'Ę', aogon: 'ą', Aogon: 'Ą' };
-  return s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-zA-Z]+);/g, (m, k) => named[k] ?? m);
-}
-
 function htmlToText(html) {
   let s = html;
   s = s.replace(/<head[\s\S]*?<\/head>/i, '');
@@ -63,7 +56,7 @@ function htmlToText(html) {
   s = s.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '');
   s = s.replace(/<br\s*\/?>/gi, '\n');
   s = s.replace(/<\/(p|div|li|tr|h[1-6])>/gi, '\n');
-  s = s.replace(/<[^>]+>/g, ' ');
+  s = stripTags(s);
   s = decodeEntities(s);
   s = s.replace(/\r/g, '');
   s = s.replace(/[ \t\u00a0]+/g, ' ');
