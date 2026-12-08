@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
+import SeoHead from './components/SeoHead';
 // Strona główna ładowana od razu: leniwy chunk na pierwszym ekranie zawieszał się w E2E na zimnym starcie
 // (trace: żądania chunków bez odpowiedzi >10 s). Dane wzorów i procedur nadal są w osobnych chunkach (vite.config.ts).
 import HomePage from './pages/HomePage';
@@ -93,6 +94,7 @@ function MainNav() {
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <SeoHead />
       <a className="skip-link" href="#main">
         Przejdź do treści
       </a>

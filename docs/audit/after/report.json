@@ -1,0 +1,2373 @@
+{
+  "base": "http://127.0.0.1:4178",
+  "generatedAt": "2026-12-08T14:37:08.166Z",
+  "layout": [
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 100,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 211,
+          "right": 344,
+          "w": 132
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 352,
+          "right": 431,
+          "w": 80
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 152,
+          "right": 536,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "light",
+      "zoom": 200,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 211,
+          "right": 344,
+          "w": 132
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 352,
+          "right": 431,
+          "w": 80
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 152,
+          "right": 536,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 100,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 211,
+          "right": 344,
+          "w": 132
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 352,
+          "right": 431,
+          "w": 80
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 152,
+          "right": 536,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "light",
+      "zoom": 200,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 100,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 320,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 211,
+          "right": 344,
+          "w": 132
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 352,
+          "right": 431,
+          "w": 80
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 439,
+          "right": 536,
+          "w": 97
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 152,
+          "right": 536,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 179,
+          "right": 510,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 360,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 375,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "active",
+          "left": 249,
+          "right": 403,
+          "w": 154
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 414,
+      "overflow": 0,
+      "overflowing": [
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 416,
+          "right": 509,
+          "w": 93
+        },
+        {
+          "tag": "DETAILS",
+          "cls": "nav-more",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "left": 522,
+          "right": 630,
+          "w": 108
+        },
+        {
+          "tag": "DIV",
+          "cls": "nav-more-panel",
+          "left": 246,
+          "right": 630,
+          "w": 384
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "left": 272,
+          "right": 603,
+          "w": 331
+        }
+      ],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 768,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 1024,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "theme": "dark",
+      "zoom": 200,
+      "width": 1280,
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    }
+  ],
+  "axe": [
+    {
+      "url": "/",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/katalog-pism",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/kolekcje/rodzina",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/wzory/kons-reklamacja-7a",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/prywatnosc",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/regulamin",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "url": "/",
+      "width": 1280,
+      "violations": []
+    },
+    {
+      "url": "/katalog-pism",
+      "width": 1280,
+      "violations": []
+    },
+    {
+      "url": "/kolekcje/rodzina",
+      "width": 1280,
+      "violations": []
+    },
+    {
+      "url": "/wzory/kons-reklamacja-7a",
+      "width": 1280,
+      "violations": []
+    },
+    {
+      "url": "/prywatnosc",
+      "width": 1280,
+      "violations": []
+    },
+    {
+      "url": "/regulamin",
+      "width": 1280,
+      "violations": []
+    }
+  ],
+  "seo": [
+    {
+      "url": "/",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/katalog-pism",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/katalog-pism",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/kolekcje/rodzina",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/kolekcje/rodzina",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/wzory/kons-reklamacja-7a",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 18,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 13,
+          "h": 44
+        }
+      ],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/wzory/kons-reklamacja-7a",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/prywatnosc",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/prywatnosc",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    },
+    {
+      "url": "/regulamin",
+      "overflow": 0,
+      "overflowing": [],
+      "smallControls": [],
+      "h1": 1,
+      "canonical": "https://epapug.dremauslab.pl/regulamin",
+      "description": "ePapug — informacyjna aplikacja o polskim prawie. Przepisy, procedury, terminy i wzory pism z cytowaniem źródeł. To nie porada prawna.",
+      "hreflang": [],
+      "title": "ePapug — Prawo. Źródła. Kontekst."
+    }
+  ],
+  "links": [
+    {
+      "href": "/",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/"
+    },
+    {
+      "href": "/szukaj",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/szukaj"
+    },
+    {
+      "href": "/akty",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty"
+    },
+    {
+      "href": "/procedury",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/procedury"
+    },
+    {
+      "href": "/katalog-pism",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism"
+    },
+    {
+      "href": "/sprawy-karne",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/sprawy-karne"
+    },
+    {
+      "href": "/kolekcje/rodzina",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/rodzina"
+    },
+    {
+      "href": "/terminy",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/terminy"
+    },
+    {
+      "href": "/zrodla",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/zrodla"
+    },
+    {
+      "href": "/sprawy",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/sprawy"
+    },
+    {
+      "href": "/o-aplikacji",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/o-aplikacji"
+    },
+    {
+      "href": "/prywatnosc",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/prywatnosc"
+    },
+    {
+      "href": "/regulamin",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/regulamin"
+    },
+    {
+      "href": "/procedury/zatrzymanie-prawa",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/procedury/zatrzymanie-prawa"
+    },
+    {
+      "href": "/procedury/sprzeciw-mandat",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/procedury/sprzeciw-mandat"
+    },
+    {
+      "href": "/kolekcje/sprawy-karne",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/sprawy-karne"
+    },
+    {
+      "href": "/kolekcje/administracja",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/administracja"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Karne",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Karne"
+    },
+    {
+      "href": "/kolekcje/praca",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/praca"
+    },
+    {
+      "href": "/kolekcje/konsument",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/konsument"
+    },
+    {
+      "href": "/kolekcje/dziecko-niepelnosprawnosc",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/dziecko-niepelnosprawnosc"
+    },
+    {
+      "href": "/kolekcje/firma",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/kolekcje/firma"
+    },
+    {
+      "href": "/wzory/zawiadomienie-o-przestepstwie",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/zawiadomienie-o-przestepstwie"
+    },
+    {
+      "href": "/wzory/wniosek-o-dostep-do-akt-karnych",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/wniosek-o-dostep-do-akt-karnych"
+    },
+    {
+      "href": "/wzory/karne-wniosek-dowodowy",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/karne-wniosek-dowodowy"
+    },
+    {
+      "href": "/wzory/kons-reklamacja-7a",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/kons-reklamacja-7a"
+    },
+    {
+      "href": "/wzory/praca-odwolanie-wypowiedzenie",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/praca-odwolanie-wypowiedzenie"
+    },
+    {
+      "href": "/wzory/rod-pozew-alimenty",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/rod-pozew-alimenty"
+    },
+    {
+      "href": "/wzory/cyw-sprzeciw-nakaz-zaplaty",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/cyw-sprzeciw-nakaz-zaplaty"
+    },
+    {
+      "href": "/wzory/adm-odwolanie-od-decyzji",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/adm-odwolanie-od-decyzji"
+    },
+    {
+      "href": "/wzory/etpc-wniosek-o-priorytet",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/etpc-wniosek-o-priorytet"
+    },
+    {
+      "href": "/wzory/etpc-wniosek-o-rozprawe",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/etpc-wniosek-o-rozprawe"
+    },
+    {
+      "href": "/wzory/etpc-wniosek-o-sluszne-zadoscuczynienie",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/etpc-wniosek-o-sluszne-zadoscuczynienie"
+    },
+    {
+      "href": "/wzory/etpc-wycofanie-skargi",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/etpc-wycofanie-skargi"
+    },
+    {
+      "href": "/wzory/etpc-wniosek-o-uchylenie-rule-39",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/wzory/etpc-wniosek-o-uchylenie-rule-39"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Cywilne",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Cywilne"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Administracja",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Administracja"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Podatki",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Podatki"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Praca",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Praca"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Gospodarcze",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Gospodarcze"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Rodzinne",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Rodzinne"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Prawa%20cz%C5%82owieka",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Prawa%20cz%C5%82owieka"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Dziecko%20i%20niepe%C5%82nosprawno%C5%9B%C4%87",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Dziecko%20i%20niepe%C5%82nosprawno%C5%9B%C4%87"
+    },
+    {
+      "href": "/katalog-pism?kategoria=RODO",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=RODO"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Konsument",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Konsument"
+    },
+    {
+      "href": "/katalog-pism?kategoria=Najem",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/katalog-pism?kategoria=Najem"
+    },
+    {
+      "href": "/pokrycie",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/pokrycie"
+    },
+    {
+      "href": "/akty/konstytucja",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/konstytucja"
+    },
+    {
+      "href": "/akty/kc",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/kc"
+    },
+    {
+      "href": "/akty/kpc",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/kpc"
+    },
+    {
+      "href": "/akty/kk",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/kk"
+    },
+    {
+      "href": "/akty/kpk",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/kpk"
+    },
+    {
+      "href": "/akty/kkw",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:4178/akty/kkw"
+    },
+    {
+      "href": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "looksLikeSpa": false
+    },
+    {
+      "href": "/sitemap.xml",
+      "status": 200,
+      "contentType": "text/xml",
+      "looksLikeSpa": false
+    }
+  ],
+  "screenshots": [
+    "docs/audit/after/layout-light-320--.png",
+    "docs/audit/after/layout-light-768--.png",
+    "docs/audit/after/layout-light-1280--.png",
+    "docs/audit/after/layout-dark-320--.png",
+    "docs/audit/after/layout-dark-768--.png",
+    "docs/audit/after/layout-dark-1280--.png",
+    "docs/audit/after/layout-light-320--katalog-pism.png",
+    "docs/audit/after/layout-light-768--katalog-pism.png",
+    "docs/audit/after/layout-light-1280--katalog-pism.png",
+    "docs/audit/after/layout-dark-320--katalog-pism.png",
+    "docs/audit/after/layout-dark-768--katalog-pism.png",
+    "docs/audit/after/layout-dark-1280--katalog-pism.png"
+  ],
+  "summary": {
+    "axeViolations": 0,
+    "overflowRows": 0,
+    "smallControls": 0,
+    "seoIssues": 0,
+    "sitemapLooksLikeSpa": false,
+    "robotsLooksLikeSpa": false,
+    "link404": 0
+  }
+}
