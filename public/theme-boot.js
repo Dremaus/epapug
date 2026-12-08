@@ -1,6 +1,7 @@
 /*
  * ePapug — motyw przed pierwszym malowaniem.
  * Klasyczny skrypt w <head>, zgodny z CSP script-src 'self'.
+ * Po zmianie tego pliku podnieś ?v w index.html (nginx cache'uje go rok).
  * Ustawienie UI w localStorage `epapug-theme` (light|dark|system), nie dane użytkownika.
  */
 (function () {
@@ -44,7 +45,7 @@
   function syncManifest(resolved) {
     var link = document.querySelector('link[rel="manifest"]');
     if (!link) return;
-    var href = resolved === 'dark' ? '/manifest-dark.webmanifest?v=1' : '/manifest.webmanifest?v=1';
+    var href = resolved === 'dark' ? '/manifest-dark.webmanifest?v=2' : '/manifest.webmanifest?v=2';
     if (link.getAttribute('href') !== href) link.setAttribute('href', href);
   }
 

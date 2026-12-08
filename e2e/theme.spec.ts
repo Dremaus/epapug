@@ -47,7 +47,7 @@ test.describe('motyw: cztery warianty systemu i wymuszenia', () => {
       expect(state.colorScheme).toBe(variant.expected);
       expect(state.meta).toBe(variant.meta);
       expect(state.manifest).toBe(
-        variant.expected === 'dark' ? '/manifest-dark.webmanifest?v=1' : '/manifest.webmanifest?v=1'
+        variant.expected === 'dark' ? '/manifest-dark.webmanifest?v=2' : '/manifest.webmanifest?v=2'
       );
       expect(state.body).toBe(variant.body);
       const checked = variant.stored ?? 'system';
@@ -96,6 +96,22 @@ test.describe('motyw: trwałość, klawiatura, axe, brak mignięcia', () => {
         .analyze();
       expect(results.violations, `${theme}: ${JSON.stringify(results.violations, null, 2)}`).toEqual([]);
     }
+  });
+
+  test('theme-boot jest wersjonowany, a oba manifesty istnieją', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    const version = /\/theme-boot\.js\?v=(\d+)/.exec(html)?.[1];
+    expect(version).toBeTruthy();
+    const boot = await request.get(`/theme-boot.js?v=${version}`);
+    expect(boot.status()).toBe(200);
+    expect(await boot.text()).toContain('syncManifest');
+
+    const light = await request.get('/manifest.webmanifest?v=2');
+    const dark = await request.get('/manifest-dark.webmanifest?v=2');
+    expect(light.status()).toBe(200);
+    expect(dark.status()).toBe(200);
+    expect((await light.json()).theme_color).toBe('#f6f2e9');
+    expect((await dark.json()).theme_color).toBe('#141614');
   });
 
   test('motyw jest ustawiony przed zamontowaniem Reacta (bez mignięcia)', async ({ page }) => {
