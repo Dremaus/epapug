@@ -35,8 +35,8 @@ describe('Versus — odpowiedź głosowa za flagą', () => {
     const played = m.input('#');
     expect(played.state).toBe('playing');
     expect(played.billing?.action).toBe('commit_paid_content');
-    expect(played.audioPlan.segments[0].text).toMatch(/^Stan prawny na dzień 2026-09-02\./);
-    expect(played.audioPlan.segments[0].text).toMatch(/nie porada prawna/i);
+    expect(played.audioPlan.segments[0].text).toMatch(/^Stan prawny: 2026-09-02\./);
+    expect(played.audioPlan.segments[0].text).toMatch(/nie porada/i);
     expect(played.audioPlan.segments[0].text).toMatch(/pomocy obrońcy/i);
     expect(played.audioPlan.segments[1].text).toMatch(/1 pełny tekst.*9 menu/i);
     expect(m.paidCommitted).toBe(true);

@@ -144,23 +144,34 @@ export class IvrMachine {
   }
 
   /**
-   * Wynik rozumienia mowy. Versus zwraca wyłącznie kandydatów lub odmowę;
-   * treść prawną i tak bierzemy z ContentSource i tylko po reviewStatus.
+   * Wynik rozumienia mowy. Kontrakt Versus: `outcome: 'ok' | 'refused'`,
+   * cytat to `quote`. Treść i cytat i tak sprawdzamy w ContentSource.
    */
   async handleSpeech(transcript: string, versus: VersusPort): Promise<CallStateResponse> {
     if (!this.cfg.versusEnabled) return this.speechFallback('as_path_disabled');
     if (this.ctx.state !== 'speech_intro') return this.repeat();
-    const result = await versus.resolve({
-      callId: this.ctx.callId,
-      language: 'pl',
-      menuState: this.ctx.state,
-      transcript,
-    });
-    if (result.decision !== 'answer' || !result.answerText?.trim() || !result.citations?.length) {
-      return this.speechFallback(result.refusalReason ?? result.decision);
+    let result;
+    try {
+      result = await versus.resolve({
+        callId: this.ctx.callId,
+        transcript,
+        language: 'pl',
+        audioFormat: 'wav',
+      });
+    } catch {
+      // Timeout/awaria transportu: brak odpowiedzi, bez opłaty.
+      return this.speechFallback('answer_unavailable');
     }
-    if (/(powinieneś|radzę|wygrasz|masz szans|gwarantuj|strategi|skuteczno)/i.test(result.answerText)) {
-      return this.speechFallback('citation_invalid');
+    if (result.outcome !== 'ok') return this.speechFallback(result.reason);
+    const answer = result.answer.trim();
+    if (
+      !answer ||
+      !result.citations.length ||
+      !/^Stan prawny:\s*\d{4}-\d{2}-\d{2}\./.test(answer) ||
+      !/nie porada/i.test(answer) ||
+      /(powinieneś|radzę|wygrasz|masz szans|gwarantuj|strategi|skuteczno)/i.test(answer)
+    ) {
+      return this.speechFallback('invalid_answer');
     }
     for (const citation of result.citations) {
       const articleText = this.content.getArticleText(citation.actSlug, citation.article);
@@ -169,20 +180,22 @@ export class IvrMachine {
         !articleText ||
         !citation.stateDate ||
         citation.stateDate !== articleStateDate ||
-        !this.normalize(articleText).includes(this.normalize(citation.quotedFragment))
+        citation.stateDate !== result.stateDate ||
+        !this.normalize(articleText).includes(this.normalize(citation.quote))
       ) {
-        return this.speechFallback('citation_invalid');
+        return this.speechFallback('invalid_citation');
       }
     }
     const first = result.citations[0];
-    this.ctx.versusAnswer = result.answerText;
+    this.ctx.versusAnswer = answer;
     this.ctx.approvedFullSegment = result.citations
       .map((c) => this.content.getSegment(c.actSlug, c.article))
       .find((s) => s?.reviewStatus === 'przejrzany') ?? undefined;
     this.ctx.currentSegment = {
       kind: 'legal_summary',
       free: false,
-      text: `Stan prawny na dzień ${first.stateDate}. To informacja o prawie, nie porada prawna. ${result.answerText}`,
+      // Markery [n] są dla czytającego; na głos ich nie czytamy.
+      text: answer.replace(/\s*\[\d+\]/g, ''),
       actSlug: first.actSlug,
       article: first.article,
       stateDate: first.stateDate,

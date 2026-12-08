@@ -9,16 +9,19 @@ async function acceptDisclaimer(page: import('@playwright/test').Page) {
 }
 
 const valid = {
-  decision: 'answer',
-  answerText: 'Przepis normuje postępowanie przed organami administracji publicznej.',
+  outcome: 'ok',
+  stateDate: '2025-11-03',
+  answer:
+    'Stan prawny: 2025-11-03. To informacja prawna, nie porada. Przepis normuje postępowanie przed organami administracji publicznej [1].',
   citations: [
     {
       actSlug: 'kpa',
       article: '1',
       stateDate: '2025-11-03',
-      quotedFragment: 'Kodeks postępowania administracyjnego normuje'
+      fragment: 'Kodeks postępowania administracyjnego normuje'
     }
-  ]
+  ],
+  candidates: []
 };
 
 async function mock(page: import('@playwright/test').Page, body: unknown, status = 200) {
@@ -59,7 +62,7 @@ test.describe('panel Versus w SPA (build z flagą)', () => {
   });
 
   test('odmowa Versus pokazuje komunikat i nie psuje wyszukiwarki', async ({ page }) => {
-    await mock(page, { decision: 'refusal', refusalReason: 'no_match' });
+    await mock(page, { outcome: 'refused', reason: 'no_source', message: 'Brak źródła.', candidates: [] });
     await ask(page);
     await expect(page.getByText(/Nie mogę bezpiecznie odtworzyć odpowiedzi/i)).toBeVisible();
     await page.getByRole('link', { name: 'Wyszukiwarka' }).click();

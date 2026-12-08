@@ -4,7 +4,8 @@
 **Status:** `proposed`
 **Zastępuje:** [ADR-0002](0002-no-llm-for-law.md) w zakresie obu kanałów (budka ZK/AS i SPA)
 **Zmienia:** [ADR-0007](0007-dostep-telefoniczny-zk.md) tylko dla kanału budki
-**Powiązane:** [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
+**Powiązane:** [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`openapi/versus-web.yaml`](../../openapi/versus-web.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
+**Kontrakt:** źródłem prawdy jest serwer Versus (`Dremaus/Versus@a1b6771`, `docs/contracts/versus-booth.yaml` i `versus-web.yaml`). Kopie w `openapi/` są dosłowne; suma SHA-256 pilnuje dryfu.
 
 ## Kontekst
 
@@ -12,20 +13,21 @@ Osadzony w budce nie zna numeru artykułu; użytkownik strony nie chce czytać c
 
 ## Decyzja
 
-1. **Versus generuje krótką odpowiedź** (`answerText`) i listę cytatów `{actSlug, article, stateDate, quotedFragment}` albo odmowę/timeout. Nie ocenia szans, nie doradza strategii, nie przesądza wyniku.
-2. **Walidacja jest wspólna dla obu kanałów i wykonywana po stronie ePapug:** każdy cytat musi istnieć w korpusie, `quotedFragment` musi być fragmentem tekstu artykułu (normalizacja białych znaków, bez zmiany treści), a `stateDate` musi zgadzać się ze stanem artykułu w korpusie. Brak cytatu, nieistniejący akt/artykuł, niezgodny fragment, niezgodna data lub zakazane sformułowanie → odpowiedź nie jest pokazywana/odtwarzana; następuje odmowa i fallback.
-3. **Budka:** odpowiedź zaczyna się od stanu prawnego i zdania „to informacja, nie porada prawna”, kończy `1` = pełny tekst artykułu (tylko segment `reviewStatus: 'przejrzany'`) / `9` = powrót.
+1. **Versus generuje krótką odpowiedź** (`answer`) i listę cytatów. Budka używa pola `quote`, SPA pola `fragment`; odpowiedź to `outcome: 'ok'` albo `outcome: 'refused'` z `reason`, `message` i `candidates`. Nie ocenia szans, nie doradza strategii, nie przesądza wyniku.
+2. **Walidacja jest wspólna dla obu kanałów i wykonywana po stronie ePapug:** każdy cytat musi istnieć w korpusie, `quote`/`fragment` musi być fragmentem tekstu artykułu (normalizacja białych znaków, bez zmiany treści), a `stateDate` musi zgadzać się ze stanem artykułu w korpusie i z datą odpowiedzi. Brak cytatu, nieistniejący akt/artykuł, niezgodny fragment, niezgodna data lub zakazane sformułowanie → odpowiedź nie jest pokazywana/odtwarzana; następuje odmowa i fallback.
+3. **Budka:** odpowiedź zaczyna się od „Stan prawny: <data>. To informacja prawna, nie porada.”, kończy `1` = pełny tekst artykułu (tylko segment `reviewStatus: 'przejrzany'`) / `9` = powrót.
 4. **SPA:** panel pokazuje etykietę „Odpowiedź AI”, stan prawny, zdanie „to informacja, nie porada prawna” oraz cytaty jako linki do artykułów w korpusie (`/akty/{slug}#art-{article}`). Przy odmowie lub błędzie walidacji pokazuje komunikat i link do wyszukiwarki; wyszukiwarka i wzory działają bez Versus.
 5. **Zakazane sformułowania:** „powinieneś”, „radzę”, „wygrasz”, „masz szansę”, „gwarantuję”, „strategia”, „skuteczność” — test na wyjściu blokuje odpowiedź w obu kanałach.
-6. **Opłata (budka):** wygenerowana odpowiedź jest treścią płatną wg rate card; cena jest ogłaszana **przed** naliczeniem i wymaga `#`. Odmowa, błąd walidacji, injection i timeout są **bez opłaty**. DTMF działa zawsze. Panel SPA jest bez opłat.
+6. **Opłata (budka):** wygenerowana odpowiedź jest treścią płatną wg rate card; cena jest ogłaszana **przed** naliczeniem i wymaga `#`. Odmowa, błąd walidacji, injection i timeout transportu są **bez opłaty**. DTMF działa zawsze. Panel SPA jest bez opłat.
 7. **Flagi:** `versusEnabled=false` (budka) i `VITE_VERSUS_WEB_ENABLED=false` (SPA) domyślnie; włączenie jest świadome. Ścieżka AS wyłączona do zamknięcia luki L1 (`asPathEnabled=false`).
-8. **AI Act art. 50:** użytkownik musi wiedzieć, że rozmawia z AI. Budka zapowiada to w menu i w treści; panel SPA ma widoczną etykietę „Odpowiedz AI” i zdanie „Rozmawiasz z AI”.
-9. **Uwierzytelnienie:** mTLS albo HMAC; w repo wyłącznie nazwy nagłówków/trybów, wartości wyłącznie ze środowiska. W SPA adres Versus jest ścieżką względną z konfiguracji buildu; **żadnego klucza ani tokenu w bundlu**.
+8. **AI Act art. 50:** użytkownik musi wiedzieć, że rozmawia z AI. Budka zapowiada to w menu i w treści; panel SPA ma widoczną etykietę „Odpowiedź AI” i zdanie „Rozmawiasz z AI”.
+9. **Uwierzytelnienie:** `Authorization: Bearer` z tokenem usługowym; opcjonalnie HMAC `X-Versus-Timestamp` i `X-Versus-Signature`. W repo wyłącznie nazwy nagłówków/trybów, wartości wyłącznie ze środowiska. W SPA adres Versus jest ścieżką względną z konfiguracji buildu; **żadnego klucza ani tokenu w bundlu**.
 
 ## Kontrakt
 
-- `packages/provider-contracts/src/contracts.ts`: `VersusRequest`, `VersusWebRequest`, `VersusCitation`, `VersusResponse`, `VersusPort`, `VERSUS_*`.
-- `openapi/versus-booth.yaml`: odpowiedź `answer`/`refusal`/`timeout`, `answerText`, `citations`, operacja `resolve-web` dla SPA, błędy 400/401/403/422/504, `mtls`/`hmac`.
+- `packages/provider-contracts/src/contracts.ts`: `VersusBoothRequest`, `VersusBoothResponse`, `VersusWebRequest`, `VersusWebResponse`, `VersusCitation` (`quote`), `VersusWebCitation` (`fragment`), `VersusPort`, `VERSUS_*`.
+- `openapi/versus-booth.yaml` (kopia 1:1): `POST /v1/booth/lookup`, `LookupRequest` (`callId` + `transcript` albo `audioBase64`; `audioFormat`, `language`), `AnswerResponse`/`RefusalResponse`, `quote`.
+- `openapi/versus-web.yaml` (kopia 1:1): `POST /v1/web/ask`, `AskRequest` (`question` 1–500, `stream`), `AnswerResponse`/`RefusalResponse`, `fragment`; SSE opcjonalne (używamy JSON `stream:false`).
 - `openapi/ivr.yaml`: endpoint `speech` i stan `speech_intro`.
 
 ## Dostawca Versus: NVIDIA NIM tymczasowo, lokalny mini PC docelowo
@@ -42,29 +44,29 @@ Decyzja właściciela (2026-12-08): Versus korzysta wstępnie z **NVIDIA NIM w c
 
 1. Menu (tylko przy fladze): „5 — powiedz, czego dotyczy sprawa”.
 2. `speech_intro`: prośba o wypowiedź; `9` wraca do menu.
-3. Versus zwraca `answerText` + cytaty.
-4. Gateway waliduje cytaty (istnienie, fragment, `stateDate`) i zakazane sformułowania. Błąd → komunikat, menu DTMF, bez opłaty.
-5. Poprawna odpowiedź → cena przed `#`; `#` → odtworzenie odpowiedzi z prefiksem stanu prawnego/disclaimera i końcówką `1`/`9`.
+3. `POST /v1/booth/lookup` zwraca `answer` + cytaty (`quote`) albo `refused`.
+4. Gateway waliduje cytaty (istnienie, fragment, `stateDate`) i zakazane sformułowania. Błąd/timeout → komunikat, menu DTMF, bez opłaty.
+5. Poprawna odpowiedź → cena przed `#`; `#` → odtworzenie odpowiedzi (bez markerów `[n]`) i końcówką `1`/`9`.
 6. `1` → pełny tekst **zatwierdzonego** segmentu (jeśli jest); `9` → menu.
 
 ## Przepływ w SPA
 
 1. Panel `/zapytaj` widoczny tylko przy `VITE_VERSUS_WEB_ENABLED=true`.
-2. `POST {VITE_VERSUS_WEB_URL}` z `{question, language: 'pl'}`; brak kluczy w bundlu.
-3. Odpowiedź walidowana lokalnie tak samo jak w budce (`src/lib/versus.ts`).
+2. `POST /api/versus/epapug` (Caddy → `versus:8088/v1/web/ask`) z `{question, stream:false}`; brak kluczy w bundlu.
+3. Odpowiedź walidowana lokalnie tak samo jak w budce (`src/lib/versus.ts`, pole `fragment`).
 4. Poprawna → tekst + cytaty jako linki; błędna/odmowa/timeout → komunikat, link do wyszukiwarki i katalogu wzorów.
 5. Pytanie nie jest zapisywane w localStorage, sessionStorage ani analityce.
 
 ## Prywatność i bezpieczeństwo
 
-- **Nie zapisujemy audio, transkryptu ani `answerText`**; logi tylko metadane (`callId`, stan, decyzja, powód odmowy, liczba cytatów). Bez treści sprawy.
+- **Nie zapisujemy audio, transkryptu ani `answer`**; logi tylko metadane (`callId`, stan, `outcome`, powód odmowy, liczba cytatów). Bez treści sprawy.
 - Ryzyka: prompt injection, halucynacja cytatu, tendencyjny dobór cytatu, wyciek treści sprawy, dane z art. 10 RODO, transfer do NVIDIA. Mitygacje: walidacja cytatu i daty, zakazane frazy, brak zapisu, gate `przejrzany` dla pełnego tekstu, DPA; ZK-T16–ZK-T21.
 - Versus nie dostaje danych osobowych, jeśli nie są potrzebne; transkrypt jest przetwarzany epizodycznie i odrzucany.
 
 ## Ryzyka decyzji właściciela
 
 - **Halucynacja citation:** model może podać nieistniejący fragment; dlatego twarda walidacja i brak odtworzenia przy błędzie.
-- **Brzmienie odpowiedzi:** nawet poprawny cytat może być dobrany tendencyjnie, a `answerText` nie wynika z cytatu. Dlatego zakaz ocen i strategii, limity długości i lista zakazanych fraz — to nadal nie jest przegląd prawny.
+- **Brzmienie odpowiedzi:** nawet poprawny cytat może być dobrany tendencyjnie, a `answer` nie wynika z cytatu. Dlatego zakaz ocen i strategii, limity długości i lista zakazanych fraz — to nadal nie jest przegląd prawny.
 - **Zależność od Versus:** awaria/timeout = fallback DTMF lub wyszukiwarka, bez opłaty.
 - **Prywatność:** brak zapisu po stronie ePapug nie eliminuje ryzyka po stronie Versus; wymaga umowy, DPA i kontroli dostawcy.
 - **AI Act art. 50:** obowiązek poinformowania, że użytkownik rozmawia z AI — realizowany etykietą w SPA i zapowiedzią w budce.

@@ -36,7 +36,7 @@ describe('E2E Versus: mowa -> odpowiedź -> # -> segment -> ledger', () => {
 
     const played = gw.sendDtmf(callId, '#');
     expect(played.state).toBe('playing');
-    expect(played.audioPlan.segments[0].text).toMatch(/nie porada prawna/i);
+    expect(played.audioPlan.segments[0].text).toMatch(/nie porada/i);
     expect(ledger.all()).toHaveLength(1);
     expect(ledger.grossFor('OP-V1')).toBe(150);
     expect(gw.endCall(callId).charged).toBe(true);

@@ -1,13 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { askVersus, validateVersusAnswer, VERSUS_WEB_ENABLED } from '../lib/versus';
+import { askVersus, validateVersusAnswer, VERSUS_WEB_ENABLED, type VersusValidation } from '../lib/versus';
 import { formatDate } from '../lib/corpus';
-import type { VersusResponse } from '../../packages/provider-contracts/src/contracts';
+
+type ValidAnswer = Extract<VersusValidation, { ok: true }>;
+
+/** Kontrakt Versus zaczyna `answer` od stanu prawnego i disclaimera; w panelu pokazujemy je raz, nad treścią. */
+function withoutContractPrefix(answer: string): string {
+  return answer.replace(/^Stan prawny:[^.]*\.\s*(?:To informacja[^.]*\.)?\s*/i, '').trim();
+}
 
 export default function VersusPanel() {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
-  const [answer, setAnswer] = useState<VersusResponse | null>(null);
+  const [answer, setAnswer] = useState<ValidAnswer | null>(null);
   const [message, setMessage] = useState('');
 
   if (!VERSUS_WEB_ENABLED) return null;
@@ -25,7 +31,7 @@ export default function VersusPanel() {
         setMessage('Nie mogę bezpiecznie odtworzyć odpowiedzi. Skorzystaj z wyszukiwarki.');
         return;
       }
-      setAnswer(response);
+      setAnswer(valid);
     } catch {
       setMessage('Versus nie odpowiada. Wyszukiwarka i wzory działają bez zmian.');
     } finally {
@@ -49,7 +55,7 @@ export default function VersusPanel() {
           <textarea
             id="versus-question"
             value={question}
-            maxLength={2000}
+            maxLength={500}
             onChange={(e) => setQuestion(e.target.value)}
             required
           />
@@ -79,14 +85,14 @@ export default function VersusPanel() {
           </div>
         ) : null}
 
-        {answer?.decision === 'answer' && answer.answerText && answer.citations?.length ? (
+        {answer ? (
           <article aria-labelledby="versus-answer-title" style={{ marginTop: '1rem' }}>
             <p className="tag">Odpowiedź AI</p>
             <h2 id="versus-answer-title">Odpowiedź z cytatami</h2>
             <p className="small muted">
-              Stan prawny: {formatDate(answer.citations[0].stateDate)}. To informacja, nie porada prawna.
+              Stan prawny: {formatDate(answer.stateDate)}. To informacja, nie porada prawna.
             </p>
-            <p>{answer.answerText}</p>
+            <p>{withoutContractPrefix(answer.answer)}</p>
             <h3>Cytaty</h3>
             <ul>
               {answer.citations.map((citation) => (

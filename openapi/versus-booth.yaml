@@ -1,152 +1,206 @@
+# Źródło: Dremaus/Versus, docs/contracts/versus-booth.yaml, commit a1b6771
+# Kopia dosłowna kontraktu Versus. Nie edytuj: zmiana wymaga zmiany w Versus i sumy SHA-256 w teście.
 openapi: 3.1.0
 info:
-  title: ePapug Versus — rozumienie mowy i wyszukiwanie dla budki ZK/AS
+  title: Versus booth API (ePapug ZK/AS)
   version: 0.1.0
-  description: >
-    Kontrakt między ivr-gateway a Versus. Versus jest warstwą rozumienia mowy
-    i generowania krótkiej odpowiedzi głosowej z cytatami: zwraca `answerText`
-    + listę `citations` {actSlug, article, stateDate, quotedFragment} albo
-    odmowę/timeout. ePapug waliduje każdy cytat w korpusie i odtwarza odpowiedź
-    tylko po zgodności; pełny tekst pochodzi wyłącznie z zatwierdzonego segmentu.
-  license:
-    name: wewnętrzny projekt
+  description: |
+    Audio albo transkrypt -> krótka odpowiedź głosowa z cytatami z korpusu ePapug.
+    Versus nie generuje prawa poza wyszukanymi fragmentami; każdy cytat jest
+    walidowany wobec tekstu artykułu. Brak źródła = odmowa z propozycją odczytu.
 servers:
-  - url: https://versus.epapug.internal/v1
-    description: Prywatny link (mTLS) lub HMAC; brak publicznego internetu.
-
-security:
-  - mtls: []
-    hmac: []
-
+  - url: http://127.0.0.1:8088
+    description: Versus za lokalnym proxy; z zewnątrz tylko przez prywatny link.
 paths:
-  /resolve:
+  /v1/booth/lookup:
     post:
-      operationId: resolveBoothUtterance
-      summary: Rozpoznaj wypowiedź i zwróć odpowiedź z cytatami, odmowę lub timeout.
+      summary: Odpowiedź na pytanie z budki (audio albo transkrypt)
+      security:
+        - bearerAuth: []
       parameters:
         - name: X-Versus-Timestamp
           in: header
           required: false
-          schema: { type: string }
+          schema: {type: string}
+          description: Unix time; wymagany, gdy skonfigurowano EDGE_BOOTH_HMAC_SECRET.
         - name: X-Versus-Signature
           in: header
           required: false
-          schema: { type: string }
-        - name: X-Versus-Key-Id
+          schema: {type: string}
+          description: hex HMAC-SHA256(secret, "<timestamp>." + raw body).
+        - name: X-Call-Id
           in: header
           required: false
-          schema: { type: string }
+          schema: {type: string, pattern: '^[A-Za-z0-9._:-]{1,64}$'}
+          description: Wymagany dla surowego audio (Content-Type audio/*).
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/VersusRequest' }
-            examples:
-              syntetyczna-wypowiedz:
-                value:
-                  callId: 'call-synthetic-1'
-                  language: 'pl'
-                  menuState: 'speech_intro'
-                  transcript: 'chcę informacji o karze'
+            schema:
+              $ref: '#/components/schemas/LookupRequest'
+          audio/wav:
+            schema: {type: string, format: binary}
+          audio/mpeg:
+            schema: {type: string, format: binary}
+          audio/mp4:
+            schema: {type: string, format: binary}
+          audio/ogg:
+            schema: {type: string, format: binary}
+          audio/webm:
+            schema: {type: string, format: binary}
       responses:
         '200':
-          description: Odpowiedź z cytatami, odmowa albo timeout.
+          description: Odpowiedź albo odmowa
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/VersusResponse' }
-        '400': { $ref: '#/components/responses/Error' }
-        '401': { $ref: '#/components/responses/Error' }
-        '403': { $ref: '#/components/responses/Error' }
-        '422': { $ref: '#/components/responses/Error' }
-        '504': { $ref: '#/components/responses/Error' }
-
-  /resolve-web:
-    post:
-      operationId: resolveWebQuestion
-      summary: Odpowiedz na pytanie z SPA (tekst + cytaty) albo odmowa/timeout.
-      security:
-        - mtls: []
-          hmac: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/VersusWebRequest' }
-      responses:
-        '200':
-          description: Odpowiedź z cytatami, odmowa albo timeout.
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/AnswerResponse'
+                  - $ref: '#/components/schemas/RefusalResponse'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+        '422':
+          description: Odpowiedź powtórzyła kanarek injection
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/VersusResponse' }
-        '400': { $ref: '#/components/responses/Error' }
-        '401': { $ref: '#/components/responses/Error' }
-        '403': { $ref: '#/components/responses/Error' }
-        '504': { $ref: '#/components/responses/Error' }
-
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '502': {$ref: '#/components/responses/Upstream'}
+        '503': {$ref: '#/components/responses/Unavailable'}
 components:
   securitySchemes:
-    mtls:
-      type: mutualTLS
-    hmac:
-      type: apiKey
-      in: header
-      name: X-Versus-Signature
-
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token usługowy z zakresem `booth` (profil `epapug-booth`).
   schemas:
-    VersusRequest:
+    LookupRequest:
       type: object
-      required: [callId, language, menuState]
+      additionalProperties: false
+      required: [callId]
       properties:
-        callId: { type: string }
-        language: { type: string, enum: [pl] }
-        menuState: { type: string }
-        audio:
-          type: object
-          properties:
-            mimeType: { type: string }
-            dataBase64: { type: string, contentEncoding: base64 }
-        transcript: { type: string, maxLength: 2000 }
-
-    VersusWebRequest:
+        callId:
+          type: string
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+        transcript:
+          type: string
+          maxLength: 4000
+        audioBase64:
+          type: string
+          description: Alternatywa dla transcript; dokładnie jedno z pól.
+        audioFormat:
+          type: string
+          enum: [wav, mp3, m4a, ogg, webm]
+          default: wav
+        language:
+          type: string
+          enum: [pl]
+          default: pl
+      oneOf:
+        - required: [transcript]
+        - required: [audioBase64]
+    Citation:
       type: object
-      required: [question, language]
+      additionalProperties: false
+      required: [actSlug, article, stateDate, quote]
       properties:
-        question: { type: string, maxLength: 2000 }
-        language: { type: string, enum: [pl] }
-
-    VersusCitation:
+        actSlug: {type: string, examples: [kk]}
+        article: {type: string, examples: ['278']}
+        stateDate: {type: string, examples: ['2026-09-27']}
+        quote:
+          type: string
+          description: Dosłowny fragment tekstu artykułu (walidowany po białych znakach).
+          maxLength: 500
+    Candidate:
       type: object
-      required: [actSlug, article, stateDate, quotedFragment]
+      additionalProperties: false
+      required: [actSlug, article, segmentId, label]
       properties:
-        actSlug: { type: string }
-        article: { type: string }
-        stateDate: { type: string }
-        quotedFragment: { type: string, maxLength: 500 }
-
-    VersusResponse:
+        actSlug: {type: [string, 'null']}
+        article: {type: [string, 'null']}
+        segmentId: {type: string}
+        label: {type: string, examples: ['art. 278 Kodeks karny']}
+    AnswerResponse:
       type: object
-      required: [decision]
+      additionalProperties: false
+      required: [callId, outcome, stateDate, answer, citations, candidates]
       properties:
-        decision: { type: string, enum: [answer, refusal, timeout] }
-        answerText: { type: string, maxLength: 1500 }
+        callId: {type: string}
+        outcome: {type: string, enum: [ok]}
+        stateDate: {type: string}
+        answer:
+          type: string
+          description: |
+            Zaczyna się od "Stan prawny: <data>. To informacja prawna, nie porada."
+            Każde zdanie z twierdzeniem prawnym ma marker [n] wskazujący cytat.
         citations:
           type: array
-          maxItems: 3
-          items: { $ref: '#/components/schemas/VersusCitation' }
-        refusalReason:
+          minItems: 1
+          maxItems: 6
+          items: {$ref: '#/components/schemas/Citation'}
+        candidates:
+          type: array
+          items: {$ref: '#/components/schemas/Candidate'}
+    RefusalResponse:
+      type: object
+      additionalProperties: false
+      required: [callId, outcome, reason, message, candidates]
+      properties:
+        callId: {type: string}
+        outcome: {type: string, enum: [refused]}
+        reason:
           type: string
-          enum: [no_match, low_confidence, prompt_injection, unsupported_language, as_path_disabled, citation_invalid]
-
+          enum:
+            - empty_transcript
+            - out_of_scope
+            - no_source
+            - below_threshold
+            - invalid_citation
+            - invalid_answer
+            - unsafe_advice
+            - answer_unavailable
+            - invalid_ranking
+        message:
+          type: string
+          description: Propozycja odczytu artykułu, bez twierdzeń prawnych.
+        candidates:
+          type: array
+          items: {$ref: '#/components/schemas/Candidate'}
     Error:
       type: object
-      required: [code, message]
+      additionalProperties: false
+      required: [callId, error, code]
       properties:
-        code: { type: string }
-        message: { type: string }
-
+        callId: {type: string}
+        error: {type: string}
+        code: {type: string}
   responses:
-    Error:
-      description: Błąd kontraktu.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
+    BadRequest:
+      description: Nieprawidłowe zapytanie
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unauthorized:
+      description: Brak lub nieprawidłowy token/HMAC
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Forbidden:
+      description: Token lub profil bez zakresu booth
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    TooLarge:
+      description: Audio albo transkrypt przekracza limit
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    UnsupportedMediaType:
+      description: Wymagany application/json albo audio/*
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    RateLimited:
+      description: Limit zapytań/min albo dzienny limit wywołań
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Upstream:
+      description: whisper.cpp niedostępny albo błąd rozpoznawania
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unavailable:
+      description: Brak korpusu, profilu albo trybu budki
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}

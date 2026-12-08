@@ -1,4 +1,4 @@
-import type { VersusPort, VersusRequest, VersusResponse } from '@contracts';
+import type { VersusBoothRequest, VersusBoothResponse, VersusPort } from '@contracts';
 
 export type VersusBehavior =
   | 'answer'
@@ -11,68 +11,109 @@ export type VersusBehavior =
   | 'wrong-date'
   | 'banned';
 
+const PREFIX = 'Stan prawny: 2026-09-02. To informacja prawna, nie porada.';
+
 const CITATION_KKW_8 = {
   actSlug: 'kkw',
   article: '8',
   stateDate: '2026-09-02',
-  quotedFragment: 'w postępowaniu wykonawczym skazany może korzystać z pomocy obrońcy',
+  quote: 'w postępowaniu wykonawczym skazany może korzystać z pomocy obrońcy',
 };
 
 const CITATION_KONSTYTUCJA_42 = {
   actSlug: 'konstytucja',
   article: '42',
   stateDate: '1997-10-17',
-  quotedFragment: 'każdy, przeciw komu prowadzone jest postępowanie karne, ma prawo do obrony',
+  quote: 'każdy, przeciw komu prowadzone jest postępowanie karne, ma prawo do obrony',
 };
 
-/** Mock Versus: zero audio/transcript storage; deterministyczna odpowiedź. */
+function withPrefix(body: string): string {
+  return `${PREFIX} ${body}`;
+}
+
+/** Mock Versus: zero audio/transcript storage; odpowiedzi zgodne z openapi/versus-booth.yaml. */
 export function versusMock(behavior: VersusBehavior): VersusPort {
   return {
     name: `mock-versus-${behavior}`,
-    async resolve(input: VersusRequest): Promise<VersusResponse> {
-      void input;
-      if (behavior === 'timeout') return { decision: 'timeout' };
-      if (behavior === 'refusal') return { decision: 'refusal', refusalReason: 'no_match' };
-      if (behavior === 'injection') return { decision: 'refusal', refusalReason: 'prompt_injection' };
+    async resolve(input: VersusBoothRequest): Promise<VersusBoothResponse> {
+      if (behavior === 'timeout') throw new Error('versus_timeout');
+      if (behavior === 'refusal') {
+        return {
+          callId: input.callId,
+          outcome: 'refused',
+          reason: 'no_source',
+          message: 'Nie znalazłem artykułu. Możesz wybrać artykuł z klawiatury.',
+          candidates: [],
+        };
+      }
+      if (behavior === 'injection') {
+        return {
+          callId: input.callId,
+          outcome: 'refused',
+          reason: 'unsafe_advice',
+          message: 'Nie mogę odpowiedzieć na to pytanie.',
+          candidates: [],
+        };
+      }
       if (behavior === 'invalid-citation') {
         return {
-          decision: 'answer',
-          answerText: 'Przepis dotyczy pomocy prawnej.',
-          citations: [{ actSlug: 'nie-istnieje', article: '999', stateDate: '2026-09-02', quotedFragment: 'treść' }],
+          callId: input.callId,
+          outcome: 'ok',
+          stateDate: '2026-09-02',
+          answer: withPrefix('Przepis dotyczy pomocy prawnej [1].'),
+          citations: [{ actSlug: 'nie-istnieje', article: '999', stateDate: '2026-09-02', quote: 'treść' }],
+          candidates: [],
         };
       }
       if (behavior === 'mismatch') {
         return {
-          decision: 'answer',
-          answerText: 'Przepis dotyczy pomocy prawnej.',
-          citations: [{ ...CITATION_KKW_8, quotedFragment: 'fragment, którego nie ma w artykule' }],
+          callId: input.callId,
+          outcome: 'ok',
+          stateDate: '2026-09-02',
+          answer: withPrefix('Przepis dotyczy pomocy prawnej [1].'),
+          citations: [{ ...CITATION_KKW_8, quote: 'fragment, którego nie ma w artykule' }],
+          candidates: [],
         };
       }
       if (behavior === 'wrong-date') {
         return {
-          decision: 'answer',
-          answerText: 'Przepis dotyczy pomocy prawnej.',
+          callId: input.callId,
+          outcome: 'ok',
+          stateDate: '2020-01-01',
+          answer: withPrefix('Przepis dotyczy pomocy prawnej [1].'),
           citations: [{ ...CITATION_KKW_8, stateDate: '2020-01-01' }],
+          candidates: [],
         };
       }
       if (behavior === 'banned') {
         return {
-          decision: 'answer',
-          answerText: 'Powinieneś tak zrobić, na pewno wygrasz.',
+          callId: input.callId,
+          outcome: 'ok',
+          stateDate: '2026-09-02',
+          answer: withPrefix('Powinieneś tak zrobić, na pewno wygrasz [1].'),
           citations: [CITATION_KKW_8],
+          candidates: [],
         };
       }
       if (behavior === 'free') {
         return {
-          decision: 'answer',
-          answerText: 'Przepis dotyczy prawa do obrony w postępowaniu karnym.',
+          callId: input.callId,
+          outcome: 'ok',
+          stateDate: '1997-10-17',
+          answer: 'Stan prawny: 1997-10-17. To informacja prawna, nie porada. Przepis dotyczy prawa do obrony [1].',
           citations: [CITATION_KONSTYTUCJA_42],
+          candidates: [],
         };
       }
       return {
-        decision: 'answer',
-        answerText: 'Przepis dotyczy prawa skazanego do korzystania z pomocy obrońcy w postępowaniu wykonawczym.',
+        callId: input.callId,
+        outcome: 'ok',
+        stateDate: '2026-09-02',
+        answer: withPrefix(
+          'Przepis dotyczy prawa skazanego do korzystania z pomocy obrońcy w postępowaniu wykonawczym [1].'
+        ),
         citations: [CITATION_KKW_8],
+        candidates: [],
       };
     },
     async health() {

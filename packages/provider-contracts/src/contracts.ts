@@ -207,66 +207,117 @@ export interface ContentSource {
   getActLabel?(actSlug: string): string | null;
 }
 
-// ——— Versus: wyłącznie rozumienie mowy i wyszukiwanie, bez tekstu prawnego ———
+// ——— Versus: kontrakt serwera Versus (źródło: Dremaus/Versus@a1b6771) ———
 
-export const VERSUS_DECISIONS = ['answer', 'refusal', 'timeout'] as const;
-export type VersusDecision = (typeof VERSUS_DECISIONS)[number];
+/** Ścieżki 1:1 z openapi/versus-booth.yaml i openapi/versus-web.yaml. */
+export const VERSUS_BOOTH_PATH = '/v1/booth/lookup';
+export const VERSUS_WEB_PATH = '/v1/web/ask';
+
+export const VERSUS_OUTCOMES = ['ok', 'refused'] as const;
+export type VersusOutcome = (typeof VERSUS_OUTCOMES)[number];
 
 export const VERSUS_REFUSAL_REASONS = [
-  'no_match',
-  'low_confidence',
-  'prompt_injection',
-  'unsupported_language',
-  'as_path_disabled',
-  'citation_invalid',
+  'empty_transcript',
+  'out_of_scope',
+  'no_source',
+  'below_threshold',
+  'invalid_citation',
+  'invalid_answer',
+  'unsafe_advice',
+  'answer_unavailable',
+  'invalid_ranking',
 ] as const;
 export type VersusRefusalReason = (typeof VERSUS_REFUSAL_REASONS)[number];
 
-export const VERSUS_AUTH_MODES = ['hmac', 'mtls'] as const;
+export const VERSUS_AUDIO_FORMATS = ['wav', 'mp3', 'm4a', 'ogg', 'webm'] as const;
+export type VersusAudioFormat = (typeof VERSUS_AUDIO_FORMATS)[number];
+
+export const VERSUS_AUTH_MODES = ['bearer', 'hmac'] as const;
 export type VersusAuthMode = (typeof VERSUS_AUTH_MODES)[number];
 
 /** Nagłówki HMAC — wyłącznie nazwy, wartości wyłącznie ze środowiska. */
-export const VERSUS_HMAC_HEADERS = ['x-versus-timestamp', 'x-versus-signature', 'x-versus-key-id'] as const;
+export const VERSUS_HMAC_HEADERS = ['x-versus-timestamp', 'x-versus-signature'] as const;
 
-/** Cytat wskazany przez Versus; ePapug sam sprawdza go w korpusie. */
+export interface VersusCandidate {
+  actSlug: string | null;
+  article: string | null;
+  segmentId: string;
+  label?: string;
+}
+
+/** Budka: pole cytatu to `quote` (openapi/versus-booth.yaml). */
 export interface VersusCitation {
   actSlug: string;
   article: string;
   stateDate: string;
-  quotedFragment: string;
+  quote: string;
 }
 
-export interface VersusRequest {
-  callId: string;
-  language: 'pl';
-  menuState: string;
-  /** Albo audio (base64), albo transkrypt. Nie zapisujemy żadnego z nich. */
-  audio?: { mimeType: string; dataBase64: string };
-  transcript?: string;
+/** SPA: pole cytatu to `fragment` (openapi/versus-web.yaml). */
+export interface VersusWebCitation {
+  actSlug: string;
+  article: string;
+  stateDate: string;
+  fragment: string;
 }
-
-/** Osobna operacja dla SPA: pytanie tekstowe, bez callId i audio. */
-export interface VersusWebRequest {
-  question: string;
-  language: 'pl';
-}
-
-export type VersusWebResponse = VersusResponse;
 
 /**
- * Odpowiedź Versus: krótki tekst do odczytu + cytaty albo odmowa/timeout.
- * Tekst nie jest prawem; ePapug waliduje każdy cytat przed odtworzeniem.
+ * Żądanie budki: `callId` + dokładnie jedno z `transcript` / `audioBase64`.
+ * Nie zapisujemy transkryptu ani audio.
  */
-export interface VersusResponse {
-  decision: VersusDecision;
-  answerText?: string;
-  citations?: VersusCitation[];
-  refusalReason?: VersusRefusalReason;
+export interface VersusBoothRequest {
+  callId: string;
+  transcript?: string;
+  audioBase64?: string;
+  audioFormat?: VersusAudioFormat;
+  language?: 'pl';
 }
 
-/** Port Versus (outbound). Implementacja: mock w testach, adapter HMAC/mTLS w produkcji. */
+export interface VersusWebRequest {
+  question: string;
+  stream?: boolean;
+}
+
+export interface VersusBoothAnswer {
+  callId: string;
+  outcome: 'ok';
+  stateDate: string;
+  /** Zaczyna się od „Stan prawny: <data>. To informacja prawna, nie porada.” */
+  answer: string;
+  citations: VersusCitation[];
+  candidates: VersusCandidate[];
+}
+
+export interface VersusBoothRefusal {
+  callId: string;
+  outcome: 'refused';
+  reason: VersusRefusalReason;
+  message: string;
+  candidates: VersusCandidate[];
+}
+
+export type VersusBoothResponse = VersusBoothAnswer | VersusBoothRefusal;
+
+export interface VersusWebAnswer {
+  outcome: 'ok';
+  stateDate: string;
+  answer: string;
+  citations: VersusWebCitation[];
+  candidates: VersusCandidate[];
+}
+
+export interface VersusWebRefusal {
+  outcome: 'refused';
+  reason: VersusRefusalReason;
+  message: string;
+  candidates: VersusCandidate[];
+}
+
+export type VersusWebResponse = VersusWebAnswer | VersusWebRefusal;
+
+/** Port Versus (outbound). Implementacja: mock w testach, klient HTTP w produkcji. */
 export interface VersusPort {
   readonly name: string;
-  resolve(input: VersusRequest): Promise<VersusResponse>;
+  resolve(input: VersusBoothRequest): Promise<VersusBoothResponse>;
   health(): Promise<{ status: 'ok' | 'degraded' }>;
 }

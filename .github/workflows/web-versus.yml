@@ -8,6 +8,7 @@ on:
       - 'e2e/versus-web.spec.ts'
       - 'packages/provider-contracts/**'
       - 'openapi/versus-booth.yaml'
+      - 'openapi/versus-web.yaml'
       - '.github/workflows/web-versus.yml'
 
 permissions:
