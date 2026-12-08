@@ -41,7 +41,7 @@ describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
     for (const values of [VERSUS_DECISIONS, VERSUS_REFUSAL_REASONS, VERSUS_AUTH_MODES]) {
       for (const value of values) expect(versusYaml).toContain(value);
     }
-    for (const field of ['callId', 'language', 'menuState', 'transcript', 'candidates', 'refusalReason', 'segmentId', 'score']) {
+    for (const field of ['callId', 'language', 'menuState', 'transcript', 'answerText', 'citations', 'refusalReason', 'quotedFragment', 'stateDate']) {
       expect(versusYaml).toContain(field);
     }
   });

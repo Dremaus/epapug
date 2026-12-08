@@ -29,7 +29,6 @@ export const CALL_STATES = [
   'greeting',
   'menu',
   'speech_intro',
-  'speech_question',
   'pick_act',
   'pick_article',
   'offer_price',
@@ -200,13 +199,15 @@ export interface TelcoProvider {
 export interface ContentSource {
   resolveAct(numericCode: string): { actSlug: string; actShort: string } | null;
   getSegment(actSlug: string, article: string): AudioSegment | null;
+  /** Surowy/roboczy tekst artykułu do walidacji cytatu (nie do odczytu audio). */
+  getArticleText(actSlug: string, article: string): string | null;
   /** Etykieta aktu do pytania zamkniętego; opcjonalna (fallback: slug). */
   getActLabel?(actSlug: string): string | null;
 }
 
 // ——— Versus: wyłącznie rozumienie mowy i wyszukiwanie, bez tekstu prawnego ———
 
-export const VERSUS_DECISIONS = ['candidates', 'refusal', 'timeout'] as const;
+export const VERSUS_DECISIONS = ['answer', 'refusal', 'timeout'] as const;
 export type VersusDecision = (typeof VERSUS_DECISIONS)[number];
 
 export const VERSUS_REFUSAL_REASONS = [
@@ -215,6 +216,7 @@ export const VERSUS_REFUSAL_REASONS = [
   'prompt_injection',
   'unsupported_language',
   'as_path_disabled',
+  'citation_invalid',
 ] as const;
 export type VersusRefusalReason = (typeof VERSUS_REFUSAL_REASONS)[number];
 
@@ -224,16 +226,12 @@ export type VersusAuthMode = (typeof VERSUS_AUTH_MODES)[number];
 /** Nagłówki HMAC — wyłącznie nazwy, wartości wyłącznie ze środowiska. */
 export const VERSUS_HMAC_HEADERS = ['x-versus-timestamp', 'x-versus-signature', 'x-versus-key-id'] as const;
 
-/**
- * Kandydat wskazany przez Versus. To *wyszukiwanie*, nie odpowiedź prawna:
- * ePapug sam sprawdza segment w korpusie i odtwarza tylko `przejrzany`.
- */
-export interface VersusCandidate {
-  actSlug?: string;
-  article?: string;
-  procedureId?: string;
-  segmentId: string;
-  score: number;
+/** Cytat wskazany przez Versus; ePapug sam sprawdza go w korpusie. */
+export interface VersusCitation {
+  actSlug: string;
+  article: string;
+  stateDate: string;
+  quotedFragment: string;
 }
 
 export interface VersusRequest {
@@ -245,9 +243,14 @@ export interface VersusRequest {
   transcript?: string;
 }
 
+/**
+ * Odpowiedź Versus: krótki tekst do odczytu + cytaty albo odmowa/timeout.
+ * Tekst nie jest prawem; ePapug waliduje każdy cytat przed odtworzeniem.
+ */
 export interface VersusResponse {
   decision: VersusDecision;
-  candidates: VersusCandidate[];
+  answerText?: string;
+  citations?: VersusCitation[];
   refusalReason?: VersusRefusalReason;
 }
 

@@ -7,4 +7,4 @@
 - [0005](0005-graf-powiazan.md) — parser deterministyczny, graphify tylko do analizy
 - [0006](0006-komentarze.md) — komentarze jako wskazania źródeł, bez generowania tekstu
 - [0007](0007-dostep-telefoniczny-zk.md) — dostęp telefoniczny dla osadzonych (ZK/AS): osobna usługa IVR, pilot na centralnym linku SIP, billing provider-agnostic
-- [0008](0008-versus-booth-voice.md) — Versus jako warstwa rozumienia mowy; brak generowania tekstu prawnego w audio
+- [0008](0008-versus-booth-voice.md) — Versus generuje krótką odpowiedź głosową w budce; cytaty walidowane w korpusie, SPA bez LLM

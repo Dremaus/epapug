@@ -3,11 +3,11 @@ info:
   title: ePapug Versus — rozumienie mowy i wyszukiwanie dla budki ZK/AS
   version: 0.1.0
   description: >
-    Kontrakt między ivr-gateway a Versus. Versus jest wyłącznie warstwą
-    rozumienia mowy i wyszukiwania: zwraca kandydatów {actSlug, article albo
-    procedureId, segmentId, score} albo odmowę/timeout. Nie generuje tekstu
-    prawnego i nie decyduje o wyniku. ePapug odtwarza wyłącznie segmenty
-    `przejrzany` z korpusu, ze stanem prawnym i cytatem.
+    Kontrakt między ivr-gateway a Versus. Versus jest warstwą rozumienia mowy
+    i generowania krótkiej odpowiedzi głosowej z cytatami: zwraca `answerText`
+    + listę `citations` {actSlug, article, stateDate, quotedFragment} albo
+    odmowę/timeout. ePapug waliduje każdy cytat w korpusie i odtwarza odpowiedź
+    tylko po zgodności; pełny tekst pochodzi wyłącznie z zatwierdzonego segmentu.
   license:
     name: wewnętrzny projekt
 servers:
@@ -22,7 +22,7 @@ paths:
   /resolve:
     post:
       operationId: resolveBoothUtterance
-      summary: Rozpoznaj wypowiedź i zwróć kandydatów, odmowę lub timeout.
+      summary: Rozpoznaj wypowiedź i zwróć odpowiedź z cytatami, odmowę lub timeout.
       parameters:
         - name: X-Versus-Timestamp
           in: header
@@ -50,7 +50,7 @@ paths:
                   transcript: 'chcę informacji o karze'
       responses:
         '200':
-          description: Kandydaci, odmowa albo timeout.
+          description: Odpowiedź z cytatami, odmowa albo timeout.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/VersusResponse' }
@@ -84,28 +84,28 @@ components:
             dataBase64: { type: string, contentEncoding: base64 }
         transcript: { type: string, maxLength: 2000 }
 
-    VersusCandidate:
+    VersusCitation:
       type: object
-      required: [segmentId, score]
+      required: [actSlug, article, stateDate, quotedFragment]
       properties:
         actSlug: { type: string }
         article: { type: string }
-        procedureId: { type: string }
-        segmentId: { type: string }
-        score: { type: number, minimum: 0, maximum: 1 }
+        stateDate: { type: string }
+        quotedFragment: { type: string, maxLength: 500 }
 
     VersusResponse:
       type: object
-      required: [decision, candidates]
+      required: [decision]
       properties:
-        decision: { type: string, enum: [candidates, refusal, timeout] }
-        candidates:
+        decision: { type: string, enum: [answer, refusal, timeout] }
+        answerText: { type: string, maxLength: 1500 }
+        citations:
           type: array
           maxItems: 3
-          items: { $ref: '#/components/schemas/VersusCandidate' }
+          items: { $ref: '#/components/schemas/VersusCitation' }
         refusalReason:
           type: string
-          enum: [no_match, low_confidence, prompt_injection, unsupported_language, as_path_disabled]
+          enum: [no_match, low_confidence, prompt_injection, unsupported_language, as_path_disabled, citation_invalid]
 
     Error:
       type: object

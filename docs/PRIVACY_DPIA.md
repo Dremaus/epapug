@@ -68,10 +68,10 @@ Projekt jest zgodny z zasadą minimalizacji **pod warunkiem**: (a) brak przechow
 ## 10. Versus — rozumienie mowy (2026-12-08)
 
 - **Audio i transkrypt:** przetwarzane epizodycznie w pamięci, **nie są zapisywane** przez ePapug ani w logach, ani w ledgerze, ani w odpowiedzi. Po odpowiedzi Versus dane wejściowe są odrzucane.
-- **Logi:** wyłącznie metadane — `callId`, czas, stan, decyzja (`candidates`/`refusal`/`timeout`), powód odmowy, liczba kandydatów, score. Bez transkryptu i bez tematu sprawy.
+- **Logi:** wyłącznie metadane — `callId`, czas, stan, decyzja (`answer`/`refusal`/`timeout`), powód odmowy, liczba cytatów. Bez transkryptu, bez `answerText` i bez tematu sprawy.
 - **Dane z art. 10 RODO:** wypowiedź może ujawnić dane o wyrokach/skazaniach. Nie łączymy jej z tożsamością; nie zapisujemy; nie przekazujemy operatorowi budki.
-- **Minimalizacja:** Versus dostaje tylko to, co potrzebne do wyszukania; brak identyfikatora osadzonego, brak numeru celi, brak historii połączeń.
-- **Retencja:** 0 dla audio/transkryptu; metadane wg tabeli retencji.
+- **Minimalizacja:** Versus dostaje tylko to, co potrzebne do odpowiedzi; brak identyfikatora osadzonego, brak numeru celi, brak historii połączeń.
+- **Retencja:** 0 dla audio, transkryptu i wygenerowanego `answerText`; metadane wg tabeli retencji.
 - **Prawa osób:** brak profilu i brak trwałego zapisu treści; reklamacje po `callId`.
-- **Ryzyko resztkowe:** model mowy może błędnie zrozumieć wypowiedź; dlatego pytania zamknięte, DTMF i gate `przejrzany` pozostają.
+- **Ryzyko resztkowe:** model może błędnie zrozumieć wypowiedź lub dobrać cytat; dlatego walidacja cytatu w korpusie, zakazane frazy, DTMF i gate `przejrzany` dla pełnego tekstu.
 - **Status:** projekt; wymaga DPIA IOD i umowy z Versus. Ścieżka AS wyłączona do L1.

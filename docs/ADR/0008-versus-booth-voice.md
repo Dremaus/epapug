@@ -1,57 +1,64 @@
-# ADR-0008: Versus jako warstwa rozumienia mowy — bez generowania tekstu prawnego
+# ADR-0008: Versus generuje krótką odpowiedź głosową w budce — z cytatami i walidacją
 
 **Data:** 2026-12-08
 **Status:** `proposed`
-**Zmienia:** [ADR-0007](0007-dostep-telefoniczny-zk.md)
-**Powiązane:** [ADR-0002](0002-no-llm-for-law.md), [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
+**Zmienia:** [ADR-0002](0002-no-llm-for-law.md) i [ADR-0007](0007-dostep-telefoniczny-zk.md) **tylko dla kanału budki ZK/AS**
+**Powiązane:** [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
 
 ## Kontekst
 
-Kanał telefoniczny ZK/AS ma dziś deterministyczne DTMF. Osadzony może nie znać numeru artykułu; chce powiedzieć, czego dotyczy sprawa. Versus może rozpoznać mowę i wyszukać kandydatów, ale nie może ustalać prawa ani generować treści prawnej — to zakazuje ADR-0002.
+Osadzony w budce nie zna numeru artykułu; chce powiedzieć, czego dotyczy sprawa. Decyzją właściciela z 2026-12-08 Versus ma odpowiadać głosem w kanale budki. To wyjątek od ADR-0002 wyłącznie dla tego kanału: SPA nadal nie używa LLM do ustalania prawa, a ePapug nadal jest właścicielem cytatu i stanu prawnego.
 
 ## Decyzja
 
-1. **Versus jest tylko warstwą rozumienia mowy i wyszukiwania.** Nie generuje tekstu prawnego, nie ocenia szans, nie rozstrzyga sprawy.
-2. **Wejście:** audio albo transkrypt, `callId`, język, stan menu. **Wyjście:** `candidates` z `{actSlug, article albo procedureId, segmentId, score}` (maks. 3) albo `refusal`/`timeout` z powodem.
-3. **ePapug jest właścicielem treści.** Po otrzymaniu kandydatów gateway sprawdza segment w `ContentSource`; odtwarza wyłącznie segmenty `reviewStatus: 'przejrzany'`, ze stanem prawnym i cytatem. Kandydat spoza korpusu lub nieprzejrzany jest odrzucany.
-4. **Brak kandydata = odmowa, nie zgadywanie.** Komunikat i powrót do menu DTMF. DTMF działa zawsze jako zapas.
-5. **Ścieżka mowy jest za flagą, domyślnie wyłączoną.** Włączenie wymaga świadomej konfiguracji. Ścieżka AS pozostaje wyłączona do zamknięcia luki L1.
-6. **Bez opłaty za nieudane rozpoznanie.** `refusal`, `timeout`, injection i fallback nie tworzą naliczenia. Cena przed `#`, darmowe minimum i disclaimer o monitoringu pozostają bez zmian.
-7. **Uwierzytelnienie:** mTLS albo HMAC. W repo wyłącznie nazwy nagłówków i trybów; wartości wyłącznie ze środowiska.
+1. **Versus generuje krótką odpowiedź głosową** (`answerText`) i listę cytatów `{actSlug, article, stateDate, quotedFragment}` albo odmowę/timeout. Nie ocenia szans, nie doradza strategii, nie przesądza wyniku.
+2. **ePapug waliduje przed odtworzeniem:** każdy cytat musi istnieć w korpusie, a `quotedFragment` musi być fragmentem tekstu artykułu (normalizacja białych znaków, bez zmiany treści). Brak cytatu, nieistniejący akt/artykuł, niezgodny fragment lub zakazane sformułowanie → odpowiedź nie jest odtwarzana; następuje propozycja zatwierdzonego segmentu albo drzewo DTMF.
+3. **Każda odpowiedź zaczyna się od stanu prawnego i zdania „to informacja, nie porada prawna”.** Kończy się propozycją: `1` = pełny tekst artykułu (tylko zatwierdzony segment), `9` = powrót.
+4. **Zakazane sformułowania:** „powinieneś”, „radzę”, „wygrasz”, „masz szansę”, „gwarantuję”, „strategia”, „skuteczność” — test na wyjściu blokuje odpowiedź.
+5. **Opłata:** wygenerowana odpowiedź jest treścią płatną wg rate card; cena jest ogłaszana **przed** naliczeniem i wymaga `#`. Odmowa, błąd walidacji, injection i timeout są **bez opłaty**. DTMF działa zawsze.
+6. **Flaga:** `versusEnabled` domyślnie `false`; ścieżka mowy włączana świadomie. Ścieżka AS wyłączona do zamknięcia luki L1 (`asPathEnabled=false`).
+7. **Uwierzytelnienie:** mTLS albo HMAC; w repo wyłącznie nazwy nagłówków/trybów, wartości wyłącznie ze środowiska.
 
 ## Kontrakt
 
-- `packages/provider-contracts/src/contracts.ts`: `VersusRequest`, `VersusCandidate`, `VersusResponse`, `VersusPort`, `VERSUS_*`.
-- `openapi/versus-booth.yaml`: żądanie/odpowiedź, odmowa, timeout, 400/401/403/422/504, `mtls`/`hmac`.
-- Test kontraktu pilnuje braku dryfu enumów TS ↔ OpenAPI.
+- `packages/provider-contracts/src/contracts.ts`: `VersusRequest`, `VersusCitation`, `VersusResponse`, `VersusPort`, `VERSUS_*`.
+- `openapi/versus-booth.yaml`: odpowiedź `answer`/`refusal`/`timeout`, `answerText`, `citations`, błędy 400/401/403/422/504, `mtls`/`hmac`.
+- `openapi/ivr.yaml`: endpoint `speech` i stan `speech_intro`.
 
 ## Przepływ w IVR
 
 1. Menu (tylko przy fladze): „5 — powiedz, czego dotyczy sprawa”.
 2. `speech_intro`: prośba o wypowiedź; `9` wraca do menu.
-3. Versus zwraca kandydatów; gateway filtruje do zatwierdzonych segmentów.
-4. `speech_question`: „Czy chodzi o: [akt], artykuł [X]? 1 tak, 2 następny, 9 wstecz.”
-5. `1` → segment; jeśli płatny, cena przed `#`; `#` → odtworzenie i ledger. `2` → następny kandydat. `9` → menu.
-6. Brak kandydata/timeout/injection → komunikat, menu DTMF, bez opłaty.
+3. Versus zwraca `answerText` + cytaty.
+4. Gateway waliduje cytaty i zakazane sformułowania. Błąd → komunikat, menu DTMF, bez opłaty.
+5. Poprawna odpowiedź → cena przed `#`; `#` → odtworzenie odpowiedzi z prefiksem stanu prawnego/disclaimera i końcówką `1`/`9`.
+6. `1` → pełny tekst **zatwierdzonego** segmentu (jeśli jest); `9` → menu.
 
 ## Prywatność i bezpieczeństwo
 
-- **Nie zapisujemy audio ani transkryptu.** Nie ma ich w logach, ledgerze ani odpowiedzi.
-- Logi tylko metadane: `callId`, czas, stan, decyzja, powód odmowy, liczba kandydatów, score z przedziału — bez treści sprawy.
-- Ryzyka: prompt injection w mowie, podszywanie się, wyciek treści sprawy, dane z art. 10 RODO. Mitygacje w `THREAT_MODEL_ZK.md` (ZK-T16–ZK-T19) i `PRIVACY_DPIA.md`.
+- **Nie zapisujemy audio ani transkryptu**; logi tylko metadane (`callId`, stan, decyzja, powód odmowy, liczba cytatów). Bez treści sprawy.
+- Ryzyka: prompt injection w mowie, halucynacja cytatu, wyciek treści sprawy, dane z art. 10 RODO. Mitygacje: walidacja cytatu, zakazane frazy, brak zapisu, gate `przejrzany` dla pełnego tekstu; ZK-T16–ZK-T20.
 - Versus nie dostaje danych osobowych, jeśli nie są potrzebne; transkrypt jest przetwarzany epizodycznie i odrzucany.
+
+## Ryzyka decyzji właściciela
+
+- **Halucynacja citation:** model może podać nieistniejący fragment; dlatego twarda walidacja i brak odtworzenia przy błędzie.
+- **Brzmienie odpowiedzi:** nawet poprawny cytat może być dobrany tendencyjnie; dlatego zakaz ocen i strategii oraz pytania zamknięte/DTMF.
+- **Zależność od Versus:** awaria/timeout = fallback DTMF, bez opłaty.
+- **Prywatność:** brak zapisu nie eliminuje ryzyka po stronie Versus; wymaga umowy i kontroli dostawcy.
+- **Status prawny:** to nadal informacja, nie porada; 0/577 wzorów po przeglądzie prawnika.
 
 ## Alternatywy
 
-- **LLM odpowiadający głosem:** odrzucone — narusza ADR-0002 i brak walidacji cytatu.
-- **Tylko DTMF:** bezpieczne, ale wyklucza osoby, które nie znają numeru artykułu.
-- **Versus generujący streszczenie:** odrzucone; ePapug odtwarza wyłącznie zatwierdzony segment.
+- **Tylko kandydaci (poprzednia wersja):** bezpieczniejsze, ale wymagało znajomości numeru artykułu; właściciel wybrał odpowiedź głosową.
+- **LLM w SPA:** nadal zakazane; wyjątek dotyczy wyłącznie budki.
+- **Versus bez cytatów:** odrzucone; brak walidacji = brak odtworzenia.
 
 ## Konsekwencje
 
-- (+) Osadzony mówi własnymi słowami; treść prawna nadal pochodzi z korpusu.
-- (+) Każdy odtworzony segment ma cytat, stan prawny i status przeglądu.
-- (+) Brak opłaty za porażkę rozpoznania; DTMF zawsze dostępny.
-- (−) Zależność od zewnętrznego Versus; wymaga umowy, HMAC/mTLS i testów opóźnień.
-- (−) Ścieżka AS pozostaje wyłączona do zamknięcia luki L1; to ograniczenie produktu, nie błąd.
-- **Rollback:** flaga `versusEnabled=false` wyłącza ścieżkę mowy; DTMF działa bez zmian.
+- (+) Osadzony mówi własnymi słowami i słyszy krótką odpowiedź.
+- (+) Każdy cytat jest sprawdzany w korpusie; pełny tekst tylko z zatwierdzonego segmentu.
+- (+) Brak opłaty za porażkę; DTMF zawsze dostępny.
+- (−) Większa złożoność walidacji i ryzyko halucynacji; wymaga testów i umowy z Versus.
+- (−) Ścieżka AS wyłączona do L1.
+- **Rollback:** `versusEnabled=false` wyłącza ścieżkę mowy; DTMF działa bez zmian.

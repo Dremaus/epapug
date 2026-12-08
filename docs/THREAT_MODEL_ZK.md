@@ -41,6 +41,7 @@ Zaufane (po weryfikacji): własny korpus `public/corpus` (read-only, z hashem), 
 | **ZK-T17** | Podszycie się pod Versus / fałszywa odpowiedź | Spoofing | mTLS albo HMAC na brzegu; tylko nazwy nagłówków w repo; wartości ze środowiska; fail-closed | `openapi/versus-booth.yaml` (security), kontrakt |
 | **ZK-T18** | Wyciek treści sprawy do logów, ledgera lub odpowiedzi | Info disclosure | brak zapisu audio/transkryptu; logi tylko metadane; odpowiedź tylko kandydaci/odmowa; testy nie przekazują treści do ledgera | `versus.e2e.test.ts`, DPIA §10 |
 | **ZK-T19** | Ujawnienie danych z art. 10 RODO w wypowiedzi | Info disclosure | minimalizacja, brak zapisu, brak powiązania z tożsamością, brak przekazania operatorowi; pytania zamknięte | DPIA §10, `THREAT_MODEL_ZK.md` |
+| **ZK-T20** | Halucynacja cytatu w wygenerowanej odpowiedzi | Tampering/Info | każdy cytat walidowany: akt/artykuł istnieje, fragment zgodny z tekstem, `stateDate` obecny; błąd = brak odtworzenia i DTMF | `versus.test.ts` (invalid-citation, mismatch) |
 
 ## 3. Perymetr (web-perimeter-owasp-2025-audit)
 Jeśli którykolwiek komponent ma interfejs HTTP (webhook/health/REST adapter):
