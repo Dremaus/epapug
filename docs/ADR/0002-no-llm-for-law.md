@@ -26,6 +26,6 @@ Nie używamy LLM do ustalania przepisów, wnioskowania prawniczego ani generowan
 
 Brak źródła = brak odpowiedzi. Odmowa jest funkcją, nie błędem.
 
-## Wyjątek dla kanału budki
+## Zastąpienie przez ADR-0008
 
-[ADR-0008](0008-versus-booth-voice.md) (status `proposed`) dopuszcza krótką odpowiedź generowaną przez Versus **wyłącznie w kanale telefonicznym budki ZK/AS**, z walidacją każdego cytatu w korpusie i brakiem odtworzenia przy błędzie. SPA nadal nie używa LLM do ustalania prawa. Wyjątek wymaga decyzji właściciela, umowy z Versus i przeglądu ryzyk; nie zmienia statusu 0/577 wzorów.
+[ADR-0008](0008-versus-booth-voice.md) (status `proposed`) zastępuje ten ADR w zakresie **obu kanałów**: budki ZK/AS i panelu SPA „Zapytaj”. Versus generuje krótką odpowiedź, ale ePapug waliduje każdy cytat w korpusie (istnienie, zgodność fragmentu i `stateDate`), a przy błędzie nie odtwarza odpowiedzi i wraca do DTMF lub wyszukiwarki. SPA nie ma własnego LLM ani klucza w bundlu; pytań nie zapisujemy w localStorage ani analityce. Wyjątek wymaga decyzji właściciela, umowy z Versus, DPA i przeglądu ryzyk; nie zmienia statusu 0/577 wzorów.
