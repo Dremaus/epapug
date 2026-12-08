@@ -45,6 +45,10 @@ Sejf jest szyfrowany kluczem wyprowadzonym z hasła przez PBKDF2-SHA256 (250 000
 
 W trybie produkcyjnym rejestrowany jest `public/sw.js`. Cache obejmuje **tylko statyczne zasoby tej samej domeny** (powłoka aplikacji, pliki JS/CSS, korpus aktów, manifest, favicon). Service worker nie ma dostępu do `localStorage`, nie cache'uje żądań `POST` ani danych sejfu. Wyczyszczenie danych witryny usuwa także ten cache.
 
+## Dane o zdrowiu i niepełnosprawności
+
+Orzeczenia, zaświadczenia i dokumentacja medyczna mogą zawierać dane o zdrowiu, którym RODO (art. 9) nadaje szczególną ochronę. ePapug nie potrzebuje diagnozy ani kodu choroby do analizy tekstu. Nie wpisuj do notatek i wzorów danych medycznych, których organ nie wymaga. Sejf spraw jest lokalny i szyfrowany, ale to nie zwalnia z obowiązku minimalizacji danych.
+
 ## Granice ochrony
 
 Szyfrowanie chroni przed odczytem `localStorage` bez hasła, ale **nie chroni przed**:

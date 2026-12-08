@@ -79,7 +79,7 @@ export function catalogCounts(templates: LetterTemplate[]): CatalogCounts {
 }
 
 /** Kategorie, które kolekcje deklarują, a które nie mają wzorów — pokazywane jako jawna luka. */
-export const KNOWN_CATEGORIES = ['Karne', 'Prawa człowieka', 'Rodzinne', 'Cywilne', 'Administracja', 'Praca', 'Konsument', 'Najem', 'Gospodarcze', 'Podatki', 'RODO'];
+export const KNOWN_CATEGORIES = ['Karne', 'Prawa człowieka', 'Rodzinne', 'Dziecko i niepełnosprawność', 'Cywilne', 'Administracja', 'Praca', 'Konsument', 'Najem', 'Gospodarcze', 'Podatki', 'RODO'];
 
 
 /** Status przeglądu prawnika. „Przejrzany” bez recenzenta i daty to błąd danych, nie wzór przejrzany. */

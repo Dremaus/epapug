@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-07",
   "policy": "Komentarze są mapowane z rejestru źródeł. Nie kopiujemy treści publikacji; pokazujemy link, cytat i ograniczenia. Wpis „range” oznacza, że publikacja obejmuje zakres, a nie że zawiera tezę do tego artykułu. Brak wpisu oznacza brak zweryfikowanego wskazania, nie brak komentarza w doktrynie. To nie jest porada prawna.",
   "stats": {
-    "totalArticles": 9685,
+    "totalArticles": 10811,
     "articlesWithAnySource": 194,
     "articlesWithSpecificSource": 31,
     "articlesWithExpertCommentary": 12,
@@ -10,7 +10,7 @@
     "articlesWithCaseLaw": 11,
     "articlesWithPointerOnly": 163,
     "sourceMappings": 216,
-    "acts": 24,
+    "acts": 34,
     "actsWithAnySource": 10
   },
   "actStats": {
@@ -247,6 +247,106 @@
     "prawo-lotnicze": {
       "shortTitle": "Prawo lotnicze",
       "totalArticles": 498,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "swiadczenia-rodzinne": {
+      "shortTitle": "Ustawa o świadczeniach rodzinnych",
+      "totalArticles": 86,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "rehabilitacja-niepelnosprawnych": {
+      "shortTitle": "Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych",
+      "totalArticles": 166,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "prawo-oswiatowe": {
+      "shortTitle": "Prawo oświatowe",
+      "totalArticles": 230,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "system-oswiaty": {
+      "shortTitle": "Ustawa o systemie oświaty",
+      "totalArticles": 164,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "piecza-zastepcza": {
+      "shortTitle": "Ustawa o wspieraniu rodziny i systemie pieczy zastępczej",
+      "totalArticles": 279,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "pomoc-wychowywanie-dzieci": {
+      "shortTitle": "Ustawa o pomocy państwa w wychowywaniu dzieci",
+      "totalArticles": 49,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "swiadczenie-wspierajace": {
+      "shortTitle": "Ustawa o świadczeniu wspierającym",
+      "totalArticles": 45,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "za-zyciem": {
+      "shortTitle": "Ustawa o wsparciu kobiet w ciąży i rodzin „Za życiem”",
+      "totalArticles": 14,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "fundusz-alimentacyjny": {
+      "shortTitle": "Ustawa o pomocy osobom uprawnionym do alimentów",
+      "totalArticles": 50,
+      "withAny": 0,
+      "withSpecific": 0,
+      "withExpert": 0,
+      "withOfficial": 0,
+      "withCaseLaw": 0,
+      "pointerOnly": 0
+    },
+    "przemoc-domowa": {
+      "shortTitle": "Ustawa o przeciwdziałaniu przemocy domowej",
+      "totalArticles": 43,
       "withAny": 0,
       "withSpecific": 0,
       "withExpert": 0,
@@ -5319,6 +5419,16 @@
     "kks": {},
     "kodeks-morski": {},
     "kodeks-wyborczy": {},
-    "prawo-lotnicze": {}
+    "prawo-lotnicze": {},
+    "swiadczenia-rodzinne": {},
+    "rehabilitacja-niepelnosprawnych": {},
+    "prawo-oswiatowe": {},
+    "system-oswiaty": {},
+    "piecza-zastepcza": {},
+    "pomoc-wychowywanie-dzieci": {},
+    "swiadczenie-wspierajace": {},
+    "za-zyciem": {},
+    "fundusz-alimentacyjny": {},
+    "przemoc-domowa": {}
   }
 }

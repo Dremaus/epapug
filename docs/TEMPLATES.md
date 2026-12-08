@@ -1,6 +1,6 @@
 # Rejestr wzorów pism
 
-Wygenerowano: 2026-12-07. Liczba wzorów: **563**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
+Wygenerowano: 2026-12-07. Liczba wzorów: **577**. Rejestr jest generowany z plików `src/data/templates/*.ts`; nie jest deklaracją kompletności.
 
 ## Podsumowanie
 
@@ -14,6 +14,7 @@ Wygenerowano: 2026-12-07. Liczba wzorów: **563**. Rejestr jest generowany z pli
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
 | Prawa człowieka | 17 |
+|  | 14 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |
@@ -22,6 +23,20 @@ Wygenerowano: 2026-12-07. Liczba wzorów: **563**. Rejestr jest generowany z pli
 
 | ID | Kategoria | Tytuł | Podstawa prawna | Pola | Ryzyko | Wersja | Status | Kontekst orzeczniczy |
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| `dziecko-odwolanie-swiadczenie-pielegnacyjne` |  | Odwołanie od decyzji o świadczeniu pielęgnacyjnym |  | 0 | high |  |  | brak |
+| `dziecko-odwolanie-orzeczenie-niepelnosprawnosc` |  | Odwołanie od orzeczenia o niepełnosprawności |  | 0 | high |  |  | brak |
+| `rodzina-wniosek-urlop-opieka` |  | Wniosek do pracodawcy o urlop lub zwolnienie na opiekę |  | 0 | elevated |  |  | brak |
+| `rodzina-wniosek-wladza-rodzicielska` |  | Wniosek do sądu opiekuńczego o zmianę władzy rodzicielskiej |  | 0 | high |  |  | brak |
+| `rodzina-wniosek-kontakty` |  | Wniosek o określenie kontaktów z dzieckiem |  | 0 | high |  |  | brak |
+| `rodzina-wniosek-fundusz-alimentacyjny` |  | Wniosek o świadczenia z funduszu alimentacyjnego |  | 0 | high |  |  | brak |
+| `dziecko-wniosek-swiadczenie-pielegnacyjne` |  | Wniosek o świadczenie pielęgnacyjne |  | 0 | high |  |  | brak |
+| `dziecko-wniosek-swiadczenie-wspierajace` |  | Wniosek o świadczenie wspierające |  | 0 | high |  |  | brak |
+| `rodzina-wniosek-piecza-kontakt` |  | Wniosek o uregulowanie kontaktów z dzieckiem w pieczy zastępczej |  | 0 | high |  |  | brak |
+| `dziecko-wniosek-orzeczenie-niepelnosprawnosc` |  | Wniosek o wydanie orzeczenia o niepełnosprawności dziecka |  | 0 | high |  |  | brak |
+| `dziecko-wniosek-ksztalcenie-specjalne` |  | Wniosek o wydanie orzeczenia o potrzebie kształcenia specjalnego |  | 0 | high |  |  | brak |
+| `dziecko-wniosek-dowoz-szkola` |  | Wniosek o zapewnienie dowozu dziecka do szkoły |  | 0 | elevated |  |  | brak |
+| `dziecko-wniosek-zasilek-pielegnacyjny` |  | Wniosek o zasiłek pielęgnacyjny i dodatki rodzinne |  | 0 | high |  |  | brak |
+| `rodzina-zawiadomienie-przemoc` |  | Zawiadomienie o podejrzeniu przemocy wobec dziecka |  | 0 | high |  |  | brak |
 | `adm-odwolanie-od-decyzji` | Administracja | Odwołanie od decyzji administracyjnej | KPA art. 127; KPA art. 128; KPA art. 129; KPA art. 130 | 14 | elevated | 1.0 | current | brak |
 | `adm-odwolanie-odmowa-informacji` | Administracja | Odwołanie od odmowy udostępnienia informacji publicznej | Ustawa o dostępie do informacji publicznej art. 16; Ustawa o dostępie do informacji publicznej art. 17; KPA art. 127; KPA art. 129 | 12 | elevated | 1.0 | current | brak |
 | `adm7-kpa-oswiadczenie-zrzeczenie-odwolania` | Administracja | Oświadczenie o zrzeczeniu się prawa do wniesienia odwołania |  | 0 | elevated |  |  | brak |
@@ -596,7 +611,7 @@ Wygenerowano: 2026-12-07. Liczba wzorów: **563**. Rejestr jest generowany z pli
 
 ## Luki
 
-- Cel "200 na każdy akt" nie jest osiągnięty. 563 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
+- Cel "200 na każdy akt" nie jest osiągnięty. 577 wzorów łącznie to nie 4 000 (20 aktów) ani 4 800 (24 akty).
 - Brak niezależnego audytu prawnego wszystkich wzorów.
 - Część wzorów ma terminy opisane jako „sprawdź aktualny przepis” — to celowe, nie brak wiedzy do ukrycia.
 - Nie ma wzorów dla każdego aktu; macierz pokrycia: `docs/TEMPLATE_COVERAGE.md`.

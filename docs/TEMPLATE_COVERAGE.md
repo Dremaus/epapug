@@ -4,11 +4,11 @@ Wygenerowano: 2026-12-07. Liczby pochodzą z plików danych, nie z deklaracji.
 
 ## Podsumowanie
 
-- Wzory pism: **563**
-- Procedury: **54**
-- Kategorie wzorów: **11**
-- Dziedziny procedur: **9**
-- Wzory przejrzane przez prawnika: **0 z 563**
+- Wzory pism: **577**
+- Procedury: **67**
+- Kategorie wzorów: **12**
+- Dziedziny procedur: **10**
+- Wzory przejrzane przez prawnika: **0 z 577**
 
 ## Wzory według kategorii
 
@@ -22,6 +22,7 @@ Wygenerowano: 2026-12-07. Liczby pochodzą z plików danych, nie z deklaracji.
 | Gospodarcze | 49 |
 | Rodzinne | 46 |
 | Prawa człowieka | 17 |
+| Dziecko i niepełnosprawność | 14 |
 | RODO | 7 |
 | Konsument | 5 |
 | Najem | 1 |
@@ -31,6 +32,7 @@ Wygenerowano: 2026-12-07. Liczby pochodzą z plików danych, nie z deklaracji.
 | Dziedzina | Liczba |
 | --- | ---: |
 | karne | 15 |
+| dziecko-niepelnosprawnosc | 13 |
 | administracyjne | 10 |
 | cywilne | 9 |
 | rodzinne | 7 |
@@ -48,10 +50,10 @@ Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cyto
 | --- | --- | ---: | ---: |
 | Kodeks postępowania karnego | `kpk` | 69 | 69/200 |
 | Kodeks postępowania cywilnego | `kpc` | 62 | 62/200 |
-| Kodeks postępowania administracyjnego | `kpa` | 56 | 56/200 |
+| Kodeks postępowania administracyjnego | `kpa` | 58 | 58/200 |
 | Kodeks cywilny | `kc` | 54 | 54/200 |
-| Kodeks pracy | `kp` | 52 | 52/200 |
-| Kodeks rodzinny i opiekuńczy | `kro` | 45 | 45/200 |
+| Kodeks pracy | `kp` | 53 | 53/200 |
+| Kodeks rodzinny i opiekuńczy | `kro` | 48 | 48/200 |
 | Kodeks karny wykonawczy | `kkw` | 42 | 42/200 |
 | Ordynacja podatkowa | `ordynacja-podatkowa` | 42 | 42/200 |
 | Kodeks karny | `kk` | 27 | 27/200 |
@@ -70,10 +72,17 @@ Liczba wzorów, których podstawa prawna cytuje dany akt. Jeden wzór może cyto
 | kodeks-morski | `kodeks-morski` | 3 | 3/200 |
 | kodeks-wyborczy | `kodeks-wyborczy` | 3 | 3/200 |
 | prawo-lotnicze | `prawo-lotnicze` | 3 | 3/200 |
+| swiadczenia-rodzinne | `swiadczenia-rodzinne` | 3 | 3/200 |
+| prawo-oswiatowe | `prawo-oswiatowe` | 2 | 2/200 |
+| rehabilitacja-niepelnosprawnych | `rehabilitacja-niepelnosprawnych` | 2 | 2/200 |
+| fundusz-alimentacyjny | `fundusz-alimentacyjny` | 1 | 1/200 |
+| piecza-zastepcza | `piecza-zastepcza` | 1 | 1/200 |
+| przemoc-domowa | `przemoc-domowa` | 1 | 1/200 |
+| swiadczenie-wspierajace | `swiadczenie-wspierajace` | 1 | 1/200 |
 
 ## Wymóg 200 na akt — stan jawny
 
-Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **563**. Nie deklarujemy osiągnięcia celu.
+Cel „co najmniej 200 wniosków na każdy akt” wymagałby **4000** dokumentów dla 20 aktów. Obecna liczba wzorów to **577**. Nie deklarujemy osiągnięcia celu.
 
 Powody:
 - każdy wzór wymaga podstawy prawnej z istniejącego artykułu, organu, terminu, załączników i checklisty;

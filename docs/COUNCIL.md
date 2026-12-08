@@ -212,3 +212,92 @@ Data: 2026-12-05. Metoda: cztery głosy — Architect (w kontekście), Skeptic, 
 ### Postscript po radzie
 
 Po radzie właściciel wskazał **Open Commentary** (`open-commentary.com`, Apache-2.0, 106 aktów, artykuł po artykule). To nie zmienia odrzucenia A: nadal nie generujemy komentarzy. Rozszerza B o legalną warstwę treści: **9 656/9 685 artykułów** ma komentarz otwarty, 29 ma lukę. Warstwa jest oznaczona jako źródło wtórne (adwokat + AI, bez recenzji), a rejestr ekspercki (31 konkretnych wskazań) pozostaje osobny. Decyzja: `docs/ADR/0006-komentarze.md`.
+
+## Council #10 — prawa rodzicielskie i dziecko z niepełnosprawnością (start)
+
+**Pytanie:** Czy w jednej sesji zbudować obszar „prawa rodzicielskie + dziecko z niepełnosprawnością” z rejestrem min. 1000 źródeł, nowymi aktami, kolekcją, procedurami i wzorami?
+
+**Głosy:** świeże subagenty (Architect, Skeptic, Pragmatist, Critic), bez wspólnego transkryptu; kontekst: Council #1, README, CONTRIBUTING, docs/REPORT.md, docs/SOURCES.md, docs/SOURCE_AUDIT.md, docs/PRIVACY.md.
+
+**Architect:** NO-GO na deklarację „1000 źródeł w jednej sesji”; GO na rdzeń: akty z API Sejmu, kolekcja, procedury, wzory i pełna ścieżka audytu. Liczy się źródło otwarte z URL, statusem, cytatem i ograniczeniem; próg audytu warstwowego.
+
+**Skeptic:** NO-GO w obecnym kształcie. Przy 42 źródłach audyt potwierdził 2/5 cytatów; HTTP 200 nie jest otwarciem. Skala 1000 wymaga setek ręcznych kontroli. Warunki GO: metryka pochodna (akty + artykuły + rejestr z cytatem/hashem), minimum 6 aktów rdzeniowych przed wzorami, zakaz wpisów ze stron sprzedaży, 100% źródeł użytych w regułach sprawdzone.
+
+**Pragmatist:** GO na pionową ścieżkę: 3–6 aktów, 1 kolekcja, 3–4 procedury, 6–10 wzorów, rejestr importowany z API. Rozdzielić „zaimportowane” od „zweryfikowane”; nie deklarować 1000, jeśli audyt tego nie potwierdza.
+
+**Critic:** warunkowe GO na rdzeń, NO-GO na 1000 jako cel. Ryzyka: luka korpusu (brak ustawy o rehabilitacji, świadczeniach rodzinnych, pieczy), krótkie terminy, dane zdrowotne (RODO art. 9), stygmatyzujący język, granica porady. Warunki: akty przed wzorami; rejestr z dowodami; język „dziecko z niepełnosprawnością”; test na dane zdrowotne; 0/563 pozostaje jawne.
+
+### Werdykt
+
+- **Konsensus (4/4):** GO na zweryfikowany rdzeń; NO-GO na deklarację „1000 źródeł” bez dowodów.
+- **Metoda:** osobno liczyć akty/artykuły korpusu i zewnętrzne dokumenty otwarte w sesji. Rejestr wymaga URL/identyfikatora, typu, wydawcy, daty, statusu HTTP, SHA-256, cytatu ≤300 znaków i notatki. Duplikaty, błędy, paywalle i strony bez autora odrzucane.
+- **Warunek publikacji:** 0/563 wzorów po przeglądzie prawnika; żaden nowy wzór nie jest oznaczony jako przejrzany.
+- **Rekomendacja:** **SHIP lokalnie/demo z jawną liczbą źródeł; NO-GO dla deklaracji kompletności i produkcji bez prawnika.**
+
+## Council #11 — kryteria źródeł (po rejestrze 1 200 orzeczeń)
+
+**Pytanie:** Czy rejestr 1 200 orzeczeń SAOS jest akceptowalną bazą źródeł dla obszaru „prawa rodzicielskie + dziecko z niepełnosprawnością” i co dokładnie wolno o nim twierdzić?
+
+**Kontekst przekazany głosom:** 1 200 orzeczeń otwartych przez publiczne API SAOS; każde z URL/API URL, statusem HTTP 200, sądem, sygnaturą, datą, SHA-256 znormalizowanego tekstu i cytatem ≤300 znaków; losowa próba audytu 120/120 zgodna co do hasha i cytatu. Osobno 34 ustawy / 10 811 artykułów, ale skan korpusu nie jest źródłem zewnętrznym. Brak raportów, publikacji naukowych, materiałów NGO i pełnych tekstów traktatów. 0/563 wzorów po przeglądzie prawnika.
+
+**Architect:** Rejestr jest rzetelny jako **indeks orzecznictwa SAOS**, nie jako „baza źródeł”. Liczbowo obronny, treściowo monokulturowy; publicznie pisać „1 200 zweryfikowanych orzeczeń SAOS (1 typ źródła)”, nie „1 000+ źródeł”. Audyt 120/120 dowodzi odtwarzalności pipeline'u, nie trafności doboru. Brak mianownika selekcji i brak warstwy SN/TK/NSA/ETPC.
+
+**Skeptic:** Akceptowalny **wyłącznie jako indeks wyszukiwania orzeczeń**. Wolumen mierzy liczbę sporów, nie autorytet. Hash i cytat potwierdzają wierność kopii, nie aktualność ani sens cytatu wyrwanego z kontekstu. Mniejszy, dobrany zestaw ram prawnych (CRPD, KRO, wybrane orzeczenia SN/NSA, raporty) uzasadnia rzetelniejsze zdania niż 1 200 niepowiązanych wyroków. Rekomendacja: dwuwarstwowo — indeks SAOS z etykietą „wynik wyszukiwania”, osobno mała warstwa źródłowa.
+
+**Pragmatist:** Tak, ale jako oznaczona warstwa „orzecznictwo (SAOS)”, nie „baza źródeł”. Rodzicowi dziś pomaga podstawa prawna + wzór + jeden wyrok jako kontekst; 1 200 wyroków bez tekstu CRPD i Konwencji o prawach dziecka to dużo kontekstu, mało fundamentu. Uczciwe twierdzenie: „1 200 orzeczeń pobranych przez publiczne API SAOS, każde z URI, sądem, sygnaturą, datą, hashem i cytatem; próba 120/120 zgodna”. Nie: „zweryfikowane źródła”, „kompletne”, „przejrzane”.
+
+**Critic:** Akceptowalny jako **korpus orzeczniczy z jawną metryką proveniencji i powtarzalną weryfikacją integralności** — i nic więcej. Audyt dowodzi szczelności rury, nie trafności prawnej. Dobór z fraz wyszukiwania to próba wygodna, nie losowa; brak kontroli negatywnej. Największe ryzyko: liczba 1 200 zacznie funkcjonować jako dowód autorytetu, a użytkownik zbuduje pismo na jednym korzystnym wyroku. SAOS nie gwarantuje prawomocności.
+
+### Werdykt
+
+- **Konsensus (4/4):** rejestr jest prawdziwy i audytowalny, ale **nie jest bazą źródeł prawa**; to warstwa orzecznicza o jednym typie źródła.
+- **Dopuszczalne twierdzenie:** „1 200 orzeczeń SAOS pobranych przez publiczne API, z URL, sądem, sygnaturą, datą, SHA-256 i cytatem ≤300 znaków; losowa próba 120/120 zgodna co do hasha i cytatu; dobór przez jawnie opisane zapytania”.
+- **Twierdzenia zakazane:** „1 000+ źródeł”, „kompletne źródła”, „przegląd orzecznictwa”, „linia orzecznicza”, „zweryfikowane prawnie”.
+- **Najsilniejsze zdanie odrębne (Critic):** prawdziwa luka to 34 ustawy i 10 811 artykułów wykluczone z definicji „źródła zewnętrznego” — to one są podstawą cytowania i nie przeszły przeglądu prawnika.
+- **Premise check (Skeptic):** „liczba źródeł” mierzy wynik zapytania, nie pokrycie tematu; idealny audyt 120/120 jest pułapką poznawczą, bo certyfikuje kopiowanie, nie jakość prawą.
+- **Rekomendacja:** **GO na publikację rejestru jako jawnie oznaczonej warstwy orzeczniczej SAOS; NO-GO na reklamowanie go jako „1000 źródeł” i NO-GO na traktowanie go jako podstawy prawnej.**
+
+## Council #12 — granica przed pokazaniem wzorów
+
+**Pytanie:** Czy 14 nowych wzorów (orzeczenie, odwołanie, kształcenie specjalne, dowóz, świadczenie pielęgnacyjne, świadczenie wspierające, zasiłek, władza rodzicielska, kontakty, fundusz alimentacyjny, zawiadomienie o przemocy, kontakty w pieczy, urlop opiekuńczy i in.) pokazać w katalogu jako „wzór redakcyjny — nieprzejrzany”, ukryć do przeglądu prawnika, czy pokazać tylko „niskiego ryzyka”?
+
+**Kontekst przekazany głosom:** 0/563 wzorów po przeglądzie prawnika; aplikacja nie wysyła i nie podpisuje pism; wzory wysokiego ryzyka mają banner i checklistę, ale checklista nie blokuje eksportu. Kilka nowych wzorów dotyczy spraw nieodwracalnych (przemoc, władza rodzicielska, kontakty w pieczy).
+
+**Architect:** **A — warunkowo.** Wszystkie 14 mogą być widoczne, jeśli bramki są wymuszone w kodzie i CI, nie w prozie. Trzy wzory wysokiego ryzyka dostają twardą blokadę eksportu do chwili zaznaczenia checklisty i przeczytania „kiedy tego nie używać”. Ukrywanie wypycha rodzica do forów; C tworzy fałszywą dychotomię, bo „fundusz alimentacyjny” i „świadczenie pielęgnacyjne” wyglądają rutynowo, a mają krótkie terminy.
+
+**Skeptic:** Żadna opcja nie jest bezpieczna w obecnym brzmieniu. **B dla wysokiego ryzyka, A wyłącznie dla wzorów wyprowadzalnych mechanicznie z korpusu.** Disclaimer nie neutralizuje terminu ani niewłaściwego organu; „nieprzejrzany, ale użyteczny” to racjonalizacja, gdy produktem jest gotowe pismo. Najgroźniejsze są wzory proceduralne, nie drażliwe tematycznie.
+
+**Pragmatist:** **A warstwowo.** Wszystkie widoczne z etykietą, a trzy wysokiego ryzyka za ekranem z checklistą i numerami pomocy (800 12 00 02, 800 12 00 24). Rodzic, który ma złożyć wniosek w tym tygodniu, potrzebuje struktury, organu i terminu, nie certyfikatu. Bramka może zbierać dane, które wzory naprawdę wymagają prawnika najpierw.
+
+**Critic:** **(A), ale nie w obecnej formie.** Etykieta plus checklista to deklaracja, nie zabezpieczenie. Wzory o nieodwracalnych skutkach (przemoc domowa, władza rodzicielska, kontakty w pieczy) nie powinny trafić do katalogu przed przeglądem — nawet z ostrzeżeniem. Realne ryzyko to termin, nie treść; eksport musi być zablokowany, a nie tylko opisany w prozie. Warstwa wokół wzoru (nazwa PDF, schowek, autozapis) też wymaga kontroli.
+
+### Werdykt
+
+- **Konsensus (4/4):** brak zgody na „wszystko widoczne bez dodatkowej bramki”. Etykieta i checklista bez wymuszenia w kodzie są niewystarczające.
+- **GO warunkowe:** pozostałe wzory mogą być widoczne jako „wzór redakcyjny — nieprzejrzany”, z obowiązkową checklistą i brakiem auto-send.
+- **NO-GO:** trzy wzory o nieodwracalnych skutkach — zawiadomienie o przemocy, wniosek o władzę rodzicielską, wniosek o kontakty w pieczy — **bez twardej blokady eksportu do przeglądu prawnego**.
+- **Najsilniejsze zdanie odrębne (Critic):** „nieprzejrzany” jest stanem domyślnym całego katalogu, więc przestaje cokolwiek komunikować; potrzebna jest maszynowa flaga per wzór, nie akapit.
+- **Rekomendacja:** **wdrożyć flagę `requiresLegalReviewBeforeExport` dla trzech wzorów, zablokować DOCX/PDF i pokazać jawny powód; resztę pokazać z checklistą.**
+
+## Council #13 — ship/no-go po bramkach
+
+**Pytanie:** Czy po zielonych bramkach scalić gałąź do `master` i wdrożyć, otworzyć draft PR bez merge, czy wstrzymać całą gałąź?
+
+**Kontekst przekazany głosom:** 34 akty / 10 811 artykułów; kolekcja, 13 procedur, 14 wzorów; 1 200 orzeczeń SAOS z SHA-256 i cytatami, audyt 120/120. Bramki: tsc PASS, 241/241 testów, build PASS, 87/87 E2E, unslop 0, evidence 0 błędów, docs-links 0 martwych. Trzy wzory mają zablokowany eksport do przeglądu. **0/577 wzorów po przeglądzie prawnika**, brak operatora, regulaminu i polityki prywatności produkcji. Źródła to wyłącznie orzecznictwo. Publiczna domena istnieje, ale to wcześniejsza praca, nie zgoda na tę funkcję.
+
+**Architect:** **B — draft PR, bez scalenia.** W statycznym SPA `master` = produkcja, więc merge jest decyzją wydawniczą, a przy 0/577 i braku operatora nie ma kto jej podpisać. Bramki mierzą zachowanie UI, nie poprawność 10 811 artykułów. Brak kill switcha: blokada eksportu to kontrola kliencka, pełna treść i tak jedzie w bundlu.
+
+**Skeptic:** **B.** Zielone bramki to dowód, że rurociąg działa, nie że treść jest zgodna z prawem. Audyt 120/120 potwierdza integralność transkrypcji, nie trafność cytatu. Skoro trzy wzory blokujemy z powodu braku przeglądu, ta sama logika dotyczy pozostałych 574 — dlatego nie ma podstaw do merge. Merge jest trwalszy niż deploy: staje się bazą dla kolejnych PR-ów.
+
+**Pragmatist:** **B, ale rozdzielić:** korpus i rejestr orzeczeń do merge po recenzji treści, 14 wzorów zostawić w drafcie. Wartość użytkowa siedzi w korpusie i rejestrze, nie w nieprzejrzanych wzorach. C odrzucam, bo zamraża 241 testów i gwarantuje rozjazd gałęzi. A wymaga operatora i regulaminu, których nie ma.
+
+**Critic:** **B.** Brak operatora i jakiegokolwiek przeglądu oznacza brak podmiotu odpowiedzialnego za treść. Domena już żyje, więc „merge bez deployu” jest iluzją. Blokadę trzech wzorów można ominąć przez print CSS, DevTools lub kopiowanie DOM w 30 sekund; to bariera UX, nie bezpieczeństwa. Liczba 1 200 zostanie odczytana jako siła dowodowa, choć mierzy rozmiar rejestru.
+
+### Werdykt
+
+- **Konsensus (4/4):** **B — draft PR, bez merge do `master` i bez wdrożenia.**
+- **Najsilniejsze zdanie odrębne (Pragmatist):** rozdzielić gałąź; korpus i rejestr mogą iść osobno, wzory zostałyby w drafcie.
+- **Premise check (Skeptic):** zielone bramki nie są dowodem bezpieczeństwa prawnego; są dowodem spójności implementacji.
+- **Ograniczenie, które trzeba nazwać:** blokada eksportu w statycznym SPA jest barierą interfejsu, nie kontrolą bezpieczeństwa. Treść wzoru jest w bundlu; zdeterminowany użytkownik może ją odtworzyć. Nie wolno przedstawiać jej jako nieomijalnej.
+- **Warunki zmiany decyzji:** nazwany operator + regulamin + polityka prywatności, osobny staging (master bez auto-deploy) oraz przegląd lub usunięcie trzech wzorów wysokiego ryzyka z bundla.
+- **Rekomendacja:** **draft PR, jawny raport ograniczeń, brak merge i deploy bez pisemnej zgody właściciela.**
