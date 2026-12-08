@@ -65,13 +65,13 @@ test.describe('panel Versus w SPA (build z flagą)', () => {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(valid) });
     });
     await ask(page);
-    await expect(page.getByText(/Versus nie odpowiada/i)).toBeVisible();
+    await expect(page.getByRole('alert').getByText(/Versus nie odpowiada/i)).toBeVisible();
   });
 
   test('brak Versus nie blokuje wyszukiwarki ani wzorów', async ({ page }) => {
     await page.route('**/api/versus/epapug', (route) => route.abort());
     await ask(page);
-    await expect(page.getByText(/Versus nie odpowiada/i)).toBeVisible();
+    await expect(page.getByRole('alert').getByText(/Versus nie odpowiada/i)).toBeVisible();
     await page.getByRole('link', { name: 'Katalog wzorów' }).click();
     await expect(page).toHaveURL(/\/katalog-pism/);
   });
