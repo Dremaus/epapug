@@ -112,6 +112,14 @@ test.describe('ePapug — przepływy krytyczne', () => {
     await expect(page.getByRole('heading', { level: 1, name: /Odmowa przyjęcia mandatu/i })).toBeVisible();
     await expect(page.getByText(/Nie ma ustawowego „sprzeciwu od mandatu”/i)).toBeVisible();
   });
+
+  test('strona główna pokazuje status prawny i placeholder operatora', async ({ page }) => {
+    await acceptDisclaimer(page);
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Status prawny i operator' })).toBeVisible();
+    await expect(page.getByText(/0 z \d+ po przeglądzie prawnika/i)).toBeVisible();
+    await expect(page.getByText(/do uzupełnienia przed publikacją/i).first()).toBeVisible();
+  });
 });
 
 test.describe('dostępność WCAG 2.2 AA', () => {
