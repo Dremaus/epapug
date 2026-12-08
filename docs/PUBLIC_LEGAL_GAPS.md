@@ -1,43 +1,55 @@
-# Strona publiczna — braki prawne i placeholdery
+# Strona publiczna — checklista braków dla właściciela
 
 Data: 2026-12-07. Zakres: `https://epapug.dremauslab.pl` (master). To nie jest porada prawna.
 
-## Co działa dziś
+**Zasada:** puste pole = brak, nie „spełnione”. Nie wpisujemy fikcyjnych danych. Status przeglądu prawnego: **0/577** na gałęzi v2, **0/563** na master — bez mocniejszych twierdzeń.
 
-- **Zastrzeżenie startowe** blokuje aplikację do zaznaczenia zgody; jest wersja tekstu i hash.
-- **/o-aplikacji** opisuje granice, brak relacji klient–prawnik, brak auto-send i 112.
-- **/prywatnosc** opisuje dane lokalne, szyfrowanie sejfu, brak analityki i prawa użytkownika.
-- **/regulamin** jest szkieletem z zastrzeżeniem, że wymaga weryfikacji prawnej.
-- W stopce są linki do granic, prywatności, regulaminu i źródeł.
+## 1. Operator
 
-## Braki przed publikacją produkcyjną
+- [ ] Nazwa operatora: `________________`
+- [ ] Adres: `________________`
+- [ ] E-mail kontaktowy: `________________`
+- [ ] Telefon: `________________`
+- [ ] Dane rejestrowe (NIP/REGON/KRS, jeśli dotyczy): `________________`
+- [ ] Osoba odpowiedzialna za treść: `________________`
 
-1. **Operator** — nazwa, adres, e-mail, telefon, dane rejestrowe. Dziś wszędzie placeholder „do uzupełnienia”.
-2. **Administrator danych** — imię/nazwa, adres, kontakt, podstawy prawne, okresy retencji, tryb praw RODO.
-3. **Regulamin** — odpowiedzialność, reklamacje, rozstrzyganie sporów, prawo właściwe.
-4. **Status przeglądu prawnego** — na stronie głównej brakowało jednego, wyraźnego zdania „0 z 563 wzorów po przeglądzie prawnika”. Dodano komponent `LegalStatusNotice`.
-5. **Data i zakres korpusu** — jest data synchronizacji, ale brak jawnego „to nie jest pełny zbiór prawa” w nagłówku; jest w /o-aplikacji.
-6. **Kontakt w sprawie błędów treści** — brak kanału zgłaszania błędów prawnych.
-7. **Informacja o braku OCR i historii wersji** — jest w dokumentacji, nie na stronie.
+## 2. Regulamin
 
-## Placeholdery do uzupełnienia przez właściciela
+- [ ] Wersja i data regulaminu: `________________`
+- [ ] Zakres usługi i granice odpowiedzialności: `________________`
+- [ ] Reklamacje — kanał i termin: `________________`
+- [ ] Rozstrzyganie sporów: `________________`
+- [ ] Prawo właściwe: `________________`
+- [ ] Data przeglądu prawnego: `________________` (dziś brak)
 
-```text
-Operator: [nazwa]
-Adres: [ulica, kod, miejscowość]
-E-mail: [adres]
-Telefon: [numer]
-Dane rejestrowe: [NIP/REGON/KRS — jeśli dotyczy]
-Administrator danych: [nazwa i adres]
-Kontakt RODO: [adres e-mail]
-```
+## 3. Prywatność i RODO
 
-Nie wpisujemy fikcyjnych danych. Do czasu uzupełnienia strona pozostaje demonstratorem, nie usługą produkcyjną.
+- [ ] Administrator danych: `________________`
+- [ ] Kontakt RODO: `________________`
+- [ ] Podstawy prawne przetwarzania: `________________`
+- [ ] Okresy retencji: `________________`
+- [ ] Tryb realizacji praw: `________________`
+- [ ] Odbiorcy/processory: `________________`
+- [ ] Informacja o danych lokalnych i szyfrowaniu: `________________`
 
-## Propozycja w tym PR
+## 4. Kanał zgłaszania błędów treści
 
-- `LegalStatusNotice` na stronie głównej: liczba wzorów po przeglądzie, placeholder operatora, linki do granic/prywatności/regulaminu.
-- Test komponentu.
-- Ten dokument jako lista braków dla właściciela.
+- [ ] Adres e-mail lub formularz: `________________`
+- [ ] Zakres zgłoszeń (błąd treści, dane osobowe, bezpieczeństwo): `________________`
+- [ ] Deklarowany czas odpowiedzi: `________________`
+- [ ] Osoba przyjmująca zgłoszenia: `________________`
+
+## 5. Informacje na stronie
+
+- [ ] Jawne „to nie jest pełny zbiór prawa” w nagłówku: `________________`
+- [ ] Informacja o braku OCR i historii wersji: `________________`
+- [ ] Widoczny status „0/577” lub „0/563” zależnie od gałęzi: `________________`
+- [ ] Link do pakietu przeglądu prawnego: `________________`
+
+## 6. Czego ta checklista nie robi
+
+- Nie zastępuje regulaminu, polityki prywatności ani przeglądu prawnego.
+- Nie oznacza żadnego wzoru jako „przejrzany”.
+- Nie uzupełnia danych operatora — to decyzja i odpowiedzialność właściciela.
 
 Bez merge i bez wdrożenia.
