@@ -31,6 +31,7 @@
     root.style.colorScheme = resolved;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', resolved === 'dark' ? DARK : LIGHT);
+    syncManifest(resolved);
     try {
       window.dispatchEvent(
         new CustomEvent('epapug-theme-change', { detail: { preference: preference, resolved: resolved } })
@@ -38,6 +39,13 @@
     } catch (error) {
       /* CustomEvent niedostępny: motyw i tak jest już zastosowany. */
     }
+  }
+
+  function syncManifest(resolved) {
+    var link = document.querySelector('link[rel="manifest"]');
+    if (!link) return;
+    var href = resolved === 'dark' ? '/manifest-dark.webmanifest?v=1' : '/manifest.webmanifest?v=1';
+    if (link.getAttribute('href') !== href) link.setAttribute('href', href);
   }
 
   function set(preference) {
@@ -64,5 +72,9 @@
 
   window.addEventListener('storage', function (event) {
     if (!event.key || event.key === KEY) apply(readPreference());
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncManifest(resolve(readPreference()));
   });
 })();

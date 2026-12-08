@@ -1,4 +1,8 @@
-import type { VersusWebCitation, VersusWebResponse } from '../../packages/provider-contracts/src/contracts';
+import type {
+  VersusCandidate,
+  VersusWebCitation,
+  VersusWebResponse,
+} from '../../packages/provider-contracts/src/contracts';
 import type { ActRecord } from './types';
 import { loadAct } from './corpus';
 
@@ -15,7 +19,7 @@ export const VERSUS_WEB_URL = import.meta.env.VITE_VERSUS_WEB_URL || '/api/versu
 export const VERSUS_WEB_TIMEOUT_MS = Number(import.meta.env.VITE_VERSUS_WEB_TIMEOUT_MS ?? 8000);
 
 export type VersusValidation =
-  | { ok: true; answer: string; stateDate: string; citations: VersusWebCitation[] }
+  | { ok: true; answer: string; stateDate: string; citations: VersusWebCitation[]; candidates: VersusCandidate[] }
   | { ok: false; reason: 'empty' | 'banned' | 'citation' };
 
 const BANNED = /(powinieneś|radzę|wygrasz|masz szans|gwarantuj|strategi|skuteczno)/i;
@@ -56,6 +60,10 @@ export async function validateVersusAnswer(response: VersusWebResponse): Promise
   ) {
     return { ok: false, reason: 'banned' };
   }
+  const markers = [...answer.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1]));
+  if (markers.some((n) => n < 1 || n > response.citations.length)) {
+    return { ok: false, reason: 'citation' };
+  }
   for (const citation of response.citations) {
     let act: ActRecord;
     try {
@@ -77,5 +85,11 @@ export async function validateVersusAnswer(response: VersusWebResponse): Promise
       return { ok: false, reason: 'citation' };
     }
   }
-  return { ok: true, answer, stateDate: response.stateDate, citations: response.citations };
+  return {
+    ok: true,
+    answer,
+    stateDate: response.stateDate,
+    citations: response.citations,
+    candidates: response.candidates ?? [],
+  };
 }

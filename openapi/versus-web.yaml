@@ -1,9 +1,9 @@
-# Źródło: Dremaus/Versus, docs/contracts/versus-web.yaml, commit a1b6771
+# Źródło: Dremaus/Versus, docs/contracts/versus-web.yaml, commit 7a3abe6
 # Kopia dosłowna kontraktu Versus. Nie edytuj: zmiana wymaga zmiany w Versus i sumy SHA-256 w teście.
 openapi: 3.1.0
 info:
   title: Versus web API (ePapug)
-  version: 0.1.0
+  version: 0.1.1
   description: |
     Anonimowe pytanie ze strony ePapug. Ten sam rdzeń co budka: wyszukiwanie
     w korpusie, odpowiedź z cytatami, walidator, odmowa bez źródła, filtr
@@ -12,6 +12,21 @@ servers:
   - url: https://epapug.example
     description: Za proxy Caddy; Versus nie zmienia DNS w tym PR.
 paths:
+  /v1/web/health:
+    get:
+      summary: Publiczny health (bez tokenu, bez konfiguracji)
+      responses:
+        '200':
+          description: Usługa działa
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status, service]
+                properties:
+                  status: {type: string, enum: [ok]}
+                  service: {type: string, enum: [web]}
   /v1/web/ask:
     post:
       summary: Odpowiedź na pytanie ze strony (JSON albo SSE)
@@ -76,11 +91,12 @@ components:
     Candidate:
       type: object
       additionalProperties: false
-      required: [actSlug, article, segmentId]
+      required: [actSlug, article, segmentId, label]
       properties:
         actSlug: {type: [string, 'null']}
         article: {type: [string, 'null']}
         segmentId: {type: string}
+        label: {type: string, examples: ['art. 278 Kodeks karny']}
     AnswerResponse:
       type: object
       additionalProperties: false
@@ -90,6 +106,7 @@ components:
         stateDate: {type: string}
         answer:
           type: string
+          maxLength: 1500
           description: |
             Zaczyna się od "Stan prawny: <data>. To informacja prawna, nie porada."
             Każde zdanie z twierdzeniem prawnym ma marker [n].
@@ -104,9 +121,13 @@ components:
     RefusalResponse:
       type: object
       additionalProperties: false
-      required: [outcome, reason, message, candidates]
+      required: [outcome, stateDate, reason, message, candidates]
       properties:
+        callId: {type: string, description: 'Identyfikator wewnętrzny (opcjonalny w web).'}
         outcome: {type: string, enum: [refused]}
+        stateDate:
+          type: string
+          description: Najnowszy stan prawny źródeł; pusty, gdy brak źródła.
         reason:
           type: string
           enum:
@@ -118,6 +139,7 @@ components:
             - invalid_answer
             - unsafe_advice
             - answer_unavailable
+            - timeout
             - invalid_ranking
         message: {type: string}
         candidates:

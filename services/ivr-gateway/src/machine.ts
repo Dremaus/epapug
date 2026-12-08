@@ -158,20 +158,26 @@ export class IvrMachine {
         language: 'pl',
         audioFormat: 'wav',
       });
-    } catch {
-      // Timeout/awaria transportu: brak odpowiedzi, bez opłaty.
-      return this.speechFallback('answer_unavailable');
+    } catch (error) {
+      // Jawny timeout transportu ma własny powód; inna awaria to answer_unavailable.
+      const timedOut = error instanceof Error && error.name === 'AbortError';
+      return this.speechFallback(timedOut ? 'timeout' : 'answer_unavailable');
     }
-    if (result.outcome !== 'ok') return this.speechFallback(result.reason);
+    if (result.outcome !== 'ok') return this.speechFallback(result.reason, result.stateDate);
     const answer = result.answer.trim();
     if (
       !answer ||
+      answer.length > 1500 ||
       !result.citations.length ||
       !/^Stan prawny:\s*\d{4}-\d{2}-\d{2}\./.test(answer) ||
       !/nie porada/i.test(answer) ||
       /(powinieneś|radzę|wygrasz|masz szans|gwarantuj|strategi|skuteczno)/i.test(answer)
     ) {
       return this.speechFallback('invalid_answer');
+    }
+    const markers = [...answer.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1]));
+    if (markers.some((n) => n < 1 || n > result.citations.length)) {
+      return this.speechFallback('invalid_citation');
     }
     for (const citation of result.citations) {
       const articleText = this.content.getArticleText(citation.actSlug, citation.article);
@@ -209,11 +215,12 @@ export class IvrMachine {
   }
 
   /** Brak odpowiedzi/timeout/injection/niezgodny cytat: komunikat i powrót do DTMF, bez opłaty. */
-  speechFallback(_reason: string): CallStateResponse {
+  speechFallback(_reason: string, stateDate?: string): CallStateResponse {
     this.ctx.versusAnswer = undefined;
     this.ctx.approvedFullSegment = undefined;
+    const legalState = stateDate ? `Stan prawny: ${stateDate}. ` : '';
     return this.respond('menu', [
-      seg('prompt', 'Nie mogę bezpiecznie odtworzyć odpowiedzi. Przechodzę do menu DTMF; możesz wybrać artykuł ręcznie. Nie naliczono opłaty za tę próbę.'),
+      seg('prompt', `${legalState}Nie mogę bezpiecznie odtworzyć odpowiedzi. Przechodzę do menu DTMF; możesz wybrać artykuł ręcznie. Nie naliczono opłaty za tę próbę.`),
     ], { action: 'cancel_no_charge' });
   }
 

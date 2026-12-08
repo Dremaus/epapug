@@ -21,7 +21,14 @@ const valid = {
       fragment: 'Kodeks postępowania administracyjnego normuje'
     }
   ],
-  candidates: []
+  candidates: [
+    {
+      actSlug: 'kpa',
+      article: '1',
+      segmentId: 'kpa:1',
+      label: 'art. 1 Kodeks postępowania administracyjnego'
+    }
+  ]
 };
 
 async function mock(page: import('@playwright/test').Page, body: unknown, status = 200) {
@@ -51,7 +58,12 @@ test.describe('panel Versus w SPA (build z flagą)', () => {
     await expect(page.getByText('Odpowiedź AI')).toBeVisible();
     await expect(page.getByText(/Stan prawny:/)).toBeVisible();
     await expect(page.getByText(/nie porada prawna/i).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /kpa art\. 1/i })).toHaveAttribute('href', '/akty/kpa#art-1');
+    await expect(page.getByRole('link', { name: 'kpa art. 1', exact: true })).toHaveAttribute('href', '/akty/kpa#art-1');
+    await expect(page.getByRole('link', { name: /Cytat 1: kpa art\. 1/i })).toHaveAttribute('href', '/akty/kpa#art-1');
+    await expect(page.getByRole('link', { name: /art\. 1 Kodeks postępowania administracyjnego/i }).first()).toHaveAttribute(
+      'href',
+      '/akty/kpa#art-1'
+    );
   });
 
   test('zmyślony cytat kończy się odmową i linkiem do wyszukiwarki', async ({ page }) => {
@@ -61,10 +73,28 @@ test.describe('panel Versus w SPA (build z flagą)', () => {
     await expect(page.getByRole('link', { name: /Szukaj „/i })).toBeVisible();
   });
 
-  test('odmowa Versus pokazuje komunikat i nie psuje wyszukiwarki', async ({ page }) => {
-    await mock(page, { outcome: 'refused', reason: 'no_source', message: 'Brak źródła.', candidates: [] });
+  test('odmowa Versus pokazuje stan prawny, kandydatów i nie psuje wyszukiwarki', async ({ page }) => {
+    await mock(page, {
+      outcome: 'refused',
+      stateDate: '2025-11-03',
+      reason: 'no_source',
+      message: 'Brak źródła. Proponuję artykuł z korpusu.',
+      candidates: [
+        {
+          actSlug: 'kpa',
+          article: '1',
+          segmentId: 'kpa:1',
+          label: 'art. 1 Kodeks postępowania administracyjnego'
+        }
+      ]
+    });
     await ask(page);
-    await expect(page.getByText(/Nie mogę bezpiecznie odtworzyć odpowiedzi/i)).toBeVisible();
+    await expect(page.getByText(/Brak źródła/i)).toBeVisible();
+    await expect(page.getByText(/Stan prawny: 03\.11\.2025/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: /art\. 1 Kodeks postępowania administracyjnego/i })).toHaveAttribute(
+      'href',
+      '/akty/kpa#art-1'
+    );
     await page.getByRole('link', { name: 'Wyszukiwarka' }).click();
     await expect(page).toHaveURL(/\/szukaj/);
   });

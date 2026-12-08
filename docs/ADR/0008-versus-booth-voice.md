@@ -5,7 +5,7 @@
 **Zastępuje:** [ADR-0002](0002-no-llm-for-law.md) w zakresie obu kanałów (budka ZK/AS i SPA)
 **Zmienia:** [ADR-0007](0007-dostep-telefoniczny-zk.md) tylko dla kanału budki
 **Powiązane:** [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`openapi/versus-web.yaml`](../../openapi/versus-web.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
-**Kontrakt:** źródłem prawdy jest serwer Versus (`Dremaus/Versus@a1b6771`, `docs/contracts/versus-booth.yaml` i `versus-web.yaml`). Kopie w `openapi/` są dosłowne; suma SHA-256 pilnuje dryfu.
+**Kontrakt:** źródłem prawdy jest serwer Versus 0.1.1 (`Dremaus/Versus@7a3abe6`, `docs/contracts/versus-booth.yaml` i `versus-web.yaml`). Kopie w `openapi/` są dosłowne; suma SHA-256 pilnuje dryfu.
 
 ## Kontekst
 
@@ -15,8 +15,8 @@ Osadzony w budce nie zna numeru artykułu; użytkownik strony nie chce czytać c
 
 1. **Versus generuje krótką odpowiedź** (`answer`) i listę cytatów. Budka używa pola `quote`, SPA pola `fragment`; odpowiedź to `outcome: 'ok'` albo `outcome: 'refused'` z `reason`, `message` i `candidates`. Nie ocenia szans, nie doradza strategii, nie przesądza wyniku.
 2. **Walidacja jest wspólna dla obu kanałów i wykonywana po stronie ePapug:** każdy cytat musi istnieć w korpusie, `quote`/`fragment` musi być fragmentem tekstu artykułu (normalizacja białych znaków, bez zmiany treści), a `stateDate` musi zgadzać się ze stanem artykułu w korpusie i z datą odpowiedzi. Brak cytatu, nieistniejący akt/artykuł, niezgodny fragment, niezgodna data lub zakazane sformułowanie → odpowiedź nie jest pokazywana/odtwarzana; następuje odmowa i fallback.
-3. **Budka:** odpowiedź zaczyna się od „Stan prawny: <data>. To informacja prawna, nie porada.”, kończy `1` = pełny tekst artykułu (tylko segment `reviewStatus: 'przejrzany'`) / `9` = powrót.
-4. **SPA:** panel pokazuje etykietę „Odpowiedź AI”, stan prawny, zdanie „to informacja, nie porada prawna” oraz cytaty jako linki do artykułów w korpusie (`/akty/{slug}#art-{article}`). Przy odmowie lub błędzie walidacji pokazuje komunikat i link do wyszukiwarki; wyszukiwarka i wzory działają bez Versus.
+3. **Budka:** odpowiedź zaczyna się od „Stan prawny: <data>. To informacja prawna, nie porada.”, kończy `1` = pełny tekst artykułu (tylko segment `reviewStatus: 'przejrzany'`) / `9` = powrót. Odmowa i timeout podają `stateDate`, jeśli Versus je zwrócił.
+4. **SPA:** panel pokazuje etykietę „Odpowiedź AI”, stan prawny, zdanie „to informacja, nie porada prawna” oraz cytaty jako linki do artykułów w korpusie (`/akty/{slug}#art-{article}`). Markery `[n]` w `answer` są linkami do `citations[n-1]`; etykiety kandydatów prowadzą do artykułów. Przy odmowie lub błędzie walidacji pokazuje komunikat, stan prawny (jeśli jest) i link do wyszukiwarki; wyszukiwarka i wzory działają bez Versus.
 5. **Zakazane sformułowania:** „powinieneś”, „radzę”, „wygrasz”, „masz szansę”, „gwarantuję”, „strategia”, „skuteczność” — test na wyjściu blokuje odpowiedź w obu kanałach.
 6. **Opłata (budka):** wygenerowana odpowiedź jest treścią płatną wg rate card; cena jest ogłaszana **przed** naliczeniem i wymaga `#`. Odmowa, błąd walidacji, injection i timeout transportu są **bez opłaty**. DTMF działa zawsze. Panel SPA jest bez opłat.
 7. **Flagi:** `versusEnabled=false` (budka) i `VITE_VERSUS_WEB_ENABLED=false` (SPA) domyślnie; włączenie jest świadome. Ścieżka AS wyłączona do zamknięcia luki L1 (`asPathEnabled=false`).
@@ -26,8 +26,8 @@ Osadzony w budce nie zna numeru artykułu; użytkownik strony nie chce czytać c
 ## Kontrakt
 
 - `packages/provider-contracts/src/contracts.ts`: `VersusBoothRequest`, `VersusBoothResponse`, `VersusWebRequest`, `VersusWebResponse`, `VersusCitation` (`quote`), `VersusWebCitation` (`fragment`), `VersusPort`, `VERSUS_*`.
-- `openapi/versus-booth.yaml` (kopia 1:1): `POST /v1/booth/lookup`, `LookupRequest` (`callId` + `transcript` albo `audioBase64`; `audioFormat`, `language`), `AnswerResponse`/`RefusalResponse`, `quote`.
-- `openapi/versus-web.yaml` (kopia 1:1): `POST /v1/web/ask`, `AskRequest` (`question` 1–500, `stream`), `AnswerResponse`/`RefusalResponse`, `fragment`; SSE opcjonalne (używamy JSON `stream:false`).
+- `openapi/versus-booth.yaml` (kopia 1:1): `POST /v1/booth/lookup`, `GET /v1/booth/health`, `LookupRequest` (`callId` + `transcript` albo `audioBase64`; `audioFormat`, `language`), `AnswerResponse`/`RefusalResponse` (`stateDate` także przy odmowie, `reason: timeout`), `answer` ≤ 1500, `quote`, markery `[n] -> citations[n-1]`.
+- `openapi/versus-web.yaml` (kopia 1:1): `POST /v1/web/ask`, `GET /v1/web/health`, `AskRequest` (`question` 1–500, `stream`), `AnswerResponse`/`RefusalResponse`, `fragment`, etykiety kandydatów; SSE opcjonalne (używamy JSON `stream:false`).
 - `openapi/ivr.yaml`: endpoint `speech` i stan `speech_intro`.
 
 ## Dostawca Versus: NVIDIA NIM tymczasowo, lokalny mini PC docelowo

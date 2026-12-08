@@ -43,6 +43,7 @@ Zaufane (po weryfikacji): własny korpus `public/corpus` (read-only, z hashem), 
 | **ZK-T19** | Ujawnienie danych z art. 10 RODO w wypowiedzi | Info disclosure | minimalizacja, brak zapisu, brak powiązania z tożsamością, brak przekazania operatorowi; pytania zamknięte | DPIA §10, `THREAT_MODEL_ZK.md` |
 | **ZK-T20** | Halucynacja cytatu w wygenerowanej odpowiedzi | Tampering/Info | każdy cytat walidowany: akt/artykuł istnieje, fragment zgodny z tekstem, `stateDate` obecny; błąd = brak odtworzenia i DTMF | `versus.test.ts` (invalid-citation, mismatch) |
 | **ZK-T21** | Transfer pytania/transkryptu do NVIDIA NIM bez DPA | Info disclosure | pytanie/transkrypt po maskowaniu PII do podmiotu przetwarzającego; produkcja tylko płatny plan z DPA; demo do tego czasu; docelowo lokalny mini PC | ADR-0008, DPIA §10 |
+| **ZK-T22** | Publiczne `/health` ujawnia stan usługi | Info disclosure | endpoint zwraca tylko `{status, service}`, bez wersji, konfiguracji i danych; brak tokenu i HMAC; timeout 3 s; wynik tylko do lokalnego health | `versus-client.test.ts` (health) |
 
 ## 3. Perymetr (web-perimeter-owasp-2025-audit)
 Jeśli którykolwiek komponent ma interfejs HTTP (webhook/health/REST adapter):

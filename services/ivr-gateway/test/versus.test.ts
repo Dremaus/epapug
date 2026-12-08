@@ -82,12 +82,21 @@ describe('Versus — odpowiedź głosowa za flagą', () => {
   });
 
   it('odmowa, timeout i injection kończą się fallbackiem bez opłaty', async () => {
-    for (const behavior of ['refusal', 'timeout', 'injection'] as const) {
+    for (const behavior of ['refusal', 'timeout', 'injection', 'transport-timeout'] as const) {
       const m = newMachine();
       const r = await answer(m, behavior);
       expect(r.state).toBe('menu');
       expect(r.billing?.action).toBe('cancel_no_charge');
       expect(m.paidCommitted).toBe(false);
+    }
+  });
+
+  it('odmowa i timeout podają stan prawny, gdy Versus go zwrócił', async () => {
+    for (const behavior of ['refusal', 'timeout'] as const) {
+      const m = newMachine();
+      const r = await answer(m, behavior);
+      expect(r.audioPlan.segments[0].text).toMatch(/^Stan prawny: 2026-09-02\./);
+      expect(r.billing?.action).toBe('cancel_no_charge');
     }
   });
 });

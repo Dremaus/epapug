@@ -212,6 +212,8 @@ export interface ContentSource {
 /** Ścieżki 1:1 z openapi/versus-booth.yaml i openapi/versus-web.yaml. */
 export const VERSUS_BOOTH_PATH = '/v1/booth/lookup';
 export const VERSUS_WEB_PATH = '/v1/web/ask';
+export const VERSUS_BOOTH_HEALTH_PATH = '/v1/booth/health';
+export const VERSUS_WEB_HEALTH_PATH = '/v1/web/health';
 
 export const VERSUS_OUTCOMES = ['ok', 'refused'] as const;
 export type VersusOutcome = (typeof VERSUS_OUTCOMES)[number];
@@ -225,6 +227,7 @@ export const VERSUS_REFUSAL_REASONS = [
   'invalid_answer',
   'unsafe_advice',
   'answer_unavailable',
+  'timeout',
   'invalid_ranking',
 ] as const;
 export type VersusRefusalReason = (typeof VERSUS_REFUSAL_REASONS)[number];
@@ -242,7 +245,7 @@ export interface VersusCandidate {
   actSlug: string | null;
   article: string | null;
   segmentId: string;
-  label?: string;
+  label: string;
 }
 
 /** Budka: pole cytatu to `quote` (openapi/versus-booth.yaml). */
@@ -291,6 +294,8 @@ export interface VersusBoothAnswer {
 export interface VersusBoothRefusal {
   callId: string;
   outcome: 'refused';
+  /** Najnowszy stan prawny źródeł; pusty, gdy brak źródła. */
+  stateDate: string;
   reason: VersusRefusalReason;
   message: string;
   candidates: VersusCandidate[];
@@ -307,7 +312,9 @@ export interface VersusWebAnswer {
 }
 
 export interface VersusWebRefusal {
+  callId?: string;
   outcome: 'refused';
+  stateDate: string;
   reason: VersusRefusalReason;
   message: string;
   candidates: VersusCandidate[];
