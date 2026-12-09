@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import HighRiskBanner from '../components/HighRiskBanner';
 import CitationBlock, { articleAnchor } from '../components/CitationBlock';
 import RiskBadge from '../components/RiskBadge';
+import LoadErrorNotice from '../components/LoadErrorNotice';
 import { formatDate, loadCorpusIndex, loadSearchIndex } from '../lib/corpus';
 import { highRiskCategories, searchChunks } from '../lib/search';
 import { searchGuides, searchTemplates, type ContentHit } from '../lib/contentSearch';
@@ -236,18 +237,23 @@ export default function SearchPage() {
   const [query, setQuery] = useState(initial);
   const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
   const [index, setIndex] = useState<SearchIndex | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<unknown>(null);
   const [actFilter, setActFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
     Promise.all([loadCorpusIndex(), loadSearchIndex()])
       .then(([c, i]) => {
         setCorpus(c);
         setIndex(i);
       })
-      .catch((e: Error) => setError(e.message));
+      .catch((e: unknown) => setError(e));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   useEffect(() => {
     setInput(initial);
@@ -352,11 +358,7 @@ export default function SearchPage() {
 
       <HighRiskBanner categories={risks} />
 
-      {error ? (
-        <div className="error-box" role="alert">
-          Nie udało się wczytać indeksu: {error}. Uruchom <code>npm run corpus</code>.
-        </div>
-      ) : null}
+      {error ? <LoadErrorNotice error={error} onRetry={load} subject="indeksu wyszukiwania" /> : null}
 
       {!index && !error ? <p className="loading">Wczytywanie artykułów do wyszukiwania…</p> : null}
 

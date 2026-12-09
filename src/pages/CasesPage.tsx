@@ -165,7 +165,9 @@ export default function CasesPage() {
       setError(
         e.name === 'QuotaExceededError'
           ? 'Brak miejsca w pamięci przeglądarki. Wyeksportuj i usuń inne dane witryny, a następnie spróbuj ponownie.'
-          : e.message
+          : e.name === 'SecurityError' || e.name === 'NotSupportedError'
+            ? 'Przeglądarka blokuje pamięć lokalną (np. tryb prywatny). Wyłącz tryb prywatny albo zezwól na dane witryny i spróbuj ponownie.'
+            : 'Nie udało się utworzyć sejfu. Spróbuj ponownie; jeśli problem się powtarza, odśwież stronę.'
       );
     }
   }
@@ -193,6 +195,9 @@ export default function CasesPage() {
       const e = err as Error;
       if (e.name === 'QuotaExceededError') {
         throw new Error('Brak miejsca w pamięci przeglądarki. Wyeksportuj i usuń część spraw, a następnie spróbuj ponownie.');
+      }
+      if (e.name === 'SecurityError' || e.name === 'NotSupportedError') {
+        throw new Error('Przeglądarka blokuje pamięć lokalną (np. tryb prywatny). Wyłącz tryb prywatny lub zezwól na dane witryny.');
       }
       throw err;
     }

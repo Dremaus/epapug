@@ -44,7 +44,11 @@ export async function recordConsent(): Promise<ConsentRecord> {
     textHash: await sha256(DISCLAIMER_TEXT),
     text: DISCLAIMER_TEXT
   };
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+  try {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+  } catch {
+    // Tryb prywatny/blokada pamięci: zgoda obowiązuje do końca sesji, bez zapisu.
+  }
   appendAudit('disclaimer_accept', { version: record.version, textHash: record.textHash });
   return record;
 }

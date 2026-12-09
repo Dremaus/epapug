@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
 import ThemeSwitch from './components/ThemeSwitch';
+import OfflineNotice from './components/OfflineNotice';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import SeoHead from './components/SeoHead';
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -110,6 +111,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main" className="page">
+        <OfflineNotice />
         {children}
       </main>
       <footer className="site-footer">

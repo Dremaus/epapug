@@ -4,6 +4,7 @@ import { formatDate, formatDateTime, loadAct, loadCommentaries, loadOpenCommenta
 import type { ActRecord, CommentariesFile, OpenCommentaryActFile } from '../lib/types';
 import { RelatedActs } from '../components/RelatedActs';
 import { ArticleCommentary } from '../components/ArticleCommentary';
+import LoadErrorNotice from '../components/LoadErrorNotice';
 import { appendAudit } from '../lib/disclaimer';
 
 function downloadJson(act: ActRecord) {
@@ -25,7 +26,8 @@ export default function ActPage() {
   const [commentaryState, setCommentaryState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [openCommentary, setOpenCommentary] = useState<OpenCommentaryActFile | null>(null);
   const [openCommentaryState, setOpenCommentaryState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [error, setError] = useState('');
+  const [error, setError] = useState<unknown>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(150);
   const [copied, setCopied] = useState('');
@@ -38,8 +40,8 @@ export default function ActPage() {
     setLimit(150);
     loadAct(slug)
       .then(setAct)
-      .catch((e: Error) => setError(e.message));
-  }, [slug]);
+      .catch((e: unknown) => setError(e));
+  }, [slug, reloadKey]);
 
   useEffect(() => {
     let active = true;
@@ -129,9 +131,9 @@ export default function ActPage() {
 
   if (error) {
     return (
-      <div className="error-box" role="alert">
+      <div>
         <h1>Nie można wczytać aktu</h1>
-        <p>{error}</p>
+        <LoadErrorNotice error={error} onRetry={() => setReloadKey((key) => key + 1)} subject="aktu" />
         <p>
           <Link to="/akty">Wróć do listy aktów</Link>
         </p>

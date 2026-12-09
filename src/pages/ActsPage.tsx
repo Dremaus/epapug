@@ -1,19 +1,25 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { domainLabel, formatDate, loadCorpusIndex } from '../lib/corpus';
 import type { CorpusIndex } from '../lib/types';
+import LoadErrorNotice from '../components/LoadErrorNotice';
 
 export default function ActsPage() {
   const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<unknown>(null);
   const [domain, setDomain] = useState('all');
   const [q, setQ] = useState('');
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
     loadCorpusIndex()
       .then(setCorpus)
-      .catch((e: Error) => setError(e.message));
+      .catch((e: unknown) => setError(e));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const domains = useMemo(() => {
     const set = new Set((corpus?.acts ?? []).map((a) => a.domain));
@@ -72,11 +78,7 @@ export default function ActsPage() {
         </p>
       </div>
 
-      {error ? (
-        <div className="error-box" role="alert">
-          {error}
-        </div>
-      ) : null}
+      {error ? <LoadErrorNotice error={error} onRetry={load} subject="listy aktów" /> : null}
       {!corpus && !error ? <p className="loading">Wczytywanie korpusu…</p> : null}
 
       <div className="grid grid-2">
