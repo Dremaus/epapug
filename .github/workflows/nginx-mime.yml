@@ -1,0 +1,75 @@
+name: Nginx MIME
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'deploy/fleet/**'
+      - '.github/workflows/nginx-mime.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  mime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -f deploy/fleet/Dockerfile -t epapug-mime .
+
+      - name: Start container
+        run: |
+          docker run -d --name epapug-mime -p 8080:8080 epapug-mime
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs epapug-mime
+          exit 1
+
+      - name: Check MIME types
+        run: |
+          set -euo pipefail
+          check() {
+            local path="$1" want="$2" got
+            got=$(curl -sI "http://127.0.0.1:8080${path}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-type"{print $2}')
+            echo "${path} -> ${got}"
+            if [ "$got" != "$want" ]; then
+              echo "expected ${want}"
+              exit 1
+            fi
+          }
+          first() { docker exec epapug-mime sh -c "$1" | tr -d '\r' | head -n1; }
+
+          check "/" "text/html"
+          check "/manifest.webmanifest" "application/manifest+json"
+          check "/manifest-dark.webmanifest" "application/manifest+json"
+          check "/corpus/index.json" "application/json"
+          check "/favicon.svg" "image/svg+xml"
+
+          js=$(first 'cd /usr/share/nginx/html && ls assets/index-*.js | head -n1')
+          css=$(first 'cd /usr/share/nginx/html && ls assets/index-*.css | head -n1')
+          mjs=$(first 'cd /usr/share/nginx/html && ls assets/pdf.worker*.mjs | head -n1')
+          check "/${js}" "application/javascript"
+          check "/${css}" "text/css"
+          check "/${mjs}" "text/javascript"
+
+          for ext in wasm woff2; do
+            path=$(first "cd /usr/share/nginx/html && find . -name '*.${ext}' | head -n1")
+            if [ -z "${path}" ]; then
+              echo "${ext}: brak w dist"
+              continue
+            fi
+            want="application/wasm"
+            [ "${ext}" = "woff2" ] && want="font/woff2"
+            check "/${path#./}" "${want}"
+          done
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f epapug-mime || true
