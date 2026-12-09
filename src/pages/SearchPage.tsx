@@ -252,8 +252,8 @@ export default function SearchPage() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (initial.trim()) load();
+  }, [initial, load]);
 
   useEffect(() => {
     setInput(initial);

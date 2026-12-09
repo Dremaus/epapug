@@ -18,6 +18,13 @@ test.describe('start aplikacji i statyczny disclaimer', () => {
     await expect(page.locator('#disclaimer-title')).toHaveCount(1);
   });
 
+  test('puste /szukaj nie pobiera indeksu wyszukiwania', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await page.goto('/szukaj', { waitUntil: 'networkidle' });
+    expect(requests.filter((url) => url.includes('/corpus/search.json'))).toEqual([]);
+  });
+
   test('startowy HTML nie preloaduje ciężkich danych i ma wersjonowany boot', async ({ request }) => {
     const html = await (await request.get('/')).text();
     expect(html).toContain('boot-disclaimer');
