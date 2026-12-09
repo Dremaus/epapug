@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { detectArticleQuery, expandTokens, highRiskCategories, normalize, searchChunks, tokenize } from '../lib/search';
 import type { SearchChunk } from '../lib/types';
 
-const chunks: SearchChunk[] = [
+const chunks: (SearchChunk & { tokens: string[] })[] = [
   {
     id: 'kc-art-415',
     act: 'kc',
@@ -86,6 +86,42 @@ describe('wyszukiwanie deterministyczne', () => {
   it('filtruje po akcie', () => {
     const hits = searchChunks(chunks, 'odwołanie', { act: 'kpa' });
     expect(hits.every((h) => h.chunk.act === 'kpa')).toBe(true);
+  });
+
+  it('wyniki nie zależą od nieużywanego pola tokens (20 zapytań)', () => {
+    const withoutTokens = chunks.map(({ tokens: _tokens, ...chunk }) => chunk);
+    const queries = [
+      'art. 415 kc',
+      'odszkodowanie',
+      'szkoda',
+      'wina',
+      'odwołanie od decyzji',
+      'decyzja administracyjna',
+      'organ wyższego stopnia',
+      'wypowiedzenie umowy',
+      'okres wypowiedzenia',
+      'pracownik',
+      'zatrudnienie',
+      'umowa o pracę',
+      'sześć miesięcy',
+      'dwa tygodnie',
+      'kodeks cywilny',
+      'kodeks pracy',
+      'kpa',
+      'art. 127',
+      'nie ma takiego przepisu',
+      'reklamacja',
+    ];
+    for (const query of queries) {
+      const clean = (hits: ReturnType<typeof searchChunks>) =>
+        hits.map(({ score, matchedBy, snippet, chunk }) => ({
+          score,
+          matchedBy,
+          snippet,
+          chunk: { id: chunk.id, act: chunk.act, actShort: chunk.actShort, art: chunk.art, path: chunk.path, text: chunk.text },
+        }));
+      expect(clean(searchChunks(withoutTokens, query)), query).toEqual(clean(searchChunks(chunks, query)));
+    }
   });
 });
 

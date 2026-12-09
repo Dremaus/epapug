@@ -95,7 +95,6 @@ export interface SearchChunk {
   art: string;
   path: string[];
   text: string;
-  tokens?: string[];
 }
 
 export interface SearchIndex {

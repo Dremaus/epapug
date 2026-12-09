@@ -75,25 +75,6 @@ function htmlToText(html) {
   return s.trim();
 }
 
-function norm(s) {
-  return s
-    .toLowerCase()
-    .replace(/[ąćęłńóśźż]/g, (c) => ({ ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' }[c]))
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-const STOP = new Set('i w z na do od po za pod nad przy przez dla oraz lub albo ale że się nie jest są był była było były będzie mogą może który która które których którym jakie jaki jaka jako tak także tylko już jeszcze gdy jeśli aby żeby ze we ku o u a the of to in and'.split(/\s+/));
-
-function tokens(s) {
-  const out = [];
-  for (const t of norm(s).split(/\s+/)) {
-    if (t.length < 3 || STOP.has(t)) continue;
-    out.push(t);
-  }
-  return [...new Set(out)];
-}
-
 function parseArticleNumber(line) {
   const m = /^Art\.\s*(\d+)\s*([a-z]{0,2})\s*\./.exec(line);
   if (!m) return null;
@@ -174,10 +155,6 @@ function parseArticles(text, act) {
       text: body,
       path
     });
-  }
-
-  for (const a of articles) {
-    a.tokens = tokens(`${a.number} ${a.path.join(' ')} ${a.text}`);
   }
   return articles;
 }
@@ -367,7 +344,7 @@ async function main() {
   for (const rec of index) {
     const full = JSON.parse(await readFile(path.join(OUT, 'acts', `${rec.slug}.json`), 'utf8'));
     for (const a of full.articles) {
-      chunks.push({ id: a.id, act: rec.slug, actShort: rec.shortTitle, art: a.number, path: a.path, text: a.text, tokens: a.tokens });
+      chunks.push({ id: a.id, act: rec.slug, actShort: rec.shortTitle, art: a.number, path: a.path, text: a.text });
     }
   }
   await writeFile(path.join(OUT, 'search.json'), JSON.stringify({ generatedAt, chunks }), 'utf8');
