@@ -71,6 +71,25 @@ describe('VersusClient — POST /v1/booth/lookup', () => {
     expect(seenInit?.headers).toBeUndefined();
   });
 
+  it('health() akceptuje opcjonalny stan corpus', async () => {
+    for (const [corpus, expected] of [
+      ['loading', { status: 'ok', corpus: 'loading' }],
+      ['ready', { status: 'ok', corpus: 'ready' }],
+      ['error', { status: 'ok', corpus: 'error' }],
+    ] as const) {
+      const client = new VersusClient({
+        baseUrl: 'http://versus:8088',
+        fetchImpl: (async () => jsonResponse({ status: 'ok', service: 'booth', corpus })) as typeof fetch,
+      });
+      await expect(client.health()).resolves.toEqual(expected);
+    }
+    const invalid = new VersusClient({
+      baseUrl: 'http://versus:8088',
+      fetchImpl: (async () => jsonResponse({ status: 'ok', service: 'booth', corpus: 'bogus' })) as typeof fetch,
+    });
+    await expect(invalid.health()).resolves.toEqual({ status: 'degraded' });
+  });
+
   it('health() zwraca degraded przy błędzie lub innym service', async () => {
     const failing = new VersusClient({
       baseUrl: 'http://versus:8088',
