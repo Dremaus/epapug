@@ -42,7 +42,7 @@ export default function DeadlinesPage() {
       </div>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
-        <form className="card" onSubmit={submit} aria-labelledby="calc-title">
+        <form className="card" data-tour="deadline-form" onSubmit={submit} aria-labelledby="calc-title">
           <h2 id="calc-title">Dane do obliczenia</h2>
           <div className="field" style={{ marginBottom: '0.9rem' }}>
             <label htmlFor="start-date">Data początkowa (np. doręczenie)</label>

@@ -242,7 +242,7 @@ export default function TemplateDetailPage() {
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <section aria-labelledby="form-title">
-          <div className="card">
+          <div className="card" data-tour="template-export">
             <h2 id="form-title">Dane do pisma</h2>
             <p className="small muted">
               Wypełnij pola. Aplikacja nie uzupełnia danych za Ciebie i nie tworzy oświadczeń. Pola oznaczone * są

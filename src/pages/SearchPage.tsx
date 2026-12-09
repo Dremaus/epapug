@@ -306,7 +306,7 @@ export default function SearchPage() {
         źródłem i datą stanu prawnego. Brak trafień to jawna odmowa, nie domysł.
       </p>
 
-      <form onSubmit={submit} role="search" aria-label="Szukaj przepisów" style={{ marginTop: '1.2rem' }}>
+      <form onSubmit={submit} role="search" aria-label="Szukaj przepisów" data-tour="search-form" style={{ marginTop: '1.2rem' }}>
         <div className="searchbar">
           <label htmlFor="search-page-q">Szukaj przepisu, problemu, procedury lub wzoru</label>
           <input

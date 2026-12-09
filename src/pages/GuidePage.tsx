@@ -91,7 +91,7 @@ export default function GuidePage() {
         </div>
       </div>
 
-      <section style={{ marginTop: '2rem' }} aria-labelledby="steps-title">
+      <section data-tour="guide-steps" style={{ marginTop: '2rem' }} aria-labelledby="steps-title">
         <div className="rule" />
         <p className="eyebrow">Krok po kroku</p>
         <h2 id="steps-title">Co obejmuje procedura</h2>

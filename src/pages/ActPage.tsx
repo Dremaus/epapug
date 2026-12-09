@@ -177,7 +177,7 @@ export default function ActPage() {
       <div className="banner">
         <h2>Źródło i ograniczenia tekstu</h2>
         <p>
-          Tekst pochodzi z <a href={act.sourceTextUrl} target="_blank" rel="noreferrer">oficjalnego pliku ISAP</a> (
+          Tekst pochodzi z <a data-tour="act-source" href={act.sourceTextUrl} target="_blank" rel="noreferrer">oficjalnego pliku ISAP</a> (
           {act.textKind === 'pdf-tekst-jednolity' ? 'tekst jednolity' : act.textKind}). Zapis: <span className="mono">{act.contentHash.slice(0, 23)}…</span>. Ekstrakcja z PDF może pozostawić artefakty łamania linii. W razie wątpliwości porównaj z plikiem źródłowym. To nie jest wersja historyczna z każdej daty — pokazujemy tekst jednolity i metadane nowelizacji.
         </p>
       </div>
