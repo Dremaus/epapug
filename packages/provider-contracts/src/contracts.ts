@@ -322,9 +322,18 @@ export interface VersusWebRefusal {
 
 export type VersusWebResponse = VersusWebAnswer | VersusWebRefusal;
 
+export const VERSUS_CORPUS_STATES = ['loading', 'ready', 'error'] as const;
+export type VersusCorpusState = (typeof VERSUS_CORPUS_STATES)[number];
+
+export interface VersusHealthResponse {
+  status: 'ok' | 'degraded';
+  /** Opcjonalny stan leniwego ładowania korpusu z /v1/booth/health. */
+  corpus?: VersusCorpusState;
+}
+
 /** Port Versus (outbound). Implementacja: mock w testach, klient HTTP w produkcji. */
 export interface VersusPort {
   readonly name: string;
   resolve(input: VersusBoothRequest): Promise<VersusBoothResponse>;
-  health(): Promise<{ status: 'ok' | 'degraded' }>;
+  health(): Promise<VersusHealthResponse>;
 }

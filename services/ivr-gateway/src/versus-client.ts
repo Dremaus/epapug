@@ -2,8 +2,11 @@ import { createHmac } from 'node:crypto';
 import {
   VERSUS_BOOTH_HEALTH_PATH,
   VERSUS_BOOTH_PATH,
+  VERSUS_CORPUS_STATES,
   type VersusBoothRequest,
   type VersusBoothResponse,
+  type VersusCorpusState,
+  type VersusHealthResponse,
   type VersusPort,
 } from '@contracts';
 
@@ -64,7 +67,7 @@ export class VersusClient implements VersusPort {
     }
   }
 
-  async health(): Promise<{ status: 'ok' | 'degraded' }> {
+  async health(): Promise<VersusHealthResponse> {
     const doFetch = this.cfg.fetchImpl ?? fetch;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.cfg.timeoutMs ?? 3000);
@@ -74,8 +77,12 @@ export class VersusClient implements VersusPort {
         signal: controller.signal,
       });
       if (!response.ok) return { status: 'degraded' };
-      const body = (await response.json()) as { status?: string; service?: string };
-      return body.status === 'ok' && body.service === 'booth' ? { status: 'ok' } : { status: 'degraded' };
+      const body = (await response.json()) as { status?: string; service?: string; corpus?: string };
+      if (body.status !== 'ok' || body.service !== 'booth') return { status: 'degraded' };
+      if (body.corpus === undefined) return { status: 'ok' };
+      return VERSUS_CORPUS_STATES.includes(body.corpus as VersusCorpusState)
+        ? { status: 'ok', corpus: body.corpus as VersusCorpusState }
+        : { status: 'degraded' };
     } catch {
       return { status: 'degraded' };
     } finally {

@@ -5,7 +5,7 @@
 **Zastępuje:** [ADR-0002](0002-no-llm-for-law.md) w zakresie obu kanałów (budka ZK/AS i SPA)
 **Zmienia:** [ADR-0007](0007-dostep-telefoniczny-zk.md) tylko dla kanału budki
 **Powiązane:** [`openapi/versus-booth.yaml`](../../openapi/versus-booth.yaml), [`openapi/versus-web.yaml`](../../openapi/versus-web.yaml), [`PRIVACY_DPIA.md`](../PRIVACY_DPIA.md), [`THREAT_MODEL_ZK.md`](../THREAT_MODEL_ZK.md)
-**Kontrakt:** źródłem prawdy jest serwer Versus 0.1.1 (`Dremaus/Versus@7a3abe6`, `docs/contracts/versus-booth.yaml` i `versus-web.yaml`). Kopie w `openapi/` są dosłowne; suma SHA-256 pilnuje dryfu.
+**Kontrakt:** źródłem prawdy jest serwer Versus 0.1.1 (`Dremaus/Versus@6eb7583`, `docs/contracts/versus-booth.yaml` i `versus-web.yaml`). Kopie w `openapi/` są dosłowne; suma SHA-256 pilnuje dryfu.
 
 ## Kontekst
 
@@ -26,7 +26,7 @@ Osadzony w budce nie zna numeru artykułu; użytkownik strony nie chce czytać c
 ## Kontrakt
 
 - `packages/provider-contracts/src/contracts.ts`: `VersusBoothRequest`, `VersusBoothResponse`, `VersusWebRequest`, `VersusWebResponse`, `VersusCitation` (`quote`), `VersusWebCitation` (`fragment`), `VersusPort`, `VERSUS_*`.
-- `openapi/versus-booth.yaml` (kopia 1:1): `POST /v1/booth/lookup`, `GET /v1/booth/health`, `LookupRequest` (`callId` + `transcript` albo `audioBase64`; `audioFormat`, `language`), `AnswerResponse`/`RefusalResponse` (`stateDate` także przy odmowie, `reason: timeout`), `answer` ≤ 1500, `quote`, markery `[n] -> citations[n-1]`.
+- `openapi/versus-booth.yaml` (kopia 1:1): `POST /v1/booth/lookup`, `GET /v1/booth/health` (opcjonalne `corpus: loading|ready|error`), `LookupRequest` (`callId` + `transcript` albo `audioBase64`; `audioFormat`, `language`), `AnswerResponse`/`RefusalResponse` (`stateDate` także przy odmowie, `reason: timeout`), `answer` ≤ 1500, `quote`, markery `[n] -> citations[n-1]`.
 - `openapi/versus-web.yaml` (kopia 1:1): `POST /v1/web/ask`, `GET /v1/web/health`, `AskRequest` (`question` 1–500, `stream`), `AnswerResponse`/`RefusalResponse`, `fragment`, etykiety kandydatów; SSE opcjonalne (używamy JSON `stream:false`).
 - `openapi/ivr.yaml`: endpoint `speech` i stan `speech_intro`.
 

@@ -34,6 +34,7 @@
     "audit:evidence": "node scripts/audit-evidence.mjs",
     "audit:anchors": "node scripts/audit-anchor-links.mjs",
     "audit:docs-links": "node scripts/audit-doc-links.mjs",
+    "audit:versus-contract": "node scripts/check-versus-contract.mjs",
     "audit:gaps": "node scripts/audit-corpus-gaps.mjs",
     "audit:skills": "node scripts/skill-audit.mjs",
     "audit:unslop": "node scripts/unslop-detector.mjs",

@@ -26,7 +26,7 @@ const boothRaw = readFileSync(path.resolve(process.cwd(), 'openapi/versus-booth.
 const webRaw = readFileSync(path.resolve(process.cwd(), 'openapi/versus-web.yaml'), 'utf8');
 
 /** Sumy dosłownej treści z Dremaus/Versus@7a3abe6 (bez nagłówka źródła). */
-const BOOTH_SHA256 = '9f1eecb08cab834ac557061fda365f2f9bd4d6ea2dbc73168329964fb9c6aa68';
+const BOOTH_SHA256 = '78d212aed1c8e5d0238c4c67ad1ace2238003021758b326e6d0b1d3c9c98fd72';
 const WEB_SHA256 = '5605533929038d8dc041856348d76244f85f82e9dce642ae25b11c425c4b65f2';
 
 /** Contract-first: enumy w packages/provider-contracts NIE mogą dryfować od openapi/ivr.yaml. */
@@ -69,6 +69,17 @@ describe('Brak dryfu kontraktu: enumy TS ⊆ openapi/ivr.yaml', () => {
     const web = parseContract<{ paths: Record<string, unknown> }>(webRaw);
     expect(Object.keys(booth.paths)).toContain(VERSUS_BOOTH_PATH);
     expect(Object.keys(web.paths)).toContain(VERSUS_WEB_PATH);
+  });
+
+  it('health przyjmuje odpowiedź z polem corpus i bez niego', () => {
+    const booth = parseContract(boothRaw) as {
+      paths: Record<string, { get: { responses: Record<string, { content: Record<string, { schema: Record<string, unknown> }> }> } }>;
+    };
+    const schema = booth.paths['/v1/booth/health'].get.responses['200'].content['application/json'].schema;
+    expect(validateSchema(booth, schema, { status: 'ok', service: 'booth' })).toEqual([]);
+    expect(validateSchema(booth, schema, { status: 'ok', service: 'booth', corpus: 'ready' })).toEqual([]);
+    expect(validateSchema(booth, schema, { status: 'ok', service: 'booth', corpus: 'loading' })).toEqual([]);
+    expect(validateSchema(booth, schema, { status: 'ok', service: 'booth', corpus: 'bogus' })).not.toEqual([]);
   });
 
   it('żądania i odpowiedzi mocka przechodzą walidację schematów Versus', async () => {

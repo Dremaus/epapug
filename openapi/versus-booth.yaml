@@ -1,4 +1,4 @@
-# Źródło: Dremaus/Versus, docs/contracts/versus-booth.yaml, commit 7a3abe6
+# Źródło: Dremaus/Versus, docs/contracts/versus-booth.yaml, commit 6eb758305bb8087518605ade44cc28266bedac61
 # Kopia dosłowna kontraktu Versus. Nie edytuj: zmiana wymaga zmiany w Versus i sumy SHA-256 w teście.
 openapi: 3.1.0
 info:
@@ -14,7 +14,7 @@ servers:
 paths:
   /v1/booth/health:
     get:
-      summary: Publiczny health (bez tokenu, bez konfiguracji)
+      summary: Publiczny health (bez tokenu; stan korpusu bez ścieżek)
       responses:
         '200':
           description: Usługa działa
@@ -27,6 +27,13 @@ paths:
                 properties:
                   status: {type: string, enum: [ok]}
                   service: {type: string, enum: [booth]}
+                  corpus:
+                    type: string
+                    enum: [loading, ready, error]
+                    description: >-
+                      Stan leniwego ładowania korpusu. Pole opcjonalne; pojawia
+                      się, gdy EDGE_BOOTH_CORPUS_DIR jest ustawiony. Bez ścieżek
+                      i szczegółów konfiguracji.
   /v1/booth/lookup:
     post:
       summary: Odpowiedź na pytanie z budki (audio albo transkrypt)
