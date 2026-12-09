@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SearchForm from '../components/SearchForm';
 import { formatDate, loadCorpusIndex } from '../lib/corpus';
@@ -9,6 +9,7 @@ import { GUIDES } from '../data/guides';
 import { TEMPLATES } from '../data/templates';
 import RiskBadge from '../components/RiskBadge';
 import LegalStatusNotice from '../components/LegalStatusNotice';
+import LoadErrorNotice from '../components/LoadErrorNotice';
 import { collectionPath } from '../data/collections';
 import { catalogCounts, RECENT_BATCH } from '../data/catalog';
 
@@ -35,13 +36,18 @@ const POPULAR: { label: string; templateId: string; hint: string }[] = [
 
 export default function HomePage() {
   const [corpus, setCorpus] = useState<CorpusIndex | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<unknown>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
     loadCorpusIndex()
       .then(setCorpus)
-      .catch((e: Error) => setError(e.message));
+      .catch((e: unknown) => setError(e));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const articles = corpus?.acts.reduce((sum, a) => sum + a.articleCount, 0) ?? 0;
   const counts = catalogCounts(TEMPLATES);
@@ -96,11 +102,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {error ? (
-        <div className="error-box" role="alert">
-          Nie udało się wczytać korpusu: {error}. Uruchom <code>npm run corpus</code>, aby pobrać teksty aktów.
-        </div>
-      ) : null}
+      {error ? <LoadErrorNotice error={error} onRetry={load} subject="danych korpusu" /> : null}
 
       <section aria-labelledby="sytuacje-title" className="situation-section">
         <div className="situation-head">

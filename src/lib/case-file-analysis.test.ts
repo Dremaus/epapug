@@ -3,7 +3,8 @@ import {
   analyzeCaseText,
   CASE_ANALYSIS_DISCLAIMER,
   combineFileText,
-  extractTextFromFile
+  extractTextFromFile,
+  pdfWarning
 } from './case-file-analysis';
 
 describe('lokalna analiza plików w „Moich sprawach”', () => {
@@ -177,5 +178,11 @@ describe('lokalna analiza plików w „Moich sprawach”', () => {
     ]);
     expect(combined).not.toContain('wezwanie-do-zaplaty');
     expect(analyzeCaseText(combined).documentType).toBe('nieznany');
+  });
+
+  it('komunikuje zabezpieczony hasłem PDF', () => {
+    expect(pdfWarning({ name: 'PasswordException' })).toMatch(/zabezpieczony hasłem/i);
+    expect(pdfWarning({ name: 'InvalidPDFException' })).toMatch(/uszkodzony albo nie jest poprawnym PDF-em/i);
+    expect(pdfWarning(new Error('x'))).toMatch(/Może to być skan/i);
   });
 });

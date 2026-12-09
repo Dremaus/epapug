@@ -25,6 +25,7 @@ export default function TemplateDetailPage() {
   const [values, setValues] = useState<Record<string, string>>({});
   const [understood, setUnderstood] = useState(false);
   const [message, setMessage] = useState('');
+  const [exportError, setExportError] = useState('');
   const [busy, setBusy] = useState(false);
 
   const missing = useMemo(() => {
@@ -79,6 +80,7 @@ export default function TemplateDetailPage() {
     if (!canExport) return;
     setBusy(true);
     setMessage('');
+    setExportError('');
     try {
       const paragraphs = preview.split('\n').map(
         (line) =>
@@ -153,8 +155,8 @@ export default function TemplateDetailPage() {
         risk: tpl.risk
       });
       setMessage('Wyeksportowano DOCX. Sprawdź treść przed użyciem.');
-    } catch (e) {
-      setMessage(`Nie udało się wygenerować DOCX: ${(e as Error).message}`);
+    } catch {
+      setExportError('Nie udało się wygenerować pliku DOCX. Spróbuj ponownie — wpisane dane pozostają w formularzu.');
     } finally {
       setBusy(false);
     }
@@ -315,6 +317,14 @@ export default function TemplateDetailPage() {
                 Drukuj / PDF
               </button>
             </div>
+            {exportError ? (
+              <div className="error-box" role="alert">
+                <p>{exportError}</p>
+                <button type="button" className="btn btn-secondary" onClick={exportDocx} disabled={busy}>
+                  Ponów eksport
+                </button>
+              </div>
+            ) : null}
             {message ? (
               <p className="small" role="status">
                 {message}

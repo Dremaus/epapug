@@ -389,6 +389,17 @@ async function extractPdf(file: File): Promise<string> {
   return pages.join('\n\n');
 }
 
+export function pdfWarning(error: unknown): string {
+  const name = (error as { name?: string } | null)?.name ?? '';
+  if (name === 'PasswordException') {
+    return 'PDF jest zabezpieczony hasłem. Usuń hasło i dodaj plik ponownie albo wklej treść ręcznie.';
+  }
+  if (name === 'InvalidPDFException' || name === 'MissingPDFException') {
+    return 'Nie udało się odczytać PDF: plik jest uszkodzony albo nie jest poprawnym PDF-em. Wklej treść ręcznie.';
+  }
+  return 'Nie udało się odczytać tekstu z PDF. Może to być skan. Wklej treść ręcznie.';
+}
+
 async function extractDocx(file: File): Promise<string> {
   const mammoth = await import('mammoth');
   const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
@@ -437,12 +448,12 @@ export async function extractTextFromFile(file: File): Promise<CaseFile> {
         text,
         ...(text.trim() ? {} : { warning: 'PDF nie zawiera tekstu. Może to być skan — wklej treść ręcznie.' })
       };
-    } catch {
+    } catch (error) {
       return {
         ...base,
         kind: 'pdf',
         text: '',
-        warning: 'Nie udało się odczytać tekstu z PDF. Może to być skan. Wklej treść ręcznie.'
+        warning: pdfWarning(error)
       };
     }
   }

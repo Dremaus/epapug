@@ -1,14 +1,37 @@
+import { DataLoadError } from './load-error';
+
 const cache = new Map<string, Promise<unknown>>();
+const LOAD_TIMEOUT_MS = 8000;
 
 function loadJson<T>(url: string): Promise<T> {
   if (!cache.has(url)) {
-    cache.set(
-      url,
-      fetch(url).then((res) => {
-        if (!res.ok) throw new Error(`Nie można pobrać ${url}: HTTP ${res.status}`);
-        return res.json() as Promise<T>;
-      })
-    );
+    const promise = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
+      try {
+        let response: Response;
+        try {
+          response = await fetch(url, { signal: controller.signal });
+        } catch (error) {
+          if ((error as Error)?.name === 'AbortError') {
+            throw new DataLoadError('timeout', `Timeout ${url}`);
+          }
+          throw new DataLoadError('offline', `Brak sieci ${url}`);
+        }
+        if (!response.ok) throw new DataLoadError('http', `HTTP ${response.status} ${url}`, response.status);
+        try {
+          return (await response.json()) as T;
+        } catch {
+          throw new DataLoadError('parse', `Nieprawidłowy JSON ${url}`);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    })().catch((error) => {
+      cache.delete(url);
+      throw error;
+    });
+    cache.set(url, promise);
   }
   return cache.get(url) as Promise<T>;
 }
