@@ -155,6 +155,60 @@ test.describe('Panel samouczka', () => {
     }
   });
 
+  test('320 i 375 px: tylko bieżące zadanie, wyszukiwarka w pierwszym ekranie, klawiatura', async ({ browser }) => {
+    for (const width of [320, 375]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 } });
+      await context.addInitScript(() => {
+        window.__csp = [];
+        document.addEventListener('securitypolicyviolation', (event) => {
+          window.__csp.push({ directive: event.effectiveDirective, blocked: event.blockedURI });
+        });
+      });
+      const page = await context.newPage();
+      await page.goto('/');
+      await acceptDisclaimer(page);
+      await page.getByRole('heading', { name: /Prawo pokazane/i }).waitFor();
+      const toggle = page.getByRole('button', { name: 'Samouczek' });
+      await toggle.click();
+      const panel = page.locator('#tutorial-panel');
+      await expect(panel.locator('.tutorial-step:visible')).toHaveCount(1);
+      const formRect = await page.locator('#q-main').evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, viewport: window.innerHeight };
+      });
+      expect(formRect.top).toBeGreaterThanOrEqual(0);
+      expect(formRect.bottom).toBeLessThanOrEqual(formRect.viewport);
+
+      const showAll = panel.locator('.tutorial-show-all');
+      await expect(showAll).toHaveText('Pokaż wszystkie zadania');
+      await expect(showAll).toHaveAttribute('aria-expanded', 'false');
+      const showAllBox = await showAll.boundingBox();
+      expect(showAllBox?.height ?? 0).toBeGreaterThanOrEqual(24);
+      await showAll.click();
+      await expect(showAll).toHaveAttribute('aria-expanded', 'true');
+      await expect(showAll).toHaveText('Pokaż bieżące zadanie');
+      await expect(panel.locator('.tutorial-step:visible')).toHaveCount(5);
+      await showAll.click();
+      await expect(panel.locator('.tutorial-step:visible')).toHaveCount(1);
+
+      await toggle.focus();
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Ukryj' })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(panel.getByRole('button', { name: 'Pokaż wszystkie zadania' })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(panel.getByRole('button', { name: 'Pokaż mi' })).toBeFocused();
+
+      const light = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(light.violations, JSON.stringify(light.violations, null, 2)).toEqual([]);
+      await page.emulateMedia({ colorScheme: 'dark' });
+      const dark = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(dark.violations, JSON.stringify(dark.violations, null, 2)).toEqual([]);
+      expect(await page.evaluate(() => window.__csp)).toEqual([]);
+      await context.close();
+    }
+  });
+
   test('prefers-reduced-motion: przewijanie bez smooth', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 375, height: 780 } });
     await context.addInitScript(() => {
