@@ -254,6 +254,46 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 .theme-option input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
 .theme-hint { font-size: 0.78rem; color: var(--muted); margin: 0.55rem 0 0; max-width: 34ch; }
 
+/* ——— samouczek (fala 2) ——— */
+.tutorial-toggle { flex: none; white-space: nowrap; }
+.page-with-tutorial { max-width: 1500px; }
+.page-content { min-width: 0; }
+.tutorial-panel {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.tutorial-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+.tutorial-head h2 { margin: 0; font-size: 1.25rem; }
+.tutorial-head .btn { flex: none; }
+.tutorial-count { margin: 0.5rem 0 0.7rem; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+.tutorial-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.tutorial-step { padding-top: 0.7rem; border-top: 1px solid var(--line); min-width: 0; }
+.tutorial-step:first-child { padding-top: 0; border-top: 0; }
+.tutorial-step-status { margin: 0; color: var(--warn); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; }
+.tutorial-step-done .tutorial-step-status { color: var(--ok); }
+.tutorial-step-title { margin: 0.1rem 0 0.2rem; font-family: var(--sans); font-size: 0.95rem; font-weight: 700; letter-spacing: 0; }
+.tutorial-step .btn { margin-top: 0.35rem; min-height: 44px; }
+.tutorial-reset, .tutorial-complete { margin-top: 0.8rem; }
+.tutorial-complete { padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.tutorial-complete p { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.tutorial-highlight { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+[data-tour] { scroll-margin-top: 100px; scroll-margin-bottom: 1rem; }
+@media (min-width: 1024px) {
+  .page-with-tutorial { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.5rem; align-items: start; }
+  .page-with-tutorial .page-content { order: 1; }
+  .page-with-tutorial .tutorial-panel { order: 2; position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; margin-bottom: 0; }
+}
+@media (max-width: 1023px) {
+  .tutorial-toggle { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .tutorial-toggle { width: 100%; justify-content: center; }
+}
+
 /* ——— komponenty ——— */
 
 .eyebrow {
@@ -789,6 +829,7 @@ mark { background: var(--mark); color: var(--ink); padding: 0 0.08em; }
   .card { box-shadow: none; border-color: #999; }
   a { color: #000; text-decoration: none; }
   .article { break-inside: avoid; }
+  .tutorial-highlight { outline: none !important; }
 }
 
 /* Katalog pism (sesja 3) */

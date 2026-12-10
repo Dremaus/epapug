@@ -3,6 +3,8 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import DisclaimerGate from './components/DisclaimerGate';
 import ThemeSwitch from './components/ThemeSwitch';
 import OfflineNotice from './components/OfflineNotice';
+import TutorialPanel from './tutorial/TutorialPanel';
+import { reopenTutorial } from './tutorial/progress';
 import ChunkErrorBoundary from './components/ChunkErrorBoundary';
 import SeoHead from './components/SeoHead';
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -95,6 +97,7 @@ function MainNav() {
 }
 
 function Layout({ children }: { children: React.ReactNode }) {
+  const [tutorialOpen, setTutorialOpen] = useState(false);
   return (
     <>
       <SeoHead />
@@ -108,11 +111,26 @@ function Layout({ children }: { children: React.ReactNode }) {
             <span className="wordmark-sub">Prawo. Źródła. Kontekst.</span>
           </Link>
           <MainNav />
+          <button
+            type="button"
+            className="btn btn-quiet tutorial-toggle"
+            aria-expanded={tutorialOpen}
+            aria-controls="tutorial-panel"
+            onClick={() => {
+              if (!tutorialOpen) reopenTutorial();
+              setTutorialOpen((open) => !open);
+            }}
+          >
+            Samouczek
+          </button>
         </div>
       </header>
-      <main id="main" className="page">
-        <OfflineNotice />
-        {children}
+      <main id="main" className={tutorialOpen ? 'page page-with-tutorial' : 'page'}>
+        {tutorialOpen ? <TutorialPanel onHide={() => setTutorialOpen(false)} /> : null}
+        <div className="page-content">
+          <OfflineNotice />
+          {children}
+        </div>
       </main>
       <footer className="site-footer">
         <div className="footer-inner">

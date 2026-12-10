@@ -16,6 +16,7 @@ import HighRiskBanner from '../components/HighRiskBanner';
 import RiskBadge from '../components/RiskBadge';
 import { appendAudit, DISCLAIMER_VERSION } from '../lib/disclaimer';
 import { watermarkText } from '../lib/watermark';
+import { completeTutorialStep } from '../tutorial/progress';
 
 const TEMPLATE_DISCLAIMER = `To jest wyłącznie wzór dokumentu, a nie porada prawna. Twórca aplikacji ePapug nie ponosi odpowiedzialności za skutki wykorzystania, modyfikacji, złożenia lub zaniechania złożenia dokumentu. Przed użyciem zweryfikuj treść, podstawę prawną, właściwy organ, termin i załączniki z prawnikiem. Użytkownik ponosi pełną odpowiedzialność za treść i skutki użycia.`;
 
@@ -155,6 +156,7 @@ export default function TemplateDetailPage() {
         risk: tpl.risk
       });
       setMessage('Wyeksportowano DOCX. Sprawdź treść przed użyciem.');
+      completeTutorialStep('prepare-template');
     } catch {
       setExportError('Nie udało się wygenerować pliku DOCX. Spróbuj ponownie — wpisane dane pozostają w formularzu.');
     } finally {
@@ -242,7 +244,7 @@ export default function TemplateDetailPage() {
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <section aria-labelledby="form-title">
-          <div className="card" data-tour="template-export">
+          <div className="card" data-tour="template-export" tabIndex={-1}>
             <h2 id="form-title">Dane do pisma</h2>
             <p className="small muted">
               Wypełnij pola. Aplikacja nie uzupełnia danych za Ciebie i nie tworzy oświadczeń. Pola oznaczone * są

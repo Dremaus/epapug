@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { GUIDES } from '../data/guides';
 import CitationBlock from '../components/CitationBlock';
@@ -6,11 +7,17 @@ import RiskBadge from '../components/RiskBadge';
 import NextSteps from '../components/NextSteps';
 import { explicitTemplateIds, relatedTemplatesForGuide } from '../data/relations';
 import { COLLECTIONS, collectionPath } from '../data/collections';
+import { completeTutorialStep } from '../tutorial/progress';
 
 
 export default function GuidePage() {
   const { id } = useParams();
   const guide = GUIDES.find((g) => g.id === id);
+
+  useEffect(() => {
+    if (guide) completeTutorialStep('open-guide');
+  }, [guide]);
+
   if (!guide) {
     return (
       <div className="empty-state">
@@ -91,7 +98,7 @@ export default function GuidePage() {
         </div>
       </div>
 
-      <section data-tour="guide-steps" style={{ marginTop: '2rem' }} aria-labelledby="steps-title">
+      <section data-tour="guide-steps" tabIndex={-1} style={{ marginTop: '2rem' }} aria-labelledby="steps-title">
         <div className="rule" />
         <p className="eyebrow">Krok po kroku</p>
         <h2 id="steps-title">Co obejmuje procedura</h2>
