@@ -6,6 +6,7 @@ import RiskBadge from '../components/RiskBadge';
 import LoadErrorNotice from '../components/LoadErrorNotice';
 import { formatDate, loadCorpusIndex, loadSearchIndex } from '../lib/corpus';
 import { highRiskCategories, searchChunks } from '../lib/search';
+import { completeTutorialStep } from '../tutorial/progress';
 import { searchGuides, searchTemplates, type ContentHit } from '../lib/contentSearch';
 import { GUIDES } from '../data/guides';
 import { CATEGORY_DOMAIN, lawyerQuestionsFor } from '../data/relations';
@@ -287,6 +288,7 @@ export default function SearchPage() {
     setInput(value);
     setQuery(q);
     setParams(q ? { q } : {});
+    if (q) completeTutorialStep('search-415');
   }
 
   function clear() {
@@ -306,7 +308,7 @@ export default function SearchPage() {
         źródłem i datą stanu prawnego. Brak trafień to jawna odmowa, nie domysł.
       </p>
 
-      <form onSubmit={submit} role="search" aria-label="Szukaj przepisów" data-tour="search-form" style={{ marginTop: '1.2rem' }}>
+      <form onSubmit={submit} role="search" aria-label="Szukaj przepisów" data-tour="search-form" tabIndex={-1} style={{ marginTop: '1.2rem' }}>
         <div className="searchbar">
           <label htmlFor="search-page-q">Szukaj przepisu, problemu, procedury lub wzoru</label>
           <input

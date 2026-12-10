@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { calculateDeadline, formatPlDate, type DeadlineMode, type DeadlineResult, type DeadlineUnit } from '../lib/deadlines';
 import CitationBlock from '../components/CitationBlock';
+import { completeTutorialStep } from '../tutorial/progress';
 
 export default function DeadlinesPage() {
   const [startDate, setStartDate] = useState('');
@@ -18,6 +19,7 @@ export default function DeadlinesPage() {
     try {
       const r = calculateDeadline({ startDate, amount: Number(amount), unit, mode });
       setResult(r);
+      completeTutorialStep('count-deadline');
     } catch (err) {
       setError((err as Error).message);
     }
@@ -42,7 +44,7 @@ export default function DeadlinesPage() {
       </div>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
-        <form className="card" data-tour="deadline-form" onSubmit={submit} aria-labelledby="calc-title">
+        <form className="card" data-tour="deadline-form" tabIndex={-1} onSubmit={submit} aria-labelledby="calc-title">
           <h2 id="calc-title">Dane do obliczenia</h2>
           <div className="field" style={{ marginBottom: '0.9rem' }}>
             <label htmlFor="start-date">Data początkowa (np. doręczenie)</label>
