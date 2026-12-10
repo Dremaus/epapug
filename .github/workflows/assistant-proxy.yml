@@ -1,0 +1,78 @@
+name: Assistant proxy image
+
+on:
+  pull_request:
+    paths:
+      - 'deploy/fleet/**'
+      - 'services/ivr-gateway/src/versus-client.ts'
+      - 'src/components/AssistantPanel.tsx'
+      - 'src/pages/AskPage.tsx'
+      - 'e2e/assistant.spec.ts'
+      - 'docs/VERSUS.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/assistant-proxy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f deploy/fleet/Dockerfile -t epapug-assistant-ci:test .
+
+      - name: Run unconfigured container
+        run: |
+          set -euo pipefail
+          docker run -d --name epapug-assistant-off --init \
+            --read-only --tmpfs /tmp:size=16m,noexec,nosuid \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -p 18080:8080 epapug-assistant-ci:test
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/api/assistant/status >/tmp/status-off.json; then break; fi
+            sleep 2
+          done
+          cat /tmp/status-off.json
+          grep -q '"configured":false' /tmp/status-off.json
+          curl -fsS -o /tmp/index.html -D /tmp/index.headers http://127.0.0.1:18080/
+          grep -qi '^content-type: text/html' /tmp/index.headers
+          grep -q 'name="epapug-assistant" content="false"' /tmp/index.html
+
+      - name: Run configured demo container
+        run: |
+          set -euo pipefail
+          docker run -d --name epapug-assistant-on --init \
+            --read-only --tmpfs /tmp:size=16m,noexec,nosuid \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -e EPAPUG_VERSUS_URL=http://127.0.0.1:9 \
+            -e EPAPUG_VERSUS_TOKEN=dummy-not-a-real-token \
+            -e EPAPUG_VERSUS_DATA_MODE=demo \
+            -p 18081:8080 epapug-assistant-ci:test
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18081/api/assistant/status >/tmp/status-on.json; then break; fi
+            sleep 2
+          done
+          cat /tmp/status-on.json
+          grep -q '"configured":true' /tmp/status-on.json
+          curl -fsS http://127.0.0.1:18081/ >/tmp/index-on.html
+          grep -q 'name="epapug-assistant" content="true"' /tmp/index-on.html
+          ! grep -q 'dummy-not-a-real-token' /tmp/status-on.json
+          ! grep -q '127.0.0.1:9' /tmp/status-on.json
+          curl -fsS -X POST http://127.0.0.1:18081/api/assistant/ask \
+            -H 'content-type: application/json' \
+            -d '{"text":"Popraw strukturę tego tekstu."}' >/tmp/ask.json
+          cat /tmp/ask.json
+          grep -q 'brak źródła' /tmp/ask.json
+
+      - name: Container logs and cleanup
+        if: always()
+        run: |
+          docker logs epapug-assistant-off || true
+          docker logs epapug-assistant-on || true
+          docker rm -f epapug-assistant-off epapug-assistant-on || true
