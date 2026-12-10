@@ -270,6 +270,7 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 .tutorial-head h2 { margin: 0; font-size: 1.25rem; }
 .tutorial-head .btn { flex: none; }
 .tutorial-count { margin: 0.5rem 0 0.7rem; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+.tutorial-show-all { display: none; align-self: flex-start; margin: 0 0 0.5rem; }
 .tutorial-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .tutorial-step { padding-top: 0.7rem; border-top: 1px solid var(--line); min-width: 0; }
 .tutorial-step:first-child { padding-top: 0; border-top: 0; }
@@ -289,6 +290,18 @@ blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 3px
 }
 @media (max-width: 1023px) {
   .tutorial-toggle { margin-left: auto; }
+}
+@media (max-width: 767px) {
+  .tutorial-panel { padding: 0.6rem; margin-bottom: 0.25rem; }
+  .tutorial-head .eyebrow { display: none; }
+  .tutorial-head h2 { font-size: 1.1rem; }
+  .tutorial-count { margin: 0.2rem 0 0.1rem; }
+  .tutorial-show-all { display: inline-flex; min-height: 32px; padding: 0.25rem 0.5rem; margin-bottom: 0.3rem; }
+  .tutorial-step { display: none; }
+  .tutorial-step[data-current="true"], .tutorial-panel[data-expanded="true"] .tutorial-step { display: block; }
+  .tutorial-panel[data-expanded="false"] .tutorial-reset { display: none; }
+  .tutorial-panel[data-expanded="false"] .tutorial-step .small { display: none; }
+  .tutorial-list { margin-top: 0.4rem; }
 }
 @media (max-width: 600px) {
   .tutorial-toggle { width: 100%; justify-content: center; }
