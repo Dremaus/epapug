@@ -30,6 +30,7 @@ describe('maskPii - dane osobowe przed wysłaniem do Versus', () => {
   it('nie psuje dat i kwot', () => {
     const input = 'Data 10.12.2026, termin 2026-12-10, kwota 1 200,00 zł, 1234567890,00 zł.';
     expect(maskPii(input)).toBe(input);
+    expect(maskPii('kwota 123456789,00 zł')).toBe('kwota 123456789,00 zł');
   });
 
   it('zachowuje tekst wokół masek', () => {

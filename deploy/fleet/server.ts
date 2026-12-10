@@ -192,7 +192,12 @@ const MIME: Record<string, string> = {
   '.map': 'application/json; charset=utf-8',
 };
 
-async function serveFile(response: ServerResponse, file: string, pathname: string): Promise<boolean> {
+async function serveFile(
+  response: ServerResponse,
+  file: string,
+  pathname: string,
+  head = false,
+): Promise<boolean> {
   try {
     const info = await stat(file);
     if (!info.isFile()) return false;
@@ -204,14 +209,14 @@ async function serveFile(response: ServerResponse, file: string, pathname: strin
       'cache-control': pathname.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
     };
     response.writeHead(200, headers);
-    response.end(data);
+    response.end(head ? undefined : data);
     return true;
   } catch {
     return false;
   }
 }
 
-async function serveIndex(response: ServerResponse, runtime: Runtime): Promise<boolean> {
+async function serveIndex(response: ServerResponse, runtime: Runtime, head = false): Promise<boolean> {
   try {
     const index = join(runtime.staticDir, 'index.html');
     const html = await readFile(index, 'utf8');
@@ -222,16 +227,21 @@ async function serveIndex(response: ServerResponse, runtime: Runtime): Promise<b
       'content-length': Buffer.byteLength(withMarker),
       'cache-control': 'no-cache',
     });
-    response.end(withMarker);
+    response.end(head ? undefined : withMarker);
     return true;
   } catch {
     return false;
   }
 }
 
-async function serveSpa(response: ServerResponse, runtime: Runtime, pathname: string): Promise<void> {
+async function serveSpa(
+  response: ServerResponse,
+  runtime: Runtime,
+  pathname: string,
+  head = false,
+): Promise<void> {
   if (pathname === '/' || pathname === '/index.html') {
-    if (await serveIndex(response, runtime)) return;
+    if (await serveIndex(response, runtime, head)) return;
     sendText(response, 404, 'Not found');
     return;
   }
@@ -239,9 +249,9 @@ async function serveSpa(response: ServerResponse, runtime: Runtime, pathname: st
   const relative = pathname.replace(/^\/+/, '');
   const candidate = resolve(root, relative);
   if (candidate === root || candidate.startsWith(`${root}${sep}`)) {
-    if (await serveFile(response, candidate, pathname)) return;
+    if (await serveFile(response, candidate, pathname, head)) return;
   }
-  if (await serveIndex(response, runtime)) return;
+  if (await serveIndex(response, runtime, head)) return;
   sendText(response, 404, 'Not found');
 }
 
@@ -331,11 +341,7 @@ export function createAssistantServer(options: AssistantOptions = {}): Server {
       if (method !== 'GET' && method !== 'HEAD') {
         return sendText(response, 405, 'Method not allowed');
       }
-      if (method === 'HEAD') {
-        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-        return response.end();
-      }
-      return await serveSpa(response, runtime, pathname);
+      return await serveSpa(response, runtime, pathname, method === 'HEAD');
     } catch (error) {
       if (error instanceof HttpError) {
         return sendJson(response, error.status, { error: error.code, message: error.message });
