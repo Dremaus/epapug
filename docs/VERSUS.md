@@ -99,8 +99,10 @@ Proxy:
 
 - Port kontenera: **8080**. Caddy/Traefik kieruje na niego ruch; publiczny port nie jest wystawiany bezpośrednio.
 - Healthcheck: `/api/assistant/status` (JSON), nie `/`.
-- Limit pamięci: **256 MB** w PR do repo home-server (poza tym repozytorium); Node + statyczne pliki mieszczą się
-  w tym limicie z zapasem. W tym PR nie zmieniamy home-server ani nie wdrażamy.
+- Limit pamięci: **256 MB** w PR do repo home-server (poza tym repozytorium). Obecny compose ma 128 MB i tmpfs
+  nginx; Node + statyczne pliki potrzebują zapasu, a tmpfs `/var/cache/nginx` i `/var/run` nie są już potrzebne.
+  Healthcheck w home-server powinien wskazywać `/api/assistant/status`, nie `/`. W tym PR nie zmieniamy
+  home-server ani nie wdrażamy.
 - Sekrety wyłącznie w env na hoście (root 600), nigdy w repo, obrazie, logach, czacie lub odpowiedzi.
 
 ## Testy
