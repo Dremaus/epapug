@@ -20,12 +20,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
 
-  // API asystenta nie może być cache-first: status konfiguracji i odpowiedzi muszą być świeże.
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(fetch(request));
-    return;
-  }
-
   if (url.pathname.startsWith('/corpus/')) {
     event.respondWith(
       fetch(request)

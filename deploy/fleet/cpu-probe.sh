@@ -39,12 +39,6 @@ case "$KIND" in
     "${Q[@]}" "$R/usr/sbin/nginx" -g 'daemon off;' > /tmp/app.log 2>&1 &
     trap 'kill $! 2>/dev/null || true; tail -5 /tmp/app.log' EXIT
     wait_http http://127.0.0.1:8080/ ;;
-  node)
-    cd "$R/app"
-    PORT=8080 EPAPUG_VERSUS_DATA_MODE=demo \
-      "${Q[@]}" "$R/usr/local/bin/node" server/deploy/fleet/server.js > /tmp/app.log 2>&1 &
-    trap 'kill $! 2>/dev/null || true; tail -5 /tmp/app.log' EXIT
-    wait_http http://127.0.0.1:8080/api/assistant/status ;;
   caddy)
     "${Q[@]}" "$R/usr/bin/caddy" version ;;
   *) echo "nieznany rodzaj: $KIND"; exit 2 ;;

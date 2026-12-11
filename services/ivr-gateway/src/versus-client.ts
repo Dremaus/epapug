@@ -2,39 +2,24 @@ import { createHmac } from 'node:crypto';
 import {
   VERSUS_BOOTH_HEALTH_PATH,
   VERSUS_BOOTH_PATH,
-  VERSUS_WEB_HEALTH_PATH,
-  VERSUS_WEB_PATH,
   VERSUS_CORPUS_STATES,
   type VersusBoothRequest,
   type VersusBoothResponse,
   type VersusCorpusState,
   type VersusHealthResponse,
   type VersusPort,
-  type VersusWebRequest,
-  type VersusWebResponse,
-} from '../../../packages/provider-contracts/src/contracts.js';
+} from '@contracts';
 
 export interface VersusClientConfig {
-  /** Np. http://versus:8088 - wartość wyłącznie ze środowiska. */
+  /** Np. http://versus:8088 — wartość wyłącznie ze środowiska. */
   baseUrl: string;
-  /** Token usługowy Versus (booth/web); wyłącznie ze środowiska. */
+  /** Token usługowy z zakresem `booth`; wyłącznie ze środowiska. */
   token?: string;
   /** EDGE_BOOTH_HMAC_SECRET; wyłącznie ze środowiska. */
   hmacSecret?: string;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
   now?: () => number;
-}
-
-/** Błąd HTTP Versus z zachowanym Retry-After; nie zawiera treści odpowiedzi ani tokenu. */
-export class VersusHttpError extends Error {
-  constructor(
-    readonly status: number,
-    readonly retryAfter?: string,
-  ) {
-    super(`versus_http_${status}`);
-    this.name = 'VersusHttpError';
-  }
 }
 
 /**
@@ -102,92 +87,6 @@ export class VersusClient implements VersusPort {
       return { status: 'degraded' };
     } finally {
       clearTimeout(timer);
-    }
-  }
-
-  /**
-   * POST /v1/web/ask. Endpoint publiczny, ale token jest wysyłany tylko z env (nagłówek Bearer).
-   * `redirect: 'error'` blokuje podążanie za przekierowaniem na inny host; limit czasu obejmuje
-   * także odczyt ciała odpowiedzi.
-   */
-  async askWeb(input: VersusWebRequest): Promise<VersusWebResponse> {
-    if (!input.question || input.question.length > 500) {
-      throw new Error('versus_request_invalid: question musi mieć 1-500 znaków');
-    }
-    const body = JSON.stringify({ question: input.question, stream: false });
-    const headers: Record<string, string> = { 'content-type': 'application/json' };
-    if (this.cfg.token) headers.authorization = `Bearer ${this.cfg.token}`;
-    const doFetch = this.cfg.fetchImpl ?? fetch;
-    const timeoutMs = this.cfg.timeoutMs ?? 8000;
-    const controller = new AbortController();
-    const headerTimer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await doFetch(`${this.cfg.baseUrl.replace(/\/$/, '')}${VERSUS_WEB_PATH}`, {
-        method: 'POST',
-        headers,
-        body,
-        signal: controller.signal,
-        redirect: 'error',
-      });
-      clearTimeout(headerTimer);
-      if (!response.ok) {
-        throw new VersusHttpError(response.status, response.headers.get('retry-after') ?? undefined);
-      }
-      return await this.readJsonWithTimeout<VersusWebResponse>(response, controller, timeoutMs);
-    } catch (error) {
-      if (error instanceof VersusHttpError) throw error;
-      if (controller.signal.aborted) throw new VersusHttpError(504);
-      throw error;
-    } finally {
-      clearTimeout(headerTimer);
-    }
-  }
-
-  /** GET /v1/web/health; publiczny, bez tokenu, z limitem czasu także na odczyt ciała. */
-  async webHealth(): Promise<VersusHealthResponse> {
-    const doFetch = this.cfg.fetchImpl ?? fetch;
-    const timeoutMs = this.cfg.timeoutMs ?? 3000;
-    const controller = new AbortController();
-    const headerTimer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await doFetch(`${this.cfg.baseUrl.replace(/\/$/, '')}${VERSUS_WEB_HEALTH_PATH}`, {
-        method: 'GET',
-        signal: controller.signal,
-        redirect: 'error',
-      });
-      clearTimeout(headerTimer);
-      if (!response.ok) return { status: 'degraded' };
-      const body = await this.readJsonWithTimeout<{ status?: string; service?: string }>(
-        response,
-        controller,
-        timeoutMs,
-      );
-      return body.status === 'ok' && body.service === 'web' ? { status: 'ok' } : { status: 'degraded' };
-    } catch {
-      return { status: 'degraded' };
-    } finally {
-      clearTimeout(headerTimer);
-    }
-  }
-
-  private async readJsonWithTimeout<T>(
-    response: Response,
-    controller: AbortController,
-    timeoutMs: number,
-  ): Promise<T> {
-    let bodyTimer: ReturnType<typeof setTimeout> | undefined;
-    try {
-      return await Promise.race([
-        response.json() as Promise<T>,
-        new Promise<T>((_, reject) => {
-          bodyTimer = setTimeout(() => {
-            controller.abort();
-            reject(new VersusHttpError(504));
-          }, timeoutMs);
-        }),
-      ]);
-    } finally {
-      if (bodyTimer) clearTimeout(bodyTimer);
     }
   }
 }

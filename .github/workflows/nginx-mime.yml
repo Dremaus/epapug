@@ -1,4 +1,4 @@
-name: Static MIME
+name: Nginx MIME
 
 on:
   workflow_dispatch:
@@ -38,7 +38,6 @@ jobs:
           check() {
             local path="$1" want="$2" got
             got=$(curl -sI "http://127.0.0.1:8080${path}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-type"{print $2}')
-            got="${got%%;*}"
             echo "${path} -> ${got}"
             if [ "$got" != "$want" ]; then
               echo "expected ${want}"
@@ -53,15 +52,15 @@ jobs:
           check "/corpus/index.json" "application/json"
           check "/favicon.svg" "image/svg+xml"
 
-          js=$(first 'cd /app/dist && ls assets/index-*.js | head -n1')
-          css=$(first 'cd /app/dist && ls assets/index-*.css | head -n1')
-          mjs=$(first 'cd /app/dist && ls assets/pdf.worker*.mjs | head -n1')
-          check "/${js}" "text/javascript"
+          js=$(first 'cd /usr/share/nginx/html && ls assets/index-*.js | head -n1')
+          css=$(first 'cd /usr/share/nginx/html && ls assets/index-*.css | head -n1')
+          mjs=$(first 'cd /usr/share/nginx/html && ls assets/pdf.worker*.mjs | head -n1')
+          check "/${js}" "application/javascript"
           check "/${css}" "text/css"
           check "/${mjs}" "text/javascript"
 
           for ext in wasm woff2; do
-            path=$(first "cd /app/dist && find . -name '*.${ext}' | head -n1")
+            path=$(first "cd /usr/share/nginx/html && find . -name '*.${ext}' | head -n1")
             if [ -z "${path}" ]; then
               echo "${ext}: brak w dist"
               continue
