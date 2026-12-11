@@ -52,6 +52,9 @@ export async function readJsonLimited<T>(
     throw new VersusHttpError(502);
   }
   if (!response.body) {
+    // Bez strumienia (puste ciało albo odpowiedź spoza fetch): limit sprawdzamy, gdy da się
+    // odczytać tekst; inaczej zostaje response.json() z zewnętrznym limitem czasu.
+    if (typeof response.text !== 'function') return (await response.json()) as T;
     const text = await response.text();
     if (Buffer.byteLength(text) > maxBytes) throw new VersusHttpError(502);
     return JSON.parse(text) as T;
