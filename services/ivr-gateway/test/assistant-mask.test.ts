@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { maskPii } from '../../../deploy/fleet/mask-pii.js';
+import { maskPii } from '../src/mask-pii.js';
+import { maskPii as serverMaskPii } from '../../../deploy/fleet/mask-pii.js';
 
 describe('maskPii - dane osobowe przed wysłaniem do Versus', () => {
+  it('serwer i bramka używają tego samego skanera', () => {
+    expect(serverMaskPii).toBe(maskPii);
+  });
+
   it('maskuje e-mail, telefon i IBAN', () => {
     expect(maskPii('Kontakt: jan.kowalski@example.com')).toBe('Kontakt: [e-mail]');
     expect(maskPii('Tel. +48 123 456 789')).toBe('Tel. [telefon]');
@@ -27,7 +32,33 @@ describe('maskPii - dane osobowe przed wysłaniem do Versus', () => {
     expect(maskPii('NIP 0000000000')).toBe('NIP [NIP]');
   });
 
-  it('nie psuje dat i kwot', () => {
+  // Tabela wymagań właściciela: dowolne separatory (spacja, -, ., /, _ i ich powtórzenia).
+  const maskedCases: Array<[string, string]> = [
+    ['123/456/32/18', '[NIP]'],
+    ['123_456_32_18', '[NIP]'],
+    ['61 1090.1014/0000_0712 1981 2874', '[konto]'],
+    ['1234563218 44051401458', '[NUMER]'],
+    ['601234567', '[telefon]'],
+    ['601.234.567', '[telefon]'],
+    ['+48 601-234-567', '[telefon]'],
+    ['PL61 1090 1014 0000 0712 1981 2874', '[IBAN]'],
+  ];
+
+  it.each(maskedCases)('maskuje ciąg z dowolnymi separatorami: %s', (input, expected) => {
+    expect(maskPii(input)).toBe(expected);
+  });
+
+  it.each(maskedCases)('nie zostawia żadnego ciągu 3+ cyfr: %s', (input) => {
+    expect(maskPii(input)).not.toMatch(/\d{3,}/);
+  });
+
+  const unchangedCases = ['2026-12-11', '11.12.2026', '1 250,00 zł', '06:00', '12/3'];
+
+  it.each(unchangedCases)('nie zmienia daty, godziny, kwoty ani ułamka: %s', (input) => {
+    expect(maskPii(input)).toBe(input);
+  });
+
+  it('nie psuje dat i kwot w dłuższym tekście', () => {
     const input = 'Data 10.12.2026, termin 2026-12-10, kwota 1 200,00 zł, 1234567890,00 zł.';
     expect(maskPii(input)).toBe(input);
     expect(maskPii('kwota 123456789,00 zł')).toBe('kwota 123456789,00 zł');

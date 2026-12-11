@@ -15,6 +15,7 @@
   "include": [
     "server.ts",
     "mask-pii.ts",
+    "../../services/ivr-gateway/src/mask-pii.ts",
     "../../services/ivr-gateway/src/versus-client.ts",
     "../../packages/provider-contracts/src/contracts.ts"
   ]

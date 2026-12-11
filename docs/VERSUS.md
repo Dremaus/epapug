@@ -80,12 +80,15 @@ Workflow `.github/workflows/assistant-proxy.yml` buduje obraz i sprawdza:
 Przed wysłaniem maskowane są:
 
 - e-mail, telefon (także `+48` i 9 cyfr bez separatorów),
-- PESEL/NIP/konto jako 10/11/26 cyfr z separatorami (spacja, kropka, myślnik), bez sumy kontrolnej,
+- PESEL/NIP/konto jako 9/10/11/26 cyfr z dowolnymi separatorami (spacja, kropka, myślnik, `/`, `_`
+  i ich powtórzenia), bez sumy kontrolnej,
+- każdy inny ciąg co najmniej 9 cyfr jako `[NUMER]`,
 - IBAN alfanumeryczny.
 
-Daty (8 cyfr, `RRRR-MM-DD`, `DD.MM.RRRR`) i kwoty z walutą lub częścią dziesiętną zostają bez zmian.
-Maskowanie jest celowo zachłanne: fałszywa maska jest bezpieczniejsza niż wyciek. Testy:
-`services/ivr-gateway/test/assistant-mask.test.ts`.
+Daty (8 cyfr, `RRRR-MM-DD`, `DD.MM.RRRR`), godziny (`06:00`), ułamki (`12/3`) i kwoty z walutą lub
+częścią dziesiętną zostają bez zmian. Maskowanie jest celowo zachłanne: fałszywa maska jest bezpieczniejsza
+niż wyciek. Wspólny skaner dla serwera i bramki: `services/ivr-gateway/src/mask-pii.ts`; serwer importuje
+go przez `deploy/fleet/mask-pii.ts`. Testy: `services/ivr-gateway/test/assistant-mask.test.ts`.
 
 Proxy:
 
