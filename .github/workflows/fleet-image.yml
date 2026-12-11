@@ -34,7 +34,7 @@ jobs:
             health: "wget -q -O - http://127.0.0.1:8080/api/assistant/status | grep -q '\"configured\"'"
             run_args: "--read-only --tmpfs /tmp:size=16m,noexec,nosuid --cap-drop ALL --security-opt no-new-privileges:true"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Build linux/amd64
         run: |
