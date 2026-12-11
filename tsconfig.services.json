@@ -17,5 +17,5 @@
       "@contracts": ["./packages/provider-contracts/src/index.ts"]
     }
   },
-  "include": ["services", "packages"]
+  "include": ["services", "packages", "deploy/fleet"]
 }
