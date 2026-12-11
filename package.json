@@ -48,6 +48,7 @@
     "graph": "node scripts/build-graph.mjs",
     "typecheck:services": "tsc -p tsconfig.services.json --noEmit",
     "test:services": "vitest run -c vitest.services.config.ts",
+    "build:server": "tsc -p deploy/fleet/tsconfig.server.json",
     "audit:skills:zk": "node scripts/skill-audit-zk.mjs",
     "verify:zk": "npm run typecheck:services && npm run test:services && npm run audit:skills:zk",
     "audit:skills:children": "node scripts/audit-skills-children.mjs",
