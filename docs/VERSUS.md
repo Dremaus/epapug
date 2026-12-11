@@ -29,7 +29,7 @@ przeglądarka (SPA)
 | `EPAPUG_VERSUS_TOKEN` | tak | Token usługowy Versus. Tylko po stronie serwera; brak w bundlu, URL, logach i odpowiedziach. |
 | `EPAPUG_VERSUS_DATA_MODE` | nie | `demo` = nie woła Versus; zwraca `brak źródła` (bezpieczny podgląd UI i testy). Domyślnie `live`. |
 | `EPAPUG_ASSISTANT_RATE_LIMIT` | nie | Limit żądań na IP w oknie 60 s; domyślnie 10, zakres 1–100. |
-| `EPAPUG_TRUST_PROXY` | nie | `0` wyłącza zaufanie do `X-Forwarded-For`; domyślnie włączone dla Caddy. |
+| `EPAPUG_TRUST_PROXY` | nie | `1` włącza odczyt `X-Forwarded-For` (tylko od prywatnego adresu proxy; brany jest pierwszy publiczny adres od prawej). Domyślnie wyłączone: limit liczony po adresie połączenia. |
 | `PORT` | nie | Port HTTP; domyślnie 8080. |
 
 Bez `EPAPUG_VERSUS_URL` i `EPAPUG_VERSUS_TOKEN` status ma `configured:false`, a UI nie renderuje formularza.

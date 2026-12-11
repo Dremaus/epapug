@@ -66,16 +66,37 @@ function privateAddress(ip: string): boolean {
 function clientIp(request: IncomingMessage, trustProxy: boolean): string {
   const remote = (request.socket.remoteAddress ?? 'unknown').replace(/^::ffff:/, '');
   if (trustProxy && privateAddress(remote)) {
-    const forwarded = String(request.headers['x-forwarded-for'] ?? '')
-      .split(',')[0]
-      ?.trim();
-    if (forwarded && isIP(forwarded)) return forwarded;
+    // Bierzemy wpis najbliższy nam (od prawej), pomijając prywatne hopy proxy:
+    // pierwszy wpis z lewej ustawia klient i można go dowolnie podrobić.
+    const hops = String(request.headers['x-forwarded-for'] ?? '')
+      .split(',')
+      .map((hop) => hop.trim().replace(/^::ffff:/, ''))
+      .filter((hop) => isIP(hop));
+    for (let i = hops.length - 1; i >= 0; i -= 1) {
+      const hop = hops[i] as string;
+      if (!privateAddress(hop)) return hop;
+    }
   }
   return remote;
 }
 
+/** Maksymalna liczba śledzonych adresów; chroni pamięć (128 MB) przed zalewem unikalnych IP. */
+export const MAX_RATE_ENTRIES = 10_000;
+
+function pruneRate(runtime: Runtime, at: number): void {
+  for (const [key, value] of runtime.rate) {
+    if (value.resetAt <= at) runtime.rate.delete(key);
+  }
+  // Nadal pełno: usuwamy najstarsze wpisy (Map zachowuje kolejność wstawiania).
+  for (const key of runtime.rate.keys()) {
+    if (runtime.rate.size < MAX_RATE_ENTRIES) break;
+    runtime.rate.delete(key);
+  }
+}
+
 function rateLimited(runtime: Runtime, ip: string): { limited: boolean; retryAfter: number } {
   const at = runtime.now();
+  if (runtime.rate.size >= MAX_RATE_ENTRIES) pruneRate(runtime, at);
   const entry = runtime.rate.get(ip);
   if (!entry || entry.resetAt <= at) {
     runtime.rate.set(ip, { count: 1, resetAt: at + RATE_WINDOW_MS });
@@ -251,6 +272,12 @@ async function serveSpa(
   if (candidate === root || candidate.startsWith(`${root}${sep}`)) {
     if (await serveFile(response, candidate, pathname, head)) return;
   }
+  // Brakujący plik z rozszerzeniem (np. /assets/stary.js) to 404, nie index.html:
+  // inaczej przeglądarka dostaje HTML jako skrypt.
+  if (extname(pathname) !== '') {
+    sendText(response, 404, 'Not found');
+    return;
+  }
   if (await serveIndex(response, runtime, head)) return;
   sendText(response, 404, 'Not found');
 }
@@ -276,14 +303,21 @@ export function createAssistantServer(options: AssistantOptions = {}): Server {
     staticDir: options.staticDir ?? join(process.cwd(), 'dist'),
     now: options.now ?? Date.now,
     rateLimit: Math.min(100, Math.max(1, Number(envValue(env, 'EPAPUG_ASSISTANT_RATE_LIMIT') ?? DEFAULT_RATE_LIMIT))),
-    trustProxy: envValue(env, 'EPAPUG_TRUST_PROXY') !== '0',
+    trustProxy: envValue(env, 'EPAPUG_TRUST_PROXY') === '1',
     rate: new Map(),
   };
 
-  return createServer(async (request, response) => {
+  const server = createServer(async (request, response) => {
     securityHeaders(response);
     const method = request.method ?? 'GET';
-    const pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+    // Zniekształcony request-target (np. "//[") rzuca ERR_INVALID_URL; w handlerze async
+    // byłby to unhandledRejection, który kończy proces. Odpowiadamy 400.
+    let pathname: string;
+    try {
+      pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+    } catch {
+      return sendText(response, 400, 'Bad request');
+    }
 
     try {
       if (pathname === '/api/assistant/status') {
@@ -349,6 +383,12 @@ export function createAssistantServer(options: AssistantOptions = {}): Server {
       return sendJson(response, 500, { error: 'internal_error', message: 'Błąd serwera' });
     }
   });
+  // Błędy parsera HTTP kończą tylko to połączenie, nie proces.
+  server.on('clientError', (_error, socket) => {
+    if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+    else socket.destroy();
+  });
+  return server;
 }
 
 /** Uruchomienie produkcyjne: `node server/deploy/fleet/server.js`. */

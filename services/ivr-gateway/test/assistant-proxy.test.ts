@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Server } from 'node:http';
+import { connect } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createAssistantServer } from '../../../deploy/fleet/server.js';
 
@@ -70,6 +71,65 @@ describe('assistant proxy - status i SPA', () => {
     expect(raw).not.toContain('versus.example');
     expect(raw).not.toContain('secret-token-value');
     expect(await (await fetch(`${base}/`)).text()).toContain('name="epapug-assistant" content="true"');
+  });
+
+  it('brakujący plik z rozszerzeniem daje 404, ścieżka SPA nadal index.html', async () => {
+    const server = createAssistantServer({ env: {}, staticDir: staticDir() });
+    const base = await listen(server);
+    const missing = await fetch(`${base}/assets/nie-ma.js`);
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('content-type')).not.toContain('text/html');
+    const spa = await fetch(`${base}/kursy/lekcja-1`);
+    expect(spa.status).toBe(200);
+    expect(spa.headers.get('content-type')).toContain('text/html');
+  });
+});
+
+function rawRequest(base: string, requestLine: string): Promise<string> {
+  const { hostname, port } = new URL(base);
+  return new Promise((resolvePromise, reject) => {
+    const socket = connect(Number(port), hostname, () => {
+      socket.write(`${requestLine}\r\nHost: x\r\nConnection: close\r\n\r\n`);
+    });
+    let data = '';
+    socket.on('data', (chunk) => (data += chunk.toString()));
+    socket.on('end', () => resolvePromise(data));
+    socket.on('error', reject);
+  });
+}
+
+describe('assistant proxy - odporność na zniekształcone żądania', () => {
+  it('request-target "//[" daje 400 i serwer dalej odpowiada', async () => {
+    const server = createAssistantServer({ env: {}, staticDir: staticDir() });
+    const base = await listen(server);
+    const response = await rawRequest(base, 'GET //[ HTTP/1.1');
+    expect(response.split('\r\n')[0]).toContain('400');
+    expect((await fetch(`${base}/api/assistant/status`)).status).toBe(200);
+  });
+
+  it('zły request-line kończy tylko połączenie', async () => {
+    const server = createAssistantServer({ env: {}, staticDir: staticDir() });
+    const base = await listen(server);
+    expect(await rawRequest(base, 'NIE-HTTP')).toContain('400');
+    expect((await fetch(`${base}/`)).status).toBe(200);
+  });
+
+  it('za duża odpowiedź Versus jest przerywana i daje 503 bez treści', async () => {
+    const huge = JSON.stringify({ answer: 'x'.repeat(200_000), citations: [] });
+    const fetchMock = vi.fn(async () => new Response(huge, { status: 200 }));
+    const server = createAssistantServer({
+      env: liveEnv,
+      staticDir: staticDir(),
+      fetchImpl: fetchMock as unknown as typeof fetch,
+    });
+    const base = await listen(server);
+    const response = await fetch(`${base}/api/assistant/ask`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: 'Tekst' }),
+    });
+    expect(response.status).toBe(503);
+    expect(await response.text()).not.toContain('xxxxxxxx');
   });
 });
 
@@ -199,12 +259,55 @@ describe('assistant proxy - ask', () => {
     expect(response.status).toBe(503);
   });
 
+  it('bez EPAPUG_TRUST_PROXY=1 nagłówek X-Forwarded-For jest ignorowany', async () => {
+    const server = createAssistantServer({
+      env: { ...liveEnv, EPAPUG_VERSUS_DATA_MODE: 'demo', EPAPUG_ASSISTANT_RATE_LIMIT: '1' },
+      staticDir: staticDir(),
+    });
+    const base = await listen(server);
+    const ask = (ip: string) =>
+      fetch(`${base}/api/assistant/ask`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
+        body: JSON.stringify({ text: 'Tekst' }),
+      });
+    expect((await ask('203.0.113.1')).status).toBe(200);
+    // inny podany adres nie daje nowego limitu: liczy się adres połączenia
+    expect((await ask('203.0.113.2')).status).toBe(429);
+  });
+
+  it('z EPAPUG_TRUST_PROXY=1 podrobiony lewy wpis XFF nie omija limitu', async () => {
+    const server = createAssistantServer({
+      env: {
+        ...liveEnv,
+        EPAPUG_VERSUS_DATA_MODE: 'demo',
+        EPAPUG_ASSISTANT_RATE_LIMIT: '1',
+        EPAPUG_TRUST_PROXY: '1',
+      },
+      staticDir: staticDir(),
+    });
+    const base = await listen(server);
+    const ask = (xff: string) =>
+      fetch(`${base}/api/assistant/ask`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': xff },
+        body: JSON.stringify({ text: 'Tekst' }),
+      });
+    expect((await ask('198.51.100.1, 203.0.113.9, 172.18.0.2')).status).toBe(200);
+    expect((await ask('198.51.100.2, 203.0.113.9, 172.18.0.2')).status).toBe(429);
+  });
+
   it('limit per IP korzysta z zaufanego X-Forwarded-For', async () => {
     const fetchMock = vi.fn(async () =>
       new Response(JSON.stringify({ ...answerBody, citations: [] }), { status: 200 }),
     );
     const server = createAssistantServer({
-      env: { ...liveEnv, EPAPUG_VERSUS_DATA_MODE: 'demo', EPAPUG_ASSISTANT_RATE_LIMIT: '2' },
+      env: {
+        ...liveEnv,
+        EPAPUG_VERSUS_DATA_MODE: 'demo',
+        EPAPUG_ASSISTANT_RATE_LIMIT: '2',
+        EPAPUG_TRUST_PROXY: '1',
+      },
       staticDir: staticDir(),
       fetchImpl: fetchMock as unknown as typeof fetch,
     });

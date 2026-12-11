@@ -37,6 +37,42 @@ export class VersusHttpError extends Error {
   }
 }
 
+/** Górny limit ciała odpowiedzi Versus; większa odpowiedź jest przerywana (502), nie buforowana. */
+export const MAX_VERSUS_RESPONSE_BYTES = 64 * 1024;
+
+/** Czyta JSON strumieniowo z licznikiem bajtów; przekroczenie limitu przerywa połączenie. */
+export async function readJsonLimited<T>(
+  response: Response,
+  controller: AbortController,
+  maxBytes: number,
+): Promise<T> {
+  const declared = Number(response.headers.get('content-length') ?? '');
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    controller.abort();
+    throw new VersusHttpError(502);
+  }
+  if (!response.body) {
+    const text = await response.text();
+    if (Buffer.byteLength(text) > maxBytes) throw new VersusHttpError(502);
+    return JSON.parse(text) as T;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      controller.abort();
+      await reader.cancel().catch(() => undefined);
+      throw new VersusHttpError(502);
+    }
+    chunks.push(value);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as T;
+}
+
 /**
  * Klient budki 1:1 z openapi/versus-booth.yaml:
  * POST /v1/booth/lookup, JSON `{callId, transcript | audioBase64, audioFormat, language}`,
@@ -178,7 +214,7 @@ export class VersusClient implements VersusPort {
     let bodyTimer: ReturnType<typeof setTimeout> | undefined;
     try {
       return await Promise.race([
-        response.json() as Promise<T>,
+        readJsonLimited<T>(response, controller, MAX_VERSUS_RESPONSE_BYTES),
         new Promise<T>((_, reject) => {
           bodyTimer = setTimeout(() => {
             controller.abort();
