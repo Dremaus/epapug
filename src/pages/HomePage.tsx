@@ -10,7 +10,6 @@ import { TEMPLATES } from '../data/templates';
 import RiskBadge from '../components/RiskBadge';
 import LegalStatusNotice from '../components/LegalStatusNotice';
 import LoadErrorNotice from '../components/LoadErrorNotice';
-import AssistantPanel from '../components/AssistantPanel';
 import { collectionPath } from '../data/collections';
 import { catalogCounts, RECENT_BATCH } from '../data/catalog';
 
@@ -308,8 +307,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      <AssistantPanel />
     </>
   );
 }
