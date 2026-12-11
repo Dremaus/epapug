@@ -30,9 +30,9 @@ jobs:
           - image: ghcr.io/dremaus/fleet-epapug
             dockerfile: deploy/fleet/Dockerfile
             context: .
-            probe: nginx
-            health: "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"
-            run_args: "--read-only --tmpfs /tmp:size=16m,noexec,nosuid --tmpfs /var/cache/nginx:size=32m,noexec,nosuid --tmpfs /var/run:size=8m,noexec,nosuid --cap-drop ALL --security-opt no-new-privileges:true"
+            probe: node
+            health: "wget -q -O - http://127.0.0.1:8080/api/assistant/status | grep -q '\"configured\"'"
+            run_args: "--read-only --tmpfs /tmp:size=16m,noexec,nosuid --cap-drop ALL --security-opt no-new-privileges:true"
     steps:
       - uses: actions/checkout@v5
 

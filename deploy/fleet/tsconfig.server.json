@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.services.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "../..",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": false,
+    "declaration": false,
+    "sourceMap": false,
+    "types": ["node"],
+    "lib": ["ES2022"]
+  },
+  "include": [
+    "server.ts",
+    "mask-pii.ts",
+    "../../services/ivr-gateway/src/mask-pii.ts",
+    "../../services/ivr-gateway/src/versus-client.ts",
+    "../../packages/provider-contracts/src/contracts.ts"
+  ]
+}
