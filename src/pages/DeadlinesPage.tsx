@@ -57,7 +57,7 @@ export default function DeadlinesPage() {
           </div>
           <div className="field" style={{ marginBottom: '0.9rem' }}>
             <label htmlFor="unit">Jednostka</label>
-            <select id="unit" value={unit} onChange={(e) => setUnit(e.target.value as DeadlineUnit)}>
+            <select id="unit" value={unit} disabled={mode === 'robocze'} onChange={(e) => setUnit(e.target.value as DeadlineUnit)}>
               <option value="dni">dni</option>
               <option value="tygodnie">tygodnie</option>
               <option value="miesiace">miesiące</option>
@@ -65,7 +65,15 @@ export default function DeadlinesPage() {
           </div>
           <div className="field" style={{ marginBottom: '0.9rem' }}>
             <label htmlFor="mode">Tryb obliczania</label>
-            <select id="mode" value={mode} onChange={(e) => setMode(e.target.value as DeadlineMode)}>
+            <select
+              id="mode"
+              value={mode}
+              onChange={(e) => {
+                const next = e.target.value as DeadlineMode;
+                setMode(next);
+                if (next === 'robocze') setUnit('dni');
+              }}
+            >
               <option value="administracyjny">administracyjny (KPA)</option>
               <option value="cywilny">cywilny (KC)</option>
               <option value="robocze">dni robocze (tylko pomocniczo)</option>

@@ -59,6 +59,8 @@ export function polishHolidays(year: number): { date: Date; name: string }[] {
     { date: atNoon(new Date(year, 7, 15)), name: 'Wniebowzięcie NMP' },
     { date: atNoon(new Date(year, 10, 1)), name: 'Wszystkich Świętych' },
     { date: atNoon(new Date(year, 10, 11)), name: 'Narodowe Święto Niepodległości' },
+    // Dz.U. 2024 poz. 1965, w życie od 1 lutego 2025 r.
+    ...(year >= 2025 ? [{ date: atNoon(new Date(year, 11, 24)), name: 'Wigilia Bożego Narodzenia' }] : []),
     { date: atNoon(new Date(year, 11, 25)), name: 'Boże Narodzenie' },
     { date: atNoon(new Date(year, 11, 26)), name: 'Drugi dzień Bożego Narodzenia' }
   ];
@@ -119,6 +121,7 @@ export function calculateDeadline(input: DeadlineInput): DeadlineResult {
   let due: Date;
 
   if (input.mode === 'robocze') {
+    if (input.unit !== 'dni') throw new Error('Dni robocze można liczyć tylko w dniach.');
     due = addBusinessDays(start, input.amount);
     assumptions.push('Liczba dni roboczych liczona bez dnia początkowego; pominięto soboty, niedziele i dni ustawowo wolne od pracy.');
     warnings.push('Tryb „dni robocze” nie jest uniwersalnym terminem ustawowym. Sprawdź, czy właściwy przepis liczy dni kalendarzowe, czy robocze.');
