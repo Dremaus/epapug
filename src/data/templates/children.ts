@@ -82,9 +82,9 @@ export const CHILDREN_TEMPLATES: LetterTemplate[] = [
     description: 'Odwołanie od orzeczenia powiatowego zespołu do wojewódzkiego zespołu. Wymaga konkretnych zarzutów i nowych dowodów.',
     sourceUrl: REH,
     sourceLabel: REH_LABEL,
-    legalBasis: [reh('6'), reh('6 b'), kpa('127'), kpa('128')],
+    legalBasis: [reh('6'), reh('6 b'), kpa('127'), kpa('128'), kpa('129')],
     authority: 'Wojewódzki zespół do spraw orzekania o niepełnosprawności, przez powiatowy zespół',
-    deadline: 'Termin z pouczenia; KPA art. 127 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej.',
+    deadline: 'Termin z pouczenia; KPA art. 129 § 2 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej.',
     risk: 'high',
     attachments: ['Kopia orzeczenia', 'Potwierdzenie daty doręczenia', 'Nowe dokumenty lub opinie'],
     checklist: [
@@ -204,9 +204,9 @@ export const CHILDREN_TEMPLATES: LetterTemplate[] = [
     description: 'Odwołanie od odmowy lub nieprawidłowego ustalenia świadczenia pielęgnacyjnego. Wskazuje konkretne błędy i dowody.',
     sourceUrl: SR,
     sourceLabel: SR_LABEL,
-    legalBasis: [sr('17'), sr('28'), kpa('127'), kpa('128')],
+    legalBasis: [sr('17'), sr('28'), kpa('127'), kpa('128'), kpa('129')],
     authority: 'Organ wyższego stopnia, za pośrednictwem organu, który wydał decyzję',
-    deadline: 'Termin z pouczenia; KPA art. 127 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
+    deadline: 'Termin z pouczenia; KPA art. 129 § 2 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
     risk: 'high',
     attachments: ['Kopia decyzji', 'Potwierdzenie daty doręczenia', 'Dokumenty, których organ nie uwzględnił'],
     checklist: [

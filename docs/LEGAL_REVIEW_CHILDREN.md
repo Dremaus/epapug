@@ -44,7 +44,7 @@ Data: ....................  Podpis: ....................
 - **Ryzyko:** high.
 - **Cel:** Odwołanie od orzeczenia powiatowego zespołu do wojewódzkiego zespołu. Wymaga konkretnych zarzutów i nowych dowodów.
 - **Podstawa prawna:** Ustawa o rehabilitacji art. 6; Ustawa o rehabilitacji art. 6 b; KPA art. 127; KPA art. 128.
-- **Kto i kiedy:** rodzic lub opiekun składa do: Wojewódzki zespół do spraw orzekania o niepełnosprawności, przez powiatowy zespół. Termin: Termin z pouczenia; KPA art. 127 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej.
+- **Kto i kiedy:** rodzic lub opiekun składa do: Wojewódzki zespół do spraw orzekania o niepełnosprawności, przez powiatowy zespół. Termin: Termin z pouczenia; KPA art. 129 § 2 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej.
 - **Skutki błędu:** Odwołanie po terminie lub bez konkretnych zarzutów może zostać pozostawione bez rozpoznania albo oddalone. Nowe dokumenty złożone za późno mogą nie zostać uwzględnione.
 - **Cytowane orzeczenia:** Brak anchorów orzeczniczych w danych; nie uzupełniano.
 - **Pytania do prawnika:**
@@ -132,7 +132,7 @@ Data: ....................  Podpis: ....................
 - **Ryzyko:** high.
 - **Cel:** Odwołanie od odmowy lub nieprawidłowego ustalenia świadczenia pielęgnacyjnego. Wskazuje konkretne błędy i dowody.
 - **Podstawa prawna:** Ustawa o świadczeniach rodzinnych art. 17; Ustawa o świadczeniach rodzinnych art. 28; KPA art. 127; KPA art. 128.
-- **Kto i kiedy:** rodzic lub opiekun składa do: Organ wyższego stopnia, za pośrednictwem organu, który wydał decyzję. Termin: Termin z pouczenia; KPA art. 127 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.
+- **Kto i kiedy:** rodzic lub opiekun składa do: Organ wyższego stopnia, za pośrednictwem organu, który wydał decyzję. Termin: Termin z pouczenia; KPA art. 129 § 2 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.
 - **Skutki błędu:** Odwołanie po terminie może nie zostać rozpoznane. Brak dowodów na sprawowanie opieki może prowadzić do utrzymania decyzji odmownej.
 - **Cytowane orzeczenia:** Brak anchorów orzeczniczych w danych; nie uzupełniano.
 - **Pytania do prawnika:**
