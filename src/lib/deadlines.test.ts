@@ -11,7 +11,12 @@ describe('święta i dni robocze', () => {
 
   it('rozpoznaje dzień ustawowo wolny', () => {
     expect(holidayName(new Date(2026, 10, 11))).toBe('Narodowe Święto Niepodległości');
-    expect(holidayName(new Date(2026, 11, 24))).toBeNull();
+  });
+
+  it('Wigilia jest dniem wolnym od 2025 r.', () => {
+    expect(holidayName(new Date(2024, 11, 24))).toBeNull();
+    expect(holidayName(new Date(2025, 11, 24))).toBe('Wigilia Bożego Narodzenia');
+    expect(holidayName(new Date(2026, 11, 24))).toBe('Wigilia Bożego Narodzenia');
   });
 
   it('przesuwa weekend na poniedziałek', () => {
@@ -39,6 +44,15 @@ describe('kalkulator terminów', () => {
     const r = calculateDeadline({ startDate: '2026-01-31', amount: 1, unit: 'miesiace', mode: 'cywilny' });
     // 28 lutego 2026 wypada w sobotę — termin przesuwa się na poniedziałek 2 marca.
     expect(r.dueDateIso).toBe('2026-03-02');
+  });
+
+  it('przesuwa termin z Wigilii na pierwszy dzień roboczy po świętach', () => {
+    const r = calculateDeadline({ startDate: '2026-12-10', amount: 14, unit: 'dni', mode: 'administracyjny' });
+    expect(r.dueDateIso).toBe('2026-12-28');
+  });
+
+  it('nie liczy tygodni ani miesięcy jako dni roboczych', () => {
+    expect(() => calculateDeadline({ startDate: '2026-12-04', amount: 2, unit: 'miesiace', mode: 'robocze' })).toThrow(/tylko w dniach/);
   });
 
   it('liczy dni robocze bez weekendu', () => {
