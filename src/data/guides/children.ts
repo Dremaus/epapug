@@ -31,7 +31,7 @@ export const CHILDREN_GUIDES: Guide[] = [
     deadline: 'Wniosek można złożyć w każdym czasie; nie ma jednego terminu ustawowego. Kolejne orzeczenie można zwykle uzyskać nie wcześniej niż 2 miesiące przed końcem ważności obecnego (art. 6ba ustawy o rehabilitacji).',
     fee: 'Co do zasady brak opłaty za wniosek i wydanie orzeczenia; sprawdź aktualne przepisy i ewentualne opłaty za duplikat legitymacji.',
     form: 'Wniosek na formularzu PZON z dokumentacją medyczną i opisem funkcjonowania dziecka. Nie wpisuj diagnoz, które nie są potrzebne do sprawy.',
-    appeal: 'Od orzeczenia przysługuje odwołanie do wojewódzkiego zespołu za pośrednictwem powiatowego. Termin i tryb sprawdź w pouczeniu; KPA art. 127 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
+    appeal: 'Od orzeczenia przysługuje odwołanie do wojewódzkiego zespołu za pośrednictwem powiatowego. Termin i tryb sprawdź w pouczeniu; KPA art. 129 § 2 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
     risks: [
       'Orzeczenie ocenia stan dziecka, nie „wartość” rodziny. Nie musi obejmować wszystkich potrzeb, o które pytasz.',
       'Niepełnosprawność musi mieć przewidywany okres powyżej 12 miesięcy i powodować potrzebę opieki lub pomocy większą niż u dziecka w danym wieku (art. 4a ustawy o rehabilitacji).',
@@ -44,7 +44,7 @@ export const CHILDREN_GUIDES: Guide[] = [
       { title: 'Odbierz orzeczenie i sprawdź pouczenie', detail: 'Sprawdź symbole przyczyn, wskazania i termin odwołania. Zachowaj datę doręczenia.', citation: kpa('127') },
       { title: 'Złóż odwołanie, jeśli się nie zgadzasz', detail: 'Odwołanie składa się przez PZON do wojewódzkiego zespołu. Wskaż konkretne błędy i dołącz nowe dokumenty.', citation: reh('6') }
     ],
-    citations: [reh('4 a'), reh('6'), reh('6 a'), reh('6 b'), reh('6 ba'), kpa('127')],
+    citations: [reh('4 a'), reh('6'), reh('6 a'), reh('6 b'), reh('6 ba'), kpa('127'), kpa('129')],
     risk: 'high',
     updatedAt: D,
     templateIds: ['dziecko-wniosek-orzeczenie-niepelnosprawnosc', 'dziecko-odwolanie-orzeczenie-niepelnosprawnosc']
@@ -56,7 +56,7 @@ export const CHILDREN_GUIDES: Guide[] = [
     title: 'Odwołanie od orzeczenia o niepełnosprawności',
     problem: 'Orzeczenie PZON nie obejmuje potrzeb dziecka albo zawiera błąd. Chcesz je zaskarżyć.',
     authority: 'Wojewódzki zespół do spraw orzekania o niepełnosprawności — przez powiatowy zespół, który wydał orzeczenie.',
-    deadline: 'Termin sprawdź w pouczeniu orzeczenia. KPA art. 127 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej. Nie czekaj do ostatniego dnia.',
+    deadline: 'Termin sprawdź w pouczeniu orzeczenia. KPA art. 129 § 2 przewiduje 14 dni od doręczenia, jeżeli przepis szczególny nie stanowi inaczej. Nie czekaj do ostatniego dnia.',
     fee: 'Brak opłaty za odwołanie w typowym trybie; sprawdź pouczenie i aktualne przepisy.',
     form: 'Pismo pisemne lub dokument elektroniczny. Wskaż orzeczenie, datę doręczenia i konkretne zarzuty. Dołącz nowe dokumenty, jeśli są.',
     appeal: 'Po orzeczeniu wojewódzkiego zespołu możliwa jest dalsza kontrola sądowa, jeżeli przepis na nią pozwala; sprawdź pouczenie.',
@@ -71,7 +71,7 @@ export const CHILDREN_GUIDES: Guide[] = [
       { title: 'Dołącz nowe dowody', detail: 'Nowe zaświadczenia, opinie lub opis funkcjonowania mogą zmienić ocenę. Nie kopiuj całej historii choroby bez potrzeby.', citation: reh('6 b') },
       { title: 'Złóż przez PZON', detail: 'Zachowaj potwierdzenie. Organ przekazuje sprawę wojewódzkiemu zespołowi.', citation: reh('6') }
     ],
-    citations: [reh('6'), reh('6 b'), kpa('127'), kpa('128')],
+    citations: [reh('6'), reh('6 b'), kpa('127'), kpa('128'), kpa('129')],
     risk: 'high',
     updatedAt: D,
     templateIds: ['dziecko-odwolanie-orzeczenie-niepelnosprawnosc']
@@ -126,7 +126,7 @@ export const CHILDREN_GUIDES: Guide[] = [
       { title: 'Uzyskaj decyzję lub umowę', detail: 'Jeżeli gmina odmawia, poproś o decyzję na piśmie z pouczeniem. Dopiero wtedy oceniaj odwołanie.', citation: kpa('127') },
       { title: 'Zachowaj dowody kosztów', detail: 'Bilety, rachunki i potwierdzenia przejazdów mogą być potrzebne do zwrotu kosztów.', citation: po('39') }
     ],
-    citations: [po('39'), po('127'), po('105'), kpa('127')],
+    citations: [po('39'), po('127'), po('105'), kpa('127'), kpa('129')],
     risk: 'elevated',
     updatedAt: D,
     templateIds: ['dziecko-wniosek-dowoz-szkola']
@@ -141,7 +141,7 @@ export const CHILDREN_GUIDES: Guide[] = [
     deadline: 'Wniosek można złożyć w każdym czasie. Prawo ustala się od miesiąca złożenia prawidłowego wniosku, w granicach okresu zasiłkowego (art. 24 ustawy o świadczeniach rodzinnych).',
     fee: 'Brak opłaty za wniosek. Świadczenie jest wypłacane, jeżeli spełnione są warunki; nie jest „zwrotem kosztów”, które trzeba udokumentować co miesiąc.',
     form: 'Wniosek o świadczenia rodzinne wraz z dokumentami o niepełnosprawności, opiece i rezygnacji z zatrudnienia, jeżeli dotyczy.',
-    appeal: 'Od decyzji odmownej przysługuje odwołanie do organu wyższego stopnia za pośrednictwem organu, który wydał decyzję. Termin sprawdź w pouczeniu; KPA art. 127 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
+    appeal: 'Od decyzji odmownej przysługuje odwołanie do organu wyższego stopnia za pośrednictwem organu, który wydał decyzję. Termin sprawdź w pouczeniu; KPA art. 129 § 2 przewiduje 14 dni, jeżeli przepis szczególny nie stanowi inaczej.',
     risks: [
       'Świadczenie nie przysługuje automatycznie każdemu rodzicowi dziecka z niepełnosprawnością. Sprawdź przesłanki z art. 17 ustawy.',
       'Organ może przeprowadzić wywiad; odmowa współpracy może skutkować odmową lub wstrzymaniem wypłaty (art. 28).',
@@ -153,7 +153,7 @@ export const CHILDREN_GUIDES: Guide[] = [
       { title: 'Współpracuj przy wywiadzie', detail: 'Wywiad rodzinny jest częścią postępowania. Odmowa może zablokować wypłatę.', citation: sr('28') },
       { title: 'Odbierz decyzję i sprawdź termin', detail: 'Jeżeli decyzja jest odmowna, sprawdź pouczenie i złóż odwołanie w terminie.', citation: kpa('127') }
     ],
-    citations: [sr('16'), sr('17'), sr('17 a'), sr('23'), sr('24'), sr('28'), kpa('127')],
+    citations: [sr('16'), sr('17'), sr('17 a'), sr('23'), sr('24'), sr('28'), kpa('127'), kpa('129')],
     risk: 'high',
     updatedAt: D,
     templateIds: ['dziecko-wniosek-swiadczenie-pielegnacyjne', 'dziecko-odwolanie-swiadczenie-pielegnacyjne']
@@ -195,7 +195,7 @@ export const CHILDREN_GUIDES: Guide[] = [
     deadline: 'Wniosek w każdym czasie; prawo ustala się od miesiąca prawidłowego wniosku, w granicach okresu zasiłkowego (art. 24 ustawy o świadczeniach rodzinnych).',
     fee: 'Brak opłaty za wniosek.',
     form: 'Wniosek o świadczenia rodzinne; dołącz orzeczenie o niepełnosprawności dziecka i dokumenty o dochodach, jeżeli są wymagane.',
-    appeal: 'Od decyzji przysługuje odwołanie w trybie KPA; termin sprawdź w pouczeniu (KPA art. 127 — 14 dni, jeżeli przepis szczególny nie stanowi inaczej).',
+    appeal: 'Od decyzji przysługuje odwołanie w trybie KPA; termin sprawdź w pouczeniu (KPA art. 129 § 2 — 14 dni, jeżeli przepis szczególny nie stanowi inaczej).',
     risks: [
       'Zasiłek pielęgnacyjny nie jest tym samym co świadczenie pielęgnacyjne. Sprawdź art. 16 i art. 17 ustawy.',
       'Dodatek z tytułu kształcenia i rehabilitacji ma własne warunki wieku i orzeczenia (art. 13).',
@@ -207,7 +207,7 @@ export const CHILDREN_GUIDES: Guide[] = [
       { title: 'Złóż wniosek w gminie', detail: 'Organ właściwy ustala prawo i wypłaca świadczenia. Zachowaj potwierdzenie złożenia.', citation: sr('23') },
       { title: 'Sprawdź decyzję i pouczenie', detail: 'Jeżeli decyzja pomija dodatek, wskaż konkretny przepis i złóż odwołanie.', citation: kpa('127') }
     ],
-    citations: [sr('2'), sr('3'), sr('8'), sr('13'), sr('16'), sr('17'), sr('23'), kpa('127')],
+    citations: [sr('2'), sr('3'), sr('8'), sr('13'), sr('16'), sr('17'), sr('23'), kpa('127'), kpa('129')],
     risk: 'high',
     updatedAt: D,
     templateIds: ['dziecko-wniosek-zasilek-pielegnacyjny']

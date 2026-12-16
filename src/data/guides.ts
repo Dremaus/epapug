@@ -17,7 +17,7 @@ const BASE_GUIDES: Guide[] = [
     title: 'Odwołanie od decyzji administracyjnej',
     problem: 'Organ wydał decyzję, z którą się nie zgadzasz. Chcesz wnieść odwołanie.',
     authority: 'Organ wyższego stopnia, za pośrednictwem organu, który wydał decyzję.',
-    deadline: '14 dni od doręczenia decyzji (art. 127 § 1 KPA). Termin jest terminem ustawowym — jego upływ może uniemożliwić odwołanie.',
+    deadline: '14 dni od doręczenia decyzji (art. 129 § 2 KPA). Termin jest terminem ustawowym — jego upływ może uniemożliwić odwołanie.',
     fee: 'Brak opłaty skarbowej za samo odwołanie w typowych sprawach; opłaty mogą wynikać z odrębnych przepisów.',
     form: 'Pismo pisemne lub dokument elektroniczny; w praktyce warto wskazać sygnaturę decyzji i precyzyjnie sformułować zarzuty.',
     appeal: 'Po rozpatrzeniu odwołania możliwa jest skarga do wojewódzkiego sądu administracyjnego w terminie 30 dni od doręczenia decyzji.',
@@ -36,6 +36,7 @@ const BASE_GUIDES: Guide[] = [
     citations: [
       { actSlug: 'kpa', actShort: 'KPA', article: '127' },
       { actSlug: 'kpa', actShort: 'KPA', article: '128' },
+      { actSlug: 'kpa', actShort: 'KPA', article: '129' },
       { actSlug: 'kpa', actShort: 'KPA', article: '57' },
       { actSlug: 'ppsa', actShort: 'PPSA', article: '52' }
     ],
@@ -254,22 +255,23 @@ const BASE_GUIDES: Guide[] = [
     deadline: 'Okres wypowiedzenia zależy od stażu pracy i rodzaju umowy (art. 36 Kodeksu pracy). Oświadczenie o wypowiedzeniu powinno być złożone na piśmie.',
     fee: 'Brak opłaty za złożenie wypowiedzenia; pozew do sądu pracy może być zwolniony od opłat w części spraw.',
     form: 'Oświadczenie pisemne z wskazaniem przyczyny (jeśli wymagana) i pouczeniem o odwołaniu.',
-    appeal: 'Pracownik może wnieść odwołanie do sądu pracy w terminie 7 dni od doręczenia wypowiedzenia (art. 44 Kodeksu pracy) — sprawdź aktualny przepis.',
+    appeal: 'Pracownik może wnieść odwołanie do sądu pracy w ciągu 21 dni od doręczenia pisma z wypowiedzeniem (art. 44 i 264 § 1 Kodeksu pracy).',
     risks: [
-      'Wypowiedzenie umowy na czas nieokreślony wymaga uzasadnienia i konsultacji z organizacją związkową w określonych przypadkach.',
-      'Termin odwołania do sądu pracy jest krótki — 7 dni.',
+      'Wypowiedzenie przez pracodawcę umowy na czas określony lub nieokreślony wymaga podania przyczyny (art. 30 § 4 Kodeksu pracy), a w określonych przypadkach także konsultacji z organizacją związkową (art. 38).',
+      'Termin odwołania do sądu pracy jest krótki — 21 dni.',
       'Nie każda umowa i nie każdy pracownik są objęci takim samym trybem ochrony.'
     ],
     steps: [
       { title: 'Ustal rodzaj umowy i okres', detail: 'Sprawdź, czy umowa jest na czas określony, nieokreślony czy próbny, i jaki okres wypowiedzenia obowiązuje.', citation: { actSlug: 'kp', actShort: 'Kodeks pracy', article: '36' } },
       { title: 'Sprawdź wymogi formalne', detail: 'Wypowiedzenie powinno być pisemne i zawierać pouczenie o odwołaniu. W określonych przypadkach wymagana jest konsultacja ze związkami.', citation: { actSlug: 'kp', actShort: 'Kodeks pracy', article: '30' } },
       { title: 'Złóż oświadczenie', detail: 'Doręcz oświadczenie drugiej stronie. Zachowaj kopię i dowód doręczenia.', citation: { actSlug: 'kp', actShort: 'Kodeks pracy', article: '38' } },
-      { title: 'Rozważ odwołanie', detail: 'Pracownik może odwołać się do sądu pracy w terminie 7 dni. Skonsultuj się z prawnikiem — to sprawa wysokiego ryzyka.', citation: { actSlug: 'kp', actShort: 'Kodeks pracy', article: '44' } }
+      { title: 'Rozważ odwołanie', detail: 'Pracownik może odwołać się do sądu pracy w ciągu 21 dni od doręczenia wypowiedzenia. Skonsultuj się z prawnikiem — to sprawa wysokiego ryzyka.', citation: { actSlug: 'kp', actShort: 'Kodeks pracy', article: '264' } }
     ],
     citations: [
       { actSlug: 'kp', actShort: 'Kodeks pracy', article: '30' },
       { actSlug: 'kp', actShort: 'Kodeks pracy', article: '36' },
-      { actSlug: 'kp', actShort: 'Kodeks pracy', article: '44' }
+      { actSlug: 'kp', actShort: 'Kodeks pracy', article: '44' },
+      { actSlug: 'kp', actShort: 'Kodeks pracy', article: '264' }
     ],
     risk: 'high',
     updatedAt: '2026-12-05'
