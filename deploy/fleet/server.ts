@@ -404,6 +404,20 @@ export function startAssistantServer(options: AssistantOptions = {}): Server {
   const shutdown = () => server.close(() => process.exit(0));
   process.on('SIGTERM', shutdown);
   process.on('SIGINT', shutdown);
+
+  // U2: nieukrywamy błędów procesu. U1 łapie błędy w handlerach, ale jeśli coś ucieknie
+  // poza handler (np. błąd w module, którego nie obsługujemy), logujemy i kończymy z exit 1
+  // (stan nieznany). unhandledRejection nie exituje automatycznie — U1 powinien łapać odrzucone
+  // obietnice w handlerach async.
+  process.on('uncaughtException', (error: unknown) => {
+    const message = error instanceof Error ? error.stack ?? error.message : String(error);
+    process.stdout.write(`uncaughtException: ${message}\n`);
+    process.exit(1);
+  });
+  process.on('unhandledRejection', (reason: unknown) => {
+    const error = reason instanceof Error ? reason : new Error(String(reason));
+    process.stdout.write(`unhandledRejection: ${error.stack ?? error.message}\n`);
+  });
   return server;
 }
 
