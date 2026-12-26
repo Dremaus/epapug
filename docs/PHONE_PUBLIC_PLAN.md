@@ -67,6 +67,17 @@ Ceny są **listowe** ze stron operatorów w dniu 2026-12-26. Nie są to oferty a
 
 **Wniosek z tabeli:** do Etapu 0 i pilotażu rekomendowany jest **Twilio Media Streams**, bo ma potwierdzoną cenę numeru PL, minutę przychodzącą i Media Streams oraz gotowy WebSocket. **Zadarma** jest wariantem najtańszym długoterminowo (17,22 zł brutto/mies. + 0 zł/min wg cennika), ale wymaga własnej centrali SIP na VPS i potwierdzenia, że inbound na numer PL da się przekazać do niej bez opłaty za minutę. Vonage, Telnyx i Orange/Play/Plus nie mają potwierdzonych wszystkich potrzebnych stawek, więc nie są podstawą wyceny.
 
+## 2a. Wariant wybrany przez właściciela (2026-12-26): telefon z Androidem przy serwerze
+
+Decyzja właściciela z 2026-12-26: na Etap 0 i pilotaż **nie** kupujemy numeru u operatora VoIP. Właściciel kupuje i rejestruje na siebie kartę SIM, a numerem staje się stary smartfon z Androidem podłączony do serwera domowego:
+
+- **Audio rozmowy:** Bluetooth HFP (telefon jak w zestawie samochodowym) → Asterisk `chan_mobile` → AudioSocket → most głosowy → Versus `POST /v1/booth/lookup` (STT, odpowiedź z cytatami, walidacja) → synteza mowy po polsku (Piper) → rozmówca.
+- **Kabel USB-C:** zasilanie i ADB (automatyczne parowanie Bluetooth, monitoring baterii, temperatury i zasięgu).
+- **Ograniczenia:** 1 rozmowa naraz na telefon (więcej ruchu = kolejny telefon albo numer VoIP z §2); jakość 8 kHz; regulamin taryfy operatora może zakazywać automatycznego użycia — sprawdzić przed startem; telefon musi stale ładować się bezpiecznie (limit ładowania, monitoring temperatury).
+- **Koszt:** abonament lub doładowanie karty SIM, bez opłat za numer i minuty VoIP.
+- **Wolna moc obliczeniowa telefonu** wspiera serwer (synteza mowy, testy zadań kodu) tylko wtedy, gdy linia jest wolna.
+- **Wdrożenie:** repozytorium infrastruktury serwera, gałąź `feat/epapug-phone-gateway` (`apps/epapug-phone`). Operatorzy z §2 pozostają ścieżką skalowania (Etap 2), gdy jeden telefon nie wystarczy.
+
 ## 3. Architektura techniczna i granice zaufania
 
 ```text
